@@ -247,3 +247,15 @@ Base: Ângelo Machado, Neuroanatomia Funcional, 4ª ed. (Atheneu). No atlas, est
 ## Reforma do cerebelo, Fase 5 (21/11/2026)
 - Vias cerebelares esquemáticas, só do cerebelo esquerdo; conferir ordem das estações e cruzamentos no Duus (fig. 5.5b) e no Machado (cap. 22).
 - Síndromes com os sinais do roteiro (Duus, p. 188-191); acrescentar outros se o autor quiser.
+
+## Parte C, tronco e bolachas, Etapa 2 (21/11/2026)
+- Paradas novas do tronco: istmo (f = 4,0) e bulbo médio (f = 26,5), posições e listas de estruturas provisórias.
+- Pilha contínua da RM: centro do corte interpolado entre os 8 níveis; acima do colículo superior e abaixo da decussação das pirâmides, extrapolado.
+- Etapa 3: molde ventricular 3D das malhas do atlas (III, aqueduto, IV); na RM, III e IV do MASSP. Costura da linha média do IV ventrículo fechada por morfologia; pode sobrar clareamento fino. Modo pilha não feito.
+- Etapa 4: no modelo, a parada "Colículo superior" (f = 0,5) não corta núcleo rubro, núcleo do III nem pedúnculo cerebral; eles aparecem de f = 1,5 a 3,2. As síndromes de Weber (f = 2,6) e Benedikt (f = 2,0) vão para essas alturas. Rever a posição das paradas do mesencéfalo (a RM usa os mesmos f).
+- Etapa 4: síndromes desenhadas do lado esquerdo do paciente; textos do Mímir a partir do Machado, cap. 19 (via Guia de Estudo); conferir páginas no Machado. Rubroespinal, tetoespinal e via simpática sem malha (Etapa 5).
+- Etapa 5: contornos propostos automaticamente (esquema do modelo alinhado à RM pela linha média e face ventral), confiança baixa, todos com revisado_por_gustavo false. Interpolação 3D só depois da aprovação. Harvard AAN v2.0: licença CC0 (Dryad) a confirmar no README; download pendente de permissão. Brainstem Navigator: só consulta.
+- Etapa 5, AAN v2.0: núcleos do AAN entram como confiança média; no MNI152 x MNI2009b há 1 a 2 mm de diferença, e na ponte média o locus ceruleus fica 2 a 3 mm ventral ao assoalho do IV ventrículo (revisar no editor). O parabraquial sai fragmentado. O editor também foi corrigido: o desenho dos contornos ficava deslocado da RM fora da vista dupla.
+- Etapa 6: fundo "Esquema" (silhueta pelo limiar da RM; na ponte inclui parte do cerebelo e dos pedúnculos cerebelares médios); predefinições de janela da RM ajudam pouco no tronco (pouco contraste branca/cinzenta no T1; granulação é ruído). Fundo histológico do BigBrain (CC BY-NC-SA 4.0) aguarda permissão de download (full8_200um_2009b_sym.nii.gz, 149 MB).
+- Etapa 6, BigBrain: fundo histológico pronto (CC BY-NC-SA 4.0, licença conferida no License.txt; autores e DOI do artigo ainda de memória). É outro cérebro: contornos do MASSP/Mímir ficam aproximados sobre ele, mais na ponte e no bulbo.
+- Etapa 7: créditos a conferir: BigBrain (autores/DOI do artigo), Coulombe 2021 (título completo e autores), Agostinelli 2023 (autores e DOI). Textos das síndromes e das colunas funcionais citam Machado caps. 17 e 19 sem página (PDF do Machado ausente).

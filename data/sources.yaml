@@ -87,6 +87,52 @@ fontes:
     usado_hoje: true
     tipo: referencia
 
+  - id: coulombe2021
+    nome: "Coulombe et al. 2021, A Topographic Atlas of the Human Brainstem (Front. Neuroanat. 15:627656)"
+    url_original: "https://www.frontiersin.org/articles/10.3389/fnana.2021.627656/full"
+    doi: "10.3389/fnana.2021.627656"
+    licenca: "CC BY 4.0"
+    comercial_permitido: true
+    share_alike: false
+    credito_exato: "Referência para conferir e redesenhar os contornos dos núcleos e tratos do tronco: Coulombe V et al. A Topographic Atlas of the Human Brainstem. Front Neuroanat 2021;15:627656 (título completo e autores a conferir) (CC BY 4.0). Nenhuma prancha está no atlas."
+    credito_conferido: false   # licença conferida na página da revista (21/11/2026); título e autores escritos de memória
+    usado_hoje: true
+    tipo: referencia
+    observacao: "consulta para revisar os contornos do Mímir; pranchas CC BY poderiam ser adaptadas com crédito, mas o Mímir redesenha"
+  - id: agostinelli2023
+    nome: "Agostinelli et al. 2023, atlas de tronco e cerebelo por RM de 7 T com histologia (J Neurosci 43(2):221-239)"
+    url_original: "https://pmc.ncbi.nlm.nih.gov/articles/PMC9838717/"
+    licenca: "CC BY 4.0 (artigo); volumes sem repositório público encontrado"
+    comercial_permitido: true
+    share_alike: false
+    credito_exato: "Referência de posição dos núcleos do tronco sobre RM: Agostinelli LJ et al. J Neurosci 2023;43(2):221-239, PMC9838717 (CC BY 4.0; autores e DOI a conferir). Nada do artigo está no atlas."
+    credito_conferido: false   # licença conferida no PMC (21/11/2026); DOI e autores escritos de memória
+    usado_hoje: true
+    tipo: referencia
+    observacao: "só consulta de posição"
+  - id: brainstem_navigator
+    nome: "Brainstem Navigator (Bianciardi, NITRC)"
+    url_original: "https://www.nitrc.org/projects/brainstemnavig"
+    licenca: "Licença própria: proíbe distribuir os arquivos ou qualquer informação derivada deles fora da instituição"
+    comercial_permitido: false
+    share_alike: false
+    credito_exato: "Brainstem Navigator (Bianciardi M et al., NITRC): usado só em consulta particular para conferir posição; nenhum arquivo, contorno ou dado derivado está no atlas."
+    credito_conferido: true
+    usado_hoje: false
+    tipo: referencia
+    observacao: "só consulta particular; proibido no atlas, nem convertido em contorno"
+  - id: nextbrain2025
+    nome: "NextBrain (Casamitjana et al., Nature 2025)"
+    url_original: "https://discovery.ucl.ac.uk/id/eprint/10216719"
+    licenca: "Artigo CC BY-NC-ND 4.0; licença do repositório de dados (doi 10.5522/04/24243835) não encontrada"
+    comercial_permitido: false
+    share_alike: false
+    credito_exato: "NextBrain (Casamitjana A et al., Nature 2025): só consulta; nenhum contorno derivado está no atlas."
+    credito_conferido: false
+    usado_hoje: false
+    tipo: referencia
+    observacao: "só consulta, sem derivar contornos, até conferir a licença dos dados"
+
   # ---------------- fontes autorizadas no prompt da reestruturação (ainda não baixadas) ----------------
   - id: sereno2020
     nome: "cerebmap20 (Sereno et al. 2020)"
@@ -185,6 +231,28 @@ fontes:
         url: "https://ndownloader.figshare.com/files/58258639"
         tamanho_aprox: "2 kB"
     verificacao_link_2026_11_17: "ok (figshare)"
+  - id: edlow2023_aan
+    nome: "Harvard Ascending Arousal Network Atlas, versão 2.0 (Edlow e Kinney 2023)"
+    url_original: "https://datadryad.org/dataset/doi:10.5061/dryad.zw3r228d2"
+    doi: "10.5061/dryad.zw3r228d2"
+    licenca: "CC0 1.0"
+    comercial_permitido: true
+    share_alike: false
+    credito_exato: "Núcleos da rede ascendente do despertar (rafe dorsal e mediana, cinzenta periaquedutal, área tegmentar ventral, locus ceruleus, tegmentar laterodorsal, formação reticular do mesencéfalo, parabraquial, reticular oral da ponte, pedunculopontino): Edlow BL, Kinney HC. Harvard Ascending Arousal Network Atlas – Version 2.0. Dryad, 2023. doi:10.5061/dryad.zw3r228d2 (CC0 1.0). Artigo: Edlow BL et al., bioRxiv 2023, doi:10.1101/2023.07.13.548265."
+    credito_conferido: true    # licença CC0 conferida na API do Dryad e no README do conjunto (21/11/2026)
+    espaco: "MNI152 (FSL), 1 mm"
+    downloads:
+      - arquivo: "AAN_Brainstem_MNI152_1mm_v2p0.nii"
+        url: "https://datadryad.org/dataset/doi:10.5061/dryad.zw3r228d2"
+        tamanho_aprox: "28,9 MB"
+      - arquivo: "AAN_Brainstem_v2p0_Color_LUT_FreeSurfer.txt"
+        url: "https://datadryad.org/dataset/doi:10.5061/dryad.zw3r228d2"
+        tamanho_aprox: "1 kB"
+      - arquivo: "README.md"
+        url: "https://datadryad.org/dataset/doi:10.5061/dryad.zw3r228d2"
+        tamanho_aprox: "4 kB"
+    observacao: "O Dryad recusa download automático (403); os 3 arquivos foram baixados à mão pelo navegador em 21/11/2026 e ficam em data/raw/aan_v2/."
+    data_download: "2026-11-21"
   - id: neudorfer2020
     nome: "Neudorfer & Germann 2020, atlas do hipotálamo"
     url_original: "https://zenodo.org/records/3942115"
@@ -263,7 +331,13 @@ fontes:
     comercial_permitido: false
     share_alike: true
     credito_exato: "BigBrain: Amunts K, Lepage C, Borgeat L, et al. Science 2013;340:1472–1475. BigBrain Release 2015, CC BY-NC-SA 4.0."
-    credito_conferido: false   # texto e DOI escritos de memória; conferir na página da fonte ao baixar
+    credito_conferido: false   # licença conferida no License.txt do FTP oficial (21/11/2026); autores, título e DOI do artigo ainda de memória
+    espaco: "MNI ICBM152 2009b simétrico (volume já registrado pelo projeto BigBrain)"
+    downloads:
+      - arquivo: "full8_200um_2009b_sym.nii.gz"
+        url: "https://ftp.bigbrainproject.org/bigbrain-ftp/BigBrainRelease.2015/3D_Volumes/MNI-ICBM152_Space/nii/full8_200um_2009b_sym.nii.gz"
+        tamanho_aprox: "149 MB"
+    data_download: "2026-11-21"
     verificacao_link_2026_11_17: "ok"
   - id: visible_korean
     nome: "Visible Korean, cabeça masculina"
@@ -496,8 +570,30 @@ assets:
       (rígido, afim na cabeça e afim numa caixa do tronco, informação mútua; escalas 0.943, 0.930, 0.796); recorte do tronco
       reamostrado a 0,25 mm em MNI (B-spline); cortes perpendiculares ao eixo do aqueduto e do IV ventrículo, janela de 50 mm a
       0,1 mm por pixel; níveis escolhidos pelo Mímir a partir dos marcos do MASSP (a conferir). Scripts:
-      scripts/process/lusebrink_mni.py, scripts/process/bolachas_tronco.py. O molde MNI só foi usado no registro.
+      scripts/process/lusebrink_mni.py, scripts/process/bolachas_tronco.py. Pilha contínua (Parte C, Etapa 2): models/bolachas_tronco/pilha/, 133 cortes de f = -1,5 a 31,5 a cada 0,25 unidade do eixo do tronco do modelo, centro interpolado entre os 8 níveis (linear por trechos, extrapolado nas pontas), 0,125 mm por pixel, WebP qualidade 80; scripts/process/bolachas_tronco_pilha.py. O molde MNI só foi usado no registro.
     data_download: "2026-11-18"
+  - id: bolachas_tronco_bigbrain
+    pasta: "models/bolachas_tronco/pilha"
+    estrutura: "Fundo histológico do corte do tronco: 133 cortes do BigBrain (f_*_bb.webp) nos mesmos planos da pilha da RM"
+    fonte: bigbrain2015
+    fonte_adicional: [mimir]
+    licenca_do_asset: "CC BY-NC-SA 4.0 (herdada do BigBrain)"
+    processamento: >-
+      BigBrain a 200 µm no MNI2009b simétrico, recortado em volta do tronco e amostrado (interpolação cúbica) nos planos
+      da pilha da RM (MNI2009b assimétrico; diferença de cerca de 1 mm no tronco), 0,125 mm por pixel; janela de cada
+      corte nos percentis do tecido logo abaixo do centro (tronco), com folga de 35 % abaixo, gama 1,1; WebP qualidade 80.
+      Alterações em relação ao original: recorte, reamostragem e ajuste de intensidade. Script: scripts/process/bigbrain_pilha.py.
+    data_download: "2026-11-21"
+  - id: bolachas_tronco_aan
+    pasta: "models/bolachas_tronco/pilha"
+    estrutura: "Núcleos do AAN v2.0 nos cortes da pilha do tronco (f_*_aan.png e aan.json), usados como proposta de contorno de confiança média no editor de contornos"
+    fonte: edlow2023_aan
+    fonte_adicional: [lusebrink2021, mimir]
+    processamento: >-
+      Máscara de cada rótulo do AAN (MNI152 a 1 mm) amostrada por interpolação trilinear nos mesmos planos da pilha da RM
+      (0,125 mm por pixel), corte em 0,5; 78 cortes de f = -1 a 18,25. Os moldes MNI152 (FSL) e MNI2009b diferem em cerca
+      de 1 a 2 mm no tronco: a revisar no editor. Script: scripts/process/aan_pilha.py.
+    data_download: "2026-11-21"
 
   - id: vk_nervos
     arquivo: "models/vk_nervos.glb"

@@ -239,6 +239,86 @@ details.grp li button.on { background: var(--accent); color: var(--accent-ink); 
 .cbpainel.min .lin:not(:first-child):not(.vis), .cbpainel.min .cbleg { display: none; }
 .cbpainel input[type=range] { width: 80px; vertical-align: middle; accent-color: #00a9b4; }
 .cbpainel label { white-space: nowrap; }
+
+/* Parte C, Etapa 2: vista dupla do tronco (3D à esquerda, corte à direita) e régua contínua */
+.stage.tcduplo .tc2d { top: 52px; bottom: 30px; width: min(56%, 760px); display: flex; flex-direction: column; }
+.stage.tcduplo .tc2d .tccorpo { flex: 1; min-height: 0; display: flex; gap: 8px; }
+.stage.tcduplo .tc2d .tcimg, .stage.tcduplo .tc2d .tcrm { flex: 1; min-width: 0; display: flex; align-items: center; }
+.stage.tcduplo .tc2d .tcimg canvas, .stage.tcduplo .tc2d .tcrm canvas { width: 100%; height: 100%; max-height: none; object-fit: contain; }
+.stage.tcduplo .tc2d .tcimg[hidden], .stage.tcduplo .tc2d .tcrm[hidden] { display: none; }
+.tcregua { position: relative; width: 108px; flex: none; margin: 18px 0 18px; touch-action: none; cursor: ns-resize; outline: none; }
+.tcregua[hidden] { display: none; }
+.tcregua .trilho { position: absolute; left: 10px; top: 0; bottom: 0; width: 4px; border-radius: 2px; background: linear-gradient(#e2b27c, #c98a55 45%, #a8714a 80%, #dcc39d); }
+.tcregua .parada { position: absolute; left: 4px; transform: translateY(-50%); display: flex; align-items: center; gap: 6px; background: none; border: 0; padding: 0; color: #cfe3e8; font: 600 11px var(--f-body); cursor: pointer; white-space: nowrap; }
+.tcregua .parada i { width: 16px; height: 2px; background: #9fb6bb; display: block; }
+.tcregua .parada:hover span, .tcregua .parada.on span { color: #ffd23f; }
+.tcregua .parada.on i { background: #ffd23f; }
+.tcregua .cursor { position: absolute; left: 0; width: 24px; height: 12px; transform: translateY(-50%); border-radius: 6px; background: #38c6d4; box-shadow: 0 0 0 2px rgba(8,14,18,.9); pointer-events: none; }
+.tcregua .ponta { position: absolute; left: 22px; font-size: 10px; color: #7f9aa2; }
+.tcregua .ponta.cima { top: -16px; } .tcregua .ponta.baixo { bottom: -16px; }
+.tcregua:focus-visible .cursor { box-shadow: 0 0 0 2px #ffd23f; }
+@media (max-width: 760px) { .stage.tcduplo .tc2d { width: 58%; top: auto; bottom: 8px; height: 46%; } .tcregua { width: 26px; } .tcregua .parada span, .tcregua .ponta { display: none; } }
+/* Parte C, Etapa 3: espessura, molde ventricular e bolacha em 3D */
+.tc2d .tcopc { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; margin: 0 0 6px; font-size: 11.5px; color: #cfe3e8; }
+.tc2d .tcopc[hidden], .tc2d .tcopc label[hidden] { display: none; }
+.tc2d .tcopc input[type=range] { width: 78px; vertical-align: middle; accent-color: #38c6d4; }
+.tc2d .tcopc button { font: 600 11.5px var(--f-body); color: #eaf7f9; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18); border-radius: 6px; padding: 3px 8px; cursor: pointer; }
+.tc2d .tcopc button[aria-pressed="true"] { background: #00a9b4; border-color: #00a9b4; }
+
+/* Parte C, Etapa 4: didática do corte do tronco */
+.stage.tcduplo .tc2d .tcimg { position: relative; }
+.stage.tcduplo .tc2d .tcimg canvas { width: 46%; margin: 0 auto; display: block; }
+.tc2d svg.tcrot { position: absolute; inset: 0; pointer-events: none; overflow: visible; }
+.tc2d svg.tcrot .rt { pointer-events: all; cursor: pointer; }
+.tc2d svg.tcrot text { font: 600 10.5px var(--f-body); paint-order: stroke; stroke: rgba(8,14,18,.85); stroke-width: 3px; }
+.tc2d .tcori { position: absolute; inset: 0; pointer-events: none; font: 600 10px var(--f-body); color: #7f9aa2; }
+.tc2d .tcori[hidden] { display: none; }
+.tc2d .tcori span { position: absolute; }
+.tc2d .tcori .d { top: 0; left: 50%; transform: translateX(-50%); } .tc2d .tcori .v { bottom: 0; left: 50%; transform: translateX(-50%); }
+.tc2d .tcori .e { left: 19%; top: 50%; } .tc2d .tcori .r { right: 19%; top: 50%; }
+.tc2d .tcdid { display: flex; flex-direction: column; gap: 5px; margin-top: 6px; font-size: 11.5px; color: #cfe3e8; }
+.tc2d .tcdid[hidden] { display: none; }
+.tc2d .tcdid .lin { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; }
+.tc2d .tcdid label { white-space: nowrap; }
+.tc2d .tcdid button { font: 600 11px var(--f-body); color: #eaf7f9; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18); border-radius: 6px; padding: 2px 7px; cursor: pointer; }
+.tc2d .tcdid button[aria-pressed="true"] { background: #00a9b4; border-color: #00a9b4; }
+.tc2d .tcdid select { font: 600 11px var(--f-body); background: #13212a; color: #eaf7f9; border: 1px solid rgba(255,255,255,.18); border-radius: 6px; }
+.tc2d .tcdid .leg { line-height: 1.7; color: #b9ccd1; }
+.tc2d .tcdid .leg span { white-space: nowrap; margin-right: 8px; }
+.tc2d .tcdid .leg i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 3px; vertical-align: -1px; }
+.tc2d .tcdid .leg i.pont { background: radial-gradient(#6b5a4a 30%, transparent 32%) 0 0 / 4px 4px, #dcc6ad; }
+.tc2d .tcdid .tcq { background: rgba(255,210,63,.1); border: 1px solid rgba(255,210,63,.4); border-radius: 6px; padding: 5px 7px; font-size: 12px; }
+.tc2d .tcdid .tcq[hidden] { display: none; }
+.tc2d .tcdid .tcq .ok { color: #6fe08a; font-weight: 700; } .tc2d .tcdid .tcq .erro { color: #ff8a7a; font-weight: 700; } .tc2d .tcdid .tcq .fb { margin-top: 3px; }
+.tcregua .faixa { position: absolute; left: 8px; width: 8px; border-radius: 4px; opacity: .9; }
+.tcregua .dec { position: absolute; left: 20px; transform: translateY(-50%); font: 700 10px var(--f-body); color: #ffd23f; white-space: nowrap; background: rgba(8,14,18,.85); padding: 0 3px; border-radius: 3px; }
+.tcd4info { border-bottom: 1px solid var(--line); margin-bottom: 8px; padding-bottom: 6px; }
+.tcd4info .chipmini { font: 600 11.5px var(--f-body); border: 1px solid var(--line); background: var(--panel); border-radius: 6px; padding: 1px 7px; cursor: pointer; margin: 1px 2px; }
+.tcsind ul { margin: 4px 0 6px 18px; padding: 0; font-size: 13px; }
+.tcsind h3 { margin: 2px 0 4px; }
+.tc2d .tcdid details.tcmais > summary { cursor: pointer; color: #9fd8e0; font-weight: 600; margin-bottom: 4px; }
+.tc2d .tcdid details.tcmais[open] { display: flex; flex-direction: column; gap: 5px; }
+.tc2d .tcdid .leg { font-size: 10.5px; line-height: 1.55; }
+.tcregua .parada { font-size: 10px; }
+/* Parte C, Etapa 5: editor de contornos sobre a RM */
+.tc2d .tcrm { position: relative; }
+.tc2d svg.tccont { position: absolute; z-index: 2; touch-action: none; cursor: crosshair; }
+.tc2d svg.tccont polygon { cursor: pointer; }
+.tc2d svg.tccont circle.v { fill: #ffd23f; stroke: #111; stroke-width: .6; cursor: grab; }
+.tc2d .tccbarra { display: flex; flex-direction: column; gap: 4px; margin: 4px 0; padding: 6px 7px; border: 1px solid rgba(56,198,212,.45); border-radius: 8px; font-size: 11.5px; color: #cfe3e8; }
+.tc2d .tccbarra[hidden] { display: none; }
+.tc2d .tccbarra .lin { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; }
+.tc2d .tccbarra button { font: 600 11px var(--f-body); color: #eaf7f9; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18); border-radius: 6px; padding: 2px 7px; cursor: pointer; }
+.tc2d .tccbarra select { font: 600 11px var(--f-body); background: #13212a; color: #eaf7f9; border: 1px solid rgba(255,255,255,.18); border-radius: 6px; max-width: 210px; }
+.tc2d .tccbarra input[type=range] { width: 70px; accent-color: #38c6d4; }
+.tc2d .tccbarra .dica { font-size: 10.5px; }
+/* Parte C, Etapa 6: janela da RM e fundos do corte */
+.tc2d .tcjanela { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font: 500 11.5px var(--f-body); color: var(--muted, #9aa); margin: 2px 0 4px; }
+.tc2d .tcjanela[hidden] { display: none; }
+.tc2d .tcjanela select { font: inherit; background: var(--panel); color: inherit; border: 1px solid var(--line); border-radius: 6px; padding: 1px 4px; }
+.tc2d .tcjanela input[type=range] { width: 78px; vertical-align: middle; }
+.tc2d .tcjanela button { font: inherit; border: 1px solid var(--line); background: var(--panel); color: inherit; border-radius: 6px; padding: 1px 7px; cursor: pointer; }
+.tc2d .tcfundo button[disabled] { opacity: .45; cursor: not-allowed; }
 </style>
 
 <div class="app">
@@ -386,9 +466,11 @@ details.grp li button.on { background: var(--accent); color: var(--accent-ink); 
           <li><b>Atlas probabilístico dos lóbulos e núcleos do cerebelo (Diedrichsen et al. 2009; SUIT)</b>. Lóbulos e núcleos do cerebelo: Diedrichsen J, Balsters JH, Flavell J, Cussans E, Ramnani N. A probabilistic atlas of the human cerebellum. NeuroImage 2009; e Diedrichsen J, Maderwald S, Küper M, et al. Imaging the deep cerebellar nuclei: a probabilistic atlas and normalization procedure. NeuroImage 2011. Coleção cerebellar_atlases do Diedrichsen Lab (CC BY). <a href="https://github.com/DiedrichsenLab/cerebellar_atlases/tree/master/Diedrichsen_2009" target="_blank" rel="noopener">github.com/DiedrichsenLab/cerebellar_atlases/tree/master/Diedrichsen_2009</a></li>
           <li><b>Lüsebrink et al. 2021, 7 T (OpenNeuro ds003563)</b>. T1 de 250 µm: Lüsebrink F, Mattern H, Yakupov R, Acosta-Cabronero J, Ashtarayeh M, Oeltze-Jafra S, Speck O. Comprehensive ultrahigh resolution whole brain in vivo MRI dataset as a human phantom. Sci Data 2021. OpenNeuro ds003563 v1.1.0, doi:10.18112/openneuro.ds003563.v1.1.0 (CC0). <a href="https://openneuro.org/datasets/ds003563" target="_blank" rel="noopener">openneuro.org/datasets/ds003563</a></li>
           <li><b>MASSP 2.0 Lifespan Probabilistic Atlas (Bazin et al. 2024, AHEAD)</b>. Núcleos subcorticais e do tronco: Bazin PL, Forstmann BU, Alkemade A, Miletic S. MASSP 2.0 Lifespan Probabilistic Atlas. University of Amsterdam, 2024. doi:10.21942/uva.27291579.v2 (CC BY 4.0). <a href="https://uvaauas.figshare.com/articles/dataset/MASSP_2_0_Lifespan_Probabilistic_Atlas/27291579" target="_blank" rel="noopener">uvaauas.figshare.com/articles/dataset/MASSP_2_0_Lifespan_Probabilistic_Atlas/27291579</a></li>
+          <li><b>Harvard Ascending Arousal Network Atlas, versão 2.0 (Edlow e Kinney 2023)</b>. Núcleos da rede ascendente do despertar (rafe dorsal e mediana, cinzenta periaquedutal, área tegmentar ventral, locus ceruleus, tegmentar laterodorsal, formação reticular do mesencéfalo, parabraquial, reticular oral da ponte, pedunculopontino): Edlow BL, Kinney HC. Harvard Ascending Arousal Network Atlas – Version 2.0. Dryad, 2023. doi:10.5061/dryad.zw3r228d2 (CC0 1.0). Artigo: Edlow BL et al., bioRxiv 2023, doi:10.1101/2023.07.13.548265. <a href="https://datadryad.org/dataset/doi:10.5061/dryad.zw3r228d2" target="_blank" rel="noopener">datadryad.org/dataset/doi:10.5061/dryad.zw3r228d2</a></li>
           <li><b>Neudorfer &amp; Germann 2020, atlas do hipotálamo</b>. Hipotálamo: Neudorfer C, Germann J, Elias GJB, Gramer R, Boutet A, et al. A high-resolution in vivo magnetic resonance imaging atlas of the human hypothalamic region. Sci Data 2020. Zenodo, doi:10.5281/zenodo.3942115 (CC BY 4.0). <a href="https://zenodo.org/records/3942115" target="_blank" rel="noopener">zenodo.org/records/3942115</a></li>
           <li><b>Allen Human Reference Atlas 3D, 2020</b>. Núcleos do tálamo: Allen Human Reference Atlas – 3D, 2020 (RRID:SCR_017764), version 1.0.0, Allen Institute for Brain Science, CC BY 4.0. <a href="https://download.alleninstitute.org/informatics-archive/allen_human_reference_atlas_3d_2020/version_1/" target="_blank" rel="noopener">download.alleninstitute.org/informatics-archive/allen_human_reference_atlas_3d_2020/version_1</a></li>
           <li><b>HCP1065 Population-Averaged Tractography Atlas (Yeh 2022)</b> <span class="selo selo-sa" title="Derivados sob a mesma licença">SA</span>. Grandes vias: Yeh FC. Population-based tract-to-region connectome of the human brain and its hierarchical topology. Nat Commun 2022;13:4933. doi:10.1038/s41467-022-32595-4 (atlas HCP1065, CC BY-SA 4.0). Dados fornecidos pelo Human Connectome Project, WU-Minn Consortium (Principal Investigators: David Van Essen e Kamil Ugurbil; 1U54MH091657), financiado pelos 16 institutos e centros do NIH que apoiam o NIH Blueprint for Neuroscience Research e pelo McDonnell Center for Systems Neuroscience da Washington University. <a href="https://github.com/data-others/tract" target="_blank" rel="noopener">github.com/data-others/tract</a></li>
+          <li><b>BigBrain Release 2015</b> <span class="selo selo-nc" title="Uso não comercial">NC</span> <span class="selo selo-sa" title="Derivados sob a mesma licença">SA</span>. BigBrain: Amunts K, Lepage C, Borgeat L, et al. Science 2013;340:1472–1475. BigBrain Release 2015, CC BY-NC-SA 4.0. <a href="https://ftp.bigbrainproject.org/bigbrain-ftp/BigBrainRelease.2015/" target="_blank" rel="noopener">ftp.bigbrainproject.org/bigbrain-ftp/BigBrainRelease.2015</a></li>
           <li><b>Visible Korean, cabeça masculina</b> <span class="selo selo-nc" title="Uso não comercial">NC</span>. Nervos cranianos e estruturas da cabeça: Kim CY, Park JS. Visible Korean male head dataset: sectioned images, segmented images, 7.0 T MRI data, and 3D models. Zenodo, 2026. doi:10.5281/zenodo.22759852 (CC BY-NC 4.0). <a href="https://sites.google.com/ajou.ac.kr/anatomy" target="_blank" rel="noopener">sites.google.com/ajou.ac.kr/anatomy</a></li>
           <li><b>TopBrain 2025/2026</b> <span class="selo selo-nc" title="Uso não comercial">NC</span>. Artérias e veias reais: TopBrain Challenge Data Release, Zenodo 2026, doi:10.5281/zenodo.21972006 (uso aberto com citação; uso comercial só com permissão). Yang K, Shi P, Huang H, et al. TopBrain segmentation challenge for whole brain vessel anatomy. medRxiv 2026. Yang K, Musio F, Ma Y, et al. The TopCoW Challenge: Topology-Aware Circle of Willis Segmentation for CT and MR Angiography. NEJM AI 2026;3(8). <a href="https://zenodo.org/records/21972006" target="_blank" rel="noopener">zenodo.org/records/21972006</a></li>
           <li><b>Territórios arteriais JHU (Liu et al. 2023)</b> <span class="selo selo-sa" title="Derivados sob a mesma licença">SA</span>. Territórios arteriais: Liu CF, Hsu J, Xu X, et al. Digital 3D Brain MRI Arterial Territories Atlas. Sci Data 2023;10:74. doi:10.1038/s41597-022-01923-0. Arquivos do NITRC (nitrc.org/projects/arterialatlas), cópia no OSF (osf.io/e3r7b). <a href="https://www.nitrc.org/projects/arterialatlas/" target="_blank" rel="noopener">www.nitrc.org/projects/arterialatlas</a></li>
@@ -403,6 +485,8 @@ details.grp li button.on { background: var(--accent); color: var(--accent-ink); 
           <li><b>Ângelo Machado e Lucia Machado Haertel, Neuroanatomia Funcional, 4ª ed.</b>. Texto de referência: Ângelo Machado e Lucia Machado Haertel, Neuroanatomia Funcional, 4ª ed. Cada estrutura cita capítulo e página.</li>
           <li><b>Baehr e Frotscher, Duus: Diagnóstico Topográfico em Neurologia, 5ª ed.</b>. Referência de modelagem e de texto do cerebelo (cap. 5): divisão funcional, núcleos, vias e síndromes, citado por página; nenhuma figura do livro está no atlas.</li>
           <li><b>Schünke, Schulte e Schumacher, Prometheus: Cabeça e Neuroanatomia</b>. Segunda fonte de conferência: Prometheus, Cabeça e Neuroanatomia, citado por página; nenhuma figura do livro está no atlas.</li>
+          <li><b>Coulombe et al. 2021, A Topographic Atlas of the Human Brainstem (Front. Neuroanat. 15:627656)</b>. Referência para conferir e redesenhar os contornos dos núcleos e tratos do tronco: Coulombe V et al. A Topographic Atlas of the Human Brainstem. Front Neuroanat 2021;15:627656 (título completo e autores a conferir) (CC BY 4.0). Nenhuma prancha está no atlas. <a href="https://www.frontiersin.org/articles/10.3389/fnana.2021.627656/full" target="_blank" rel="noopener">www.frontiersin.org/articles/10.3389/fnana.2021.627656/full</a></li>
+          <li><b>Agostinelli et al. 2023, atlas de tronco e cerebelo por RM de 7 T com histologia (J Neurosci 43(2):221-239)</b>. Referência de posição dos núcleos do tronco sobre RM: Agostinelli LJ et al. J Neurosci 2023;43(2):221-239, PMC9838717 (CC BY 4.0; autores e DOI a conferir). Nada do artigo está no atlas. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9838717/" target="_blank" rel="noopener">pmc.ncbi.nlm.nih.gov/articles/PMC9838717</a></li>
         </ul>
         <!--CREDITOS:FIM-->
         <h3>Formas esquemáticas</h3>
@@ -5231,6 +5315,1177 @@ tcRender2D = function () {
 const _apTcRm = applyAppearance;
 applyAppearance = function () { _apTcRm(); const el = document.getElementById('tc2d'), cv = el && el.querySelector('.tcrm canvas'); if (cv && cv._R && state.tc.fundo === 'rm' && cv._sel !== state.sel) { cv._sel = state.sel; tcRmDesenhar(cv._R, cv); } };
 if (/debug/.test(location.hash)) window.tcRmDebug = { tcRmPicar, TC_RM_ID, TC_RM };
+/* ===== CORTES DO TRONCO: NAVEGAÇÃO CONTÍNUA E VISTA DUPLA (Parte C, Etapa 2: fluidez) =====
+   - Régua contínua do diencéfalo à decussação das pirâmides, com as 10 paradas clássicas marcadas (acrescenta istmo e
+     bulbo médio aos 8 níveis que já existiam). Arrastar a régua, rolar o mouse sobre o corte, as setas do teclado ou a
+     alça do plano no 3D movem o corte; clicar numa parada leva até ela com transição suave.
+   - Vista dupla: à esquerda o tronco em 3D, cortado no plano, com a parte de cima em fantasma translúcido e o plano
+     marcado; à direita a bolacha em 2D. Os dois andam juntos.
+   - Fluidez: durante o movimento as faces são calculadas em resolução reduzida e guardadas (cache com limite), as
+     vizinhas são preparadas quando o navegador está ocioso; a face em resolução cheia só é calculada quando o corte
+     para. A RM usa uma pilha de cortes a cada 0,25 unidade do eixo (scripts/process/bolachas_tronco_pilha.py),
+     carregando os vizinhos antes. */
+// ---- duas paradas novas (posições no modelo a conferir: REVISAR.md)
+TC_NIVEIS.splice(TC_NIVEIS.findIndex(q => q.k === 'ps'), 0, { k: 'is', nome: 'Istmo do encéfalo (transição mesencéfalo–ponte)', f: 4.0, fonte: 'Machado; posição no modelo a conferir', gab: ['pcs', 'veusup', 'nc4', 'colinf', 'locus', 'aqueduto', 'v4', 'v_lm', 'flm', 'pedunc', 'mesenc', 'ponte', 'freticular'].filter(id => META[id]) });
+TC_NIVEIS.splice(TC_NIVEIS.findIndex(q => q.k === 'bf'), 0, { k: 'bm', nome: 'Bulbo médio', f: 26.5, fonte: 'Machado; posição no modelo a conferir', gab: ['nuoliva', 'oliva', 'piramide', 'nu12', 'nc12', 'nudx', 'nusol', 'nuamb', 'nuesp5', 'v_lm', 'flm', 'pci', 'v4', 'bulbo', 'freticular'].filter(id => META[id]) });
+const TC_PARADAS = [['cs', 'Colículo superior'], ['ci', 'Colículo inferior'], ['is', 'Istmo'], ['ps', 'Ponte alta'], ['pm', 'Ponte média'], ['pi', 'Ponte baixa (VI–VII)'], ['ba', 'Bulbo alto (oliva)'], ['bm', 'Bulbo médio'], ['bf', 'Decussação dos lemniscos'], ['dp', 'Decussação das pirâmides']]
+  .map(([k, curto]) => ({ k, curto, f: TC_NIVEIS.find(q => q.k === k).f }));
+const TC_F0 = -1.5, TC_F1 = 31.5;   // do diencéfalo (acima do colículo superior) ao fim da decussação das pirâmides
+const TC_LIVRE = { k: 'livre', nome: '', f: 0, fonte: 'modelo', gab: [] }; TC_NIVEIS.push(TC_LIVRE);
+
+// ---- eixo do tronco com extrapolação nas pontas (eixoTronco para no primeiro e no último ponto do perfil)
+const TC_PERF = MARCOS.tronco.perfil, TC_NP = TC_PERF.length - 1;
+function tcEixoF(f) {
+  if (f >= 0 && f <= TC_NP) return eixoTronco(f);
+  const fim = f > TC_NP, e = eixoTronco(fim ? TC_NP : 0), a = TC_PERF[fim ? TC_NP : 0], b = TC_PERF[fim ? TC_NP - 1 : 1], L = Math.hypot(a[0] - b[0], a[1] - b[1]), d = fim ? -(f - TC_NP) : -f;
+  return { V: [0, e.V[1] + e.cr[1] * d * L, e.V[2] + e.cr[2] * d * L], cr: e.cr, dor: e.dor };
+}
+tcPlano = function (N) {
+  const e = tcEixoF(N.f), p = 0.9, O = [0, e.V[1] + e.dor[1] * p, e.V[2] + e.dor[2] * p];
+  return { O, n: e.cr, u: [1, 0, 0], v: e.dor, X0: -6.5, X1: 6.5, Y0: -1.6, Y1: 6.2, RES: N.res || (BOL_TOQUE ? 0.02 : 0.014), filtro: m => TC_GR[META[m.userData.id].grp] };
+};
+
+// ---- faces: cache com limite; resolução reduzida (3x) para o movimento, cheia quando o corte para
+const TCF = { cache: new Map(), MAX: 56, fila: [], agendado: false, on: false, arrasto: false, anim: null };
+const tcChave = f => Math.round(f * 4) / 4;
+function tcFaceF(f, baixa) {
+  const fk = tcChave(f), k = fk + (baixa ? 'b' : 'a');
+  let S = TCF.cache.get(k); if (S) { TCF.cache.delete(k); TCF.cache.set(k, S); return S; }
+  S = { sec: bolSecao(0, tcPlano({ f: fk, res: (BOL_TOQUE ? 0.02 : 0.014) * (baixa ? 3 : 1) })), f: fk, baixa };
+  TCF.cache.set(k, S);
+  while (TCF.cache.size > TCF.MAX) { const [k0, S0] = TCF.cache.entries().next().value; if (S0 === TC_CACHE.livre) break; if (S0.tex) S0.tex.dispose(); TCF.cache.delete(k0); }
+  return S;
+}
+function tcFaceTem(f, baixa) { return TCF.cache.has(tcChave(f) + (baixa ? 'b' : 'a')); }
+// prepara as vizinhas quando o navegador está ocioso (uma por vez, para não travar)
+const tcOcioso = window.requestIdleCallback ? (cb => requestIdleCallback(cb, { timeout: 400 })) : (cb => setTimeout(cb, 30));
+function tcPreparar() {
+  if (TCF.agendado || !TCF.on) return;
+  const f0 = state.tc.f, alvo = [];
+  for (let d = 0.25; d <= 3; d += 0.25) [f0 + d, f0 - d].forEach(f => { if (f >= TC_F0 && f <= TC_F1 && !tcFaceTem(f, true)) alvo.push(f); });
+  if (!alvo.length) return;
+  TCF.agendado = true;
+  tcOcioso(() => { TCF.agendado = false; if (!TCF.on || TCF.arrasto) { if (TCF.on) setTimeout(tcPreparar, 120); return; } tcFaceF(alvo[0], true); tcPreparar(); });
+}
+
+// ---- nível mostrado: parada (resolução cheia, gabarito próprio) ou intermediário ("livre")
+function tcParadaDe(f, tol) { return TC_PARADAS.find(p => Math.abs(p.f - f) <= tol); }
+function tcNomeLivre(f) {
+  const a = TC_PARADAS.filter(p => p.f <= f).pop(), b = TC_PARADAS.find(p => p.f > f);
+  if (!a) return 'Acima do colículo superior (transição para o diencéfalo)';
+  if (!b) return 'Abaixo da decussação das pirâmides (transição para a medula)';
+  const m = t => t[0].toLowerCase() + t.slice(1);
+  return 'Entre ' + m(a.curto) + ' e ' + m(b.curto);
+}
+function tcGabLivre(f) {
+  const a = TC_PARADAS.filter(p => p.f <= f).pop(), b = TC_PARADAS.find(p => p.f > f), s = new Set();
+  [a, b].forEach(p => p && TC_NIVEIS.find(q => q.k === p.k).gab.forEach(id => s.add(id)));
+  return [...s];
+}
+function tcRefinar(f, N) {
+  tcOcioso(() => {
+    if (!TCF.on || TCF.arrasto || TCF.anim || Math.abs(state.tc.f - f) > 1e-6) return;
+    if (N.k === 'livre') tcFaceF(f, false); else TC_CACHE[N.k] = { sec: bolSecao(0, tcPlano(N)) };
+    tcMostrarF(f, true);
+  });
+}
+// mostra o corte em f; final = o movimento parou (resolução cheia, lista e painel de informação)
+function tcMostrarF(f, final) {
+  f = Math.max(TC_F0, Math.min(TC_F1, f)); state.tc.f = f;
+  const para = final ? tcParadaDe(f, 0.13) : null;
+  let N;
+  if (para) {   // parada: se a face cheia ainda não existe, mostra a reduzida agora e troca pela cheia quando o navegador estiver ocioso
+    N = TC_NIVEIS.find(q => q.k === para.k); state.tc.nivel = N.k;
+    if (!TC_CACHE[N.k]) { TC_CACHE[N.k] = tcFaceF(N.f, true); tcRefinar(f, N); }
+  }
+  else {
+    N = TC_LIVRE; N.f = f; N.nome = tcNomeLivre(f); N.gab = tcGabLivre(f).filter(id => META[id]); state.tc.nivel = 'livre';
+    let S = null;
+    if (final) { if (tcFaceTem(f, false)) S = tcFaceF(f, false); else { S = tcFaceF(f, true); tcRefinar(f, N); } }
+    else if (tcFaceTem(f, true)) S = tcFaceF(f, true);
+    else { // a pronta mais perto; se nenhuma estiver a menos de meia unidade, calcula a reduzida agora
+      let bd = 1e9; TCF.cache.forEach(q => { const d = Math.abs(q.f - f); if (d < bd) { bd = d; S = q; } });
+      if (!S || bd > 0.5) S = tcFaceF(f, true);
+    }
+    TC_CACHE.livre = S;
+  }
+  const S = tcFace(N);
+  if (S._pint !== (state.sel || '') + '|' + state.bol.paleta + '|' + state.bol.numeros + '|' + (state.tc.quiz ? state.tc.quiz.alvo : '')) { tcPintar(N); S._pint = (state.sel || '') + '|' + state.bol.paleta + '|' + state.bol.numeros + '|' + (state.tc.quiz ? state.tc.quiz.alvo : ''); }
+  tcAtualizar3D(N, S); tcRender2D(); tcRegua();
+  if (final) { tcPreparar(); renderInfo(); document.querySelectorAll('[data-tc]').forEach(b => b.setAttribute('aria-pressed', b.dataset.tc === state.tc.nivel ? 'true' : 'false')); }
+  marca();
+}
+
+// ---- 3D: plano de recorte por material (a parte de cima aparece em fantasma), face no plano, plano marcado
+const TCD = { fantasmas: [], plano: null, borda: null, alca: null, clipInv: new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), cortados: new Set(), offset: 0 };
+TCD.planos = [tcClip];          // planos das malhas cortadas (a Etapa 3 acrescenta o de baixo, para a fatia ter espessura)
+TCD.fantPlanos = [TCD.clipInv]; // planos do fantasma (com clipIntersection: mostra o que está fora da fatia)
+function tcFantasmas() {
+  if (TCD.fantasmas.length) return;
+  const mat = new THREE.MeshStandardMaterial({ color: '#e7d2bb', roughness: 0.8, metalness: 0, transparent: true, opacity: 0.16, depthWrite: false, clippingPlanes: TCD.fantPlanos, clipIntersection: true });
+  ['mesenc', 'ponte', 'bulbo', 'medula', 'pedunc', 'colsup', 'colinf'].forEach(id => (ITEMS[id] ? ITEMS[id].meshes : []).forEach(m => {
+    if (m.userData.secao || m.userData.cbiSag) return; m.updateMatrixWorld(true);
+    const g = new THREE.Mesh(m.geometry, mat); g.matrixAutoUpdate = false; g.matrix.copy(m.matrixWorld); g.renderOrder = 6; g.userData.fonte = m; tcGrp.add(g); TCD.fantasmas.push(g);
+  }));
+  const pm = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ color: '#38c6d4', transparent: true, opacity: 0.12, side: THREE.DoubleSide, depthWrite: false }));
+  pm.renderOrder = 7; tcGrp.add(pm); TCD.plano = pm;
+  const bg = new THREE.BufferGeometry().setFromPoints([[-0.5, -0.5], [0.5, -0.5], [0.5, 0.5], [-0.5, 0.5], [-0.5, -0.5]].map(q => new THREE.Vector3(q[0], q[1], 0)));
+  TCD.borda = new THREE.Line(bg, new THREE.LineBasicMaterial({ color: '#38c6d4', transparent: true, opacity: 0.85 })); TCD.borda.renderOrder = 8; tcGrp.add(TCD.borda);
+  TCD.alca = new THREE.Mesh(new THREE.SphereGeometry(0.16, 20, 14), new THREE.MeshStandardMaterial({ color: '#38c6d4', emissive: '#0b5f68', roughness: 0.4 })); TCD.alca.renderOrder = 9; tcGrp.add(TCD.alca);
+}
+function tcAtualizar3D(N, S) {
+  tcFantasmas();
+  const G = tcPlano(N), n = new THREE.Vector3().fromArray(G.n), u = new THREE.Vector3().fromArray(G.u), v = new THREE.Vector3().fromArray(G.v), O = new THREE.Vector3().fromArray(G.O);
+  tcClip.normal.copy(n).multiplyScalar(-1); tcClip.constant = n.dot(O); TCD.clipInv.normal.copy(n); TCD.clipInv.constant = -n.dot(O);
+  renderer.clippingPlanes = [];   // recorte por material: o fantasma usa o plano oposto
+  if (!tcCap || !tcCap.userData.continuo) { if (tcCap) tcGrp.remove(tcCap); tcCap = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ transparent: true, alphaTest: 0.5, side: THREE.DoubleSide })); tcCap.userData = { continuo: true }; tcGrp.add(tcCap); }
+  if (tcCap.material.map !== S.tex) { tcCap.material.map = S.tex; tcCap.material.needsUpdate = true; }
+  const q = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(u, v, n));
+  tcCap.quaternion.copy(q); tcCap.scale.set(G.X1 - G.X0, G.Y1 - G.Y0, 1);
+  tcCap.position.copy(O).addScaledVector(u, (G.X0 + G.X1) / 2).addScaledVector(v, (G.Y0 + G.Y1) / 2).addScaledVector(n, -0.004); tcCap.userData.tc = N.k;
+  const c = O.clone().addScaledVector(v, -0.6);   // centro do plano marcado: sobre o tronco
+  [TCD.plano, TCD.borda].forEach(o => { o.quaternion.copy(q); o.position.copy(c).addScaledVector(n, 0.01); o.scale.set(5.2, 5.2, 1); });
+  TCD.alca.position.copy(c).addScaledVector(u, 2.6).addScaledVector(v, 2.6);
+  tcGrp.visible = true; TCD.O = O; TCD.c = c;
+  // câmera acompanha a altura do corte, sem pular
+  if (TCD.alvo0) camGoal.target.copy(TCD.alvo0).lerp(c, 0.45);
+  tcAplicarClip();
+}
+function tcAplicarClip() {
+  const fant = TCF.on && state.tc.fantasma !== false;
+  TCD.fantasmas.forEach(g => { const m = g.userData.fonte; g.visible = TCF.on && fant && m.parent && m.parent.visible && !!state.groupOn.stem; });
+  [TCD.plano, TCD.borda, TCD.alca].forEach(o => o && (o.visible = TCF.on));
+  ALLMESH.forEach(m => { const g = META[m.userData.id] && META[m.userData.id].grp; if (!TC_GR[g] || !m.material) return; const quer = TCF.on ? TCD.planos : null; if (m.material.clippingPlanes !== quer) { m.material.clippingPlanes = quer; m.material.needsUpdate = true; } if (TCF.on) TCD.cortados.add(m); });
+  if (!TCF.on) { TCD.cortados.forEach(m => { if (m.material.clippingPlanes) { m.material.clippingPlanes = null; m.material.needsUpdate = true; } }); TCD.cortados.clear(); }
+}
+
+// ---- vista dupla: o 3D à esquerda (deslocamento da projeção) e o corte 2D à direita
+function tcDuplo(on) {
+  stageEl.classList.toggle('tcduplo', !!on);
+  if (on) { const w = stageEl.clientWidth, h = stageEl.clientHeight; TCD.offset = Math.round(w * (w > 760 ? 0.23 : 0)); if (TCD.offset) camera.setViewOffset(w, h, TCD.offset, 0, w, h); else camera.clearViewOffset(); }
+  else { camera.clearViewOffset(); TCD.offset = 0; }
+  camera.updateProjectionMatrix(); marca();
+}
+const _resizeTc = resize;
+resize = function () { _resizeTc(); if (TCF.on) tcDuplo(true); };
+function tcEntrar(f, anima) {
+  const novo = !TCF.on; TCF.on = true; state.tc.fundo = state.tc.fundo || 'modelo';
+  if (novo) {
+    tcDuplo(true); state.sel = null; state.tc.quiz = null;
+    const meio = tcEixoF(14).V; TCD.alvo0 = new THREE.Vector3(0, meio[1] + 0.4, meio[2] + 0.2);
+    camGoal.theta = 0.9; camGoal.phi = Math.PI / 2 - 0.14; camGoal.dist = 27; camGoal.target.copy(TCD.alvo0);
+    if (state.tc.f === undefined) state.tc.f = f;
+  }
+  if (anima && !novo) tcIrPara(f); else tcMostrarF(f, true);
+}
+function tcSair() {
+  if (!TCF.on) return; TCF.on = false; if (TCF.anim) cancelAnimationFrame(TCF.anim); TCF.anim = null;
+  tcAplicarClip(); tcDuplo(false); if (tcCap && tcCap.userData.continuo) { tcGrp.remove(tcCap); tcCap = null; }
+}
+// transição suave entre paradas (ease-in-out, 0,5 s), mostrando os cortes intermediários
+function tcIrPara(fAlvo) {
+  if (TCF.anim) cancelAnimationFrame(TCF.anim);
+  const f0 = state.tc.f, t0 = performance.now(), dur = Math.min(700, 250 + Math.abs(fAlvo - f0) * 18);
+  const passo = t => { const k = Math.min(1, (t - t0) / dur), e = k < 0.5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2; if (k < 1) { tcMostrarF(f0 + (fAlvo - f0) * e, false); TCF.anim = requestAnimationFrame(passo); } else { TCF.anim = null; tcMostrarF(fAlvo, true); } };
+  TCF.anim = requestAnimationFrame(passo);
+}
+// as paradas (botões) passam a usar a navegação contínua; a medula continua como antes
+const _setCorteC = setCorteTronco;
+setCorteTronco = function (k) {
+  const P = TC_PARADAS.find(p => p.k === k);
+  if (P && state.troncoIso) { state.tc.quiz = null; tcEntrar(P.f, true); return; }
+  tcSair(); _setCorteC(k);
+};
+const _montarC = tcMontar3D;
+tcMontar3D = function () { if (TCF.on && state.tc.nivel && !(TC_NIVEIS.find(q => q.k === state.tc.nivel) || {}).medula) return; tcSair(); _montarC(); };
+const _visC = applyVisibility;
+applyVisibility = function () {
+  _visC();
+  // tronco isolado: o cerebelo real (Sereno), as fissuras, o corpo medular e os núcleos do SUIT também saem (não estavam na lista antiga, SEP_MESH)
+  if (state.troncoIso) ALLMESH.forEach(m => { const u = m.userData; if (u.id === 'cb_sereno' || u.cbsFis || u.cbiBranca || u.suit || u.cbiSag || u.cbvia || (u.secao && /^(denteado|emboliforme|globoso|fastigial)$/.test(u.id))) m.visible = false; });
+  if (TCF.on) tcAplicarClip();
+};
+const _setTIc = setTroncoIso;
+setTroncoIso = function (on) {
+  if (!on) tcSair(); _setTIc(on);
+  if (!on) { ['stem', 'cereb', 'ped'].forEach(k => state.groupOn[k] = true); syncLayerUI(); applyVisibility(); applyAppearance(); }   // ao voltar a explorar: as camadas da abertura do atlas (antes ficavam só córtex e artérias)
+};
+
+// ---- régua vertical no painel do corte (cranial em cima) + rolar o mouse + teclado
+function tcRegua() {
+  const el = document.getElementById('tc2d'); if (!el) return;
+  let R = el.querySelector('.tcregua');
+  if (!R) {
+    R = document.createElement('div'); R.className = 'tcregua'; R.setAttribute('role', 'slider'); R.setAttribute('aria-label', 'Altura do corte no tronco'); R.tabIndex = 0;
+    R.innerHTML = '<div class="trilho"></div>' + TC_PARADAS.map(p => '<button type="button" class="parada" data-tcp="' + p.k + '" title="' + esc(TC_NIVEIS.find(q => q.k === p.k).nome) + '"><i></i><span>' + esc(p.curto) + '</span></button>').join('') + '<div class="cursor"></div><div class="ponta cima">Diencéfalo</div><div class="ponta baixo">Medula</div>';
+    el.querySelector('.tcimg').before(R);
+    const corpo = document.createElement('div'); corpo.className = 'tccorpo'; R.after(corpo); corpo.appendChild(R); ['.tcimg', '.tcrm'].forEach(s => { const x = el.querySelector(s); if (x) corpo.appendChild(x); });
+    const fDe = ev => { const r = R.querySelector('.trilho').getBoundingClientRect(); return TC_F0 + (TC_F1 - TC_F0) * Math.max(0, Math.min(1, (ev.clientY - r.top) / r.height)); };
+    R.addEventListener('pointerdown', ev => { if (ev.target.closest('.parada')) return; ev.preventDefault(); try { R.setPointerCapture(ev.pointerId); } catch (e) {} TCF.arrasto = true; if (TCF.anim) cancelAnimationFrame(TCF.anim); tcEntrar(fDe(ev), false); tcMostrarF(fDe(ev), false); });
+    R.addEventListener('pointermove', ev => { if (TCF.arrasto) tcMostrarF(fDe(ev), false); });
+    const solta = ev => { if (!TCF.arrasto) return; TCF.arrasto = false; tcMostrarF(state.tc.f, true); };
+    R.addEventListener('pointerup', solta); R.addEventListener('pointercancel', solta);
+    R.querySelectorAll('[data-tcp]').forEach(b => b.addEventListener('click', ev => { ev.stopPropagation(); setCorteTronco(b.dataset.tcp); }));
+    R.addEventListener('keydown', ev => tcTecla(ev));
+    let tRoda = 0;
+    el.addEventListener('wheel', ev => { if (!TCF.on) return; ev.preventDefault(); ev.stopPropagation(); if (TCF.anim) cancelAnimationFrame(TCF.anim); tcMostrarF(state.tc.f + Math.sign(ev.deltaY) * 0.25, false); clearTimeout(tRoda); tRoda = setTimeout(() => tcMostrarF(state.tc.f, true), 220); }, { passive: false });
+  }
+  const t = (state.tc.f - TC_F0) / (TC_F1 - TC_F0);
+  R.querySelector('.cursor').style.top = (t * 100).toFixed(2) + '%';
+  R.querySelectorAll('[data-tcp]').forEach(b => { const p = TC_PARADAS.find(q => q.k === b.dataset.tcp); b.style.top = ((p.f - TC_F0) / (TC_F1 - TC_F0) * 100).toFixed(2) + '%'; b.classList.toggle('on', state.tc.nivel === p.k); });
+  R.setAttribute('aria-valuetext', (TC_NIVEIS.find(q => q.k === state.tc.nivel) || TC_LIVRE).nome);
+  R.hidden = !TCF.on;
+}
+function tcTecla(ev) {
+  if (!TCF.on) return;
+  const P = TC_PARADAS, f = state.tc.f;
+  if (ev.key === 'ArrowUp' || ev.key === 'ArrowDown') { ev.preventDefault(); tcMostrarF(f + (ev.key === 'ArrowUp' ? -0.25 : 0.25), true); }
+  else if (ev.key === 'PageUp') { ev.preventDefault(); const p = P.filter(q => q.f < f - 0.05).pop(); if (p) setCorteTronco(p.k); }
+  else if (ev.key === 'PageDown') { ev.preventDefault(); const p = P.find(q => q.f > f + 0.05); if (p) setCorteTronco(p.k); }
+}
+document.addEventListener('keydown', ev => { if (!TCF.on || /INPUT|TEXTAREA|SELECT/.test((ev.target.tagName || '')) || ev.target.closest('.tcregua')) return; if (/^(ArrowUp|ArrowDown|PageUp|PageDown)$/.test(ev.key)) tcTecla(ev); });
+
+// ---- alça do plano no 3D: arrastar sobe ou desce o corte ao longo do eixo do tronco
+(function () {
+  let arr = null; const nd = new THREE.Vector2(), rc = new THREE.Raycaster(), proj = p => { const q = p.clone().project(camera), r = canvas.getBoundingClientRect(); return [(q.x + 1) / 2 * r.width, (1 - q.y) / 2 * r.height]; };
+  stageEl.addEventListener('pointerdown', ev => {
+    if (!TCF.on || !TCD.alca || ev.target !== canvas) return;
+    const r = canvas.getBoundingClientRect(); nd.set((ev.clientX - r.left) / r.width * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1); rc.setFromCamera(nd, camera);
+    if (!rc.intersectObject(TCD.alca, false).length) return;
+    ev.stopPropagation(); ev.preventDefault(); try { canvas.setPointerCapture(ev.pointerId); } catch (e) {}
+    const a = proj(new THREE.Vector3(...tcPlano({ f: state.tc.f }).O)), b = proj(new THREE.Vector3(...tcPlano({ f: state.tc.f + 1 }).O)), d = [b[0] - a[0], b[1] - a[1]], L2 = d[0] * d[0] + d[1] * d[1] || 1;
+    arr = { x: ev.clientX, y: ev.clientY, f: state.tc.f, d, L2 }; TCF.arrasto = true;
+  }, true);
+  stageEl.addEventListener('pointermove', ev => { if (!arr) return; ev.stopPropagation(); const dx = ev.clientX - arr.x, dy = ev.clientY - arr.y; tcMostrarF(arr.f + (dx * arr.d[0] + dy * arr.d[1]) / arr.L2, false); }, true);
+  const fim = ev => { if (!arr) return; ev.stopPropagation(); arr = null; TCF.arrasto = false; tcMostrarF(state.tc.f, true); };
+  stageEl.addEventListener('pointerup', fim, true); stageEl.addEventListener('pointercancel', fim, true);
+})();
+
+// ---- RM: pilha contínua (o corte mais próximo de f), com os vizinhos carregados antes
+const TCP = { lista: null, cache: new Map(), pedido: 0 };
+fetch('models/bolachas_tronco/pilha/pilha.json').then(r => r.json()).then(j => { TCP.lista = j.cortes; }).catch(() => {});
+function tcPilhaItem(f) { if (!TCP.lista) return null; let b = TCP.lista[0], bd = 1e9; TCP.lista.forEach(q => { const d = Math.abs(q.f - f); if (d < bd) { bd = d; b = q; } }); return b; }
+function tcPilhaCarregar(arq) {
+  if (TCP.cache.has(arq)) return TCP.cache.get(arq);
+  const img = u => new Promise((ok, falha) => { const i = new Image(); i.onload = () => ok(i); i.onerror = falha; i.src = u; });
+  const p = Promise.all([img('models/bolachas_tronco/pilha/' + arq + '.webp'), img('models/bolachas_tronco/pilha/' + arq + '_r.png')]).then(([fundo, rot]) => {
+    const n = rot.width, c = document.createElement('canvas'); c.width = c.height = n; const g = c.getContext('2d'); g.drawImage(rot, 0, 0);
+    const d = g.getImageData(0, 0, n, n).data, lab = new Uint8Array(n * n); for (let i = 0; i < n * n; i++) lab[i] = d[i * 4];
+    return { fundo, lab, n, arq };
+  });
+  TCP.cache.set(arq, p); if (TCP.cache.size > 80) TCP.cache.delete(TCP.cache.keys().next().value);
+  return p;
+}
+const _rmCarregarC = tcRmCarregar;
+tcRmCarregar = function (nid) {
+  // fora da navegação contínua, só as paradas sem corte fixo (istmo, bulbo médio, livre) vêm da pilha, pela altura da parada
+  const sem = /^pilha_/.test(nid), P = sem ? TC_PARADAS.find(q => q.k === state.tc.nivel) : null;
+  if ((!TCF.on && !sem) || !TCP.lista) return _rmCarregarC(nid);
+  const it = tcPilhaItem(TCF.on || !P ? state.tc.f : P.f), meu = ++TCP.pedido, i = TCP.lista.indexOf(it);
+  [-4, -3, -2, -1, 1, 2, 3, 4].forEach(d => { const q = TCP.lista[i + d]; if (q) tcPilhaCarregar(q.arq); });   // vizinhos antes
+  return tcPilhaCarregar(it.arq).then(R => meu === TCP.pedido ? R : new Promise(() => {}));   // resposta atrasada de um corte antigo: descartada
+};
+// a RM vale em qualquer altura (a pilha cobre o tronco todo)
+['cs', 'ci', 'is', 'ps', 'pm', 'pi', 'ba', 'bm', 'bf', 'dp', 'livre'].forEach(k => { if (!TC_RM[k]) TC_RM[k] = 'pilha_' + k; });
+const _r2dC = tcRender2D;
+tcRender2D = function () {
+  // janela fixa em volta do tronco (6,4 cm): a escala não muda enquanto se percorre o tronco, como numa série de cortes
+  if (TCF.on) { const N = TC_NIVEIS.find(q => q.k === state.tc.nivel); if (N && !N.medula) { const S = tcFace(N); if (S && S.sec && !S.caixa) { const res = 13 / S.sec.NX, c0 = Math.round((-3.2 + 6.5) / res), r0 = Math.round((6.2 - 4.0) / res), lado = Math.round(6.4 / res); S.caixa = { c0, r0, w: lado, h: lado }; S.vis = document.createElement('canvas'); } } }
+  _r2dC();
+  const el = document.getElementById('tc2d'); if (!el) return;
+  if (TCF.on) { el.querySelector('.tcs').textContent = state.tc.fundo === 'rm' ? 'RM real: T1 de 7 T a 250 µm (Lüsebrink et al. 2021, CC0), cortes a cada 0,25 unidade do eixo; contornos do MASSP 2.0 (CC BY 4.0). Dorsal em cima; a direita do paciente fica à esquerda.' : 'Corte calculado no modelo, perpendicular ao eixo do tronco. Dorsal em cima. Arraste a régua, role o mouse sobre o corte ou use ↑ ↓ (PageUp e PageDown pulam de parada em parada).'; }
+  tcRegua();
+};
+// o painel de informação só é refeito quando o movimento para
+const _infoC = renderInfo;
+renderInfo = function () { if (TCF.on && (TCF.arrasto || TCF.anim)) return; _infoC(); };
+if (/debug/.test(location.hash)) window.tcDebug = { TCF, TCD, TCP, TC_PARADAS, tcMostrarF, tcIrPara, tcFaceF, tcEntrar, tcSair, bolSecao, tcPlano };
+/* ===== CORTES DO TRONCO: ESPESSURA E VENTRÍCULOS VAZADOS (Parte C, Etapa 3: profundidade) =====
+   - A bolacha tem espessura (1 a 6 mm, padrão 3 mm): dois planos de recorte, a face de cima e a face de baixo
+     calculadas no modelo; as paredes da fatia são a própria superfície do tronco entre os dois planos.
+   - Aqueduto, III e IV ventrículos ficam vazados: nas duas faces o ventrículo é um buraco, e por ele se vê o molde
+     ventricular em 3D (azul translúcido, mais escuro no fundo e mais claro na borda) continuando acima e abaixo da
+     fatia. No corte 2D a cavidade é pintada com gradiente (clara na borda, escura no centro), como um túnel.
+     Molde: malhas do III ventrículo, do aqueduto e do IV ventrículo do atlas (Brain for Blender); na RM, o III e o IV
+     ventrículos do MASSP 2.0.
+   - "Bolacha em 3D": a câmera olha a fatia inclinada (10 a 30 graus), as paredes ficam translúcidas e os núcleos e
+     tratos aparecem atravessando a fatia, cortados nos dois planos. */
+state.tc.esp = 3; state.tc.molde = true; state.tc.b3d = false; state.tc.incl = 20;
+const TCE_MOLDE_PL = [new THREE.Plane(), new THREE.Plane()];   // na bolacha em 3D o molde fica só num trecho em volta da fatia
+const TCE = { clipBaixo: new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), clipAbaixo: new THREE.Plane(new THREE.Vector3(0, -1, 0), 0), capBaixo: null, moldes: [], f2: null, S2: null };
+const TCE_VENT = new Set(['v4', 'aqueduto', 'v3', 'me_canal']);
+const TCE_PAREDE = new Set(['mesenc', 'ponte', 'bulbo', 'medula', 'pedunc', 'colsup', 'colinf', 'baseponte']);
+
+// ---- ventrículo na face: as malhas do atlas são metades abertas na linha média e o corte comum não as preenche;
+// aqui a cavidade sai das duas metades juntas, por paridade: cada triângulo do lado cranial do plano, projetado no plano,
+// inverte os pixels que cobre; ímpar = dentro do molde
+function tceVentMask(S, f) {
+  if (S._vent && S._ventF === f) return S._vent;
+  const sec = S.sec, NX = sec.NX, NY = sec.NY, G = tcPlano({ f }), res = (G.X1 - G.X0) / NX, M = new Uint8Array(NX * NY), v = new THREE.Vector3();
+  const O = G.O, n = G.n, u = G.u, w = G.v;
+  ['aqueduto', 'v4'].forEach(id => (ITEMS[id] ? ITEMS[id].meshes : []).forEach(m => {   // o III ventrículo fica só no molde 3D: o plano inclinado do mesencéfalo pegaria o assoalho dele, fora do tronco
+    if (m.userData.secao) return; m.updateMatrixWorld(true);
+    const g = m.geometry, p = g.attributes.position, ix = g.index ? g.index.array : null, nt = ix ? ix.length : p.count, Q = new Float32Array(p.count * 3);
+    for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i).applyMatrix4(m.matrixWorld); const dx = v.x - O[0], dy = v.y - O[1], dz = v.z - O[2]; Q[i * 3] = ((dx * u[0] + dy * u[1] + dz * u[2]) - G.X0) / res; Q[i * 3 + 1] = (G.Y1 - (dx * w[0] + dy * w[1] + dz * w[2])) / res; Q[i * 3 + 2] = dx * n[0] + dy * n[1] + dz * n[2]; }
+    for (let t = 0; t < nt; t += 3) {
+      const a = ix ? ix[t] : t, b = ix ? ix[t + 1] : t + 1, c = ix ? ix[t + 2] : t + 2; if (Q[a * 3 + 2] + Q[b * 3 + 2] + Q[c * 3 + 2] <= 0) continue;
+      const ax = Q[a * 3], ay = Q[a * 3 + 1], bx = Q[b * 3], by = Q[b * 3 + 1], cx = Q[c * 3], cy = Q[c * 3 + 1], ar = (bx - ax) * (cy - ay) - (by - ay) * (cx - ax); if (Math.abs(ar) < 1e-9) continue;
+      const x0 = Math.max(0, Math.ceil(Math.min(ax, bx, cx) - 0.5)), x1 = Math.min(NX - 1, Math.floor(Math.max(ax, bx, cx) - 0.5)), y0 = Math.max(0, Math.ceil(Math.min(ay, by, cy) - 0.5)), y1 = Math.min(NY - 1, Math.floor(Math.max(ay, by, cy) - 0.5));
+      for (let yy = y0; yy <= y1; yy++) for (let xx = x0; xx <= x1; xx++) { const X = xx + 0.5, Y = yy + 0.5, w0 = ((bx - X) * (cy - Y) - (by - Y) * (cx - X)) / ar, w1 = ((cx - X) * (ay - Y) - (cy - Y) * (ax - X)) / ar; if (w0 >= 0 && w1 >= 0 && 1 - w0 - w1 > 0) M[yy * NX + xx] ^= 1; }
+    }
+  }));
+  // costura das duas metades na linha média: fecha (pixel vazio entre dois cheios) e abre (tira pixel solto)
+  for (let y = 1; y < NY - 1; y++) for (let x = 5; x < NX - 5; x++) { const k = y * NX + x; if (M[k]) continue; let e = 0, d = 0; for (let j = 1; j <= 5; j++) { if (M[k - j] === 1) e = 1; if (M[k + j] === 1) d = 1; } if (e && d) M[k] = 2; }
+  for (let k = 0; k < M.length; k++) if (M[k] === 2) M[k] = 1;
+  { const A = M.slice(); for (let y = 1; y < NY - 1; y++) for (let x = 1; x < NX - 1; x++) { const k = y * NX + x; if (A[k] && (A[k - 1] + A[k + 1] + A[k - NX] + A[k + NX]) < 2) M[k] = 0; }
+    for (let k = 0; k < M.length; k++) if (M[k] && !(A[k - 1] && A[k + 1]) && !(A[k - NX] && A[k + NX]) && !(A[k - 1] && A[k - NX]) && !(A[k + 1] && A[k + NX])) M[k] = 0; }
+  // o ventrículo também passa a valer no clique e na lista da face
+  const cod = typeof bolCod === 'function' ? bolCod('v4') : 0;
+  if (cod) for (let k = 0; k < M.length; k++) if (M[k] && !TCE_VENT.has(BOL_IDS[sec.id[k]])) { const atual = BOL_IDS[sec.id[k]]; if (!atual || META[atual] && (META[atual].grp === 'stem' || META[atual].grp === 'vent')) sec.id[k] = cod; else M[k] = 0; }
+  S._vent = M; S._ventF = f; return M;
+}
+// ---- face com o ventrículo: gradiente no 2D (túnel) e buraco na textura da face 3D
+function tceFurar(S, f) {
+  const sec = S.sec, NX = sec.NX, NY = sec.NY, id = sec.id, cv = S.canvas; if (!cv) return;
+  const M = f !== undefined ? tceVentMask(S, f).slice() : new Uint8Array(NX * NY); let tem = false;
+  if (f === undefined) { for (let k = 0; k < id.length; k++) if (id[k] && TCE_VENT.has(BOL_IDS[id[k]])) M[k] = 1; }
+  else {   // com a máscara: as linhas soltas do ventrículo (borda das metades na linha média) somem, com a cor e o id do vizinho
+    const gx = cv.getContext('2d'), im0 = gx.getImageData(0, 0, NX, NY), E = im0.data; let mexeu = false;
+    for (let k = 0; k < id.length; k++) { if (M[k] || !id[k] || !TCE_VENT.has(BOL_IDS[id[k]])) continue; let o = -1; for (const d of [-2, 2, -3, 3, -4, 4]) { const j = k + d; if (j >= 0 && j < id.length && !TCE_VENT.has(BOL_IDS[id[j]]) && !M[j]) { o = j; break; } } if (o < 0) continue; id[k] = id[o]; E[k * 4] = E[o * 4]; E[k * 4 + 1] = E[o * 4 + 1]; E[k * 4 + 2] = E[o * 4 + 2]; E[k * 4 + 3] = E[o * 4 + 3]; mexeu = true; }
+    if (mexeu) gx.putImageData(im0, 0, 0);
+  }
+  for (let k = 0; k < M.length; k++) if (M[k]) { tem = true; break; }
+  // textura da face 3D: cópia da pintura com o ventrículo transparente
+  const cap = S.capCanvas || (S.capCanvas = document.createElement('canvas')); cap.width = NX; cap.height = NY;
+  const g = cv.getContext('2d'), img = g.getImageData(0, 0, NX, NY), D = img.data;
+  if (tem) {
+    // distância à borda dentro da cavidade (chanfro em duas passadas), para o gradiente de profundidade
+    const d = new Float32Array(NX * NY); for (let k = 0; k < d.length; k++) d[k] = M[k] ? 1e6 : 0;
+    for (let y = 0; y < NY; y++) for (let x = 0; x < NX; x++) { const k = y * NX + x; if (!M[k]) continue; let v = d[k]; if (x > 0) v = Math.min(v, d[k - 1] + 1); if (y > 0) v = Math.min(v, d[k - NX] + 1); if (x > 0 && y > 0) v = Math.min(v, d[k - NX - 1] + 1.414); if (x < NX - 1 && y > 0) v = Math.min(v, d[k - NX + 1] + 1.414); d[k] = v; }
+    for (let y = NY - 1; y >= 0; y--) for (let x = NX - 1; x >= 0; x--) { const k = y * NX + x; if (!M[k]) continue; let v = d[k]; if (x < NX - 1) v = Math.min(v, d[k + 1] + 1); if (y < NY - 1) v = Math.min(v, d[k + NX] + 1); if (x < NX - 1 && y < NY - 1) v = Math.min(v, d[k + NX + 1] + 1.414); if (x > 0 && y < NY - 1) v = Math.min(v, d[k + NX - 1] + 1.414); d[k] = v; }
+    const esc = 0.16 / (13 / NX);   // ~1,6 mm até o tom mais escuro
+    for (let k = 0; k < d.length; k++) { if (!M[k]) continue; const t = Math.min(1, d[k] / esc), e = d[k] < 1.5;
+      D[k * 4] = e ? 40 : 150 - 132 * t; D[k * 4 + 1] = e ? 90 : 214 - 158 * t; D[k * 4 + 2] = e ? 130 : 236 - 150 * t; D[k * 4 + 3] = 255; }
+    g.putImageData(img, 0, 0);
+  }
+  const gc = cap.getContext('2d'); gc.drawImage(cv, 0, 0);
+  if (tem) { const ci = gc.getImageData(0, 0, NX, NY), C = ci.data; for (let k = 0; k < M.length; k++) if (M[k]) C[k * 4 + 3] = 0; gc.putImageData(ci, 0, 0); }
+  if (!S.texCap) { S.texCap = new THREE.CanvasTexture(cap); S.texCap.anisotropy = 4; if (renderer.outputEncoding) S.texCap.encoding = renderer.outputEncoding; }
+  S.texCap.needsUpdate = true; if (S.tex) S.tex.needsUpdate = true;
+}
+const _pintarE = tcPintar;
+tcPintar = function (N) { const S0 = tcFace(N); if (TCF.on && N.f !== undefined) tceVentMask(S0, N.f); const S = _pintarE(N); if (TCF.on) tceFurar(S, N.f); return S; };   // a máscara antes da pintura: a cavidade entra com a cor do ventrículo
+
+// ---- molde ventricular (cópias das malhas do atlas, sem recorte, com sombreamento de cavidade)
+const TCE_MOLDE_MAT = new THREE.ShaderMaterial({
+  transparent: true, depthWrite: false, side: THREE.DoubleSide, clipping: true,
+  uniforms: { cA: { value: new THREE.Color('#a8e2f4') }, cB: { value: new THREE.Color('#0d3657') } },
+  vertexShader: `#include <clipping_planes_pars_vertex>
+varying vec3 vN; varying vec3 vV; void main(){ vec4 mvPosition = modelViewMatrix * vec4(position, 1.0); vV = -mvPosition.xyz; vN = normalize(normalMatrix * normal); gl_Position = projectionMatrix * mvPosition;
+#include <clipping_planes_vertex>
+}`,
+  fragmentShader: `#include <clipping_planes_pars_fragment>
+uniform vec3 cA; uniform vec3 cB; varying vec3 vN; varying vec3 vV; void main(){
+#include <clipping_planes_fragment>
+float c = abs(dot(normalize(vN), normalize(vV))); vec3 col = mix(cB, cA, pow(c, 0.7)); gl_FragColor = vec4(col, mix(0.9, 0.38, c)); }`
+});
+function tceMoldes() {
+  if (TCE.moldes.length) return;
+  ['v3', 'aqueduto', 'v4'].forEach(id => (ITEMS[id] ? ITEMS[id].meshes : []).forEach(m => {
+    m.updateMatrixWorld(true); const g = new THREE.Mesh(m.geometry, TCE_MOLDE_MAT); g.matrixAutoUpdate = false; g.matrix.copy(m.matrixWorld); g.renderOrder = 10; g.userData.fonte = m; tcGrp.add(g); TCE.moldes.push(g);
+  }));
+}
+
+// ---- a fatia: segundo plano, face de baixo e planos do fantasma
+function tceDf(f) { const a = tcEixoF(f).V, b = tcEixoF(f + 1).V, L = Math.hypot(a[1] - b[1], a[2] - b[2]) || 0.25; return (state.tc.esp / 10) / L; }
+const _at3dE = tcAtualizar3D;
+tcAtualizar3D = function (N, S) {
+  _at3dE(N, S);
+  if (S.texCap && tcCap && tcCap.material.map !== S.texCap) { tcCap.material.map = S.texCap; tcCap.material.needsUpdate = true; }
+  const esp = state.tc.esp > 0;
+  // planos: a fatia vai de f (face de cima) a f2 (face de baixo)
+  const nPl = esp ? 2 : 1; if (TCD.planos.length !== nPl || TCD.fantPlanos.length !== nPl) { TCD.planos.length = 1; TCD.fantPlanos.length = 1; if (esp) { TCD.planos.push(TCE.clipBaixo); TCD.fantPlanos.push(TCE.clipAbaixo); } ALLMESH.forEach(m => { if (m.material && m.material.clippingPlanes === TCD.planos) m.material.needsUpdate = true; }); if (TCD.fantasmas[0]) TCD.fantasmas[0].material.needsUpdate = true; }
+  tceMoldes();
+  if (!esp) { if (TCE.capBaixo) TCE.capBaixo.visible = false; tceVisMoldes(); return; }
+  const f2 = Math.min(TC_F1 + 1, N.f + tceDf(N.f)), G2 = tcPlano({ f: f2 }), n2 = new THREE.Vector3().fromArray(G2.n), O2 = new THREE.Vector3().fromArray(G2.O), u2 = new THREE.Vector3().fromArray(G2.u), v2 = new THREE.Vector3().fromArray(G2.v);
+  TCE.clipBaixo.normal.copy(n2); TCE.clipBaixo.constant = -n2.dot(O2);            // fica o que está acima do plano de baixo
+  TCE.clipAbaixo.normal.copy(n2).multiplyScalar(-1); TCE.clipAbaixo.constant = n2.dot(O2);   // fantasma: o que está abaixo dele
+  // face de baixo: resolução reduzida (vista quase sempre de lado), com o mesmo buraco
+  const S2 = tcFaceF(f2, true), chave = (state.sel || '') + '|' + state.bol.paleta;
+  if (S2._pintE !== chave) { tceVentMask(S2, f2); bolPintar(S2, { paleta: state.bol.paleta, numeros: false, lista: [], sel: state.sel }); tceFurar(S2, f2); S2._pintE = chave; }
+  if (!TCE.capBaixo) { TCE.capBaixo = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ transparent: true, alphaTest: 0.5, side: THREE.DoubleSide })); tcGrp.add(TCE.capBaixo); }
+  const cb = TCE.capBaixo; if (cb.material.map !== S2.texCap) { cb.material.map = S2.texCap; cb.material.needsUpdate = true; }
+  cb.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(u2, v2, n2)); cb.scale.set(G2.X1 - G2.X0, G2.Y1 - G2.Y0, 1);
+  cb.position.copy(O2).addScaledVector(u2, (G2.X0 + G2.X1) / 2).addScaledVector(v2, (G2.Y0 + G2.Y1) / 2).addScaledVector(n2, 0.004); cb.visible = true;
+  TCE.f2 = f2; TCE.S2 = S2;
+  { const M = 1.1, O = new THREE.Vector3().fromArray(tcPlano(N).O), n = new THREE.Vector3().fromArray(tcPlano(N).n);
+    TCE_MOLDE_PL[0].normal.copy(n).multiplyScalar(-1); TCE_MOLDE_PL[0].constant = n.dot(O.clone().addScaledVector(n, M));
+    TCE_MOLDE_PL[1].normal.copy(n2); TCE_MOLDE_PL[1].constant = -n2.dot(O2.clone().addScaledVector(n2, -M));
+    const quer = state.tc.b3d ? TCE_MOLDE_PL : null; if (TCE_MOLDE_MAT.clippingPlanes !== quer) { TCE_MOLDE_MAT.clippingPlanes = quer; TCE_MOLDE_MAT.needsUpdate = true; } }
+  if (state.tc.b3d) tceCamera(true);
+  tceVisMoldes();
+};
+function tceVisMoldes() { TCE.moldes.forEach(g => { g.visible = TCF.on && state.tc.molde && !!state.groupOn.stem; }); if (TCF.on && state.tc.b3d) [TCD.plano, TCD.borda].forEach(o => o && (o.visible = false)); }   // na bolacha em 3D o quadro do plano sai (a própria fatia marca a altura)
+// o molde substitui os ventrículos do atlas (que seriam cortados) enquanto a navegação contínua está ligada
+const _visE = applyVisibility;
+applyVisibility = function () {
+  _visE();
+  if (TCF.on && state.tc.molde) ALLMESH.forEach(m => { if (TCE_VENT.has(m.userData.id)) m.visible = false; });
+  tceVisMoldes(); if (TCE.capBaixo) TCE.capBaixo.visible = TCF.on && state.tc.esp > 0;
+};
+// bolacha em 3D: paredes translúcidas (núcleos e tratos aparecem atravessando a fatia) e fantasma escondido
+const _apE = applyAppearance;
+applyAppearance = function () {
+  _apE();
+  if (!(TCF.on && state.tc.b3d)) return;
+  ALLMESH.forEach(m => { if (TCE_PAREDE.has(m.userData.id) && m.material && state.sel !== m.userData.id) { m.material.opacity = Math.min(m.material.opacity, 0.32); m.material.transparent = true; m.material.depthWrite = false; } });
+};
+function tceCamera(anima) {
+  const G = tcPlano({ f: state.tc.f }), n = new THREE.Vector3().fromArray(G.n), v = new THREE.Vector3().fromArray(G.v), t = state.tc.incl * Math.PI / 180;
+  // olha a face de cima, inclinada para o lado ventral: aparece a espessura da fatia
+  const d = n.clone().multiplyScalar(Math.cos(t)).addScaledVector(v, -Math.sin(t)).normalize();
+  const c = TCD.c ? TCD.c.clone() : new THREE.Vector3().fromArray(G.O);
+  if (TCE.f2 !== null) { const G2 = tcPlano({ f: TCE.f2 }); c.lerp(new THREE.Vector3().fromArray(G2.O).addScaledVector(v, -0.6), 0.5); }
+  camGoal.target.copy(c); camGoal.dist = 14; camGoal.phi = Math.acos(Math.max(-1, Math.min(1, d.y))); camGoal.theta = Math.atan2(d.x, d.z);
+  if (!anima) { cam.target.copy(camGoal.target); }
+}
+function setB3d(on) {
+  state.tc.b3d = !!on; state.tc.fantasma = !on;
+  if (on) { if (!state.tc.esp) state.tc.esp = 3; tceCamera(true); }
+  else if (TCD.alvo0) { camGoal.theta = 0.9; camGoal.phi = Math.PI / 2 - 0.14; camGoal.dist = 27; camGoal.target.copy(TCD.alvo0); }
+  tceOpcoes(); applyVisibility(); applyAppearance(); tcMostrarF(state.tc.f, true);
+}
+
+// ---- controles no painel do corte
+function tceOpcoes() {
+  const el = document.getElementById('tc2d'); if (!el) return;
+  let o = el.querySelector('.tcopc');
+  if (!o) {
+    o = document.createElement('div'); o.className = 'tcopc';
+    o.innerHTML = '<label>Espessura <input type="range" min="0" max="6" step="0.5" data-tce="esp"> <span class="v"></span></label>' +
+      '<button type="button" data-tce="molde" title="Molde do III ventrículo, do aqueduto e do IV ventrículo em azul translúcido, passando pelo buraco da fatia">Molde ventricular</button>' +
+      '<button type="button" data-tce="b3d" title="Olhar a fatia inclinada, com as paredes translúcidas: núcleos e tratos atravessando a fatia">Bolacha em 3D</button>' +
+      '<label class="incl">Inclinação <input type="range" min="10" max="30" step="1" data-tce="incl"> <span class="vi"></span></label>';
+    (el.querySelector('.tcfundo') || el.querySelector('.tct')).after(o);
+    o.querySelector('[data-tce="esp"]').addEventListener('input', ev => { state.tc.esp = +ev.target.value; tceOpcoes(); applyVisibility(); tcMostrarF(state.tc.f, false); clearTimeout(TCE.tEsp); TCE.tEsp = setTimeout(() => tcMostrarF(state.tc.f, true), 200); });
+    o.querySelector('[data-tce="incl"]').addEventListener('input', ev => { state.tc.incl = +ev.target.value; tceOpcoes(); tceCamera(true); marca(); });
+    o.querySelector('[data-tce="molde"]').addEventListener('click', () => { state.tc.molde = !state.tc.molde; tceOpcoes(); applyVisibility(); marca(); });
+    o.querySelector('[data-tce="b3d"]').addEventListener('click', () => setB3d(!state.tc.b3d));
+  }
+  o.hidden = !TCF.on;
+  o.querySelector('[data-tce="esp"]').value = state.tc.esp; o.querySelector('.v').textContent = state.tc.esp ? state.tc.esp.toString().replace('.', ',') + ' mm' : 'plana';
+  o.querySelector('[data-tce="incl"]').value = state.tc.incl; o.querySelector('.vi').textContent = state.tc.incl + '°'; o.querySelector('.incl').hidden = !state.tc.b3d;
+  o.querySelector('[data-tce="molde"]').setAttribute('aria-pressed', state.tc.molde ? 'true' : 'false');
+  o.querySelector('[data-tce="b3d"]').setAttribute('aria-pressed', state.tc.b3d ? 'true' : 'false');
+}
+const _r2dE = tcRender2D;
+tcRender2D = function () { _r2dE(); tceOpcoes(); };
+// ao sair da navegação contínua: desliga a bolacha em 3D
+const _sairE = tcSair;
+tcSair = function () { if (state.tc.b3d) { state.tc.b3d = false; state.tc.fantasma = true; } _sairE(); tceVisMoldes(); if (TCE.capBaixo) TCE.capBaixo.visible = false; };
+
+// ---- RM: o III e o IV ventrículos do MASSP pintados como cavidade (gradiente), como no modelo
+const TCE_RM_VENT = { 17: 1, 18: 1 };
+const _rmDesE = tcRmDesenhar;
+tcRmDesenhar = function (R, cv) {
+  _rmDesE(R, cv);
+  const n = R.n, L = R.lab, g = cv.getContext('2d'), im = g.getImageData(0, 0, n, n), D = im.data;
+  const M = new Uint8Array(n * n); let tem = false; for (let i = 0; i < n * n; i++) if (TCE_RM_VENT[L[i]]) { M[i] = 1; tem = true; }
+  if (!tem) return;
+  const d = new Float32Array(n * n); for (let k = 0; k < d.length; k++) d[k] = M[k] ? 1e6 : 0;
+  for (let y = 1; y < n; y++) for (let x = 1; x < n - 1; x++) { const k = y * n + x; if (M[k]) d[k] = Math.min(d[k], d[k - 1] + 1, d[k - n] + 1, d[k - n - 1] + 1.414, d[k - n + 1] + 1.414); }
+  for (let y = n - 2; y >= 0; y--) for (let x = n - 2; x > 0; x--) { const k = y * n + x; if (M[k]) d[k] = Math.min(d[k], d[k + 1] + 1, d[k + n] + 1, d[k + n + 1] + 1.414, d[k + n - 1] + 1.414); }
+  for (let k = 0; k < d.length; k++) { if (!M[k]) continue; const t = Math.min(1, d[k] / 14), a = 0.75; D[k * 4] = D[k * 4] * (1 - a) + (150 - 132 * t) * a; D[k * 4 + 1] = D[k * 4 + 1] * (1 - a) + (214 - 158 * t) * a; D[k * 4 + 2] = D[k * 4 + 2] * (1 - a) + (236 - 150 * t) * a; }
+  g.putImageData(im, 0, 0);
+};
+if (/debug/.test(location.hash)) window.tceDebug = { TCE, setB3d, tceCamera, tceFurar, BOL_IDS, tceVentMask };
+/* ===== CORTES DO TRONCO: DIDÁTICA (Parte C, Etapa 4) =====
+   - Cores por sistema no corte (estilo de livro: tecido bege claro, contorno fino): núcleos dos nervos cranianos pelas
+     6 colunas funcionais (Machado, cap. 17; legenda fixa, a mesma do resto do atlas, COLF), vias ascendentes em tons
+     frios, descendentes em tons quentes, formação reticular pontilhada (como no Duus, figs. 4.52 e 4.53).
+   - Camadas liga/desliga, rótulos em colunas com linhas de chamada ("essencial" e "completo"), realce ao passar o mouse,
+     orientação (dorsal, ventral, direita e esquerda do paciente).
+   - Ficha da estrutura com os níveis onde ela aparece (atalhos) e as síndromes em que entra; síndromes alternas
+     (Weber, Benedikt, Millard-Gubler, Wallenberg) acendendo juntas as estruturas lesadas; "seguir a via";
+     teste por clique. Textos das síndromes escritos pelo Mímir a partir do Machado (cap. 19). */
+TC_GR.ped = 1;   // pedúnculos cerebelares também entram no corte
+const TCD4 = { cam: { contorno: true, nucNC: true, nucOutros: true, tratos: true, nervos: true, vent: true, rotulos: true }, nivelRot: 'essencial', hover: null, via: null, sind: null, quiz: null, onde: null };
+// ---- cores do corte (estilo de livro)
+const TCD4_BEGE = '#ead6bf';
+const TCD4_COR = {
+  // descendentes: quentes
+  v_cs: '#d8402f', v_cn: '#ec7a2e', piramide: '#e0644a', pedunc: '#eda27c', decpir: '#d8402f',
+  // ascendentes: frios
+  v_lm: '#3a6fd8', v_st: '#2aa0c8', v_aud: '#6b62dc', fgrac: '#7f9fe0', fcun: '#6a8fe0', pcs: '#5f86c9', pcm: '#9db3d6', pci: '#7fb2e6', v_vest: '#38b3a6', v_cereb: '#8fa7c6',
+  // fascículo longitudinal medial: cor própria
+  flm: '#9a4fc0',
+  // outros núcleos
+  rubro: '#c8433a', snegra: '#3b302c', nuoliva: '#c9a04a', nupont: '#d9b9a0', nugrac: '#4d77c4', nucun: '#4d77c4', locus: '#3f5a8a',
+  // tecido: bege claro (sem cinzenta e branca no modelo)
+  mesenc: TCD4_BEGE, ponte: TCD4_BEGE, bulbo: TCD4_BEGE, medula: TCD4_BEGE, baseponte: '#e6cdb2', colsup: '#efdcc6', colinf: '#efdcc6', oliva: '#e8d0b4', fossarom: '#e4cdb4', freticular: '#dcc6ad' };
+const TCD4_DESC = ['v_cs', 'v_cn', 'piramide', 'pedunc', 'decpir'], TCD4_ASC = ['v_lm', 'v_st', 'v_aud', 'fgrac', 'fcun', 'pcs', 'pcm', 'pci', 'v_vest'];
+const TCD4_OUTROS = new Set(['rubro', 'snegra', 'nuoliva', 'nupont', 'nugrac', 'nucun', 'locus', 'massp_scp', 'massp_atv', 'massp_ppn']);
+function tcd4Cat(nm) {
+  if (!nm) return null; const g = META[nm] && META[nm].grp;
+  if (/^nu/.test(nm) && g === 'nc') return 'nucNC';
+  if (TCD4_OUTROS.has(nm)) return 'nucOutros';
+  if (g === 'vias' || g === 'ped' || TCD4_DESC.indexOf(nm) >= 0 || TCD4_ASC.indexOf(nm) >= 0 || nm === 'flm' || nm === 'ctrap') return 'tratos';
+  if (g === 'nc') return 'nervos';
+  if (g === 'vent') return 'vent';
+  return 'tecido';
+}
+const tcd4Ativo = () => TCF.on && state.troncoIso;
+// pintura própria do corte do tronco (por cima da pintura comum; antes do buraco do ventrículo)
+const _bolPintarD = bolPintar;
+bolPintar = function (S, opts) {
+  _bolPintarD(S, opts);
+  if (!tcd4Ativo() || !S.canvas) return;
+  const sec = S.sec, NX = sec.NX, NY = sec.NY, id = sec.id, g = S.canvas.getContext('2d'), img = g.createImageData(NX, NY), D = img.data, c = new THREE.Color();
+  const cache = {}, rgb = v => { let r = cache[v]; if (r) return r; const nm = BOL_IDS[v], cat = tcd4Cat(nm); let hex = TCD4_COR[nm] || (META[nm] ? META[nm].color : '#cccccc');
+    if (cat === 'tecido' && !TCD4_COR[nm]) hex = META[nm] && META[nm].grp === 'stem' ? '#e2c8ad' : hex;   // sulcos e acidentes da superfície: bege um pouco mais escuro
+    if (cat && cat !== 'tecido' && !TCD4.cam[cat]) hex = TCD4_BEGE;                                          // camada desligada: vira tecido
+    c.set(hex); return (cache[v] = [c.r * 255, c.g * 255, c.b * 255, cat]); };
+  const realce = new Set([opts.sel, TCD4.hover].filter(Boolean)), lesao = TCD4.sind ? new Set(TCD4.sind.ids) : null, via = TCD4.via;
+  const casa = (nm, set) => set.has(nm) || bolPais(nm).some(p => set.has(p));
+  for (let k = 0; k < id.length; k++) {
+    const v = id[k]; if (!v) continue;
+    const q = rgb(v), nm = BOL_IDS[v], x = k % NX, y = (k / NX) | 0; let r = q[0], gg = q[1], b = q[2];
+    if (nm === 'freticular' && TCD4.cam.nucOutros && ((x % 5 === 0 && y % 5 === 0) || ((x + 2) % 5 === 0 && (y + 2) % 5 === 0))) { r *= 0.62; gg *= 0.6; b *= 0.58; }   // pontilhado
+    const viz = (x > 0 && id[k - 1] !== v) || (x < NX - 1 && id[k + 1] !== v) || (k >= NX && id[k - NX] !== v) || (k < id.length - NX && id[k + NX] !== v);
+    if (viz) { const fora = (x > 0 && !id[k - 1]) || (x < NX - 1 && !id[k + 1]) || (k >= NX && !id[k - NX]) || (k < id.length - NX && !id[k + NX]);
+      if (fora) { if (TCD4.cam.contorno) { r = 70; gg = 52; b = 40; } } else if (q[3] !== 'tecido' || TCD4.cam.contorno) { r *= 0.7; gg *= 0.7; b *= 0.7; } }
+    if (lesao) { if (casa(nm, lesao) && x >= NX / 2 - 2) { /* lesão de um lado só: o esquerdo do paciente (à direita da tela) */ r = r * 0.35 + 200; gg = gg * 0.35 + 30; b = b * 0.35 + 40; } else { const l = (r + gg + b) / 3; r = r * 0.45 + l * 0.55; gg = gg * 0.45 + l * 0.55; b = b * 0.45 + l * 0.55; } }
+    else if (via && nm === via) { r = r * 0.3 + 178; gg = gg * 0.3 + 150; b = b * 0.3 + 10; }
+    else if (realce.size && casa(nm, realce)) { r = r + (255 - r) * 0.45; gg = gg + (230 - gg) * 0.45; b = b * 0.55; }
+    if (opts.alvo && nm === opts.alvo) { r = r + (255 - r) * 0.55; gg = gg + (230 - gg) * 0.55; b *= 0.45; }
+    D[k * 4] = r; D[k * 4 + 1] = gg; D[k * 4 + 2] = b; D[k * 4 + 3] = 255;
+  }
+  g.putImageData(img, 0, 0); if (S.tex) S.tex.needsUpdate = true;
+};
+// clique e dica: camada desligada não responde
+const _picarD = tcPicar;
+tcPicar = function (ev) { const id = _picarD(ev); if (!tcd4Ativo() || !id) return id; const cat = tcd4Cat(id); return cat && cat !== 'tecido' && !TCD4.cam[cat] ? null : id; };
+
+// ---- rótulos em colunas com linhas de chamada, realce ao passar o mouse, orientação
+const TCD4_ESSENCIAL = new Set(['v_cs', 'v_cn', 'piramide', 'pedunc', 'v_lm', 'v_st', 'v_aud', 'pcs', 'pcm', 'pci', 'flm', 'rubro', 'snegra', 'nuoliva', 'nugrac', 'nucun', 'aqueduto', 'v4', 'colsup', 'colinf', 'locus', 'freticular', 'decpir']);
+function tcd4Rotulos() {
+  const el = document.getElementById('tc2d'); if (!el) return;
+  const box = el.querySelector('.tcimg'); let svg = box && box.querySelector('svg.tcrot'); const R = el.querySelector('.tcori');
+  const on = tcd4Ativo() && state.tc.fundo !== 'rm' && !box.hidden;
+  if (R) R.hidden = !tcd4Ativo();
+  if (!on || !TCD4.cam.rotulos || TCD4.quiz) { if (svg) svg.innerHTML = ''; return; }
+  const N = TC_NIVEIS.find(q => q.k === state.tc.nivel); if (!N || N.medula) return; const S = tcFace(N); if (!S.caixa || !S.vis) return;
+  if (!svg) { svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('class', 'tcrot'); box.appendChild(svg); }
+  const W = box.clientWidth, H = box.clientHeight, cx = S.caixa, rc = S.vis.getBoundingClientRect(), rb = box.getBoundingClientRect(), lado = Math.min(rc.width, rc.height), ox = rc.left - rb.left + (rc.width - lado) / 2, oy = rc.top - rb.top + (rc.height - lado) / 2;   // a imagem desenhada (object-fit: contain)
+  svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.setAttribute('width', W); svg.setAttribute('height', H);
+  const pres = S.sec.pres, res = 13 / S.sec.NX, minA = 0.6 / (res * res * 100);   // ignora retalhos com menos de ~0,6 mm²
+  const ids = Object.keys(pres).filter(nm => pres[nm] && pres[nm].p && pres[nm].area >= minA && META[nm] && tcd4Cat(nm) !== 'tecido' && (TCD4.cam[tcd4Cat(nm)] !== false) && (TCD4.nivelRot === 'completo' || TCD4_ESSENCIAL.has(nm) || /^nu/.test(nm)));
+  const pts = ids.map(nm => { const p = pres[nm].p, x = ox + (p[0] - cx.c0) / cx.w * lado, y = oy + (p[1] - cx.r0) / cx.h * lado; return { nm, x, y }; }).filter(q => q.x > ox && q.x < ox + lado && q.y > oy && q.y < oy + lado);
+  // a âncora de cada estrutura vem de um lado só (lado esquerdo do paciente); as bilaterais se alternam entre as duas colunas,
+  // com a âncora espelhada para a outra metade do corte
+  const meio = ox + lado / 2; pts.sort((a, b) => a.y - b.y);
+  let alt = 0; pts.forEach(p => { if (Math.abs(p.x - meio) < lado * 0.02) { p.lado = p.x < meio ? 0 : 1; return; } p.lado = alt; if (alt === 0 && p.x > meio) p.x = 2 * meio - p.x; else if (alt === 1 && p.x < meio) p.x = 2 * meio - p.x; alt = 1 - alt; });
+  const col = [pts.filter(q => q.lado === 0), pts.filter(q => q.lado === 1)], passo = 14, topo = 8, base = H - 8;
+  let h = '';
+  col.forEach((L, i) => {
+    L.sort((a, b) => a.y - b.y); let y = topo; L.forEach(p => { p.ly = Math.max(y, Math.min(base, p.y)); y = p.ly + passo; });
+    for (let k = L.length - 1, lim = base; k >= 0; k--) { L[k].ly = Math.min(L[k].ly, lim); lim = L[k].ly - passo; }
+    L.forEach(p => {
+      const nl = nomeL(p.nm).split(':')[0].replace(/^Núcleo d[oa]s? /, 'N. ').replace(/^Núcleos /, 'N. ').replace(/^Tratos? /, 'Tr. ').replace(/^Fascículo /, 'Fasc. ').replace(/^Pedúnculo cerebelar /, 'Ped. cerebelar '), nome = esc(nl.length > 26 ? nl.slice(0, 25) + '…' : nl), lx = i === 0 ? Math.max(4, ox - 8) : Math.min(W - 4, ox + lado + 8), cor = state.sel === p.nm || TCD4.hover === p.nm ? '#ffd23f' : '#cfe3e8';
+      h += '<g class="rt" data-id="' + p.nm + '"><polyline points="' + p.x.toFixed(1) + ',' + p.y.toFixed(1) + ' ' + (i === 0 ? lx + 6 : lx - 6) + ',' + p.ly.toFixed(1) + ' ' + lx + ',' + p.ly.toFixed(1) + '" fill="none" stroke="' + cor + '" stroke-width="0.8" stroke-opacity=".8"/><circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="1.8" fill="' + cor + '"/>' +
+        '<title>' + esc(META[p.nm].name) + '</title><text x="' + (i === 0 ? lx - 2 : lx + 2) + '" y="' + (p.ly + 3.5).toFixed(1) + '" text-anchor="' + (i === 0 ? 'end' : 'start') + '" fill="' + cor + '">' + nome + '</text></g>';
+    });
+  });
+  svg.innerHTML = h;
+  svg.querySelectorAll('.rt').forEach(g => { g.addEventListener('mouseenter', () => tcd4Hover(g.dataset.id)); g.addEventListener('mouseleave', () => tcd4Hover(null)); g.addEventListener('click', ev => { ev.stopPropagation(); tcd4Clique(g.dataset.id); }); });
+}
+function tcd4Hover(id) { if (TCD4.hover === id || TCF.arrasto || TCF.anim) return; TCD4.hover = id; const N = TC_NIVEIS.find(q => q.k === state.tc.nivel); if (N && tcd4Ativo()) { const S = tcFace(N); S._pint = null; tcMostrarF(state.tc.f, true); } }
+function tcd4Orientacao() {
+  const el = document.getElementById('tc2d'); if (!el || el.querySelector('.tcori')) return;
+  const box = el.querySelector('.tcimg'); if (!box) return;
+  const o = document.createElement('div'); o.className = 'tcori'; o.setAttribute('aria-hidden', 'true');
+  o.innerHTML = '<span class="d">Dorsal</span><span class="v">Ventral</span><span class="e">D</span><span class="r">E</span>';
+  o.title = 'Orientação: dorsal em cima; a direita do paciente (D) fica à esquerda da tela e a esquerda (E) à direita. A altura do corte está na régua.';
+  box.appendChild(o);
+}
+
+// ---- legenda fixa, camadas e controles da didática (no painel do corte)
+function tcd4Painel() {
+  const el = document.getElementById('tc2d'); if (!el) return;
+  let p = el.querySelector('.tcdid');
+  if (!p) {
+    p = document.createElement('div'); p.className = 'tcdid';
+    const cam = [['contorno', 'Contorno'], ['nucNC', 'Núcleos dos nervos'], ['nucOutros', 'Outros núcleos'], ['tratos', 'Tratos'], ['nervos', 'Raízes dos nervos'], ['vent', 'Ventrículos'], ['rotulos', 'Rótulos']];
+    p.innerHTML = '<details class="tcmais"><summary>Camadas, rótulos, vias, síndromes e teste</summary><div class="lin camadas">' + cam.map(([k, t]) => '<label><input type="checkbox" data-tcam="' + k + '" checked> ' + t + '</label>').join('') +
+      '<label title="O modelo não separa substância cinzenta e branca; use o fundo RM real"><input type="checkbox" disabled> Cinzenta e branca</label><label title="Os vasos do tronco ainda não entram no corte"><input type="checkbox" disabled> Vasos</label></div>' +
+      '<div class="lin">Rótulos: <span class="seg-d"><button type="button" data-tnr="essencial">Essencial</button><button type="button" data-tnr="completo">Completo</button></span>' +
+      ' Seguir a via: <select data-tvia><option value="">—</option>' + ['v_cs', 'v_cn', 'v_lm', 'v_st', 'v_aud', 'v_vest'].filter(id => META[id]).map(id => '<option value="' + id + '">' + esc(META[id].name.split(':')[0]) + '</option>').join('') + '</select></div>' +
+      '<div class="lin">Síndromes: ' + Object.keys(TCD4_SIND).map(k => '<button type="button" data-tsind="' + k + '">' + esc(TCD4_SIND[k].nome) + '</button>').join('') + ' <button type="button" data-tquiz title="Esconde os rótulos e pede para clicar na estrutura">Teste por clique</button></div></details>' +
+      '<div class="tcq" hidden></div><div class="leg"><b>Núcleos dos nervos cranianos (colunas):</b> ' + Object.values(COLF).map(q => '<span><i style="background:' + q[1] + '"></i>' + esc(q[0]) + '</span>').join('') +
+      '<br><b>Vias:</b> <span><i style="background:' + TCD4_COR.v_lm + '"></i>ascendentes (frias)</span><span><i style="background:' + TCD4_COR.v_cs + '"></i>descendentes (quentes)</span><span><i style="background:' + TCD4_COR.flm + '"></i>fascículo longitudinal medial</span><span><i class="pont"></i>formação reticular</span><span><i style="background:#2f7ba8"></i>ventrículo (cavidade)</span></div>';
+    el.querySelector('.tccorpo').after(p);
+    p.querySelectorAll('[data-tcam]').forEach(cb => cb.addEventListener('change', () => { TCD4.cam[cb.dataset.tcam] = cb.checked; tcd4Repintar(); }));
+    p.querySelectorAll('[data-tnr]').forEach(b => b.addEventListener('click', () => { TCD4.nivelRot = b.dataset.tnr; tcd4Painel(); tcd4Rotulos(); }));
+    p.querySelector('[data-tvia]').addEventListener('change', ev => tcd4Via(ev.target.value || null));
+    p.querySelectorAll('[data-tsind]').forEach(b => b.addEventListener('click', () => tcd4Sindrome(TCD4.sind && TCD4.sind.k === b.dataset.tsind ? null : b.dataset.tsind)));
+    p.querySelector('[data-tquiz]').addEventListener('click', () => tcd4Quiz(!TCD4.quiz));
+  }
+  p.hidden = !tcd4Ativo();
+  p.querySelectorAll('[data-tnr]').forEach(b => b.setAttribute('aria-pressed', b.dataset.tnr === TCD4.nivelRot ? 'true' : 'false'));
+  p.querySelectorAll('[data-tsind]').forEach(b => b.setAttribute('aria-pressed', TCD4.sind && TCD4.sind.k === b.dataset.tsind ? 'true' : 'false'));
+  p.querySelector('[data-tquiz]').setAttribute('aria-pressed', TCD4.quiz ? 'true' : 'false');
+  p.querySelector('[data-tvia]').value = TCD4.via || '';
+}
+function tcd4Repintar() { TCF.cache.forEach(S => { S._pint = null; S._pintE = null; }); Object.keys(TC_CACHE).forEach(k => { if (TC_CACHE[k]) TC_CACHE[k]._pint = null; }); if (TCE.S2) TCE.S2._pintE = null; tcMostrarF(state.tc.f, true); }
+
+// ---- síndromes alternas do tronco (Machado, cap. 19; texto do Mímir)
+const TCD4_SIND = {
+  weber: { nome: 'Weber', nivel: 2.6, ids: ['pedunc', 'v_cs', 'v_cn', 'nc3'], lugar: 'base do pedúnculo cerebral (mesencéfalo)', vaso: 'ramos da artéria cerebral posterior para a base do pedúnculo',
+    sinais: [['Fibras do nervo oculomotor (III)', 'paralisia do III do mesmo lado: ptose, midríase e olho desviado para fora'], ['Trato corticospinal (ainda não cruzado)', 'hemiplegia do lado oposto'], ['Trato corticonuclear', 'paralisia facial central e de outros músculos da cabeça do lado oposto']] },
+  benedikt: { nome: 'Benedikt', nivel: 2.0, ids: ['nc3', 'nu3', 'rubro', 'v_lm', 'v_st'], lugar: 'tegmento do mesencéfalo', vaso: 'ramos da artéria cerebral posterior para o tegmento',
+    sinais: [['Fibras do nervo oculomotor (III)', 'paralisia do III do mesmo lado'], ['Núcleo rubro', 'tremor e movimentos involuntários do lado oposto'], ['Lemnisco medial e lemnisco espinal', 'perda de sensibilidade do lado oposto do corpo']] },
+  millard: { nome: 'Millard-Gubler', nivel: 'pi', ids: ['v_cs', 'baseponte', 'nc6', 'nc7', 'nu7'], lugar: 'base da ponte, na sua parte inferior', vaso: 'ramos paramedianos da artéria basilar',
+    sinais: [['Trato corticospinal (ainda não cruzado)', 'hemiplegia do lado oposto'], ['Fibras do nervo abducente (VI)', 'paralisia do reto lateral do mesmo lado (estrabismo convergente)'], ['Fibras ou núcleo do facial (VII), se a lesão se estende', 'paralisia facial periférica do mesmo lado']] },
+  wallenberg: { nome: 'Wallenberg', nivel: 'ba', ids: ['nuesp5', 'v_st', 'nuamb', 'pci', 'nuvest'], lugar: 'parte lateral do bulbo', vaso: 'artéria cerebelar inferior posterior (ou a vertebral)',
+    sinais: [['Núcleo e trato espinal do trigêmeo', 'perda de dor e temperatura na face do mesmo lado'], ['Trato espinotalâmico lateral (já cruzado)', 'perda de dor e temperatura no corpo do lado oposto'], ['Núcleo ambíguo', 'disfagia, disfonia e paralisia do véu palatino do mesmo lado'], ['Pedúnculo cerebelar inferior', 'ataxia do mesmo lado'], ['Núcleos vestibulares', 'vertigem, náuseas e nistagmo'], ['Fibras simpáticas descendentes (sem malha no modelo)', 'síndrome de Horner do mesmo lado']] } };
+function tcd4Sindrome(k) {
+  TCD4.sind = k ? Object.assign({ k }, TCD4_SIND[k]) : null;
+  if (k) { TCD4.via = null; state.sel = null; const nv = TCD4_SIND[k].nivel; if (typeof nv === 'number') tcEntrar(nv, true); else setCorteTronco(nv); }   // número: altura f onde as estruturas lesadas aparecem no modelo
+  tcd4Painel(); tcd4Repintar(); renderInfo();
+}
+// ---- seguir a via: a via acende em todos os níveis; na régua, a faixa onde ela passa e a decussação
+function tcd4FaixaVia(id) {
+  const fs = [], dec = [], v = new THREE.Vector3(), eixo = []; for (let f = TC_F0; f <= TC_F1; f += 0.25) { const e = tcEixoF(f); eixo.push([f, e.V[1], e.V[2]]); }
+  (ITEMS[id] ? ITEMS[id].meshes : []).forEach(m => { m.updateMatrixWorld(true); const p = m.geometry.attributes.position, passo = Math.max(1, Math.floor(p.count / 1500)); for (let i = 0; i < p.count; i += passo) { v.fromBufferAttribute(p, i).applyMatrix4(m.matrixWorld); let bf = null, bd = 1e9; eixo.forEach(q => { const d = (q[1] - v.y) ** 2 + (q[2] - v.z) ** 2; if (d < bd) { bd = d; bf = q[0]; } }); if (bd > 9 || Math.abs(v.x) > 2.5) continue; fs.push(bf); if (Math.abs(v.x) < 0.12) dec.push(bf); } });
+  if (!fs.length) return null;
+  fs.sort((a, b) => a - b); const a = fs[Math.floor(fs.length * 0.02)], b = fs[Math.floor(fs.length * 0.98)];
+  return { a, b, dec: dec.length ? dec.sort((x, y) => x - y)[Math.floor(dec.length / 2)] : null };
+}
+function tcd4Via(id) {
+  TCD4.via = id; TCD4.sind = null; TCD4.faixa = id ? tcd4FaixaVia(id) : null;
+  if (id) select(id, { focus: false }); else if (state.sel && META[state.sel] && META[state.sel].grp === 'vias') select(null);
+  tcd4Painel(); tcd4Repintar(); tcd4ReguaVia();
+}
+function tcd4ReguaVia() {
+  const R = document.querySelector('#tc2d .tcregua'); if (!R) return; let b = R.querySelector('.faixa');
+  if (!TCD4.faixa) { if (b) b.remove(); R.querySelectorAll('.dec').forEach(x => x.remove()); return; }
+  if (!b) { b = document.createElement('div'); b.className = 'faixa'; R.querySelector('.trilho').after(b); }
+  const pct = f => ((f - TC_F0) / (TC_F1 - TC_F0) * 100).toFixed(2) + '%';
+  b.style.top = pct(TCD4.faixa.a); b.style.height = 'calc(' + pct(TCD4.faixa.b) + ' - ' + pct(TCD4.faixa.a) + ')'; b.style.background = TCD4_COR[TCD4.via] || META[TCD4.via].color;
+  R.querySelectorAll('.dec').forEach(x => x.remove());
+  if (TCD4.faixa.dec !== null) { const d = document.createElement('div'); d.className = 'dec'; d.style.top = pct(TCD4.faixa.dec); d.textContent = TCD4.faixa.dec >= TC_F1 - 0.6 ? '✕ cruza na medula espinal' : '✕ decussação'; R.appendChild(d); }
+}
+
+// ---- teste por clique: os rótulos somem e o painel pede uma estrutura do corte
+function tcd4Quiz(on) {
+  TCD4.quiz = on ? { ok: 0, feitas: 0, alvo: null, msg: '' } : null; if (on) { TCD4.sind = null; TCD4.via = null; }
+  tcd4Painel(); tcd4Pergunta();
+}
+function tcd4Pergunta() {
+  const q = TCD4.quiz, box = document.querySelector('#tc2d .tcq'); if (!box) return;
+  if (!q) { box.hidden = true; tcd4Repintar(); return; }
+  const N = TC_NIVEIS.find(x => x.k === state.tc.nivel), S = N && tcFace(N);
+  const L = S ? Object.keys(S.sec.pres).filter(nm => META[nm] && S.sec.pres[nm].p && (TCD4_ESSENCIAL.has(nm) || /^nu/.test(nm)) && tcd4Cat(nm) !== 'tecido') : [];
+  if (L.length < 2) { box.hidden = false; box.innerHTML = 'Poucas estruturas neste corte para o teste: mova a régua.'; return; }
+  const resto = L.filter(x => x !== q.alvo); q.alvo = resto[Math.floor(Math.random() * resto.length)];
+  box.hidden = false; box.innerHTML = '<b>Clique:</b> ' + esc(META[q.alvo].name) + ' <span class="muted">(' + q.ok + ' de ' + q.feitas + ')</span>' + (q.msg ? '<div class="fb">' + q.msg + '</div>' : '');
+  tcd4Repintar();
+}
+function tcd4Clique(id) {
+  const q = TCD4.quiz;
+  if (q && q.alvo) {
+    q.feitas++; const certo = id === q.alvo || bolPais(id).indexOf(q.alvo) >= 0, txt = (META[q.alvo].f || '').split('. ')[0];
+    if (certo) { q.ok++; q.msg = '<span class="ok">Certo.</span> ' + esc(txt) + '.'; }
+    else q.msg = '<span class="erro">Não: você clicou em ' + esc(id ? META[id].name : 'nada') + '.</span> ' + esc(META[q.alvo].name) + ': ' + esc(txt) + '.';
+    tcd4Pergunta(); return;
+  }
+  if (id) select(id, { focus: false });
+}
+// clique no corte 2D: no teste, responde; fora dele, seleciona (como antes)
+(function () {
+  const el = document.getElementById('tc2d'); if (!el) return;
+  el.addEventListener('click', ev => { if (!tcd4Ativo() || !TCD4.quiz || ev.target.closest('.tcdid, .tcregua, .tcopc, .tcfundo')) return; ev.stopImmediatePropagation(); tcd4Clique(tcPicar(ev)); }, true);
+  el.addEventListener('mousemove', ev => { if (!tcd4Ativo() || TCD4.quiz || !ev.target.closest('.tcimg')) return; const id = tcPicar(ev); if (id !== TCD4.hover) tcd4Hover(id); });
+  el.addEventListener('mouseleave', () => { if (TCD4.hover) tcd4Hover(null); });
+})();
+
+// ---- ficha no painel de informação: níveis onde a estrutura aparece e síndromes
+function tcd4Onde() {   // índice de presença por parada (faces reduzidas, preparado aos poucos)
+  if (TCD4.onde) return TCD4.onde; TCD4.onde = {};
+  let i = 0; const passo = () => { if (i >= TC_PARADAS.length) return; const P = TC_PARADAS[i++], S = tcFaceF(P.f, true); TCD4.onde[P.k] = new Set(Object.keys(S.sec.pres).filter(nm => S.sec.pres[nm] && S.sec.pres[nm].p)); tcOcioso(passo); };
+  tcOcioso(passo); return TCD4.onde;
+}
+const _infoD = renderInfo;
+renderInfo = function () {
+  _infoD();
+  if (!tcd4Ativo() || !infoEl) return;
+  let h = '';
+  if (TCD4.sind) {
+    const s = TCD4.sind; h += '<div class="tcsind"><p class="eyebrow">Síndrome alterna do tronco</p><h3>Síndrome de ' + esc(s.nome) + '</h3><p><b>Lesão:</b> ' + esc(s.lugar) + '. <b>Vaso:</b> ' + esc(s.vaso) + '.</p><ul>' +
+      s.sinais.map(q => '<li><b>' + esc(q[0]) + ':</b> ' + esc(q[1]) + '</li>').join('') + '</ul><p class="muted">Lesão desenhada do lado esquerdo do paciente (à direita da tela): as estruturas lesadas estão acesas em vermelho no corte; "mesmo lado" e "lado oposto" se referem a esse lado. Machado, Neuroanatomia Funcional, cap. 19 (considerações anatomoclínicas); texto do Mímir.</p></div>';
+  } else if (state.sel && META[state.sel]) {
+    const id = state.sel, onde = tcd4Onde(), em = TC_PARADAS.filter(P => onde[P.k] && (onde[P.k].has(id) || [...onde[P.k]].some(nm => bolPais(nm).indexOf(id) >= 0)));
+    const nomes = typeof NOMES !== 'undefined' && NOMES[id] ? NOMES[id] : null;
+    if (nomes) h += '<p class="muted" style="font-size:12.5px"><b>Latim:</b> ' + esc(nomes[0]) + (nomes[1] ? ' · <b>inglês:</b> ' + esc(nomes[1]) : '') + '</p>';
+    if (em.length) h += '<p style="font-size:12.5px"><b>Aparece também em:</b> ' + em.map(P => '<button type="button" class="chipmini" data-tir="' + P.k + '">' + esc(P.curto) + '</button>').join(' ') + '</p>';
+    const ss = Object.keys(TCD4_SIND).filter(k => TCD4_SIND[k].ids.indexOf(id) >= 0);
+    if (ss.length) h += '<p style="font-size:12.5px"><b>Entra nas síndromes:</b> ' + ss.map(k => '<button type="button" class="chipmini" data-tsi="' + k + '">' + esc(TCD4_SIND[k].nome) + '</button>').join(' ') + '</p>';
+    if (META[id].col) h += '<p class="muted" style="font-size:12.5px"><b>Coluna funcional:</b> ' + esc(META[id].col) + ' (Machado, cap. 17).</p>';
+  }
+  if (!h) return;
+  const d = document.createElement('div'); d.className = 'tcd4info'; d.innerHTML = h; infoEl.prepend(d);
+  d.querySelectorAll('[data-tir]').forEach(b => b.addEventListener('click', () => setCorteTronco(b.dataset.tir)));
+  d.querySelectorAll('[data-tsi]').forEach(b => b.addEventListener('click', () => tcd4Sindrome(b.dataset.tsi)));
+};
+
+// ---- janela do corte que acompanha o tronco: caixa do próprio tronco (sem raízes de nervos e sem o pedúnculo
+// cerebelar médio, que se abre para o cerebelo), com folga; a mudança entre alturas é suavizada
+function tcd4Alvo(S) {
+  if (S._alvo) return S._alvo;
+  const sec = S.sec, NX = sec.NX, NY = sec.NY, res = 13 / NX; let x0 = 1e9, x1 = -1, y0 = 1e9, y1 = -1;
+  for (let y = 0; y < NY; y += 2) for (let x = 0; x < NX; x += 2) { const v = sec.id[y * NX + x]; if (!v) continue; const nm = BOL_IDS[v], g = META[nm] && META[nm].grp; if (g === 'nc' && !/^nu/.test(nm) || g === 'ped' || nm === 'cerebelo' || /^cb_/.test(nm)) continue; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+  if (x1 < 0) return (S._alvo = { cx: 0, cy: 1.4, lado: 6.4 });
+  const cx = -6.5 + (x0 + x1) / 2 * res, cy = 6.2 - (y0 + y1) / 2 * res, lado = Math.max(2.6, Math.min(6.4, Math.max(x1 - x0, y1 - y0) * res * 1.3));
+  return (S._alvo = { cx: 0 * cx, cy, lado });   // centro horizontal na linha média (o corte é simétrico)
+}
+function tcd4Caixa(S, final) {
+  const a = tcd4Alvo(S), c = TCD4.cx || (TCD4.cx = Object.assign({}, a)), k = final ? 1 : 0.35;
+  c.cx += (a.cx - c.cx) * k; c.cy += (a.cy - c.cy) * k; c.lado += (a.lado - c.lado) * k;
+  const res = 13 / S.sec.NX, l = Math.round(c.lado / res);
+  S.caixa = { c0: Math.round((c.cx - c.lado / 2 + 6.5) / res), r0: Math.round((6.2 - (c.cy + c.lado / 2)) / res), w: l, h: l }; if (!S.vis) S.vis = document.createElement('canvas');
+}
+// ---- ligações: o painel e os rótulos acompanham cada desenho do corte
+const _r2dD = tcRender2D;
+tcRender2D = function () { if (tcd4Ativo()) { const N = TC_NIVEIS.find(q => q.k === state.tc.nivel); if (N && !N.medula) tcd4Caixa(tcFace(N), !(TCF.arrasto || TCF.anim)); } _r2dD(); tcd4Orientacao(); tcd4Painel(); tcd4Rotulos(); if (TCD4.faixa) tcd4ReguaVia(); };
+const _sairD = tcSair;
+tcSair = function () { TCD4.sind = null; TCD4.via = null; TCD4.faixa = null; TCD4.quiz = null; TCD4.hover = null; _sairD(); const p = document.querySelector('#tc2d .tcdid'); if (p) p.hidden = true; const o = document.querySelector('#tc2d .tcori'); if (o) o.hidden = true; };
+// no teste, ao mudar de nível, uma pergunta nova
+const _mostrarD = tcMostrarF;
+tcMostrarF = function (f, final) { const k0 = state.tc.nivel; _mostrarD(f, final); if (final && TCD4.quiz && state.tc.nivel !== k0) tcd4Pergunta(); };
+// as cores da legenda são as mesmas do 3D: as vias ganham as cores por sistema no atlas todo
+['v_cs', 'v_cn', 'v_lm', 'v_st', 'v_aud', 'v_vest'].forEach(id => { if (META[id] && TCD4_COR[id]) META[id].color = TCD4_COR[id]; });
+if (/debug/.test(location.hash)) window.tcd4Debug = { TCD4, tcd4Sindrome, tcd4Via, tcd4Quiz, tcd4Clique, tcd4Rotulos, TCD4_SIND };
+/* ===== CONTORNOS PRÓPRIOS DOS NÚCLEOS E TRATOS DO TRONCO (Parte C, Etapa 5: camada "Mímir, autoria própria") =====
+   Editor de contornos sobre a RM (pilha do Lüsebrink, 0,125 mm por pixel), nas 10 paradas do tronco.
+   - Proposta inicial: as malhas do modelo (núcleos dos nervos cranianos, olivar, grácil, cuneiforme, locus ceruleus,
+     tratos) cortadas no plano da RM de cada parada. O plano vem do registro MNI -> Mímir (erro de 2 a 5 mm), então a
+     proposta tem confiança "baixa" e precisa ser ajustada à RM. Estruturas que o MASSP já contorna (rubro, negra,
+     colículos, cinzenta periaquedutal, área tegmentar ventral, pedunculopontino, rafe, IV ventrículo) não entram.
+   - Cada contorno guarda fonte_de_referencia, nível, confiança e revisado_por_gustavo (false até a aprovação).
+   - Edição: arrastar pontos, inserir ponto (duplo clique na borda), apagar ponto (clique direito), novo contorno,
+     apagar contorno; salvar JSON (todos os níveis) e SVG (do nível); abrir JSON; imagem de fundo para decalcar
+     (foto ou digitalização de desenho à mão), com vetorização simples (limiar + contorno + simplificação).
+   - Referências abertas para conferir: Coulombe et al. 2021 (CC BY 4.0), Agostinelli et al. 2023 (CC BY 4.0), Harvard AAN
+     v2.0 (Dryad). O Brainstem Navigator só pode ser consultado em particular: nada dele entra aqui. */
+const TCC = { on: false, dados: null, sel: null, novo: null, img: null, imgOp: 0.5, arr: null, chave: 'mimir_contornos_tronco_v1' };
+const TCC_IDS = () => Object.keys(META).filter(id => (/^nu/.test(id) && META[id].grp === 'nc') || ['nuoliva', 'nugrac', 'nucun', 'locus', 'nupont', 'v_lm', 'v_cs', 'v_cn', 'v_st', 'v_aud', 'pcs', 'pcm', 'pci', 'piramide', 'pedunc', 'ctrap', 'flm', 'fgrac', 'fcun'].indexOf(id) >= 0);
+// ---- planos da RM em coordenadas do Mímir: centro interpolado em f entre os 8 níveis do bolachas_tronco.json
+const TCC_FN = { colsup: 0.5, colinf: 2.6, ponte_alta: 5.5, ponte_media: 13, ponte_baixa: 20.5, bulbo_oliva: 25, dec_lemnisco: 28, dec_piramide: 30.5 };
+let TCC_RM = null;
+fetch('models/bolachas_tronco/bolachas_tronco.json').then(r => r.json()).then(j => { TCC_RM = { u: j.niveis[0].u_mimir, v: j.niveis[0].v_mimir, pts: j.niveis.map(n => [TCC_FN[n.id], n.centro_mimir]).sort((a, b) => a[0] - b[0]) }; }).catch(() => {});
+function tccPlano(f) {
+  const P = TCC_RM.pts; let i = 0; while (i < P.length - 2 && f > P[i + 1][0]) i++;
+  const t = (f - P[i][0]) / (P[i + 1][0] - P[i][0]), c = P[i][1].map((x, k) => x + (P[i + 1][1][k] - x) * t);
+  const u = new THREE.Vector3(...TCC_RM.u), v = new THREE.Vector3(...TCC_RM.v), n = u.clone().cross(v).normalize();
+  return { c: new THREE.Vector3(...c), u, v, n, px: 0.125, N: 400 };   // u e v: cm do Mímir por mm da RM
+}
+// ponto do Mímir -> pixel da fatia (coluna, linha); linha 0 = dorsal
+function tccPx(P, p) { const d = p.clone().sub(P.c), a = d.dot(P.u) / P.u.lengthSq(), b = d.dot(P.v) / P.v.lengthSq(), c0 = (P.N - 1) / 2; return [c0 + a / P.px, c0 - b / P.px]; }
+// ---- proposta: interseção das malhas com o plano, em contornos fechados, simplificados
+// contorno fechado: divide no ponto mais distante do primeiro e simplifica as duas metades
+function tccSimplificaF(pts, tol) { if (pts.length < 5) return pts; let im = 0, dm = -1; pts.forEach((q, i) => { const d = Math.hypot(q[0] - pts[0][0], q[1] - pts[0][1]); if (d > dm) { dm = d; im = i; } }); const a = tccSimplifica(pts.slice(0, im + 1), tol), b = tccSimplifica(pts.slice(im).concat([pts[0]]), tol); return a.slice(0, -1).concat(b.slice(0, -1)); }
+function tccSimplifica(pts, tol) {   // Ramer-Douglas-Peucker
+  if (pts.length < 4) return pts; const d = (p, a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1; return Math.abs(dx * (a[1] - p[1]) - dy * (a[0] - p[0])) / L; };
+  let im = 0, dm = 0; for (let i = 1; i < pts.length - 1; i++) { const x = d(pts[i], pts[0], pts[pts.length - 1]); if (x > dm) { dm = x; im = i; } }
+  if (dm <= tol) return [pts[0], pts[pts.length - 1]];
+  const a = tccSimplifica(pts.slice(0, im + 1), tol), b = tccSimplifica(pts.slice(im), tol); return a.slice(0, -1).concat(b);
+}
+// contorno de uma mancha num raster (rastreamento da borda de Moore), em coordenadas do raster
+function tccBorda(M, NX, NY, ini) {
+  const dx = [1, 1, 0, -1, -1, -1, 0, 1], dy = [0, 1, 1, 1, 0, -1, -1, -1], em = (x, y) => x >= 0 && y >= 0 && x < NX && y < NY && M[y * NX + x];
+  let x = ini % NX, y = (ini / NX) | 0, d = 7; const pts = [[x, y]], x0 = x, y0 = y;
+  for (let it = 0; it < 20000; it++) { let ok = false; for (let k = 0; k < 8; k++) { const dd = (d + 6 + k) % 8, nx = x + dx[dd], ny = y + dy[dd]; if (em(nx, ny)) { x = nx; y = ny; d = dd; ok = true; break; } } if (!ok || (x === x0 && y === y0)) break; pts.push([x, y]); }
+  return pts;
+}
+// proposta de um nível: o corte do modelo na própria parada, levado à fatia da RM pela linha média e pela face ventral
+// do tronco (achada na RM), na escala do registro (1 cm do modelo = cerca de 83 pixels de 0,125 mm)
+async function tccProporNivel(k) {
+  const Pd = TC_PARADAS.find(p => p.k === k), N = TC_NIVEIS.find(q => q.k === k), S = tcFace(N), sec = S.sec, NX = sec.NX, NY = sec.NY, res = 13 / NX;
+  const it = tcPilhaItem(Pd.f), R = await tcPilhaCarregar(it.arq), n = R.n, cv = document.createElement('canvas'); cv.width = cv.height = n; const g = cv.getContext('2d'); g.drawImage(R.fundo, 0, 0, n, n); const D = g.getImageData(0, 0, n, n).data;
+  // face ventral na RM: subindo pela coluna do meio, o primeiro trecho claro (tecido) contínuo
+  // o centro da fatia fica dentro do tronco (a janela foi centrada à frente do IV ventrículo); descendo pela coluna do meio,
+  // a face ventral é onde o T1 cai para o tom do líquor (abaixo de 40 por 6 pixels seguidos)
+  const c = (n - 1) / 2 | 0, lum = y => { let t = 0; for (let d = -3; d <= 3; d++) t += D[(y * n + c + d) * 4]; return t / 7; }; let yv = n - 1;
+  for (let y = c; y < n - 7; y++) { let ok = true; for (let d = 0; d < 6; d++) if (lum(y + d) >= 40) { ok = false; break; } if (ok) { yv = y; break; } }
+  const esc = 10 / (Math.hypot(...TCC_RM.u) * 10) / 0.125 * 0.1 * 10;   // pixels da RM por cm do modelo
+  // face ventral no modelo: na coluna do meio, o pixel de tronco mais ventral (Y menor)
+  const cm = Math.round(6.5 / res); let rv = 0; for (let r = NY - 1; r >= 0; r--) { const v = sec.id[r * NX + cm]; if (v && META[BOL_IDS[v]] && META[BOL_IDS[v]].grp === 'stem') { rv = r; break; } }
+  const Yv = 6.2 - rv * res, map = (col, row) => [+(c + (-6.5 + col * res) * esc).toFixed(1), +(yv - ((6.2 - row * res) - Yv) * esc).toFixed(1)];
+  const alvo = new Set(TCC_IDS()), saida = [], visto = new Uint8Array(NX * NY);
+  for (let i = 0; i < NX * NY; i++) {
+    const v = sec.id[i]; if (!v || visto[i]) continue; const id = BOL_IDS[v]; if (!alvo.has(id)) { visto[i] = 1; continue; }
+    const M = new Uint8Array(NX * NY), fila = [i]; let area = 0; M[i] = 1; visto[i] = 1;
+    while (fila.length) { const q = fila.pop(); area++; const x = q % NX; [x > 0 ? q - 1 : -1, x < NX - 1 ? q + 1 : -1, q - NX, q + NX].forEach(o => { if (o >= 0 && o < NX * NY && !M[o] && sec.id[o] === v) { M[o] = 1; visto[o] = 1; fila.push(o); } }); }
+    if (area * res * res * 100 < 0.4) continue;   // menos de 0,4 mm² no modelo: retalho
+    let sx = 0, sy = 0, nn = 0; for (let q = 0; q < M.length; q++) if (M[q]) { sx += q % NX; sy += (q / NX) | 0; nn++; } const cx = sx / nn, cy = sy / nn, B = 96, raio = new Float32Array(B);
+    for (let q = 0; q < M.length; q++) if (M[q]) { const x = q % NX - cx, y = ((q / NX) | 0) - cy, a = Math.round((Math.atan2(y, x) + Math.PI) / (2 * Math.PI) * B) % B, r = Math.hypot(x, y) + 0.7; if (r > raio[a]) raio[a] = r; }
+    for (let a = 0; a < B; a++) if (!raio[a]) raio[a] = Math.max(raio[(a + B - 1) % B], raio[(a + 1) % B]) || 0.7;
+    let pts = Array.from(raio, (r, a) => { const t = a / B * 2 * Math.PI - Math.PI; return map(cx + Math.cos(t) * r, cy + Math.sin(t) * r); });
+    pts = tccSimplificaF(pts, 0.9);
+    if (pts.length >= 3 && pts.every(q => q[0] > 0 && q[1] > 0 && q[0] < n && q[1] < n)) saida.push({ id, nivel: k, pontos: pts, fonte_de_referencia: 'proposta automática: corte do modelo Mímir nesta parada, alinhado à RM pela linha média e pela face ventral do tronco; conferir em Coulombe 2021 e Agostinelli 2023', confianca: 'baixa', revisado_por_gustavo: false });
+  }
+  return saida;
+}
+// núcleos do Harvard Ascending Arousal Network Atlas v2.0 (Edlow e Kinney 2023, CC0), já amostrados nos planos da pilha
+// por scripts/process/aan_pilha.py; o LC usa o id do atlas ('locus'), os outros ganham ids próprios
+const TCC_AAN = {
+  DR: { id: 'aan_dr', name: 'Núcleo dorsal da rafe', color: '#5fc9c4' }, MnR: { id: 'aan_mnr', name: 'Núcleo mediano da rafe', color: '#3fae5a' },
+  PAG: { id: 'aan_pag', name: 'Substância cinzenta periaquedutal', color: '#8f8fd8' }, VTA: { id: 'aan_vta', name: 'Área tegmentar ventral', color: '#c04fc0' },
+  LC: { id: 'locus', name: 'Locus ceruleus', color: '#3d5fd6' }, LDTg: { id: 'aan_ldtg', name: 'Núcleo tegmentar laterodorsal', color: '#e8862a' },
+  mRt: { id: 'aan_mrt', name: 'Formação reticular do mesencéfalo', color: '#c94a4a' }, PBC: { id: 'aan_pbc', name: 'Complexo parabraquial', color: '#d6c22e' },
+  PnO: { id: 'aan_pno', name: 'Núcleo reticular oral da ponte', color: '#3a86d6' }, PTg: { id: 'aan_ptg', name: 'Núcleo pedunculopontino', color: '#7d4fc9' }
+};
+const TCC_AAN_ID = {}; Object.values(TCC_AAN).forEach(a => { TCC_AAN_ID[a.id] = a; });
+let TCC_AANJ = null;
+const tccAanJson = () => TCC_AANJ || (TCC_AANJ = fetch('models/bolachas_tronco/pilha/aan.json').then(r => r.json()).catch(() => null));
+async function tccProporAAN(k) {
+  const J = await tccAanJson(), Pd = TC_PARADAS.find(p => p.k === k); if (!J || !Pd) return [];
+  const it = tcPilhaItem(Pd.f), c = J.cortes.find(q => q.arq === it.arq + '_aan'); if (!c) return [];
+  const img = await new Promise(res => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = 'models/bolachas_tronco/pilha/' + c.arq + '.png'; }); if (!img) return [];
+  const n = img.width, cv = document.createElement('canvas'); cv.width = cv.height = n; const g = cv.getContext('2d'); g.drawImage(img, 0, 0); const D = g.getImageData(0, 0, n, n).data, saida = [];
+  c.indices.forEach(ix => {
+    const T = J.tabela[ix], A = T && TCC_AAN[T.sigla]; if (!A) return; const visto = new Uint8Array(n * n);
+    for (let i = 0; i < n * n; i++) {
+      if (visto[i] || D[i * 4] !== ix) continue; const fila = [i], P = []; visto[i] = 1;
+      while (fila.length) { const q = fila.pop(); P.push(q); const x = q % n; [x > 0 ? q - 1 : -1, x < n - 1 ? q + 1 : -1, q - n, q + n].forEach(o => { if (o >= 0 && o < n * n && !visto[o] && D[o * 4] === ix) { visto[o] = 1; fila.push(o); } }); }
+      if (P.length * 0.015625 < 0.4) continue;   // menos de 0,4 mm²
+      let sx = 0, sy = 0; P.forEach(q => { sx += q % n; sy += (q / n) | 0; }); const cx = sx / P.length, cy = sy / P.length, B = 96, raio = new Float32Array(B);
+      P.forEach(q => { const x = q % n - cx, y = ((q / n) | 0) - cy, a = Math.round((Math.atan2(y, x) + Math.PI) / (2 * Math.PI) * B) % B, r = Math.hypot(x, y) + 0.7; if (r > raio[a]) raio[a] = r; });
+      for (let a = 0; a < B; a++) if (!raio[a]) raio[a] = Math.max(raio[(a + B - 1) % B], raio[(a + 1) % B]) || 0.7;
+      const pts = tccSimplificaF(Array.from(raio, (r, a) => { const t = a / B * 2 * Math.PI - Math.PI; return [+(cx + Math.cos(t) * r).toFixed(1), +(cy + Math.sin(t) * r).toFixed(1)]; }), 0.9);
+      if (pts.length >= 3) saida.push({ id: A.id, nivel: k, pontos: pts, fonte_de_referencia: 'Harvard Ascending Arousal Network Atlas v2.0 (Edlow BL, Kinney HC, 2023, Dryad, doi 10.5061/dryad.zw3r228d2, CC0), núcleo ' + T.sigla + (T.lado !== 'M' ? ' ' + T.lado : '') + ', amostrado no plano da RM; moldes MNI152 e MNI2009b diferem em cerca de 1 a 2 mm', confianca: 'média', revisado_por_gustavo: false });
+    }
+  });
+  return saida;
+}
+// junta os núcleos do AAN a um nível uma única vez; tira a proposta do modelo (baixa, não editada) da mesma estrutura
+async function tccJuntarAAN(k) {
+  const d = tccCarregar(); d.aan = d.aan || {}; if (d.aan[k]) return false; d.aan[k] = true;
+  const A = await tccProporAAN(k), L = d.niveis[k] = d.niveis[k] || [], ids = new Set(A.map(c => c.id));
+  for (let i = L.length - 1; i >= 0; i--) if (ids.has(L[i].id) && /^proposta automática/.test(L[i].fonte_de_referencia) && !/editado à mão/.test(L[i].fonte_de_referencia)) L.splice(i, 1);
+  L.push(...A); tccGuardar(); return A.length > 0;
+}
+const tccNomeId = id => (META[id] ? META[id].name : (TCC_AAN_ID[id] ? TCC_AAN_ID[id].name : id));
+function tccNovoConjunto() { const d = { versao: 1, sobre: 'Contornos Mímir, autoria própria, sobre a pilha do Lüsebrink (0,125 mm por pixel, 400 x 400, dorsal em cima, direita do paciente à esquerda). Coordenadas em pixels da fatia mais próxima da parada.', niveis: {} }; TC_PARADAS.forEach(p => { d.niveis[p.k] = []; }); return d; }
+// propostas de um nível só quando ele é aberto no editor pela primeira vez (calcular o corte de todos de uma vez travaria)
+const TCC_FEITOS = new Set();
+async function tccGarantirNivel(k) {
+  const d = tccCarregar(); if (TCC_FEITOS.has(k)) return; TCC_FEITOS.add(k);
+  if (!(d.niveis[k] && d.niveis[k].length)) d.niveis[k] = await tccProporNivel(k);
+  await tccJuntarAAN(k); tccGuardar(); tccDesenhar();
+}
+function tccGuardar() { try { localStorage.setItem(TCC.chave, JSON.stringify(TCC.dados)); } catch (e) {} }
+function tccCarregar() {
+  if (TCC.dados) return TCC.dados;
+  try { const s = localStorage.getItem(TCC.chave); if (s) TCC.dados = JSON.parse(s); } catch (e) {}
+  if (!TCC.dados) TCC.dados = tccNovoConjunto();
+  return TCC.dados;
+}
+// ---- desenho e edição (SVG por cima da RM)
+const tccCor = id => (typeof TCD4_COR !== 'undefined' && TCD4_COR[id]) || (TCC_AAN_ID[id] ? TCC_AAN_ID[id].color : (META[id] ? META[id].color : '#ffd23f'));
+function tccSvg() {
+  const rm = document.querySelector('#tc2d .tcrm'); if (!rm) return null;
+  let s = rm.querySelector('svg.tccont'); if (!s) { s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('class', 'tccont'); s.setAttribute('viewBox', '0 0 400 400'); rm.appendChild(s); tccEventos(s); if (window.ResizeObserver) new ResizeObserver(() => { if (TCC.on) requestAnimationFrame(tccDesenhar); }).observe(rm.querySelector('canvas')); }
+  const cv = rm.querySelector('canvas'), rc = cv.getBoundingClientRect(), rb = rm.getBoundingClientRect(), lado = Math.min(rc.width, rc.height);
+  Object.assign(s.style, { left: (rc.left - rb.left + (rc.width - lado) / 2) + 'px', top: (rc.top - rb.top + (rc.height - lado) / 2) + 'px', width: lado + 'px', height: lado + 'px' });
+  return s;
+}
+function tccNivel() { const p = TC_PARADAS.find(q => q.k === state.tc.nivel); return p ? p.k : null; }
+function tccDesenhar() {
+  const s = tccSvg(); if (!s) return;
+  const esq = !TCC.on && state.tc.fundoRm === 'esquema'; if ((!TCC.on && !esq) || state.tc.fundo !== 'rm') { s.innerHTML = ''; s.style.display = 'none'; return; }
+  s.style.pointerEvents = esq ? 'none' : '';
+  s.style.display = ''; const k = tccNivel(), L = k ? tccCarregar().niveis[k] || [] : []; if (k && !TCC_FEITOS.has(k) && !TCC.propondo) { TCC.propondo = true; tccGarantirNivel(k).finally(() => { TCC.propondo = false; }); }
+  let h = TCC.img ? '<image href="' + TCC.img.src + '" x="' + TCC.img.x + '" y="' + TCC.img.y + '" width="' + TCC.img.w + '" height="' + TCC.img.h + '" opacity="' + TCC.imgOp + '" preserveAspectRatio="none"/>' : '';
+  L.forEach((c, i) => { const cor = tccCor(c.id), on = TCC.sel === i; h += '<polygon data-i="' + i + '" points="' + c.pontos.map(q => q.join(',')).join(' ') + '" fill="' + cor + '" fill-opacity="' + (on ? 0.35 : 0.2) + '" stroke="' + (on ? '#ffd23f' : cor) + '" stroke-width="' + (on ? 1.6 : 1.1) + '" stroke-dasharray="' + (c.revisado_por_gustavo || esq ? '' : '3 2') + '"><title>' + esc(tccNomeId(c.id)) + (/^Harvard/.test(c.fonte_de_referencia) ? ' (AAN v2.0)' : '') + ' · confiança ' + c.confianca + (c.revisado_por_gustavo ? ' · revisado' : ' · a revisar') + '</title></polygon>';
+    if (on) c.pontos.forEach((q, j) => { h += '<circle data-i="' + i + '" data-j="' + j + '" cx="' + q[0] + '" cy="' + q[1] + '" r="2.6" class="v"/>'; }); });
+  if (TCC.novo) h += '<polyline points="' + TCC.novo.pontos.map(q => q.join(',')).join(' ') + '" fill="none" stroke="#ffd23f" stroke-width="1.3"/>' + TCC.novo.pontos.map(q => '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="2" fill="#ffd23f"/>').join('');
+  s.innerHTML = h; tccBarra();
+}
+function tccXY(s, ev) { const r = s.getBoundingClientRect(); return [+((ev.clientX - r.left) / r.width * 400).toFixed(1), +((ev.clientY - r.top) / r.height * 400).toFixed(1)]; }
+function tccEventos(s) {
+  s.addEventListener('pointerdown', ev => {
+    if (!TCC.on) return; ev.stopPropagation(); const k = tccNivel(); if (!k) return; const L = tccCarregar().niveis[k], t = ev.target, xy = tccXY(s, ev);
+    if (TCC.novo) { TCC.novo.pontos.push(xy); tccDesenhar(); return; }
+    if (ev.button === 2 && t.dataset.j !== undefined) { const c = L[+t.dataset.i]; if (c.pontos.length > 3) c.pontos.splice(+t.dataset.j, 1); tccMudou(c); return; }
+    if (t.dataset.j !== undefined) { TCC.arr = { i: +t.dataset.i, j: +t.dataset.j }; try { s.setPointerCapture(ev.pointerId); } catch (e) {} return; }
+    if (t.dataset.i !== undefined) { TCC.sel = +t.dataset.i; tccDesenhar(); return; }
+    if (TCC.img && ev.shiftKey) { TCC.arr = { img: true, x: xy[0], y: xy[1], ix: TCC.img.x, iy: TCC.img.y }; try { s.setPointerCapture(ev.pointerId); } catch (e) {} return; }
+    TCC.sel = null; tccDesenhar();
+  });
+  s.addEventListener('pointermove', ev => { if (!TCC.arr) return; const xy = tccXY(s, ev); if (TCC.arr.img) { TCC.img.x = TCC.arr.ix + xy[0] - TCC.arr.x; TCC.img.y = TCC.arr.iy + xy[1] - TCC.arr.y; tccDesenhar(); return; } const c = tccCarregar().niveis[tccNivel()][TCC.arr.i]; c.pontos[TCC.arr.j] = xy; tccDesenhar(); });
+  s.addEventListener('pointerup', () => { if (!TCC.arr) return; const a = TCC.arr; TCC.arr = null; if (!a.img) tccMudou(tccCarregar().niveis[tccNivel()][a.i]); });
+  s.addEventListener('dblclick', ev => {   // ponto novo na aresta mais próxima do contorno escolhido
+    if (TCC.sel === null || TCC.novo) return; const c = tccCarregar().niveis[tccNivel()][TCC.sel], p = tccXY(s, ev); let bj = 0, bd = 1e9;
+    c.pontos.forEach((a, j) => { const b = c.pontos[(j + 1) % c.pontos.length], dx = b[0] - a[0], dy = b[1] - a[1], t = Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / (dx * dx + dy * dy || 1))), d = Math.hypot(a[0] + dx * t - p[0], a[1] + dy * t - p[1]); if (d < bd) { bd = d; bj = j; } });
+    c.pontos.splice(bj + 1, 0, p); tccMudou(c);
+  });
+  s.addEventListener('contextmenu', ev => { if (TCC.on) ev.preventDefault(); });
+}
+// qualquer edição feita à mão: o contorno deixa de ser a proposta automática
+function tccMudou(c) { if (c && !/editado à mão/.test(c.fonte_de_referencia)) c.fonte_de_referencia += '; editado à mão no editor do Mímir'; tccGuardar(); tccDesenhar(); }
+document.addEventListener('keydown', ev => {
+  if (!TCC.on || /INPUT|SELECT|TEXTAREA/.test(ev.target.tagName || '')) return; const k = tccNivel(); if (!k) return; const L = tccCarregar().niveis[k];
+  if (ev.key === 'Enter' && TCC.novo) { if (TCC.novo.pontos.length >= 3) { L.push({ id: TCC.novo.id, nivel: k, pontos: TCC.novo.pontos, fonte_de_referencia: 'desenhado à mão no editor do Mímir sobre a RM', confianca: 'média', revisado_por_gustavo: false }); TCC.sel = L.length - 1; } TCC.novo = null; tccGuardar(); tccDesenhar(); ev.preventDefault(); }
+  else if (ev.key === 'Escape') { TCC.novo = null; TCC.sel = null; tccDesenhar(); }
+  else if ((ev.key === 'Delete' || ev.key === 'Backspace') && TCC.sel !== null) { L.splice(TCC.sel, 1); TCC.sel = null; tccGuardar(); tccDesenhar(); ev.preventDefault(); }
+}, true);
+// ---- barra do editor
+function tccBarra() {
+  const el = document.getElementById('tc2d'); if (!el) return; let b = el.querySelector('.tccbarra');
+  if (!b) {
+    b = document.createElement('div'); b.className = 'tccbarra';
+    b.innerHTML = '<div class="lin"><b>Editor de contornos</b> <span class="st muted"></span></div>' +
+      '<div class="lin"><select data-tcc="id"></select><button type="button" data-tcc="novo" title="Clique os pontos na RM; Enter fecha, Esc cancela">Novo contorno</button><button type="button" data-tcc="apagar" title="Apaga o contorno escolhido (ou tecla Delete)">Apagar</button>' +
+      ' Confiança <select data-tcc="conf"><option>alta</option><option>média</option><option>baixa</option></select><label><input type="checkbox" data-tcc="rev"> Revisado por Gustavo</label></div>' +
+      '<div class="lin"><button type="button" data-tcc="json">Salvar JSON</button><button type="button" data-tcc="svg">Salvar SVG do nível</button><button type="button" data-tcc="abrir">Abrir JSON</button><button type="button" data-tcc="propor" title="Refaz as propostas automáticas deste nível (os contornos editados se perdem)">Refazer proposta do nível</button></div>' +
+      '<div class="lin"><button type="button" data-tcc="img">Imagem para decalcar</button> opacidade <input type="range" min="0.1" max="1" step="0.05" value="0.5" data-tcc="op"> <button type="button" data-tcc="vet" title="Transforma as manchas escuras da imagem em contornos (depois, escolha a estrutura de cada um)">Vetorizar imagem</button> <span class="muted">Shift + arrastar move a imagem; roda + Shift muda o tamanho.</span></div>' +
+      '<div class="muted dica">Arraste os pontos; duplo clique na borda insere ponto; clique direito apaga ponto. Tracejado = ainda não revisado.</div>' +
+      '<input type="file" accept="application/json" hidden data-tcc="arq"><input type="file" accept="image/*" hidden data-tcc="arqimg">';
+    (el.querySelector('.tcdid') || el.querySelector('.tccorpo')).before(b);
+    const sel = b.querySelector('[data-tcc="id"]'); sel.innerHTML = TCC_IDS().concat(['massp_scp', 'rubro', 'snegra']).filter(id => META[id]).concat(Object.keys(TCC_AAN_ID).filter(id => !META[id])).sort((a, c) => tccNomeId(a).localeCompare(tccNomeId(c))).map(id => '<option value="' + id + '">' + esc(tccNomeId(id)) + '</option>').join('');
+    const atual = () => { const k = tccNivel(); return k && TCC.sel !== null ? tccCarregar().niveis[k][TCC.sel] : null; };
+    b.querySelector('[data-tcc="novo"]').addEventListener('click', () => { TCC.novo = { id: sel.value, pontos: [] }; TCC.sel = null; tccDesenhar(); });
+    b.querySelector('[data-tcc="apagar"]').addEventListener('click', () => { const k = tccNivel(); if (k && TCC.sel !== null) { tccCarregar().niveis[k].splice(TCC.sel, 1); TCC.sel = null; tccGuardar(); tccDesenhar(); } });
+    b.querySelector('[data-tcc="conf"]').addEventListener('change', ev => { const c = atual(); if (c) { c.confianca = ev.target.value; tccGuardar(); tccDesenhar(); } });
+    b.querySelector('[data-tcc="rev"]').addEventListener('change', ev => { const c = atual(); if (c) { c.revisado_por_gustavo = ev.target.checked; tccGuardar(); tccDesenhar(); } });
+    sel.addEventListener('change', () => { const c = atual(); if (c) { c.id = sel.value; tccMudou(c); } });
+    const baixar = (nome, texto, tipo) => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([texto], { type: tipo })); a.download = nome; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); };
+    b.querySelector('[data-tcc="json"]').addEventListener('click', () => baixar('contornos_tronco.json', JSON.stringify(tccCarregar(), null, 1), 'application/json'));
+    b.querySelector('[data-tcc="svg"]').addEventListener('click', () => { const k = tccNivel(); if (!k) return; const L = tccCarregar().niveis[k]; baixar('contornos_' + k + '.svg', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">' + L.map(c => '<polygon id="' + c.id + '" data-confianca="' + c.confianca + '" data-revisado="' + c.revisado_por_gustavo + '" points="' + c.pontos.map(q => q.join(',')).join(' ') + '" fill="' + tccCor(c.id) + '" fill-opacity="0.25" stroke="' + tccCor(c.id) + '"/>').join('') + '</svg>', 'image/svg+xml'); });
+    const arq = b.querySelector('[data-tcc="arq"]'); b.querySelector('[data-tcc="abrir"]').addEventListener('click', () => arq.click());
+    arq.addEventListener('change', () => { const f = arq.files[0]; if (!f) return; f.text().then(t => { try { const d = JSON.parse(t); if (d && d.niveis) { TCC.dados = d; TCC.sel = null; tccGuardar(); tccDesenhar(); } } catch (e) { b.querySelector('.st').textContent = 'arquivo inválido'; } }); arq.value = ''; });
+    b.querySelector('[data-tcc="propor"]').addEventListener('click', async () => { const k = tccNivel(); if (k) { const d = tccCarregar(); d.niveis[k] = await tccProporNivel(k); if (d.aan) delete d.aan[k]; await tccJuntarAAN(k); TCC.sel = null; tccGuardar(); tccDesenhar(); } });
+    const ai = b.querySelector('[data-tcc="arqimg"]'); b.querySelector('[data-tcc="img"]').addEventListener('click', () => ai.click());
+    ai.addEventListener('change', () => { const f = ai.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { const im = new Image(); im.onload = () => { const s = 400 / Math.max(im.width, im.height); TCC.img = { src: r.result, el: im, x: (400 - im.width * s) / 2, y: (400 - im.height * s) / 2, w: im.width * s, h: im.height * s }; tccDesenhar(); }; im.src = r.result; }; r.readAsDataURL(f); ai.value = ''; });
+    b.querySelector('[data-tcc="op"]').addEventListener('input', ev => { TCC.imgOp = +ev.target.value; tccDesenhar(); });
+    b.querySelector('[data-tcc="vet"]').addEventListener('click', tccVetorizar);
+  }
+  b.hidden = !(TCC.on && state.tc.fundo === 'rm');
+  const k = tccNivel(), L = k ? tccCarregar().niveis[k] || [] : [], c = TCC.sel !== null ? L[TCC.sel] : null;
+  b.querySelector('.st').textContent = k ? (L.length + ' contornos neste nível · ' + L.filter(q => q.revisado_por_gustavo).length + ' revisados · ' + L.filter(q => /^Harvard/.test(q.fonte_de_referencia)).length + ' do AAN v2.0' + (TCC.novo ? ' · desenhando: ' + tccNomeId(TCC.novo.id) : '')) : 'vá até uma parada (os contornos ficam nas 10 paradas)';
+  if (c) { b.querySelector('[data-tcc="id"]').value = c.id; b.querySelector('[data-tcc="conf"]').value = c.confianca; b.querySelector('[data-tcc="rev"]').checked = !!c.revisado_por_gustavo; }
+}
+// vetorização simples da imagem para decalcar: manchas escuras -> contornos (quadrados marchantes) -> simplificação
+function tccVetorizar() {
+  const k = tccNivel(); if (!TCC.img || !k) return;
+  const N = 400, cv = document.createElement('canvas'); cv.width = cv.height = N; const g = cv.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, N, N); g.drawImage(TCC.img.el, TCC.img.x, TCC.img.y, TCC.img.w, TCC.img.h);
+  const D = g.getImageData(0, 0, N, N).data, M = new Uint8Array(N * N); for (let i = 0; i < N * N; i++) M[i] = (D[i * 4] + D[i * 4 + 1] + D[i * 4 + 2]) / 3 < 110 ? 1 : 0;
+  const lab = new Int32Array(N * N), novos = []; let n = 0;
+  for (let i = 0; i < N * N; i++) { if (!M[i] || lab[i]) continue; n++; const fila = [i], pix = []; lab[i] = n; while (fila.length) { const q = fila.pop(); pix.push(q); const x = q % N; [x > 0 ? q - 1 : -1, x < N - 1 ? q + 1 : -1, q - N, q + N].forEach(o => { if (o >= 0 && o < N * N && M[o] && !lab[o]) { lab[o] = n; fila.push(o); } }); }
+    if (pix.length < 25) continue;
+    // contorno da mancha: borda externa percorrida pelo ângulo em volta do centro (bom para manchas compactas)
+    let cx = 0, cy = 0; pix.forEach(q => { cx += q % N; cy += (q / N) | 0; }); cx /= pix.length; cy /= pix.length; const raios = new Array(72).fill(0);
+    pix.forEach(q => { const x = q % N - cx, y = ((q / N) | 0) - cy, a = Math.round((Math.atan2(y, x) + Math.PI) / (2 * Math.PI) * 72) % 72, r = Math.hypot(x, y) + 0.7; if (r > raios[a]) raios[a] = r; });
+    let pts = raios.map((r, a) => [+(cx + Math.cos(a / 72 * 2 * Math.PI - Math.PI) * r).toFixed(1), +(cy + Math.sin(a / 72 * 2 * Math.PI - Math.PI) * r).toFixed(1)]).filter((q, a) => raios[a] > 0);
+    pts = tccSimplificaF(pts, 0.9);
+    if (pts.length >= 3) novos.push({ id: document.querySelector('.tccbarra [data-tcc="id"]').value, nivel: k, pontos: pts, fonte_de_referencia: 'vetorizado de desenho à mão do Gustavo (imagem importada)', confianca: 'média', revisado_por_gustavo: false });
+  }
+  tccCarregar().niveis[k].push(...novos); tccGuardar(); tccDesenhar(); document.querySelector('.tccbarra .st').textContent = novos.length + ' contornos vetorizados: escolha cada um e defina a estrutura.';
+}
+// roda do mouse + Shift sobre a imagem importada muda o tamanho
+document.addEventListener('wheel', ev => { if (!TCC.on || !TCC.img || !ev.shiftKey || !ev.target.closest || !ev.target.closest('svg.tccont')) return; ev.preventDefault(); ev.stopPropagation(); const k = Math.exp(-ev.deltaY * 0.001), cx = TCC.img.x + TCC.img.w / 2, cy = TCC.img.y + TCC.img.h / 2; TCC.img.w *= k; TCC.img.h *= k; TCC.img.x = cx - TCC.img.w / 2; TCC.img.y = cy - TCC.img.h / 2; tccDesenhar(); }, { passive: false, capture: true });
+// ---- botão no painel do corte e ligações
+function setEditorContornos(on) {
+  TCC.on = !!on; if (on && state.tc.fundo !== 'rm') { state.tc.fundo = 'rm'; }
+  if (on && !TC_PARADAS.find(p => p.k === state.tc.nivel)) { const p = TC_PARADAS.reduce((a, b) => Math.abs(b.f - state.tc.f) < Math.abs(a.f - state.tc.f) ? b : a); setCorteTronco(p.k); }
+  tcRender2D();
+}
+const _r2dCont = tcRender2D;
+tcRender2D = function () {
+  _r2dCont();
+  const el = document.getElementById('tc2d'); if (!el) return; const o = el.querySelector('.tcopc');
+  if (o && !o.querySelector('[data-tcc-on]')) { const bt = document.createElement('button'); bt.type = 'button'; bt.dataset.tccOn = '1'; bt.textContent = 'Editor de contornos'; bt.title = 'Contornos dos núcleos e tratos (autoria própria) sobre a RM, para revisar e corrigir'; o.appendChild(bt); bt.addEventListener('click', () => setEditorContornos(!TCC.on)); }
+  if (o) o.querySelector('[data-tcc-on]').setAttribute('aria-pressed', TCC.on ? 'true' : 'false');
+  if (TCC_RM) requestAnimationFrame(tccDesenhar); else tccBarra();
+};
+// enquanto o editor está aberto, a régua não arrasta o corte para fora das paradas: soltar ajusta à parada mais próxima
+const _sairCont = tcSair; tcSair = function () { TCC.on = false; _sairCont(); const b = document.querySelector('#tc2d .tccbarra'); if (b) b.hidden = true; tccDesenhar(); };
+if (/debug/.test(location.hash)) window.tccDebug = { TCC, tccProporNivel, tccProporAAN, tccJuntarAAN, tccCarregar, setEditorContornos, tccNovoConjunto };
+/* ===== Parte C, Etapa 6: qualidade visual do corte do tronco =====
+   - Fundo do corte em quatro opções: Modelo, RM T1 (Lüsebrink, CC0), Histologia (BigBrain, CC BY-NC-SA; o botão só liga
+     quando pilha.json tiver "fundo_bigbrain": true) e Esquema limpo (fundo neutro de livro: o tronco
+     em bege com contorno escuro, os núcleos do MASSP em cor clara e os contornos do Mímir por cima, em linha contínua).
+   - Janela da RM com predefinições ("Padrão", "Realçar substância branca", "Realçar núcleos", "Contraste alto") e
+     ajuste manual de brilho e contraste. As predefinições se adaptam a cada corte: partem dos percentis do tecido. */
+state.tc.fundoRm = 't1';
+state.tc.janela = 'padrao';
+state.tc.jb = 0; state.tc.jc = 1;
+const TCV_JANELAS = [
+  ['padrao', 'Padrão', 'A RM como foi gerada (0,5 a 99,8 % da intensidade do volume)'],
+  ['branca', 'Realçar substância branca', 'Escurece os tons médios do tecido: fibras e tratos ficam mais claros que os núcleos. No tronco o T1 tem pouco contraste entre branca e cinzenta; a granulação é ruído da RM'],
+  ['nucleos', 'Realçar núcleos', 'Abre a parte escura do tecido, onde ficam os núcleos (cinzenta), e satura a branca. Funciona melhor no mesencéfalo (rubro e substância negra)'],
+  ['tecido', 'Contraste alto', 'Janela do tecido inteiro (5 a 95 %): mais contraste geral, líquor preto']
+];
+const TCV_BB = { ok: null };   // cortes do BigBrain disponíveis?
+// o script do BigBrain grava "fundo_bigbrain": true em pilha.json quando gerar os cortes (sem pedir um arquivo que ainda não existe)
+fetch('models/bolachas_tronco/pilha/pilha.json').then(r => r.json()).then(j => { TCV_BB.ok = !!j.fundo_bigbrain; }).catch(() => { TCV_BB.ok = false; });
+// percentis do tecido (pixels acima do tom do líquor) na região central do corte
+function tcvPercentis(D, n) {
+  const h = new Uint32Array(256); let t = 0; const a = n * 0.3 | 0, b = n * 0.75 | 0;
+  for (let y = a; y < b; y++) for (let x = a; x < n - a; x++) { const v = D[(y * n + x) * 4]; if (v > 48) { h[v]++; t++; } }
+  const p = q => { let s = 0; for (let v = 0; v < 256; v++) { s += h[v]; if (s >= q * t) return v; } return 255; };
+  return t ? { p5: p(0.05), p25: p(0.25), p50: p(0.5), p75: p(0.75), p95: p(0.95) } : { p5: 60, p25: 85, p50: 95, p75: 105, p95: 115 };
+}
+function tcvLUT(P) {
+  const j = state.tc.janela; let lo = 0, hi = 255, ga = 1;
+  if (j === 'branca') { lo = P.p5 - 6; hi = P.p95 + 12; ga = 1.5; }
+  else if (j === 'nucleos') { lo = P.p5 - 20; hi = P.p75 + 12; ga = 1; }
+  else if (j === 'tecido') { lo = P.p5 - 10; hi = P.p95 + 10; }
+  const L = new Uint8ClampedArray(256), c = state.tc.jc, b = state.tc.jb;
+  for (let v = 0; v < 256; v++) { const t = Math.min(1, Math.max(0, (v - lo) / Math.max(1, hi - lo))); L[v] = (Math.pow(t, ga) * 255 - 128) * c + 128 + b; }
+  return L;
+}
+// suavização leve (binomial 1-4-6-4-1, sigma de 0,25 mm, seja o corte fixo de 0,1 mm ou a pilha de 0,125 mm): a janela estreita
+// amplificaria o ruído do T1
+function tcvSuave(D, n) {
+  let a = new Float32Array(n * n), b = new Float32Array(n * n); for (let i = 0; i < n * n; i++) a[i] = D[i * 4];
+  const K = [1, 4, 6, 4, 1], cl = v => v < 0 ? 0 : v >= n ? n - 1 : v;
+  const passes = Math.max(2, Math.round(Math.pow(0.25 / (50 / n), 2)));   // sigma de 0,25 mm (cada passada soma variância 1 pixel²)
+  for (let p = 0; p < passes; p++) {
+    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { let s = 0; for (let t = -2; t <= 2; t++) s += K[t + 2] * a[y * n + cl(x + t)]; b[y * n + x] = s / 16; }
+    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { let s = 0; for (let t = -2; t <= 2; t++) s += K[t + 2] * b[cl(y + t) * n + x]; a[y * n + x] = s / 16; }
+  }
+  return a;
+}
+// fundo "esquema limpo": papel, tronco em bege com contorno, núcleos do MASSP em cor clara
+const TCV_PAPEL = [246, 242, 233], TCV_TECIDO = [236, 226, 206], TCV_LINHA = [92, 74, 58];
+function tcvEsquema(D, n, lab) {
+  const g = new Float32Array(n * n), m = new Float32Array(n * n);
+  for (let i = 0; i < n * n; i++) g[i] = D[i * 4];
+  const r = 3;   // média móvel 7 x 7 (separável): tira o ruído do T1 antes do limiar
+  for (let y = 0; y < n; y++) { let s = 0; for (let x = -r; x <= r; x++) s += g[y * n + Math.min(n - 1, Math.max(0, x))]; for (let x = 0; x < n; x++) { m[y * n + x] = s / (2 * r + 1); s += g[y * n + Math.min(n - 1, x + r + 1)] - g[y * n + Math.max(0, x - r)]; } }
+  for (let x = 0; x < n; x++) { let s = 0; for (let y = -r; y <= r; y++) s += m[Math.min(n - 1, Math.max(0, y)) * n + x]; for (let y = 0; y < n; y++) { g[y * n + x] = s / (2 * r + 1); s += m[Math.min(n - 1, y + r + 1) * n + x] - m[Math.max(0, y - r) * n + x]; } }
+  const T0 = new Uint8Array(n * n); for (let i = 0; i < n * n; i++) T0[i] = g[i] > 52 || TCE_RM_VENT[lab[i]] ? 1 : 0;
+  const T = tcvPeca(T0, n);
+  const out = new Uint8ClampedArray(n * n * 4), cor = new THREE.Color();
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+    const i = y * n + x, k = i * 4; let c = T[i] ? TCV_TECIDO : TCV_PAPEL;
+    const borda = T[i] && (x === 0 || y === 0 || x === n - 1 || y === n - 1 || !T[i - 1] || !T[i + 1] || !T[i - n] || !T[i + n]);
+    if (borda) c = TCV_LINHA;
+    out[k] = c[0]; out[k + 1] = c[1]; out[k + 2] = c[2]; out[k + 3] = 255;
+    const id = TC_RM_ID[lab[i]];
+    if (!borda && T[i] && id && !TCE_RM_VENT[lab[i]] && META[id]) { cor.set(META[id].color); const a = 0.3; out[k] = out[k] * (1 - a) + cor.r * 255 * a; out[k + 1] = out[k + 1] * (1 - a) + cor.g * 255 * a; out[k + 2] = out[k + 2] * (1 - a) + cor.b * 255 * a; }
+  }
+  return out;
+}
+// a peça do tronco: erosão de 3 px, componente que contém o centro (ou o pixel de tecido mais perto dele),
+// dilatação de volta (só dentro da máscara original) e preenchimento dos buracos internos
+function tcvPeca(M, n) {
+  const R = 3, ero = new Uint8Array(n * n);
+  for (let y = R; y < n - R; y++) for (let x = R; x < n - R; x++) { let ok = 1; for (let dy = -R; dy <= R && ok; dy++) for (let dx = -R; dx <= R; dx++) if (dx * dx + dy * dy <= R * R && !M[(y + dy) * n + x + dx]) { ok = 0; break; } ero[y * n + x] = ok; }
+  const c = n / 2 | 0; let seed = -1, bd = 1e9; for (let y = c - 60; y <= c + 60; y++) for (let x = c - 60; x <= c + 60; x++) if (ero[y * n + x]) { const d = (x - c) ** 2 + (y - c) ** 2; if (d < bd) { bd = d; seed = y * n + x; } }
+  const P = new Uint8Array(n * n); if (seed < 0) return M;
+  const fila = [seed]; P[seed] = 1; while (fila.length) { const q = fila.pop(), x = q % n; [x > 0 ? q - 1 : -1, x < n - 1 ? q + 1 : -1, q - n, q + n].forEach(o => { if (o >= 0 && o < n * n && ero[o] && !P[o]) { P[o] = 1; fila.push(o); } }); }
+  const out = new Uint8Array(n * n);
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const i = y * n + x; if (!M[i]) continue; let ok = 0; for (let dy = -R; dy <= R && !ok; dy++) for (let dx = -R; dx <= R; dx++) { const yy = y + dy, xx = x + dx; if (yy >= 0 && xx >= 0 && yy < n && xx < n && dx * dx + dy * dy <= R * R && P[yy * n + xx]) { ok = 1; break; } } out[i] = ok; }
+  const fora = new Uint8Array(n * n), f2 = []; for (let i = 0; i < n; i++) [i, (n - 1) * n + i, i * n, i * n + n - 1].forEach(q => { if (!out[q] && !fora[q]) { fora[q] = 1; f2.push(q); } });
+  while (f2.length) { const q = f2.pop(), x = q % n; [x > 0 ? q - 1 : -1, x < n - 1 ? q + 1 : -1, q - n, q + n].forEach(o => { if (o >= 0 && o < n * n && !out[o] && !fora[o]) { fora[o] = 1; f2.push(o); } }); }
+  for (let i = 0; i < n * n; i++) if (!fora[i]) out[i] = 1;
+  return out;
+}
+// fundo histológico: o corte do BigBrain no mesmo plano (f_*_bb.webp, gerado por scripts/process/bigbrain_pilha.py)
+const TCV_BBIMG = {};
+function tcvArq(R) {
+  if (R.arq) return R.arq;
+  const p = TC_PARADAS.find(q => q.k === state.tc.nivel), f = p ? p.f : state.tc.f;
+  return typeof tcPilhaItem === 'function' && f !== undefined ? tcPilhaItem(f).arq : null;
+}
+function tcvBigBrain(R) {
+  const arq = tcvArq(R), n = R.n; if (!arq) return null;
+  let E = TCV_BBIMG[arq];
+  if (!E) { E = TCV_BBIMG[arq] = { im: new Image(), ok: false }; E.im.onload = () => { E.ok = true; tcvRedesenhar(); }; E.im.onerror = () => { E.erro = true; }; E.im.src = 'models/bolachas_tronco/pilha/' + arq + '_bb.webp'; }
+  const cv = document.createElement('canvas'); cv.width = cv.height = n; const g = cv.getContext('2d');
+  if (E.ok) g.drawImage(E.im, 0, 0, n, n); else { g.fillStyle = '#d9d2c6'; g.fillRect(0, 0, n, n); }
+  return cv;
+}
+// fundo processado (janela ou esquema), guardado por corte e por ajuste
+const TCV_CACHE = new WeakMap();
+function tcvFundo(R) {
+  if (state.tc.fundoRm === 'bigbrain') return tcvBigBrain(R) || R.fundo;
+  const modo = state.tc.fundoRm === 'esquema' ? 'esquema' : 'j:' + state.tc.janela + ':' + state.tc.jb + ':' + state.tc.jc;
+  if (modo === 'j:padrao:0:1') return R.fundo;
+  let C = TCV_CACHE.get(R); if (!C) { C = {}; TCV_CACHE.set(R, C); }
+  if (C[modo]) return C[modo];
+  const n = R.n, cv = document.createElement('canvas'); cv.width = cv.height = n; const g = cv.getContext('2d'); g.drawImage(R.fundo, 0, 0, n, n);
+  const im = g.getImageData(0, 0, n, n), D = im.data;
+  if (modo === 'esquema') D.set(tcvEsquema(D, n, R.lab));
+  else { const L = tcvLUT(C.P || (C.P = tcvPercentis(D, n))), S = state.tc.janela === 'padrao' ? null : tcvSuave(D, n); for (let k = 0, i = 0; k < D.length; k += 4, i++) { const v = L[S ? Math.round(S[i]) : D[k]]; D[k] = D[k + 1] = D[k + 2] = v; } }
+  g.putImageData(im, 0, 0); Object.keys(C).filter(q => q !== 'P' && q !== 'esquema').length > 6 && Object.keys(C).forEach(q => { if (q !== 'P' && q !== 'esquema') delete C[q]; });
+  return (C[modo] = cv);
+}
+const _rmDesV = tcRmDesenhar;
+tcRmDesenhar = function (R, cv) {
+  const f = tcvFundo(R); if (f === R.fundo) return _rmDesV(R, cv);
+  _rmDesV(Object.assign({}, R, { fundo: f }), cv);
+  if (state.tc.fundoRm === 'esquema') tcvLinhasEsquema(R, cv);
+};
+// no esquema, as bordas do MASSP ficam mais escuras e finas (linha de livro) e não pintam o miolo
+function tcvLinhasEsquema(R, cv) {
+  const n = R.n, L = R.lab, g = cv.getContext('2d'), im = g.getImageData(0, 0, n, n), D = im.data, cor = new THREE.Color();
+  for (let y = 1; y < n - 1; y++) for (let x = 1; x < n - 1; x++) {
+    const i = y * n + x, v = L[i], id = TC_RM_ID[v];
+    if (TCE_RM_VENT[v]) { const k = i * 4, b = !TCE_RM_VENT[L[i - 1]] || !TCE_RM_VENT[L[i + 1]] || !TCE_RM_VENT[L[i - n]] || !TCE_RM_VENT[L[i + n]]; D[k] = b ? 58 : 196; D[k + 1] = b ? 110 : 226; D[k + 2] = b ? 146 : 240; continue; }
+    if (!id) continue;
+    if (L[i - 1] === v && L[i + 1] === v && L[i - n] === v && L[i + n] === v) continue;
+    if (id === state.sel) continue;
+    cor.set(META[id] ? META[id].color : '#555'); cor.multiplyScalar(0.62); const k = i * 4;
+    D[k] = cor.r * 255; D[k + 1] = cor.g * 255; D[k + 2] = cor.b * 255;
+  }
+  g.putImageData(im, 0, 0);
+}
+function tcvRedesenhar() {
+  const el = document.getElementById('tc2d'), cv = el && el.querySelector('.tcrm canvas');
+  if (cv && cv._R) tcRmDesenhar(cv._R, cv); else tcRender2D();
+}
+// ---- controles: botões de fundo e linha de janela
+const _r2dV = tcRender2D;
+tcRender2D = function () {
+  _r2dV();
+  const el = document.getElementById('tc2d'); if (!el) return; const seg = el.querySelector('.tcfundo'); if (!seg) return;
+  if (!seg.querySelector('[data-tcv]')) {
+    const rmB = seg.querySelector('[data-tcf="rm"]'); rmB.textContent = 'RM T1';
+    rmB.addEventListener('click', () => { state.tc.fundoRm = 't1'; }, true);
+    const mk = (k, txt, tit) => { const b = document.createElement('button'); b.type = 'button'; b.dataset.tcv = k; b.textContent = txt; b.title = tit; seg.appendChild(b);
+      b.addEventListener('click', ev => { ev.stopPropagation(); if (b.disabled) return; state.tc.fundo = 'rm'; state.tc.fundoRm = k; tcRender2D(); tcvRedesenhar(); }); return b; };
+    mk('bigbrain', 'Histologia', 'Aspecto histológico do BigBrain (Amunts et al. 2013, CC BY-NC-SA 4.0)');
+    mk('esquema', 'Esquema', 'Esquema limpo, estilo livro: só os contornos coloridos sobre fundo neutro');
+    seg.addEventListener('click', ev => { const b = ev.target.closest('[data-tcf="modelo"]'); if (b) state.tc.fundoRm = 't1'; }, true);
+    const jl = document.createElement('div'); jl.className = 'tcjanela';
+    jl.innerHTML = '<label>Janela <select data-tcj="pre">' + TCV_JANELAS.map(([k, t, d]) => '<option value="' + k + '" title="' + esc(d) + '">' + esc(t) + '</option>').join('') + '</select></label>' +
+      '<label title="Brilho">☀ <input type="range" min="-60" max="60" step="2" value="0" data-tcj="b"></label>' +
+      '<label title="Contraste">◐ <input type="range" min="0.5" max="2.5" step="0.05" value="1" data-tcj="c"></label>' +
+      '<button type="button" data-tcj="zero" title="Volta à janela padrão">Zerar</button>';
+    seg.after(jl);
+    const pre = jl.querySelector('[data-tcj="pre"]'), rb = jl.querySelector('[data-tcj="b"]'), rc = jl.querySelector('[data-tcj="c"]');
+    pre.addEventListener('change', () => { state.tc.janela = pre.value; tcvRedesenhar(); });
+    let pend = 0; const ao = () => { state.tc.jb = +rb.value; state.tc.jc = +rc.value; if (!pend) pend = requestAnimationFrame(() => { pend = 0; tcvRedesenhar(); }); };
+    rb.addEventListener('input', ao); rc.addEventListener('input', ao);
+    jl.querySelector('[data-tcj="zero"]').addEventListener('click', () => { state.tc.janela = 'padrao'; state.tc.jb = 0; state.tc.jc = 1; pre.value = 'padrao'; rb.value = 0; rc.value = 1; tcvRedesenhar(); });
+    ['pointerdown', 'click', 'wheel', 'keydown'].forEach(t => jl.addEventListener(t, ev => ev.stopPropagation()));
+  }
+  const rm = state.tc.fundo === 'rm' && !seg.hidden, fr = state.tc.fundoRm;
+  seg.querySelector('[data-tcf="modelo"]').setAttribute('aria-pressed', rm ? 'false' : 'true');
+  seg.querySelector('[data-tcf="rm"]').setAttribute('aria-pressed', rm && fr === 't1' ? 'true' : 'false');
+  seg.querySelectorAll('[data-tcv]').forEach(b => b.setAttribute('aria-pressed', rm && fr === b.dataset.tcv ? 'true' : 'false'));
+  const bb = seg.querySelector('[data-tcv="bigbrain"]'); bb.disabled = !TCV_BB.ok;
+  bb.title = TCV_BB.ok ? 'Aspecto histológico do BigBrain (Amunts et al. 2013, CC BY-NC-SA 4.0)' : 'Histologia do BigBrain: os cortes ainda não foram gerados (o download do BigBrain espera autorização)';
+  const jl = el.querySelector('.tcjanela'); jl.hidden = !(rm && fr === 't1');
+  if (rm && fr === 'bigbrain') { const s = el.querySelector('.tcs'); if (s) s.textContent = 'Histologia: BigBrain (Amunts et al. 2013, BigBrain Release 2015, CC BY-NC-SA 4.0), coloração de corpos celulares a 200 µm no MNI2009b simétrico, cortado no mesmo plano da RM. É outro cérebro: os contornos do MASSP e do Mímir ficam aproximados. Dorsal em cima; a direita do paciente fica à esquerda.'; }
+  if (rm && fr === 'esquema') { const s = el.querySelector('.tcs'); if (s) s.textContent = 'Esquema limpo: o tronco recortado da RM (Lüsebrink et al. 2021, CC0), núcleos do MASSP 2.0 (CC BY 4.0) e, nas paradas, os contornos do Mímir (autoria própria e AAN v2.0, CC0). Dorsal em cima; a direita do paciente fica à esquerda.'; }
+};
+// troca de seleção: o esquema também precisa redesenhar (o fundo do esquema fica em cache, só as linhas mudam)
+if (/debug/.test(location.hash)) window.tcvDebug = { tcvFundo, tcvPercentis, tcvLUT, TCV_BB };
 /* ===== NÚCLEOS DO TRONCO DO MASSP 2.0 =====
    Bazin PL, Forstmann BU, Alkemade A, Miletic S. MASSP 2.0 Lifespan Probabilistic Atlas, 2024 (CC BY 4.0):
    compartimento mais provável em 97 pessoas de 18 a 80 anos, levado do MNI2009b ao espaço do atlas por

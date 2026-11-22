@@ -29,3 +29,7 @@ __pycache__/
 
 # imagens de referência dos livros (Machado, Duus) e prints: só para modelar, nunca publicar
 referencias/
+
+# Parte C (tronco e bolachas): imagens de inspiração e livros de consulta local (direitos autorais): nunca publicar
+docs/inspiracao/
+docs/referencias/

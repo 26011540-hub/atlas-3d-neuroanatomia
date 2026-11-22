@@ -61,7 +61,7 @@ md += `\n## 4. Material de terceiros e autoria própria
 - **Material de terceiros** (dados de imagem, segmentações, superfícies e tratografia): ${terceiros.length} fontes, listadas na seção 2. Usados conforme a licença de cada um; nenhum arquivo de terceiros é redistribuído sem processamento, salvo os rótulos de territórios arteriais (gravados em formato cru).
 - **Autoria própria (Mímir):** os esquemas anatômicos desenhados no código (vasos, nervos, núcleos, vias, cortes), a divisão em lóbulos e regiões, as escolhas de classe e cor, os alinhamentos entre espaços, o cálculo dos forames, os níveis das bolachas e o modo circuito. Assets só de autoria própria: ${proprio.map(a => a.arquivo || a.pasta || a.id).join(', ') || 'nenhum arquivo separado (estão no código)'}.
 - **Assets derivados** combinam as duas coisas: a forma vem da fonte de terceiros; o recorte, o alinhamento ao espaço do atlas, a simplificação e a ligação aos itens do atlas são do Mímir.
-- **Referências didáticas** (consultadas, não copiadas): ${referencias.map(f => limpa(f.nome)).join('; ') || '—'}. Imagens, textos e figuras desses livros e do gabarito da Unicamp não entram no atlas.
+- **Referências didáticas** (consultadas, não copiadas): ${referencias.map(f => limpa(f.nome) + (f.observacao ? ' (' + limpa(f.observacao) + ')' : '')).join('; ') || '—'}. Imagens, textos e figuras desses livros e do gabarito da Unicamp não entram no atlas.
 
 ## 5. Restrições de licença que valem para o atlas inteiro
 
