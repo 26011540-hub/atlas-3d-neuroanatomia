@@ -98,7 +98,7 @@ function tcFace(N) {
   return S;
 }
 function tcLista(N) { const S = tcFace(N), g = N.medula ? ME_GAB[N.medula] : N.gab.filter(id => META[id]); return g.filter(id => S.sec.pres[id] && S.sec.pres[id].p); }
-function tcPintar(N) { const S = tcFace(N); bolPintar(S, { paleta: state.bol.paleta, numeros: state.bol.numeros && !state.tc.quiz, lista: tcLista(N), sel: state.sel, alvo: state.tc.quiz ? state.tc.quiz.alvo : undefined }); return S; }
+function tcPintar(N) { const S = tcFace(N); bolPintar(S, { paleta: bolPaletaTronco(), numeros: state.bol.numeros && !state.tc.quiz, lista: tcLista(N), sel: state.sel, alvo: state.tc.quiz ? state.tc.quiz.alvo : undefined }); return S; }
 
 // ---- 3D: o tronco cortado no plano, com a face calculada por cima; a parte cranial ao plano é escondida
 let tcCap = null; const tcClip = new THREE.Plane(new THREE.Vector3(0, -1, 0), 0);

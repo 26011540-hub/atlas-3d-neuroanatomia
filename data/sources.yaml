@@ -483,7 +483,7 @@ assets:
     arquivo: null           # calculado no navegador
     estrutura: "Faces das bolachas (12 cortes coronais) e dos cortes transversais do tronco"
     fonte: mimir
-    processamento: "Interseção das malhas do app com o plano de corte (src/js/14-bolachas.js); gabarito de níveis e nomes: Unicamp; nenhuma imagem de terceiros"
+    processamento: "Interseção das malhas do app com o plano de corte (src/js/14-bolachas.js); gabarito de níveis e nomes: Unicamp; nenhuma imagem de terceiros. Reforma das coronais (C1 a C5, 12/2026): paleta 'Livro' só como referência de estilo dos cortes frontais do Prometheus (nenhuma figura copiada), rótulos em colunas, ventrículos vazados com molde das malhas de ventrículo do próprio atlas e esquema da altura do corte desenhado pelo Mímir"
   - id: esquemas_medula
     arquivo: null
     estrutura: "Cortes esquemáticos da medula cervical, torácica e lombar"

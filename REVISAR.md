@@ -259,3 +259,16 @@ Base: Ângelo Machado, Neuroanatomia Funcional, 4ª ed. (Atheneu). No atlas, est
 - Etapa 6: fundo "Esquema" (silhueta pelo limiar da RM; na ponte inclui parte do cerebelo e dos pedúnculos cerebelares médios); predefinições de janela da RM ajudam pouco no tronco (pouco contraste branca/cinzenta no T1; granulação é ruído). Fundo histológico do BigBrain (CC BY-NC-SA 4.0) aguarda permissão de download (full8_200um_2009b_sym.nii.gz, 149 MB).
 - Etapa 6, BigBrain: fundo histológico pronto (CC BY-NC-SA 4.0, licença conferida no License.txt; autores e DOI do artigo ainda de memória). É outro cérebro: contornos do MASSP/Mímir ficam aproximados sobre ele, mais na ponte e no bulbo.
 - Etapa 7: créditos a conferir: BigBrain (autores/DOI do artigo), Coulombe 2021 (título completo e autores), Agostinelli 2023 (autores e DOI). Textos das síndromes e das colunas funcionais citam Machado caps. 17 e 19 sem página (PDF do Machado ausente).
+
+## Bolachas coronais, reforma C1 a C5 (02 a 10/12/2026)
+- Paleta "Livro": cores escolhidas pelo Mímir no estilo dos cortes frontais do Prometheus; fórnice e cápsulas ficam da cor da substância branca e sem linha (como no livro). Conferir se o autor quer contorno neles.
+- Pedaços soltos: some o que não encosta no corpo do corte (até 0,6 mm), salvo as estruturas do gabarito da face; vasos da superfície que encostam no córtex ficam.
+- Rótulos "Essencial": lista proposta pelo Mímir (sem vasos, nervos, dura, sulcos, fissuras, lobos e acidentes miúdos); o autor ajusta.
+- Ventrículos vazados: cavidade por paridade das malhas (como no tronco); a fenda do III ventrículo entra quando encosta nas paredes do ventrículo. Corno temporal: em alguns cortes parte dele fica como fresta escura.
+- Frestas: vazios fechados que não são ventrículo (espaço sob o tentório nos cortes 9 a 11, fundos de sulcos fechados, fissura corioidea) pintados como cavidade escura; alternativa é fechá-los com tecido.
+- Gabarito presente nas faces: 287 de 454 itens (antes da reforma, 271); o resto fica "fora deste plano no modelo" (planos do modelo não têm a espessura nem a inclinação das fatias da Unicamp; sulcos e fissuras não entram no corte).
+
+## Bolachas coronais, planos inclinados (10/12/2026)
+- Os 12 planos (`BOL_Z` em `src/js/14-bolachas.js`) agora são inclinados -15 graus (alto do plano mais para a frente) e foram reposicionados por um ajuste ao gabarito da Unicamp, exigindo que cada corte mantenha as estruturas que o nomeiam (rubro e substância negra nos cortes 5 e 6, corpo geniculado lateral no 7, colículos, pineal e aqueduto no 7 e 8, IV ventrículo e denteado no 8 e 9). É um ajuste empírico ao modelo, não uma medida da peça: conferir se a inclinação combina com a das fatias da Unicamp.
+- Gabarito presente nas faces: 339 de 454 (antes 287). Perdas: nervo óptico na face 3a; fórnice e III ventrículo na 3b e 4a.
+

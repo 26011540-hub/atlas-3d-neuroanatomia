@@ -110,7 +110,7 @@ tcAtualizar3D = function (N, S) {
   TCE.clipAbaixo.normal.copy(n2).multiplyScalar(-1); TCE.clipAbaixo.constant = n2.dot(O2);   // fantasma: o que está abaixo dele
   // face de baixo: resolução reduzida (vista quase sempre de lado), com o mesmo buraco
   const S2 = tcFaceF(f2, true), chave = (state.sel || '') + '|' + state.bol.paleta;
-  if (S2._pintE !== chave) { tceVentMask(S2, f2); bolPintar(S2, { paleta: state.bol.paleta, numeros: false, lista: [], sel: state.sel }); tceFurar(S2, f2); S2._pintE = chave; }
+  if (S2._pintE !== chave) { tceVentMask(S2, f2); bolPintar(S2, { paleta: bolPaletaTronco(), numeros: false, lista: [], sel: state.sel }); tceFurar(S2, f2); S2._pintE = chave; }
   if (!TCE.capBaixo) { TCE.capBaixo = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ transparent: true, alphaTest: 0.5, side: THREE.DoubleSide })); tcGrp.add(TCE.capBaixo); }
   const cb = TCE.capBaixo; if (cb.material.map !== S2.texCap) { cb.material.map = S2.texCap; cb.material.needsUpdate = true; }
   cb.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(u2, v2, n2)); cb.scale.set(G2.X1 - G2.X0, G2.Y1 - G2.Y0, 1);

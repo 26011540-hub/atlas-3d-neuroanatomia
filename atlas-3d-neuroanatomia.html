@@ -198,6 +198,14 @@ details.grp li button.on { background: var(--accent); color: var(--accent-ink); 
 .bollista button:hover { color: var(--accent); text-decoration: underline; }
 .bolopc { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 8px 0; }
 .bolpainel .bolmais { margin-left: auto; }
+.bolpainel .bolsep { display: inline-block; width: 8px; }
+.stage .bolori { position: absolute; right: 10px; bottom: 30px; z-index: 3; background: rgba(8,14,18,.72); border: 1px solid rgba(255,255,255,.14); border-radius: 8px; padding: 4px 6px 2px; pointer-events: auto; }
+.stage .bolori text { font: 600 6.5px var(--f-body); fill: #cfe3e8; }
+@media (max-width: 600px) { .stage .bolori { transform: scale(.8); transform-origin: bottom right; } }
+.stage svg.bolrot { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; z-index: 2; }
+.stage svg.bolrot .rt { pointer-events: all; cursor: pointer; }
+.stage svg.bolrot text { font: 600 11px var(--f-body); paint-order: stroke; stroke: rgba(8,14,18,.88); stroke-width: 3px; }
+.stage svg.bolrot .rt.on text { font-weight: 700; }
 .bolpainel.compacto .extra { display: none; }
 @media (max-width: 600px) { .bollista { max-height: none; } .bolpainel { font-size: 12px; left: 6px; bottom: 6px; padding: 7px 8px; } .bolpainel .bolnivel { display: none; } }
 #bolpainel:not([hidden]) ~ .legtec { display: none; }
@@ -375,9 +383,10 @@ details.grp li button.on { background: var(--accent); color: var(--accent-ink); 
       <div class="lin"><b>Bolachas</b><span id="bolN"></span><span id="bolStatus" class="bolst"></span><button type="button" id="bolMais" class="bolmais" aria-expanded="true">Opções ▾</button></div>
       <div class="lin bolnivel" id="bolNivel"></div>
       <div class="lin"><button type="button" id="bolAnt" aria-label="Corte anterior">◀</button><input type="range" id="bolRange" min="1" max="12" step="1" value="3" aria-label="Corte"><button type="button" id="bolProx" aria-label="Próximo corte">▶</button></div>
-      <div class="lin extra">Ver: <button type="button" data-bv="todas">Todas separadas</button><button type="button" data-bv="foco">Fatia em foco</button></div>
+      <div class="lin extra">Ver: <button type="button" data-bv="todas">Todas separadas</button><button type="button" data-bv="foco">Fatia em foco</button><button type="button" id="bolVaz" title="Na fatia em foco, os ventrículos ficam vazados: por eles se vê o molde ventricular em 3D continuando atrás do corte">Ventrículos vazados</button></div>
       <div class="lin">Face: <button type="button" data-bf="a">Anterior (a)</button><button type="button" data-bf="b">Posterior (b)</button></div>
-      <div class="lin extra">Cores: <button type="button" data-bp="atlas">Do atlas</button><button type="button" data-bp="real">Peça real</button><button type="button" id="bolNum">Números</button></div>
+      <div class="lin extra">Cores: <button type="button" data-bp="livro">Livro</button><button type="button" data-bp="atlas">Do atlas</button><button type="button" data-bp="real">Peça real</button></div>
+      <div class="lin extra">Rótulos: <button type="button" data-br="nomes">Nomes</button><button type="button" data-br="numeros">Números</button><button type="button" data-br="nenhum">Nenhum</button><span class="bolsep"></span><button type="button" data-bd="essencial" title="O que costuma cair na prova">Essencial</button><button type="button" data-bd="completo" title="Todo o gabarito da Unicamp desta face">Completo</button></div>
       <div class="lin extra"><button type="button" id="bolTeste">Testar esta bolacha</button><a id="bolUni" class="bolbtn" href="#" target="_blank" rel="noopener">Ver a peça na Unicamp ↗</a><button type="button" id="bolSair">Voltar a explorar</button></div>
     </div>
     <div class="tc2d" id="tc2d" hidden><div class="tct"></div><div class="tcimg"></div><div class="tcdica"></div><div class="tcs"></div></div>
@@ -3330,9 +3339,17 @@ if (/debug/.test(location.hash)) window.atlasDebug = { TEMPOS: () => TEMPOS, MET
    A face de cada corte é calculada aqui: a interseção de cada malha com o plano dá segmentos; o interior é preenchido
    linha a linha (par-ímpar); no córtex e no cerebelo, a faixa junto da superfície vira substância cinzenta e o resto, branca.
    Os planos foram escolhidos para passar pelas mesmas estruturas-chave de cada corte da Unicamp (ver GABARITO.md). */
-const BOL_Z = [5.2, 3.2, 1.72, 0.85, -1.0, -1.45, -1.75, -2.05, -2.4, -4.0, -5.4, -6.8];   // plano k = face "a" do corte k+1 e face "b" do corte k
+// Planos inclinados (12/2026): as peças da Unicamp são cortadas com o alto do plano mais para a frente que no eixo z do
+// modelo; com os planos retos, os cortes 4 a 9 do modelo não pegavam, juntos, putame/cápsula interna e núcleo rubro.
+// Inclinação de -15 graus (ajuste ao gabarito, ver docs/coronais_planos.md), todos os planos paralelos.
+// As bolachas vivem num referencial próprio: x igual ao mundo, y ao longo do plano e z ao longo da normal.
+const BOL_INCL = -15 * Math.PI / 180, BOL_YC = 0.5, BOL_S = Math.sin(BOL_INCL), BOL_C = Math.cos(BOL_INCL);
+const BOL_N = [0, BOL_S, BOL_C], BOL_V = [0, BOL_C, -BOL_S];
+const bolMundoDe = (x, y, z) => [x, BOL_YC + y * BOL_C + z * BOL_S, -y * BOL_S + z * BOL_C];   // referencial das bolachas -> mundo
+const bolLocalY = (Y, Z) => (Y - BOL_YC) * BOL_C - Z * BOL_S, bolLocalZ = (Y, Z) => (Y - BOL_YC) * BOL_S + Z * BOL_C;
+const BOL_Z = [4.32, 2.49, 2.06, 1.52, -0.57, -0.9, -1.29, -1.88, -2.62, -3.16, -4.52, -7.17];   // plano k (z do referencial) = face "a" do corte k+1 e face "b" do corte k
 const BOL_POLO = [8.4, -9.5];   // polos frontal e occipital (fim das fatias da ponta)
-const BOL_X0 = -7.3, BOL_X1 = 7.3, BOL_Y0 = -7.6, BOL_Y1 = 8.5;
+const BOL_X0 = -7.3, BOL_X1 = 7.3, BOL_Y0 = -8.6, BOL_Y1 = 8.5;
 const BOL_TOQUE = window.matchMedia && matchMedia('(pointer: coarse)').matches;
 const BOL_RES = BOL_TOQUE ? 0.026 : 0.02, BOL_NX = Math.round((BOL_X1 - BOL_X0) / BOL_RES), BOL_NY = Math.round((BOL_Y1 - BOL_Y0) / BOL_RES);
 const BOL_CINZA = 0.25, BOL_CINZA_CB = 0.13;   // espessura da faixa cinzenta: córtex cerebral e cerebelar (cm)
@@ -3357,7 +3374,7 @@ function bolMundo(m) {
   m.updateMatrixWorld(true);
   const g = m.geometry, p = m.userData.cortex && m.userData.p0 ? m.userData.p0 : g.attributes.position.array, n = p.length / 3, e = m.matrixWorld.elements, P = new Float32Array(n * 3);
   for (let i = 0; i < n; i++) { const x = p[i * 3], y = p[i * 3 + 1], z = p[i * 3 + 2]; P[i * 3] = e[0] * x + e[4] * y + e[8] * z + e[12]; P[i * 3 + 1] = e[1] * x + e[5] * y + e[9] * z + e[13]; P[i * 3 + 2] = e[2] * x + e[6] * y + e[10] * z + e[14]; }
-  let zmin = Infinity, zmax = -Infinity; for (let i = 2; i < P.length; i += 3) { if (P[i] < zmin) zmin = P[i]; if (P[i] > zmax) zmax = P[i]; }
+  let zmin = Infinity, zmax = -Infinity; for (let i = 2; i < P.length; i += 3) { const zl = bolLocalZ(P[i - 1], P[i]); if (zl < zmin) zmin = zl; if (zl > zmax) zmax = zl; }   // ao longo da normal dos planos
   let cx = 0, cy = 0, cz = 0; for (let i = 0; i < P.length; i += 3) { cx += P[i]; cy += P[i + 1]; cz += P[i + 2]; } cx /= n; cy /= n; cz /= n;
   let r2 = 0; for (let i = 0; i < P.length; i += 3) { const d = (P[i] - cx) ** 2 + (P[i + 1] - cy) ** 2 + (P[i + 2] - cz) ** 2; if (d > r2) r2 = d; }
   w = { P, zmin, zmax, c: [cx, cy, cz], r: Math.sqrt(r2) }; BOL_W.set(m, w); return w;
@@ -3385,7 +3402,7 @@ const BOL_IDS = [], BOL_IDX = {};
 const bolCod = id => { if (BOL_IDX[id] === undefined) { BOL_IDX[id] = BOL_IDS.length; BOL_IDS.push(id); } return BOL_IDX[id]; };
 bolCod('');   // 0 = vazio
 // plano coronal padrão (as bolachas); outros planos (tronco) passam G
-function bolPlanoCoronal(z) { return { O: [0, 0, z], n: [0, 0, 1], u: [1, 0, 0], v: [0, 1, 0], X0: BOL_X0, X1: BOL_X1, Y0: BOL_Y0, Y1: BOL_Y1, RES: BOL_RES }; }
+function bolPlanoCoronal(z) { return { O: bolMundoDe(0, 0, z), n: BOL_N, u: [1, 0, 0], v: BOL_V, X0: BOL_X0, X1: BOL_X1, Y0: BOL_Y0, Y1: BOL_Y1, RES: BOL_RES }; }
 function bolSecao(z, G) {
   G = G || bolPlanoCoronal(z);
   const O = G.O, N = G.n, U = G.u, V = G.v, Ox = O[0], Oy = O[1], Oz = O[2], nx = N[0], ny = N[1], nz = N[2];
@@ -3476,7 +3493,13 @@ function bolSecao(z, G) {
   }
   // lâminas: traços com espessura
   laminas.forEach(L => { const S = L.seg, rr = Math.max(1, L.w / G.RES / 2); for (let i = 0; i < S.length; i += 5) { const x1 = px(S[i]), y1 = py(S[i + 1]), x2 = px(S[i + 2]), y2 = py(S[i + 3]), n = Math.max(1, Math.ceil(Math.hypot(x2 - x1, y2 - y1))); for (let k = 0; k <= n; k++) { const cx = x1 + (x2 - x1) * k / n, cy = y1 + (y2 - y1) * k / n; for (let r = Math.floor(cy - rr); r <= cy + rr; r++) for (let c = Math.floor(cx - rr); c <= cx + rr; c++) if (c >= 0 && c < NX && r >= 0 && r < NY && (c - cx) * (c - cx) + (r - cy) * (r - cy) <= rr * rr) { id[r * NX + c] = L.own; tipo[r * NX + c] = 0; } } } });
-  // estruturas presentes: área e ponto do rótulo (do lado esquerdo do paciente, x > 0, quando houver)
+  const pres = bolPres({ id, tipo, NX, NY });
+  return { z, id, tipo, pres, NX, NY, G };
+}
+
+// estruturas presentes numa face: área e ponto do rótulo (do lado esquerdo do paciente, x > 0, quando houver)
+function bolPres(sec) {
+  const id = sec.id, tipo = sec.tipo, NX = sec.NX, NY = sec.NY;
   const acc = {}, NOM = {}, nomes = (v, t) => { const k = v * 8 + t; return NOM[k] || (NOM[k] = bolPais(BOL_IDS[v]).concat(t === 1 ? ['cx_cinza'] : (t === 3 ? ['cerebelo'] : []))); };
   for (let r = 0; r < NY; r += 2) for (let c = 0; c < NX; c += 2) { const v = id[r * NX + c]; if (!v) continue; const L = nomes(v, tipo[r * NX + c]); for (let j = 0; j < L.length; j++) { const nm = L[j], a = acc[nm] || (acc[nm] = { n: 0, sx: 0, sy: 0, nl: 0, lx: 0, ly: 0, bd: Infinity, best: null }); a.n++; a.sx += c; a.sy += r; if (c > NX / 2) { a.nl++; a.lx += c; a.ly += r; } } }
   Object.keys(acc).forEach(nm => { const a = acc[nm], usa = a.nl >= 3; a.usa = usa; a.cx = usa ? a.lx / a.nl : a.sx / a.n; a.cy = usa ? a.ly / a.nl : a.sy / a.n; });
@@ -3484,12 +3507,29 @@ function bolSecao(z, G) {
   for (let r = 0; r < NY; r += 2) for (let c = 0; c < NX; c += 2) { const v = id[r * NX + c]; if (!v) continue; const L = nomes(v, tipo[r * NX + c]); for (let j = 0; j < L.length; j++) { const a = acc[L[j]]; if (a.usa && c <= NX / 2) continue; const dd = (c - a.cx) * (c - a.cx) + (r - a.cy) * (r - a.cy); if (dd < a.bd) { a.bd = dd; a.best = [c, r]; } } }
   const pres = {};
   Object.keys(acc).forEach(nm => { const a = acc[nm]; if (a.n >= 3) pres[nm] = { area: a.n * 4, p: a.best }; });
-  return { z, id, tipo, pres, NX, NY, G };
+  return pres;
 }
 
 // ---- pintura da face
 const BOL_REAL = { cinza: '#7f6c62', branca: '#efe8dc', cinzaCb: '#7a675d', vent: '#3a3230', vaso: '#7b302b', nervo: '#e8decd', men: '#bdb3a6' };
+// paleta "Livro": estilo dos cortes frontais de atlas (só referência de estilo; nenhuma figura copiada).
+// Cinzenta em bege-rosado, branca em creme, núcleos num bege mais escuro; cor forte só em vasos, nervos e ventrículos.
+const BOL_LIVRO = { cinza: '#c9a596', branca: '#f4ecdd', cinzaCb: '#b8907f', brancaCb: '#f1e4cf', nucleo: '#bf9b8c', palido: '#d9c3b5', negra: '#6a524b', rubro: '#cf968c', tronco: '#e2cdb9', vent: '#a9c3d1', plexo: '#c58d88', art: '#c4473c', ven: '#4f6fa6', nervo: '#e6c34f', men: '#b9ab99' };
+function bolCorLivro(id, tipo) {
+  const L = BOL_LIVRO;
+  if (tipo === 1) return L.cinza; if (tipo === 2) return L.branca; if (tipo === 3) return L.cinzaCb; if (tipo === 4) return L.brancaCb;
+  const g = META[id] ? META[id].grp : '';
+  if (id === 'plexo') return L.plexo;
+  if (g === 'vent' || /^(vlat|v3|v4|aqueduto)/.test(id)) return L.vent;
+  if (g === 'art') return L.art; if (g === 'ven') return L.ven; if (g === 'men') return L.men;
+  if (g === 'nc' && !/^nu/.test(id)) return L.nervo;
+  if (id === 'snegra') return L.negra; if (id === 'rubro') return L.rubro; if (id === 'gpe' || id === 'gpi') return L.palido;
+  if (g === 'vias' || g === 'ped' || BOL_BRANCAS.test(id)) return L.branca;
+  if (BOL_TRONCO[id] || (g === 'stem' && !/^nu/.test(id))) return L.tronco;
+  return L.nucleo;
+}
 function bolCorDe(id, tipo, paleta) {
+  if (paleta === 'livro') return bolCorLivro(id, tipo);
   if (paleta === 'real') {
     if (tipo === 2 || tipo === 4) return BOL_REAL.branca;
     if (tipo === 1) return BOL_REAL.cinza; if (tipo === 3) return BOL_REAL.cinzaCb;
@@ -3508,15 +3548,24 @@ const BOL_CACHE = {};   // z -> { sec, canvas, tex }
 function bolPintar(S, opts) {
   const NX = S.sec.NX, NY = S.sec.NY, cv = S.canvas || (S.canvas = document.createElement('canvas'));
   cv.width = NX; cv.height = NY; const ctx = cv.getContext('2d'), img = ctx.createImageData(NX, NY), D = img.data, id = S.sec.id, tipo = S.sec.tipo;
-  const cache = {}, rgb = (v, t) => { const k = v * 8 + t; let c = cache[k]; if (!c) { tmpC.set(bolCorDe(BOL_IDS[v], t, opts.paleta)); c = cache[k] = [tmpC.r * 255, tmpC.g * 255, tmpC.b * 255]; } return c; };
+  // a mesma cor devolve o mesmo vetor (a linha de contorno compara cores)
+  const cache = {}, porHex = {}, rgb = (v, t) => { const k = v * 8 + t; let c = cache[k]; if (!c) { const hex = bolCorDe(BOL_IDS[v], t, opts.paleta); c = porHex[hex]; if (!c) { tmpC.set(hex); c = porHex[hex] = [tmpC.r * 255, tmpC.g * 255, tmpC.b * 255]; } cache[k] = c; } return c; };
   // destaque: o próprio item ou qualquer parte dele (lobo, cerebelo, córtex cinzento)
   const casa = (nm, v, t) => !!nm && (BOL_IDS[v] === nm || bolPais(BOL_IDS[v]).indexOf(nm) >= 0 || (nm === 'cx_cinza' && t === 1) || (nm === 'cerebelo' && t === 3));
   const MC = {}, marcado = (nm, v, t) => { if (!nm) return false; const k = nm + '|' + v + '|' + t; let r = MC[k]; if (r === undefined) r = MC[k] = casa(nm, v, t); return r; };
+  const livro = opts.paleta === 'livro', LB = livro ? BOL_LIVRO : null;
+  // no livro, sem linha entre giros vizinhos nem dentro da substância branca: só onde a cor muda ou entre núcleos
+  const rgbL = {}, semLinha = c => c === rgbL.cinza || c === rgbL.branca || c === rgbL.cinzaCb || c === rgbL.brancaCb || c === rgbL.tronco;
+  const linha = (k, q) => { const v = id[k], w = id[q]; if (v === w) return false; if (!livro) return true; if (!w) return true; const a = rgb(v, tipo[k]), b = rgb(w, tipo[q]); return !(semLinha(a) && semLinha(b)); };   // córtex, branca e tronco: passam de um ao outro sem linha
+  if (livro) { rgbL.cinza = rgb(bolCod('cx_cinza'), 1); rgbL.branca = rgb(bolCod('cbm'), 2); rgbL.cinzaCb = rgb(bolCod('cerebelo'), 3); rgbL.brancaCb = rgb(bolCod('cb_cbm'), 4); rgbL.tronco = rgb(bolCod('ponte'), 0); }
+  const FR = S.sec.fresta, VM = opts.vazado ? S.sec.vent : null, corFresta = opts.paleta === 'livro' ? [52, 44, 40] : [34, 30, 30];
   for (let k = 0; k < id.length; k++) {
-    const v = id[k]; if (!v) continue;
+    const v = id[k];
+    if (!v) { if (FR && FR[k]) { D[k * 4] = corFresta[0]; D[k * 4 + 1] = corFresta[1]; D[k * 4 + 2] = corFresta[2]; D[k * 4 + 3] = 255; } continue; }   // fresta fechada: cavidade escura
+    if (VM && VM[k]) { D[k * 4 + 3] = 0; continue; }   // fatia em foco: o ventrículo é um buraco, e por ele se vê o molde
     const c = rgb(v, tipo[k]); let r = c[0], g = c[1], b = c[2];
-    const borda = (k % NX > 0 && id[k - 1] !== v) || (k >= NX && id[k - NX] !== v);   // contorno entre estruturas
-    if (borda) { r *= 0.62; g *= 0.62; b *= 0.62; }
+    const borda = (k % NX > 0 && linha(k, k - 1)) || (k >= NX && linha(k, k - NX)) || (livro && ((k % NX < NX - 1 && !id[k + 1]) || (k < id.length - NX && !id[k + NX]))) || (VM && ((k % NX > 0 && VM[k - 1]) || (k % NX < NX - 1 && VM[k + 1]) || (k >= NX && VM[k - NX]) || (k < id.length - NX && VM[k + NX])));   // contorno entre estruturas (no livro, também a borda externa dos dois lados)
+    if (borda) { if (LB) { r = r * 0.5 + 35; g = g * 0.5 + 24; b = b * 0.5 + 20; } else { r *= 0.62; g *= 0.62; b *= 0.62; } }
     const eAlvo = marcado(opts.alvo, v, tipo[k]), eSel = !eAlvo && marcado(opts.sel, v, tipo[k]);
     if (eAlvo || eSel) { const t = eAlvo ? 0.55 : 0.4; r = r + (255 - r) * t; g = g + (230 - g) * t; b = b * (1 - t); }
     D[k * 4] = r; D[k * 4 + 1] = g; D[k * 4 + 2] = b; D[k * 4 + 3] = 255;
@@ -3525,7 +3574,7 @@ function bolPintar(S, opts) {
   if (opts.numeros && opts.lista) {   // números do gabarito sobre a peça
     ctx.font = '600 ' + Math.round(NX / 62) + 'px "Source Sans 3", system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     const R = NX / 95, postos = [];
-    opts.lista.forEach((nm, i) => { const p = S.sec.pres[nm]; if (!p || !p.p) return; const x0 = p.p[0], y0 = p.p[1]; let x = x0, y = y0;
+    opts.lista.forEach((nm, i) => { const p = S.sec.pres[nm]; if (!p || !p.p || (opts.so && !bolEssencial(nm))) return; /* essencial: os outros números somem, mas a numeração segue a do gabarito */ const x0 = p.p[0], y0 = p.p[1]; let x = x0, y = y0;
       for (let t = 0; t < 8 && postos.some(q => Math.hypot(q[0] - x, q[1] - y) < R * 2.3); t++) { y = y0 + R * 2.4 * Math.ceil((t + 1) / 2) * (t % 2 ? -1 : 1); }
       postos.push([x, y]);
       if (y !== y0) { ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x, y); ctx.lineWidth = R * 0.15; ctx.strokeStyle = 'rgba(8,14,18,.8)'; ctx.stroke(); ctx.beginPath(); ctx.arc(x0, y0, R * 0.25, 0, Math.PI * 2); ctx.fillStyle = 'rgba(8,14,18,.9)'; ctx.fill(); }
@@ -3535,10 +3584,105 @@ function bolPintar(S, opts) {
   if (!S.tex) { S.tex = new THREE.CanvasTexture(cv); S.tex.anisotropy = 4; S.tex.minFilter = THREE.LinearMipmapLinearFilter; if (renderer.outputEncoding) S.tex.encoding = renderer.outputEncoding; }
   S.tex.needsUpdate = true; marca();
 }
-function bolFace(z) { let S = BOL_CACHE[z]; if (!S) { const t0 = performance.now(); S = BOL_CACHE[z] = { sec: bolSecao(z) }; TEMPOS['face_' + z] = Math.round(performance.now() - t0); } return S; }
+// o corte do tronco segue com as cores "do atlas" (tem a própria paleta didática); a paleta "Livro" é das bolachas coronais
+const bolPaletaTronco = () => (state.bol.paleta === 'livro' ? 'atlas' : state.bol.paleta);
+// pedaços soltos: vasos, nervos e pregas da dura cortados de raspão fora do encéfalo viram pontos "flutuando".
+// Some todo pedaço pequeno longe do corpo do corte, salvo as estruturas que o gabarito da Unicamp pede nesta face.
+const BOL_LONGE = 0.06;   // cm do corpo do corte: só fica o que encosta nele
+function bolLimpar(sec, manter) {
+  const NX = sec.NX, NY = sec.NY, id = sec.id, N = NX * NY, comp = new Int32Array(N), fila = new Int32Array(N), tam = [0];
+  let nc = 0;
+  for (let s = 0; s < N; s++) {   // componentes de pixels cheios (vizinhança de 8)
+    if (!id[s] || comp[s]) continue; nc++; let h = 0, t = 0; fila[t++] = s; comp[s] = nc;
+    while (h < t) { const k = fila[h++], c = k % NX, r = (k / NX) | 0;
+      for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) { const cc = c + dc, rr = r + dr; if (cc < 0 || rr < 0 || cc >= NX || rr >= NY) continue; const q = rr * NX + cc; if (id[q] && !comp[q]) { comp[q] = nc; fila[t++] = q; } } }
+    tam.push(t);
+  }
+  const maior = Math.max(0, ...tam), corpo = tam.map(a => a >= maior * 0.02);   // corpo do corte: os pedaços grandes
+  // distância (em pixels, até BOL_LONGE) ao corpo do corte
+  const D = Math.round(BOL_LONGE / sec.G.RES), dist = new Uint16Array(N).fill(65535); let h = 0, t = 0;
+  for (let k = 0; k < N; k++) if (comp[k] && corpo[comp[k]]) { dist[k] = 0; fila[t++] = k; }
+  while (h < t) { const k = fila[h++], c = k % NX; if (dist[k] >= D) continue; const viz = [c > 0 ? k - 1 : -1, c < NX - 1 ? k + 1 : -1, k - NX, k + NX]; for (let j = 0; j < 4; j++) { const q = viz[j]; if (q >= 0 && q < N && dist[q] === 65535) { dist[q] = dist[k] + 1; fila[t++] = q; } } }
+  const perto = new Uint8Array(nc + 1), guarda = new Uint8Array(nc + 1);
+  for (let k = 0; k < N; k++) { const p = comp[k]; if (!p || corpo[p]) continue; if (dist[k] < 65535) perto[p] = 1; const nm = BOL_IDS[id[k]]; if (manter.has(nm) || bolPais(nm).some(x => manter.has(x))) guarda[p] = 1; }
+  let tirados = 0;
+  for (let k = 0; k < N; k++) { const p = comp[k]; if (p && !corpo[p] && !perto[p] && !guarda[p]) { id[k] = 0; sec.tipo[k] = 0; tirados++; } }
+  if (tirados) Object.keys(sec.pres).forEach(nm => { const pp = sec.pres[nm].p; if (pp && !id[pp[1] * NX + pp[0]]) delete sec.pres[nm]; });   // rótulos que caíam num pedaço tirado
+  sec.limpos = tirados;
+  // caixa do corpo do corte (sem os pedaços afastados que ficaram pelo gabarito): usada para enquadrar
+  let c0 = NX, c1 = 0, r0 = NY, r1 = 0; for (let k = 0; k < N; k++) { const p = comp[k]; if (!p || !corpo[p] || !id[k]) continue; const c = k % NX, r = (k / NX) | 0; if (c < c0) c0 = c; if (c > c1) c1 = c; if (r < r0) r0 = r; if (r > r1) r1 = r; }
+  if (c1 >= c0) sec.caixa = { c0, c1, r0, r1 };
+}
+// ---- C4: ventrículos vazados e frestas
+// Cavidade de cada face: as malhas dos ventrículos são em parte abertas (metades na linha média), e o preenchimento
+// comum falha nelas. Aqui a cavidade sai por paridade: cada triângulo do lado posterior do plano, projetado no plano,
+// inverte os pixels que cobre; ímpar = dentro (o mesmo método do corte do tronco, Parte C, Etapa 3).
+const bolEVent = m => { const u = m.userData, id = u.id, g = META[id] ? META[id].grp : (u.pai && META[u.pai] ? META[u.pai].grp : ''); return g === 'vent' && id !== 'plexo' && !u.semBolacha && !!m.geometry.index; };
+function bolVentMask(sec, z) {
+  const NX = sec.NX, NY = sec.NY, G = sec.G, M = new Uint8Array(NX * NY), DONO = new Uint16Array(NX * NY);
+  ALLMESH.forEach(m => {
+    if (!bolEVent(m)) return; const w = bolMundo(m); if (z < w.zmin || z > w.zmax) return;
+    const P = w.P, I = m.geometry.index.array, n = P.length / 3, Q = new Float32Array(n * 3), cod = bolCod(m.userData.id), T = new Uint8Array(NX * NY);
+    for (let i = 0; i < n; i++) { Q[i * 3] = (P[i * 3] - G.X0) / G.RES; Q[i * 3 + 1] = (G.Y1 - bolLocalY(P[i * 3 + 1], P[i * 3 + 2])) / G.RES; Q[i * 3 + 2] = z - bolLocalZ(P[i * 3 + 1], P[i * 3 + 2]); }
+    for (let t = 0; t < I.length; t += 3) {
+      const a = I[t], b = I[t + 1], c = I[t + 2]; if (Q[a * 3 + 2] + Q[b * 3 + 2] + Q[c * 3 + 2] <= 0) continue;   // só a parte de trás do plano
+      const ax = Q[a * 3], ay = Q[a * 3 + 1], bx = Q[b * 3], by = Q[b * 3 + 1], cx = Q[c * 3], cy = Q[c * 3 + 1], ar = (bx - ax) * (cy - ay) - (by - ay) * (cx - ax); if (Math.abs(ar) < 1e-9) continue;
+      const x0 = Math.max(0, Math.ceil(Math.min(ax, bx, cx) - 0.5)), x1 = Math.min(NX - 1, Math.floor(Math.max(ax, bx, cx) - 0.5)), y0 = Math.max(0, Math.ceil(Math.min(ay, by, cy) - 0.5)), y1 = Math.min(NY - 1, Math.floor(Math.max(ay, by, cy) - 0.5));
+      for (let yy = y0; yy <= y1; yy++) for (let xx = x0; xx <= x1; xx++) { const X = xx + 0.5, Y = yy + 0.5, w0 = ((bx - X) * (cy - Y) - (by - Y) * (cx - X)) / ar, w1 = ((cx - X) * (ay - Y) - (cy - Y) * (ax - X)) / ar; if (w0 >= 0 && w1 >= 0 && 1 - w0 - w1 >= 0) T[yy * NX + xx] ^= 1; }
+    }
+    for (let k = 0; k < T.length; k++) if (T[k]) { M[k] = 1; DONO[k] = cod; }
+  });
+  // costura na linha média (vazio entre dois cheios a até 5 px) e tira pixels soltos
+  for (let y = 0; y < NY; y++) for (let x = 5; x < NX - 5; x++) { const k = y * NX + x; if (M[k]) continue; let e = 0, d = 0; for (let j = 1; j <= 5; j++) { if (M[k - j] === 1) e = k - j; if (M[k + j] === 1) d = 1; } if (e && d) { M[k] = 2; DONO[k] = DONO[e]; } }
+  for (let k = 0; k < M.length; k++) if (M[k] === 2) M[k] = 1;
+  const A = M.slice(); for (let y = 1; y < NY - 1; y++) for (let x = 1; x < NX - 1; x++) { const k = y * NX + x; if (A[k] && (A[k - 1] + A[k + 1] + A[k - NX] + A[k + NX]) < 2) M[k] = 0; }
+  // a cavidade vale no clique e na lista; não invade tecido de outra estrutura (núcleo, fórnice, septo, plexo)
+  let n = 0; for (let k = 0; k < M.length; k++) { if (!M[k]) continue; const atual = BOL_IDS[sec.id[k]], g = atual && META[atual] ? META[atual].grp : ''; if (!atual || g === 'vent' && atual !== 'plexo' || (sec.tipo[k] === 2)) { sec.id[k] = DONO[k]; sec.tipo[k] = 0; n++; } else M[k] = 0; }
+  sec.vent = M; sec.nVent = n;
+}
+// frestas: vazios fechados dentro do corte (não ligados à borda da imagem) que não são ventrículo, como o espaço
+// entre o lobo occipital, o tentório e o cerebelo que o modelo deixa; viram "cavidade" de fundo escuro
+function bolFrestas(sec) {
+  const NX = sec.NX, NY = sec.NY, id = sec.id, N = NX * NY, fora = new Uint8Array(N), fila = new Int32Array(N); let h = 0, t = 0;
+  const pega = k => { if (!id[k] && !fora[k]) { fora[k] = 1; fila[t++] = k; } };
+  for (let c = 0; c < NX; c++) { pega(c); pega((NY - 1) * NX + c); } for (let r = 0; r < NY; r++) { pega(r * NX); pega(r * NX + NX - 1); }
+  while (h < t) { const k = fila[h++], c = k % NX; if (c > 0) pega(k - 1); if (c < NX - 1) pega(k + 1); if (k >= NX) pega(k - NX); if (k < N - NX) pega(k + NX); }
+  // cada vazio fechado: se encosta em pixel de ventrículo, é o próprio ventrículo (o III, de metades abertas, fica assim);
+  // senão, é fresta
+  const F = new Uint8Array(N), comp = new Int32Array(N), VM = sec.vent || new Uint8Array(N); let n = 0, nv = 0, nc = 0;
+  const ventDe = v => { const q = BOL_IDS[v]; return !!q && META[q] && META[q].grp === 'vent' && q !== 'plexo'; };
+  for (let s0 = 0; s0 < N; s0++) {
+    if (id[s0] || fora[s0] || comp[s0]) continue; nc++; h = 0; t = 0; fila[t++] = s0; comp[s0] = nc; let dono = 0;
+    while (h < t) { const k = fila[h++], c = k % NX; const viz = [c > 0 ? k - 1 : -1, c < NX - 1 ? k + 1 : -1, k >= NX ? k - NX : -1, k < N - NX ? k + NX : -1];
+      for (let j = 0; j < 4; j++) { const q = viz[j]; if (q < 0) continue; if (!id[q]) { if (!fora[q] && !comp[q]) { comp[q] = nc; fila[t++] = q; } } else if (!dono && ventDe(id[q])) dono = id[q]; } }
+    for (let j = 0; j < t; j++) { const k = fila[j]; if (dono) { id[k] = dono; sec.tipo[k] = 0; VM[k] = 1; nv++; } else { F[k] = 1; n++; } }
+  }
+  sec.vent = VM; sec.fresta = F; sec.nFresta = n; sec.nVent = (sec.nVent || 0) + nv;
+}
+function bolFace(z) {
+  let S = BOL_CACHE[z];
+  if (!S) {
+    const t0 = performance.now(); S = BOL_CACHE[z] = { sec: bolSecao(z) };
+    const i = BOL_Z.indexOf(z), manter = new Set([].concat(GAB[i] ? GAB[i].a : [], GAB[i - 1] ? GAB[i - 1].b : []));   // plano i: face a do corte i+1 e face b do corte i
+    if (i >= 0) { bolVentMask(S.sec, z); bolLimpar(S.sec, manter); bolFrestas(S.sec); S.sec.pres = bolPres(S.sec); }   // presença refeita depois das cavidades e da limpeza
+    TEMPOS['face_' + z] = Math.round(performance.now() - t0);
+  }
+  return S;
+}
+// pintura de cada face: o plano k é a face "a" do corte k+1 e a face "b" do corte k, com números diferentes;
+// cada uma tem a sua tela (antes dividiam uma só, e cada troca de fatia repintava as 24 faces: ~0,5 s travado)
+const BOL_PINT = {};
+function bolPint(z, face) { const k = z + face; return BOL_PINT[k] || (BOL_PINT[k] = { sec: bolFace(z).sec }); }
+// pinta só se algo da pintura mudou; devolve true se pintou
+function bolPintarC(P, opts) {
+  const chave = [opts.paleta, opts.numeros ? 1 : 0, opts.sel || '', opts.alvo || '', (opts.lista || []).join(','), opts.so || '', opts.vazado ? 1 : 0, opts.estilo || ''].join('|');
+  if (P.tex && P._chave === chave) return false;
+  P._chave = chave; bolPintar(P, opts); return true;
+}
 
 // ---- cena das bolachas: fatias separadas (cartões com as duas faces e a borda) e fatia em foco (malhas cortadas de verdade)
 const bolGrp = new THREE.Group(); bolGrp.visible = false; scene.add(bolGrp);
+bolGrp.rotation.x = -BOL_INCL; bolGrp.position.set(0, BOL_YC, 0);   // o grupo das bolachas é o referencial inclinado
 const BOL_W2 = BOL_X1 - BOL_X0, BOL_H2 = BOL_Y1 - BOL_Y0, BOL_CX = (BOL_X0 + BOL_X1) / 2, BOL_CY = (BOL_Y0 + BOL_Y1) / 2;
 function bolPlano(tex, verso) {
   const m = new THREE.Mesh(new THREE.PlaneGeometry(BOL_W2, BOL_H2), new THREE.MeshBasicMaterial({ map: tex, transparent: true, alphaTest: 0.5, side: THREE.FrontSide }));
@@ -3566,8 +3710,8 @@ const bolMeio = n => n < 12 ? (BOL_Z[n - 1] + BOL_Z[n]) / 2 : (BOL_Z[11] + BOL_P
 const bolFaces = n => ({ a: BOL_Z[n - 1], b: n < 12 ? BOL_Z[n] : null });
 function bolMontarCartao(n) {
   if (bolCartoes[n]) return bolCartoes[n];
-  const f = bolFaces(n), A = bolFace(f.a), B = f.b !== null ? bolFace(f.b) : null, opt = bolOpts(n);
-  bolPintar(A, opt.a); if (B) bolPintar(B, opt.b);
+  const f = bolFaces(n), A = bolPint(f.a, 'a'), B = f.b !== null ? bolPint(f.b, 'b') : null, opt = bolOpts(n);
+  bolPintarC(A, opt.a); if (B) bolPintarC(B, opt.b);
   const g = new THREE.Group(); g.userData.n = n;
   const fa = bolPlano(A.tex, false); fa.position.set(BOL_CX, BOL_CY, BOL_ESP + 0.002); fa.userData = { bol: n, face: 'a' }; g.add(fa);
   const fb = bolPlano((B || A).tex, true); fb.position.set(BOL_CX, BOL_CY, -BOL_ESP - 0.002); fb.userData = { bol: n, face: B ? 'b' : 'a' };
@@ -3578,19 +3722,23 @@ function bolMontarCartao(n) {
 }
 
 // ---- estado e opções
-state.bol = { on: false, n: 3, foco: false, face: 'a', paleta: 'atlas', numeros: true, abre: 0, quiz: null };
+state.bol = { on: false, n: 3, foco: false, face: 'a', paleta: 'livro', rot: 'nomes', detalhe: 'essencial', vazado: true, abre: 0, quiz: null, hover: null };
+Object.defineProperty(state.bol, 'numeros', { get() { return this.rot === 'numeros'; } });   // números do gabarito pintados na peça
 function bolLista(n, face) { const c = GAB[n - 1]; if (!c) return []; const f = bolFaces(n), z = face === 'b' ? f.b : f.a; if (z === null) return []; const S = BOL_CACHE[z]; const ids = (face === 'b' ? c.b : c.a).length ? (face === 'b' ? c.b : c.a) : []; return S ? ids.filter(id => S.sec.pres[id] && S.sec.pres[id].p) : ids; }
 function bolOpts(n) {
   const B = state.bol, q = B.quiz;
-  const o = face => ({ paleta: B.paleta, numeros: B.numeros && !q, lista: bolLista(n, face), sel: n === B.n ? state.sel : null, alvo: q && n === B.n && q.face === face ? q.alvo : undefined });
+  const o = face => ({ paleta: B.paleta, numeros: B.numeros && !q, lista: bolLista(n, face), so: B.detalhe === 'essencial' ? 'ess' : '', vazado: B.foco && B.vazado, sel: n === B.n ? (B.hover || state.sel) : null, alvo: q && n === B.n && q.face === face ? q.alvo : undefined });
   return { a: o('a'), b: o('b') };
 }
 function bolRepintar(n) {
-  const f = bolFaces(n), o = bolOpts(n);
-  if (BOL_CACHE[f.a] && BOL_CACHE[f.a].tex) bolPintar(BOL_CACHE[f.a], o.a);
-  if (f.b !== null && BOL_CACHE[f.b] && BOL_CACHE[f.b].tex) bolPintar(BOL_CACHE[f.b], o.b);
-  // as texturas do verso são cópias: refaz a ligação
-  const c = bolCartoes[n]; if (c) c.children.forEach(ch => { if (ch.material && ch.material.map && ch.rotation.y) { ch.material.map.image = ch.material.map.image; ch.material.map.needsUpdate = true; } });
+  if (state.bol.foco && n !== state.bol.n) return;   // na fatia em foco os outros cartões estão escondidos: repinta ao voltar para "Todas separadas"
+  const f = bolFaces(n), o = bolOpts(n), Pa = BOL_PINT[f.a + 'a'], Pb = f.b !== null ? BOL_PINT[f.b + 'b'] : null;
+  let mudou = false;
+  if (Pa && Pa.tex) mudou = bolPintarC(Pa, o.a) || mudou;
+  if (Pb && Pb.tex) mudou = bolPintarC(Pb, o.b) || mudou;
+  if (!mudou) return;
+  // as texturas do verso são cópias: avisa que a imagem mudou
+  const c = bolCartoes[n]; if (c) c.children.forEach(ch => { if (ch.material && ch.material.map && ch.rotation.y) ch.material.map.needsUpdate = true; });
   if (bolFoco.tras && bolFoco.tras.material.map) bolFoco.tras.material.map.needsUpdate = true;
   marca();
 }
@@ -3618,32 +3766,87 @@ function bolLayout() {
 function bolAnimando() { return state.bol.on && Math.abs(state.bol.abre - (state.bol.foco ? 0 : 1)) > 0.002; }
 function stepBol(dt) {
   const B = state.bol; if (!B.on) return;
+  if (BOL_VC.size && B.foco && B.paleta === 'livro') BOL_VC.forEach(m => m.material.color.set('#b3a397'));   // o cerebelo real tem a cor refeita pelo próprio módulo depois desta: reaplica a cada quadro
   const alvo = B.foco ? 0 : 1; if (Math.abs(B.abre - alvo) > 0.002) { B.abre += (alvo - B.abre) * (1 - Math.pow(0.002, dt)); bolLayout(); }
 }
 
 // fatia em foco: as próprias malhas, cortadas pelos dois planos, com as faces calculadas por cima
-const bolPlanos = [new THREE.Plane(new THREE.Vector3(0, 0, -1), 0), new THREE.Plane(new THREE.Vector3(0, 0, 1), 0)];
+const bolPlanos = [new THREE.Plane(new THREE.Vector3(0, -BOL_S, -BOL_C), 0), new THREE.Plane(new THREE.Vector3(0, BOL_S, BOL_C), 0)];   // normal dos planos inclinados
+// molde ventricular da fatia em foco: cópias das malhas dos ventrículos, fora do recorte da fatia (ShaderMaterial sem
+// "clipping"), em azul translúcido mais escuro no fundo; o próprio shader limita o trecho visível (zLo a zHi):
+// atrás da face que se olha, até 3 cm além da fatia
+const BOL_MOLDE_MAT = new THREE.ShaderMaterial({
+  transparent: true, depthWrite: false, side: THREE.DoubleSide,
+  uniforms: { cA: { value: new THREE.Color('#bfe6f2') }, cB: { value: new THREE.Color('#123e5e') }, zLo: { value: -99 }, zHi: { value: 99 } },
+  vertexShader: 'varying vec3 vN; varying vec3 vV; varying float vZ; void main(){ vec4 w = modelMatrix * vec4(position, 1.0); vZ = (w.y - ' + BOL_YC.toFixed(4) + ') * ' + BOL_S.toFixed(6) + ' + w.z * ' + BOL_C.toFixed(6) + '; vec4 mv = viewMatrix * w; vV = -mv.xyz; vN = normalize(normalMatrix * normal); gl_Position = projectionMatrix * mv; }',
+  fragmentShader: 'uniform vec3 cA; uniform vec3 cB; uniform float zLo; uniform float zHi; varying vec3 vN; varying vec3 vV; varying float vZ; void main(){ if (vZ < zLo || vZ > zHi) discard; float c = abs(dot(normalize(vN), normalize(vV))); vec3 col = mix(cB, cA, pow(c, 0.7)); gl_FragColor = vec4(col, mix(0.92, 0.42, c)); }'
+});
+const BOL_MOLDES = [];
+function bolMoldes() {
+  if (BOL_MOLDES.length) return;
+  ALLMESH.forEach(m => { if (!bolEVent(m)) return; m.updateMatrixWorld(true); const g = new THREE.Mesh(m.geometry, BOL_MOLDE_MAT); g.matrixAutoUpdate = false; g.matrix.copy(m.matrixWorld); g.renderOrder = 10; g.visible = false; g.userData.fonte = m; scene.add(g); BOL_MOLDES.push(g); /* no mundo: o grupo das bolachas é inclinado */ });
+}
+const bolMoldeOn = () => state.bol.on && state.bol.foco && state.bol.vazado;
+function bolMoldeAtualizar(zf, zt) {
+  bolMoldes(); const on = bolMoldeOn() && !!state.groupOn.vent;
+  if (on) { const u = BOL_MOLDE_MAT.uniforms; if (state.bol.face === 'b') { u.zLo.value = zt; u.zHi.value = zf + 3; } else { u.zLo.value = zt - 3; u.zHi.value = zf; } }
+  BOL_MOLDES.forEach(g => { g.visible = on; });
+}
+// a face fica um fio para dentro do plano de recorte (senão o recorte a apagaria); as folhas finas do cerebelo
+// furavam a face nesse fio. O deslocamento de profundidade põe a face à frente delas.
+function bolNaFrente(m) { const mt = m.material; mt.polygonOffset = true; mt.polygonOffsetFactor = -6; mt.polygonOffsetUnits = -6; }
 function bolMontarFoco() {
   const n = state.bol.n, f = bolFaces(n);
-  [bolFoco.frente, bolFoco.tras].forEach(m => { if (m) { bolGrp.remove(m); } });
+  [bolFoco.frente, bolFoco.tras].forEach(m => { if (m) { bolGrp.remove(m); m.geometry.dispose(); if (m === bolFoco.tras && m.material.map) m.material.map.dispose(); m.material.dispose(); } });   // o verso usa uma cópia da textura: libera
   bolFoco.frente = bolFoco.tras = null;
-  if (!state.bol.foco) { renderer.clippingPlanes = []; return; }
+  if (!state.bol.foco) { renderer.clippingPlanes = []; BOL_MOLDES.forEach(g => { g.visible = false; }); return; }
   const zf = f.a, zt = f.b !== null ? f.b : BOL_POLO[1];
-  bolPlanos[0].constant = zf; bolPlanos[1].constant = -zt; renderer.clippingPlanes = bolPlanos;
-  const A = bolFace(f.a); if (!A.tex) bolPintar(A, bolOpts(n).a);
-  bolFoco.frente = bolPlano(A.tex, false); bolFoco.frente.position.set(BOL_CX, BOL_CY, zf - 0.004); bolFoco.frente.userData = { bol: n, face: 'a', foco: 1 }; bolGrp.add(bolFoco.frente);
-  if (f.b !== null) { const B = bolFace(f.b); if (!B.tex) bolPintar(B, bolOpts(n).b); bolFoco.tras = bolPlano(B.tex, true); bolFoco.tras.position.set(BOL_CX, BOL_CY, zt + 0.004); bolFoco.tras.userData = { bol: n, face: 'b', foco: 1 }; bolGrp.add(bolFoco.tras); }
+  bolMoldeAtualizar(zf, zt);
+  bolPlanos[0].constant = zf + BOL_YC * BOL_S; bolPlanos[1].constant = -(zt + BOL_YC * BOL_S); renderer.clippingPlanes = bolPlanos;
+  const A = bolPint(f.a, 'a'); bolPintarC(A, bolOpts(n).a);
+  bolFoco.frente = bolPlano(A.tex, false); bolNaFrente(bolFoco.frente); bolFoco.frente.position.set(BOL_CX, BOL_CY, zf - 0.0005); bolFoco.frente.userData = { bol: n, face: 'a', foco: 1 }; bolGrp.add(bolFoco.frente);
+  if (f.b !== null) { const B = bolPint(f.b, 'b'); bolPintarC(B, bolOpts(n).b); bolFoco.tras = bolPlano(B.tex, true); bolNaFrente(bolFoco.tras); bolFoco.tras.position.set(BOL_CX, BOL_CY, zt + 0.0005); bolFoco.tras.userData = { bol: n, face: 'b', foco: 1 }; bolGrp.add(bolFoco.tras); }
 }
 const BOL_GRUPOS_FOCO = ['cortex', 'deep', 'limbic', 'dien', 'vent', 'stem', 'cereb', 'ped'];
+// enquadra o corte para caber, com as duas colunas de nomes, na área livre acima do painel (cálculo direto pela câmera)
+function bolNomeCurto(nm) { let t = nomeL(nm).split(':')[0].replace(/^Núcleo d[oa]s? /, 'N. ').replace(/^Núcleos /, 'N. ').replace(/^Giro /, 'G. ').replace(/^Corpo /, 'C. ').replace(/^Parte central do /, 'P. central do ').replace(/, segmento /, ', segm. '); return t.length > 26 ? t.slice(0, 25) + '…' : t; }
+function bolEnquadrar(zc) {
+  const B = state.bol, f = bolFaces(B.n), z = B.face === 'b' && f.b !== null ? f.b : f.a, S = BOL_CACHE[z]; if (!S) return;
+  const sec = S.sec, G = sec.G;
+  // as duas faces da fatia: a de trás pode ser maior que a da frente (cortes anteriores) e aparece em volta dela
+  const cxs = [f.a, f.b].filter(q => q !== null && BOL_CACHE[q] && BOL_CACHE[q].sec.caixa).map(q => BOL_CACHE[q].sec.caixa); if (!cxs.length) return;
+  const cx = { c0: Math.min(...cxs.map(q => q.c0)), c1: Math.max(...cxs.map(q => q.c1)), r0: Math.min(...cxs.map(q => q.r0)), r1: Math.max(...cxs.map(q => q.r1)) }, wcm = (cx.c1 - cx.c0) * G.RES, hcm = (cx.r1 - cx.r0) * G.RES, W = stageEl.clientWidth, H = stageEl.clientHeight;
+  const pn = document.getElementById('bolpainel'), rs = stageEl.getBoundingClientRect(), rp = pn && !pn.hidden ? pn.getBoundingClientRect() : null;
+  const base = rp ? Math.min(H - 8, rp.top - rs.top - 8) : H - 8, topo = 34;   // folga em cima: o resto da fatia aparece um pouco acima da face (câmera olha de leve de cima)
+  const nomes = bolListaRot(B.n, B.face === 'b' && f.b !== null ? 'b' : 'a').map(bolNomeCurto), larg = Math.max(40, ...nomes.map(t => t.length * 6.1)) + 24;
+  const sW = (W - 2 * larg - 20) / wcm, sH = (base - topo - 16) / hcm, sc = Math.max(4, Math.min(sW, sH) * 0.92);   // pixels por cm, com folga
+  const tg = Math.tan(camera.fov * Math.PI / 360), d = H / (2 * tg * sc);
+  camGoal.dist = Math.max(20, Math.min(110, d));
+  const yc = G.Y1 - (cx.r0 + cx.r1) / 2 * G.RES, Yd = (topo + base) / 2;
+  camGoal.target.set(...bolMundoDe(0, yc - (H / 2 - Yd) / sc, zc));
+}
 function bolCamera() {
   const B = state.bol;
-  if (B.foco) { const f = bolFaces(B.n), zc = f.b !== null ? (f.a + f.b) / 2 : bolMeio(B.n); camGoal.target.set(0, 0.6, zc); camGoal.dist = 30; camGoal.theta = B.face === 'b' ? Math.PI - 0.35 : 0.35; camGoal.phi = Math.PI / 2 - 0.22; }
+  if (B.foco) { const f = bolFaces(B.n), zc = f.b !== null ? (f.a + f.b) / 2 : bolMeio(B.n), nomes = B.rot === 'nomes'; camGoal.target.set(...bolMundoDe(0, (nomes ? -2.6 : 0.6) - BOL_YC, zc)); camGoal.dist = 30; if (nomes) bolEnquadrar(zc); /* com nomes: corte e colunas cabem acima do painel */ camGoal.theta = B.face === 'b' ? Math.PI - 0.35 : 0.35; camGoal.phi = Math.PI / 2 - (B.face === 'b' ? -BOL_INCL : BOL_INCL) - 0.22; /* de frente para o plano inclinado */ }
   else { camGoal.target.set(0, 0.3, 0); camGoal.dist = 74; camGoal.theta = B.face === 'b' ? Math.PI - 1.2 : 1.2; camGoal.phi = 1.25; }
+}
+// na fatia em foco, as faces dos outros cortes são pintadas aos poucos em segundo plano (vazadas), para a troca não esperar a pintura
+let bolPreFila = null;
+function bolPrePintarFoco() {
+  if (bolPreFila) return; bolPreFila = [];
+  for (let n = 1; n <= 12; n++) if (n !== state.bol.n) bolPreFila.push(n);
+  const passo = () => {
+    const B = state.bol; if (!B.on || !B.foco || !bolPreFila || !bolPreFila.length) { bolPreFila = null; return; }
+    const n = bolPreFila.shift(), f = bolFaces(n), o = bolOpts(n), Pa = BOL_PINT[f.a + 'a'], Pb = f.b !== null ? BOL_PINT[f.b + 'b'] : null;
+    if (Pa && Pa.tex) bolPintarC(Pa, o.a); if (Pb && Pb.tex) bolPintarC(Pb, o.b);
+    setTimeout(passo, 40);
+  };
+  setTimeout(passo, 300);
 }
 function bolAplicar() {
   const B = state.bol;
-  bolLayout(); bolMontarFoco();
-  if (B.on) { Object.keys(grpObj).forEach(k => grpObj[k].visible = B.foco && !!state.groupOn[k]); }
+  bolLayout(); bolMontarFoco(); if (B.foco) { bolRepintar(B.n); bolPrePintarFoco(); } else bolRepintarTudo(); applyAppearance();
+  if (B.on) applyVisibility();
   renderBolPainel(); marca();
 }
 // entra e sai do modo
@@ -3663,7 +3866,7 @@ function setBolachas(on) {
     Object.keys(GROUPS).forEach(k => state.groupOn[k] = BOL_GRUPOS_FOCO.indexOf(k) >= 0); syncLayerUI();
     bolCamera(); bolAplicar(); bolPreparar(() => { bolAplicar(); renderInfo(); });
   } else {
-    renderer.clippingPlanes = []; bolGrp.visible = false; B.foco = false; bolMontarFoco();
+    renderer.clippingPlanes = []; bolGrp.visible = false; B.foco = false; bolMontarFoco(); bolOrientacao(); if (bolSvg) { bolSvg.innerHTML = ''; bolRotAnt = ''; }
     document.getElementById('modoExplorar').setAttribute('aria-pressed', 'true'); document.getElementById('grpVistas').hidden = false;
     Object.keys(GROUPS).forEach(k => state.groupOn[k] = (k === 'cortex' || k === 'art')); syncLayerUI(); state.sel = null; setView('lateral');
   }
@@ -3676,9 +3879,31 @@ function bolIr(n, opt) {
   bolCamera(); bolAplicar(); applyAppearance(); renderInfo();
 }
 
+// ---- mini-esquema da altura do corte (desenho próprio, esquemático: encéfalo em vista lateral, polo frontal à esquerda)
+function bolOrientacao() {
+  const B = state.bol; let o = document.getElementById('bolori');
+  if (!B.on) { if (o) o.hidden = true; return; }
+  if (!o) { o = document.createElement('div'); o.id = 'bolori'; o.className = 'bolori'; o.setAttribute('aria-hidden', 'true'); stageEl.appendChild(o); }
+  // planos inclinados no esquema: cada plano vira uma linha do alto (y = 8,3) à base (y = -7,4) do encéfalo, no mundo
+  const px = Z => 12 + (8.4 - Z) / 17.9 * 96, py = Y => 8 + (8.6 - Y) / 16.3 * 70;
+  const linha = z => { const a = bolMundoDe(0, 8.3 - BOL_YC, z), b = bolMundoDe(0, -7.4 - BOL_YC, z); return [px(a[2]), py(a[1]), px(b[2]), py(b[1])]; };
+  const f = bolFaces(B.n), La = linha(f.a), Lb = linha(f.b !== null ? f.b : BOL_POLO[1]), Lv = B.face === 'b' && f.b !== null ? Lb : La;
+  const marcas = BOL_Z.map(z => { const L = linha(z); return '<line x1="' + L[0].toFixed(1) + '" y1="' + L[1].toFixed(1) + '" x2="' + (L[0] + (L[2] - L[0]) * 0.07).toFixed(1) + '" y2="' + (L[1] + (L[3] - L[1]) * 0.07).toFixed(1) + '" stroke="#8fb3bb" stroke-width=".6"/>'; }).join('');
+  o.hidden = false;
+  o.innerHTML = '<svg viewBox="0 0 120 84" width="132" height="92">' +
+    '<path d="M12,44 C9,25 28,10 58,10 C88,10 108,22 108,40 C108,50 102,55 95,55 L84,55 C77,61 66,60 60,56 L41,58 C30,62 15,58 12,44 Z" fill="#e9dccb" stroke="#6b5248" stroke-width="1"/>' +
+    '<path d="M44,40 C52,30 70,30 78,40" fill="none" stroke="#a9c3d1" stroke-width="3" stroke-linecap="round"/>' +
+    '<ellipse cx="91" cy="61" rx="14" ry="8" fill="#d8c6b4" stroke="#6b5248" stroke-width="1"/>' +
+    '<path d="M68,55 C70,64 72,70 72,80 L78,80 C78,70 77,62 76,55 Z" fill="#e2cdb9" stroke="#6b5248" stroke-width="1"/>' + marcas +
+    '<polygon points="' + [La[0], La[1], Lb[0], Lb[1], Lb[2], Lb[3], La[2], La[3]].map(v => v.toFixed(1)).join(',') + '" fill="rgba(230,70,60,.28)"/>' +
+    '<line x1="' + Lv[0].toFixed(1) + '" y1="' + Lv[1].toFixed(1) + '" x2="' + Lv[2].toFixed(1) + '" y2="' + Lv[3].toFixed(1) + '" stroke="#e6463c" stroke-width="1.4"/>' +
+    '<text x="60" y="83" text-anchor="middle">Altura do corte ' + B.n + ' (face ' + B.face + ')</text></svg>';
+  o.title = 'Esquema próprio do Mímir: encéfalo em vista lateral, polo frontal à esquerda. A faixa vermelha é a fatia; a linha, a face que se vê.';
+}
 // ---- painel do modo
 function renderBolPainel() {
   const B = state.bol, el = document.getElementById('bolpainel'); if (!el) return;
+  bolOrientacao();
   const c = GAB[B.n - 1];
   el.querySelector('#bolN').textContent = 'Corte ' + B.n + ' de 12';
   el.querySelector('#bolNivel').textContent = c ? c.nivel : '';
@@ -3686,7 +3911,9 @@ function renderBolPainel() {
   el.querySelectorAll('[data-bv]').forEach(b => b.setAttribute('aria-pressed', (b.dataset.bv === 'foco') === B.foco ? 'true' : 'false'));
   el.querySelectorAll('[data-bf]').forEach(b => { b.setAttribute('aria-pressed', b.dataset.bf === B.face ? 'true' : 'false'); b.disabled = b.dataset.bf === 'b' && B.n === 12; });
   el.querySelectorAll('[data-bp]').forEach(b => b.setAttribute('aria-pressed', b.dataset.bp === B.paleta ? 'true' : 'false'));
-  el.querySelector('#bolNum').setAttribute('aria-pressed', B.numeros ? 'true' : 'false');
+  const bv = el.querySelector('#bolVaz'); if (bv) { bv.setAttribute('aria-pressed', B.vazado ? 'true' : 'false'); bv.disabled = !B.foco; }
+  el.querySelectorAll('[data-br]').forEach(b => b.setAttribute('aria-pressed', b.dataset.br === B.rot ? 'true' : 'false'));
+  el.querySelectorAll('[data-bd]').forEach(b => { b.setAttribute('aria-pressed', b.dataset.bd === B.detalhe ? 'true' : 'false'); b.disabled = B.rot === 'nenhum'; });
   el.querySelector('#bolUni').href = c ? c.url : '#';
   el.querySelector('#bolTeste').textContent = B.quiz ? 'Parar o teste' : 'Testar esta bolacha';
 }
@@ -3753,16 +3980,99 @@ hover = function (e) {
   if (!state.bol.on) return _hoverOrig(e);
   const h = bolRaio(e), r = stageEl.getBoundingClientRect();
   if (!h) { if (state.bol.foco) return _hoverOrig(e); tip.hidden = true; return; }
+  if (state.bol.foco) { const hid = h.id || null; if (state.bol.rotHover !== hid) { state.bol.rotHover = hid; bolRotulos(true); } }   // a peça sob o mouse acende o rótulo
   tip.textContent = !state.bol.foco ? 'Corte ' + h.n + ' (clique para abrir)' : (state.bol.quiz ? '?' : (h.id ? bolNome(h.id) : ''));
   tip.hidden = !tip.textContent; tip.style.left = Math.min(r.width - 20, e.clientX - r.left + 14) + 'px'; tip.style.top = (e.clientY - r.top + 14) + 'px';
 };
 // visibilidade, aparência e painel de informação levam o modo em conta
 const _visOrig = applyVisibility;
-applyVisibility = function () { _visOrig(); if (state.bol && state.bol.on) Object.keys(grpObj).forEach(k => grpObj[k].visible = state.bol.foco && !!state.groupOn[k]); };
+applyVisibility = function () { _visOrig(); if (state.bol && state.bol.on) { Object.keys(grpObj).forEach(k => grpObj[k].visible = state.bol.foco && !!state.groupOn[k]); if (bolMoldeOn()) ALLMESH.forEach(m => { if (bolEVent(m)) m.visible = false; }); } };
 const _apOrig = applyAppearance;
-applyAppearance = function () { _apOrig(); if (state.bol && state.bol.on && bolCartoes[state.bol.n] && !state.bol.quiz) { const s = state.bol._ultSel; if (s !== state.sel) { state.bol._ultSel = state.sel; bolRepintar(state.bol.n); } } };
+applyAppearance = function () {
+  _apOrig();
+  if (!state.bol || !state.bol.on) { bolMalhasRestaurar(); return; }
+  if (state.bol.foco && state.bol.paleta === 'livro') bolMalhasLivro(); else bolMalhasRestaurar();
+  if (bolCartoes[state.bol.n] && !state.bol.quiz) { const s = state.bol._ultSel; if (s !== state.sel) { state.bol._ultSel = state.sel; bolRepintar(state.bol.n); } }
+};
+const BOL_VC = new Set();
+function bolMalhasRestaurar() { BOL_VC.forEach(m => { if (m.userData._corVC) m.material.color.set(m.userData._corVC); delete m.userData._corVC; }); BOL_VC.clear(); }
+// fatia em foco com a paleta "Livro": as malhas cortadas em volta da face também nas cores do livro (a seleção continua acesa)
+function bolMalhasLivro() {
+  ALLMESH.forEach(m => { const u = m.userData, mat = m.material; if (!mat || !mat.color || state.territ) return;
+    if (mat.vertexColors && !u.cortex) { if (!u._corVC) u._corVC = '#' + mat.color.getHexString(); mat.color.set('#b3a397'); BOL_VC.add(m); return; }   // cerebelo e tronco reais: a cor vem por vértice; fica abafada (aparece pelas frestas do corte)
+    if (!META[u.id]) return;
+    const cb = u.pai === 'cerebelo' || u.pai === 'vermis' || u.id === 'cerebelo';
+    mat.color.set(bolCorLivro(u.id, u.cortex ? 1 : (cb ? 3 : 0))); });
+}
 const _infoOrig = renderInfo;
 renderInfo = function () { if (state.bol && state.bol.on && (!state.sel || state.bol.quiz)) return renderBolInfo(); _infoOrig(); if (state.bol && state.bol.on && state.sel && infoEl) { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn'; b.textContent = '← Lista do corte ' + state.bol.n; b.style.marginTop = '8px'; b.addEventListener('click', () => select(null)); infoEl.appendChild(b); } };
+
+// ---- rótulos em colunas (fatia em foco): nomes dos dois lados do corte, com linhas de chamada que não se cruzam
+// "Essencial": as estruturas que mais caem na prova; "Completo": todo o gabarito da Unicamp da face
+const BOL_MENOR = new Set(['meynert', 'subst_inom', 'aderencia', 'fossaip', 'trighab', 'tubcun', 'tubgrac', 'obex', 'fossarom', 'pehipo', 'sulbp', 'lenticulo', 'capsextr', 'estria_t', 'f_mamtal', 'v_talest', 'alveo', 'subiculo', 'gsubcal', 'cx_cinza', 'cbm', 'cb_cbm', 'f_cingulo', 'cb_lingula', 'cb_nodulo', 'cb_floculo', 'veusup', 'gpara', 'gang', 'gbsts']);
+function bolEssencial(nm) {
+  const g = META[nm] ? META[nm].grp : '';
+  if (g === 'art' || g === 'ven' || g === 'men' || (g === 'nc' && !/^nu/.test(nm))) return false;
+  if (/^(s_|fis_|lobo_)/.test(nm) || BOL_MENOR.has(nm)) return false;
+  return true;
+}
+function bolListaRot(n, face) { const L = bolLista(n, face); return state.bol.detalhe === 'essencial' ? L.filter(bolEssencial) : L; }
+let bolSvg = null, bolRotAnt = '';
+const _v3 = new THREE.Vector3();
+function bolRotulos(forca) {
+  const B = state.bol, on = B.on && B.foco && B.rot === 'nomes' && !B.quiz && !bolFila;
+  if (!on) { if (bolSvg && bolRotAnt) { bolSvg.innerHTML = ''; bolRotAnt = ''; } return; }
+  if (!bolSvg) {
+    bolSvg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); bolSvg.setAttribute('class', 'bolrot'); bolSvg.setAttribute('aria-hidden', 'true'); stageEl.appendChild(bolSvg);
+    bolSvg.addEventListener('click', ev => { const g = ev.target.closest('.rt'); if (g) { ev.stopPropagation(); select(g.dataset.id, { focus: false }); } });
+    bolSvg.addEventListener('mouseover', ev => { const g = ev.target.closest('.rt'); bolHoverRot(g ? g.dataset.id : null); });
+    bolSvg.addEventListener('mouseleave', () => bolHoverRot(null));
+  }
+  const f = bolFaces(B.n), face = B.face === 'b' && f.b !== null ? 'b' : 'a', z = face === 'b' ? f.b : f.a, S = BOL_CACHE[z]; if (!S) return;
+  const sec = S.sec, G = sec.G, NX = sec.NX, NY = sec.NY, W = stageEl.clientWidth, H = stageEl.clientHeight;
+  const zp = face === 'b' ? z + 0.0005 : z - 0.0005;
+  const tela = (c, r) => { _v3.set(...bolMundoDe(G.X0 + (c + 0.5) * G.RES, G.Y1 - (r + 0.5) * G.RES, zp)).project(camera); return [(_v3.x + 1) / 2 * W, (1 - _v3.y) / 2 * H, _v3.z]; };
+  // caixa do corte na tela (das bordas da máscara, guardada por face)
+  if (!sec.caixa) { let c0 = NX, c1 = 0, r0 = NY, r1 = 0; for (let r = 0; r < NY; r += 2) for (let c = 0; c < NX; c += 2) if (sec.id[r * NX + c]) { if (c < c0) c0 = c; if (c > c1) c1 = c; if (r < r0) r0 = r; if (r > r1) r1 = r; } sec.caixa = { c0, c1, r0, r1 }; }
+  const cx = sec.caixa, cantos = [tela(cx.c0, cx.r0), tela(cx.c1, cx.r0), tela(cx.c0, cx.r1), tela(cx.c1, cx.r1)];
+  const L = Math.min(...cantos.map(p => p[0])), R = Math.max(...cantos.map(p => p[0])), T = Math.min(...cantos.map(p => p[1])), Bo = Math.max(...cantos.map(p => p[1])), meio = (L + R) / 2;
+  // o painel das bolachas cobre o canto de baixo: as colunas param acima dele
+  const pn = document.getElementById('bolpainel'), rs = stageEl.getBoundingClientRect(), rp = pn && !pn.hidden ? pn.getBoundingClientRect() : null;
+  const base = rp ? Math.min(H - 8, rp.top - rs.top - 8) : H - 8, topo = 10;
+  const ids = bolListaRot(B.n, face), meioC = NX / 2, pts = [];
+  ids.forEach(nm => { const p = sec.pres[nm]; if (!p || !p.p) return; pts.push({ nm, c: p.p[0], r: p.p[1] }); });
+  pts.sort((a, b) => a.r - b.r);
+  // a âncora vem de um lado só; as bilaterais se alternam entre as colunas, espelhadas para a outra metade quando a mesma estrutura está lá
+  const casa = (nm, c, r) => { const v = sec.id[r * NX + c]; if (!v) return false; const q = BOL_IDS[v]; return q === nm || bolPais(q).indexOf(nm) >= 0 || (nm === 'cx_cinza' && sec.tipo[r * NX + c] === 1); };
+  let alt = 0;
+  pts.forEach(p => {
+    let s = tela(p.c, p.r); const central = Math.abs(p.c - meioC) < NX * 0.03;
+    if (!central) { const ladoAtual = s[0] < meio ? 0 : 1; if (ladoAtual !== alt) { const cm = NX - 1 - p.c; if (casa(p.nm, cm, p.r)) { p.c = cm; s = tela(p.c, p.r); } } alt = 1 - alt; }
+    p.x = s[0]; p.y = s[1]; p.lado = p.x < meio ? 0 : 1;
+  });
+  const passo = 15, col = [pts.filter(q => q.lado === 0), pts.filter(q => q.lado === 1)];
+  let h = '';
+  col.forEach((Lc, i) => {
+    Lc.sort((a, b) => a.y - b.y); let y = topo; const bas = i === 1 ? Math.min(base, H - 140) : base;   // à direita, embaixo, fica o esquema da altura do corte
+    Lc.forEach(p => { p.ly = Math.max(y, Math.min(bas, p.y)); y = p.ly + passo; });
+    for (let k = Lc.length - 1, lim = bas; k >= 0; k--) { Lc[k].ly = Math.min(Lc[k].ly, lim); lim = Lc[k].ly - passo; }
+    Lc.forEach(p => { p.nl = nomeL(p.nm).split(':')[0].replace(/^Núcleo d[oa]s? /, 'N. ').replace(/^Núcleos /, 'N. ').replace(/^Giro /, 'G. ').replace(/^Corpo /, 'C. ').replace(/^Parte central do /, 'P. central do ').replace(/, segmento /, ', segm. '); if (p.nl.length > 26) p.nl = p.nl.slice(0, 25) + '…'; });
+    const larg = Math.max(40, ...Lc.map(p => p.nl.length * 6.1)) + 8;   // largura do texto mais longo da coluna
+    const lx = i === 0 ? Math.max(larg, Math.min(L - 16, meio - 20)) : Math.min(W - larg, Math.max(R + 16, meio + 20));
+    Lc.forEach(p => {
+      const nl = p.nl, nome = esc(nl);
+      const ativo = state.sel === p.nm || B.hover === p.nm || (!!B.rotHover && (B.rotHover === p.nm || bolPais(B.rotHover).indexOf(p.nm) >= 0)), cor = ativo ? '#ffd23f' : '#d7e8ec';
+      h += '<g class="rt' + (ativo ? ' on' : '') + '" data-id="' + p.nm + '"><polyline points="' + p.x.toFixed(1) + ',' + p.y.toFixed(1) + ' ' + (i === 0 ? lx + 8 : lx - 8) + ',' + p.ly.toFixed(1) + ' ' + lx + ',' + p.ly.toFixed(1) + '" fill="none" stroke="' + cor + '" stroke-width="' + (ativo ? 1.5 : 0.9) + '" stroke-opacity=".95"/><circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="2" fill="' + cor + '" stroke="#1b1512" stroke-width=".6"/>' +
+        '<title>' + esc(META[p.nm] ? META[p.nm].name : p.nm) + '</title><text x="' + (i === 0 ? lx - 3 : lx + 3) + '" y="' + (p.ly + 3.8).toFixed(1) + '" text-anchor="' + (i === 0 ? 'end' : 'start') + '" fill="' + cor + '">' + nome + '</text></g>';
+    });
+  });
+  if (!forca && h === bolRotAnt) return;
+  bolRotAnt = h; bolSvg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); bolSvg.innerHTML = h;
+}
+// passar o mouse no rótulo acende a estrutura na peça; passar na peça acende o rótulo
+function bolHoverRot(id) { const B = state.bol; if (B.hover === id) return; B.hover = id; bolRepintar(B.n); bolRotulos(true); marca(); }
+const _stepRotB = stepRotulos;
+stepRotulos = function () { _stepRotB(); bolRotulos(); };
 
 // ---- ligações do painel
 (function () {
@@ -3774,15 +4084,17 @@ renderInfo = function () { if (state.bol && state.bol.on && (!state.sel || state
   $b('#bolRange').addEventListener('input', e => bolIr(+e.target.value));
   document.querySelectorAll('[data-bv]').forEach(b => b.addEventListener('click', () => { state.bol.foco = b.dataset.bv === 'foco'; bolCamera(); bolAplicar(); }));
   document.querySelectorAll('[data-bf]').forEach(b => b.addEventListener('click', () => { if (b.disabled) return; state.bol.face = b.dataset.bf; if (state.bol.quiz) bolNovaPergunta(); bolCamera(); bolAplicar(); renderInfo(); }));
-  document.querySelectorAll('[data-bp]').forEach(b => b.addEventListener('click', () => { state.bol.paleta = b.dataset.bp; bolRepintarTudo(); renderBolPainel(); }));
-  $b('#bolNum').addEventListener('click', () => { state.bol.numeros = !state.bol.numeros; bolRepintarTudo(); renderBolPainel(); });
+  document.querySelectorAll('[data-bp]').forEach(b => b.addEventListener('click', () => { state.bol.paleta = b.dataset.bp; bolRepintarTudo(); applyAppearance(); renderBolPainel(); }));
+  $b('#bolVaz').addEventListener('click', () => { if (!state.bol.foco) return; state.bol.vazado = !state.bol.vazado; bolAplicar(); });
+  document.querySelectorAll('[data-br]').forEach(b => b.addEventListener('click', () => { state.bol.rot = b.dataset.br; bolRepintarTudo(); renderBolPainel(); bolCamera(); bolRotulos(true); marca(); }));
+  document.querySelectorAll('[data-bd]').forEach(b => b.addEventListener('click', () => { if (b.disabled) return; state.bol.detalhe = b.dataset.bd; bolRepintarTudo(); renderBolPainel(); bolRotulos(true); marca(); }));
   $b('#bolTeste').addEventListener('click', bolTeste);
   const pn = $b('#bolpainel'), mais = $b('#bolMais'), compacta = on => { pn.classList.toggle('compacto', on); mais.setAttribute('aria-expanded', on ? 'false' : 'true'); mais.textContent = on ? 'Opções ▸' : 'Opções ▾'; marca(); };
   mais.addEventListener('click', () => compacta(!pn.classList.contains('compacto')));
   if (window.matchMedia && matchMedia('(max-width: 600px)').matches) compacta(true);
 })();
 
-if (/debug/.test(location.hash)) window.bolDbg = { bolSecao, BOL_IDS, BOL_CACHE, bolEntra, bolChave, bolMundo };
+if (/debug/.test(location.hash)) window.bolDbg = { bolSecao, BOL_IDS, BOL_CACHE, BOL_PINT, bolEntra, bolChave, bolMundo };
 /* ===== CEREBELO REAL: cerebmap20 (Sereno et al. 2020) =====
    Superfície do córtex cerebelar, vérmis: Sereno MI, Diedrichsen J, Tachrount M, Testa-Silva G, d'Arceuil H, De Zeeuw C.
    PNAS 2020;117:19538–19543 (cerebmap20). Utilizado com permissão do autor (comunicação pessoal, 17 nov. 2026).
@@ -5146,7 +5458,7 @@ function tcFace(N) {
   return S;
 }
 function tcLista(N) { const S = tcFace(N), g = N.medula ? ME_GAB[N.medula] : N.gab.filter(id => META[id]); return g.filter(id => S.sec.pres[id] && S.sec.pres[id].p); }
-function tcPintar(N) { const S = tcFace(N); bolPintar(S, { paleta: state.bol.paleta, numeros: state.bol.numeros && !state.tc.quiz, lista: tcLista(N), sel: state.sel, alvo: state.tc.quiz ? state.tc.quiz.alvo : undefined }); return S; }
+function tcPintar(N) { const S = tcFace(N); bolPintar(S, { paleta: bolPaletaTronco(), numeros: state.bol.numeros && !state.tc.quiz, lista: tcLista(N), sel: state.sel, alvo: state.tc.quiz ? state.tc.quiz.alvo : undefined }); return S; }
 
 // ---- 3D: o tronco cortado no plano, com a face calculada por cima; a parte cranial ao plano é escondida
 let tcCap = null; const tcClip = new THREE.Plane(new THREE.Vector3(0, -1, 0), 0);
@@ -5712,7 +6024,7 @@ tcAtualizar3D = function (N, S) {
   TCE.clipAbaixo.normal.copy(n2).multiplyScalar(-1); TCE.clipAbaixo.constant = n2.dot(O2);   // fantasma: o que está abaixo dele
   // face de baixo: resolução reduzida (vista quase sempre de lado), com o mesmo buraco
   const S2 = tcFaceF(f2, true), chave = (state.sel || '') + '|' + state.bol.paleta;
-  if (S2._pintE !== chave) { tceVentMask(S2, f2); bolPintar(S2, { paleta: state.bol.paleta, numeros: false, lista: [], sel: state.sel }); tceFurar(S2, f2); S2._pintE = chave; }
+  if (S2._pintE !== chave) { tceVentMask(S2, f2); bolPintar(S2, { paleta: bolPaletaTronco(), numeros: false, lista: [], sel: state.sel }); tceFurar(S2, f2); S2._pintE = chave; }
   if (!TCE.capBaixo) { TCE.capBaixo = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ transparent: true, alphaTest: 0.5, side: THREE.DoubleSide })); tcGrp.add(TCE.capBaixo); }
   const cb = TCE.capBaixo; if (cb.material.map !== S2.texCap) { cb.material.map = S2.texCap; cb.material.needsUpdate = true; }
   cb.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(u2, v2, n2)); cb.scale.set(G2.X1 - G2.X0, G2.Y1 - G2.Y0, 1);
