@@ -183,8 +183,8 @@ function cascaCamadas() {
   av.querySelectorAll('[data-msp="massp"]').forEach(b => b.textContent = nomes.massp);
   av.querySelectorAll('[data-hcp="hcp"]').forEach(b => b.textContent = nomes.hcp);
   av.querySelectorAll('[data-jhu="jhu"]').forEach(b => b.textContent = nomes.jhu);
-  av.querySelectorAll('[data-tb="real"]').forEach(b => b.textContent = 'Reais (TopBrain)');
-  av.querySelectorAll('[data-tb="esquema"], [data-msp="esquema"], [data-hcp="esquema"], [data-f5="esquema"], [data-vkn="esquema"], [data-jhu="esquema"]').forEach(b => b.textContent = 'Desenho');
+  av.querySelectorAll('[data-tb="real"]').forEach(b => b.textContent = 'Angio-RM real');
+  av.querySelectorAll('[data-msp="esquema"], [data-hcp="esquema"], [data-f5="esquema"], [data-vkn="esquema"], [data-jhu="esquema"]').forEach(b => b.textContent = 'Desenho');
   // o que sobrou fica em "Mais", sem perder nada; os títulos antigos saem
   const resto = [...L.children].filter(n => !n.classList.contains('sect') && n.textContent.trim());   // linhas vazias (o que se moveu delas) saem
   [...L.children].filter(n => !n.classList.contains('sect') && !n.textContent.trim() && !n.querySelector('input, button, svg')).forEach(n => n.remove());

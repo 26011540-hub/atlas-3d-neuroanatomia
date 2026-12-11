@@ -5,6 +5,7 @@
    AVC e os territórios funcionam com ela. Cor por calibre: quanto mais grossa, mais escuro o vermelho. */
 const TB = { modo: 'esquema', carga: null, ids: new Set(), soWillis: false, info: null };
 const TB_FINO = new THREE.Color('#ff9a8c'), TB_GROSSO = new THREE.Color('#a8101c');
+const TB_WILLIS = new Set(['basilar', 'acp1', 'aci_cer', 'acm', 'pcom', 'acomA', 'aca1']);
 const tbCor = raio => TB_FINO.clone().lerp(TB_GROSSO, Math.max(0, Math.min(1, (raio - 0.6) / 0.95)));
 function tbCarregar() {
   if (TB.carga) return TB.carga;
@@ -38,23 +39,27 @@ applyVisibility = function () {
   ALLMESH.forEach(m => {
     const u = m.userData;
     if (u.tb) { m.visible = real && m.visible && (!TB.soWillis || u.willis); return; }
-    if (real && TB.ids.has(u.id)) m.visible = false;                         // o esquema da mesma artéria sai
+    if (real && META[u.id].grp === 'art') m.visible = false;                 // exame de outra pessoa: nunca se mistura com a árvore do Mímir
+    else if (u.mimir && TB.soWillis && META[u.id].grp === 'art' && !TB_WILLIS.has(u.id)) m.visible = false;
   });
 };
 // a aparência do atlas pinta pela cor do item; aqui volta a cor por calibre (o realce de seleção continua por cima)
 const _apTb = applyAppearance;
-applyAppearance = function () { _apTb(); if (TB.modo !== 'real' || state.territ) return; ALLMESH.forEach(m => { if (m.userData.tb && !(state.les && state.les.via === m.userData.id)) m.material.color.set(m.userData.tbCor); }); };
+applyAppearance = function () { _apTb(); ALLMESH.forEach(m => {
+  if (m.userData.mimir) {   // o calibre já está na cor de cada vértice
+    const id = m.userData.id, sel = state.sel, on = !!sel && (id === sel || id === selId(sel) || m.userData.pai === sel);
+    const v = META[id].grp === 'ven'; m.material.color.set(on ? (v ? '#d5ecff' : '#ffe0b0') : '#ffffff'); if (on) { m.material.emissive.set(v ? '#2f7dff' : '#ff5a2a'); m.material.emissiveIntensity = 0.55; } return;
+  }
+  if (TB.modo !== 'real' || state.territ) return; if (m.userData.tb && !(state.les && state.les.via === m.userData.id)) m.material.color.set(m.userData.tbCor); }); };
 (function () {
   const lg = document.getElementById('willis'); if (!lg) return;
   const linha = document.createElement('div'); linha.className = 'row'; linha.style.cssText = 'gap:8px;margin:4px 0 6px;flex-wrap:wrap';
-  linha.innerHTML = '<span class="lbl">Artérias</span><span class="seg"><button type="button" data-tb="esquema" aria-pressed="false" title="Artérias desenhadas do Mímir">Esquema</button><button type="button" data-tb="real" aria-pressed="true" title="Artérias reais de uma angio-RM (TopBrain), cor pelo calibre">TopBrain</button></span>' +
-    '<button type="button" class="btn" id="tbWillis" aria-pressed="false" title="No modo TopBrain, mostra só o polígono de Willis">Só o polígono</button><span class="muted" id="tbStatus" style="font-size:12px"></span>';
+  linha.innerHTML = '<span class="lbl">Artérias</span><span class="seg"><button type="button" data-tb="esquema" aria-pressed="true" title="Árvore arterial desenhada para este cérebro">Mímir</button><button type="button" data-tb="real" aria-pressed="false" title="Artérias de uma angio-RM real (TopBrain). São de outra pessoa: servem para ver um caso real, não encaixam neste cérebro">Angio-RM</button></span>' +
+    '<button type="button" class="btn" id="tbWillis" aria-pressed="false" title="Mostra só o polígono de Willis">Só o polígono</button><span class="muted" id="tbStatus" style="font-size:12px"></span>';
   lg.closest('.btnrow').after(linha);
   linha.querySelectorAll('[data-tb]').forEach(b => b.addEventListener('click', () => setArteriasModo(b.dataset.tb)));
   document.getElementById('tbWillis').addEventListener('click', e => {
     TB.soWillis = !TB.soWillis; e.currentTarget.setAttribute('aria-pressed', TB.soWillis ? 'true' : 'false');
-    if (TB.soWillis && TB.modo !== 'real') setArteriasModo('real'); else { applyVisibility(); applyAppearance(); marca(); }
+    applyVisibility(); applyAppearance(); marca();
   });
 })();
-// o atlas abre com as artérias reais (o esquema continua no botão Esquema)
-setTimeout(() => setArteriasModo('real', true), 0);

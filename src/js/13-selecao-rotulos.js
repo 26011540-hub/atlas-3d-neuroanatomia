@@ -7,7 +7,15 @@ function rayAt(e) {
   const list = ALLMESH.filter(m => m.visible && m.parent && m.parent.visible && m.material.opacity > 0.3);
   const hits = ray.intersectObjects(list, false);
   if (!hits.length) return null;
-  return { id: hits[0].object.userData.id, mesh: hits[0].object, point: hits[0].point };
+  // o sulco é um pedaço da própria malha do córtex: no mesmo ponto vale o sulco, menos perto da borda (aí é o giro)
+  let h = null; const quer = !state.quiz || state.quiz.revealed || /^s_|^fis_long/.test(state.quiz.target || '');
+  for (const q of hits) {
+    if (q.distance > (h || hits[0]).distance + 0.004 && h) break;
+    if (q.object.userData.sulcoSup) { const c = q.object.geometry.attributes.peso; if (!quer || (c.getX(q.face.a) + c.getX(q.face.b) + c.getX(q.face.c)) / 3 < 0.12) continue; h = q; break; }
+    if (!h) h = q;
+  }
+  if (!h) return null;
+  return { id: h.object.userData.id, mesh: h.object, point: h.point };
 }
 const tip = document.getElementById('tip');
 let lastHover = 0;
@@ -92,7 +100,7 @@ function ancoraDe(id, esq) {
   let lista = it.meshes.filter(m => esq ? m.userData.side !== -1 : m.userData.side !== 1); if (!lista.length) lista = it.meshes;
   const box = new THREE.Box3(); lista.forEach(m => { m.updateMatrixWorld(true); box.expandByObject(m); }); const c = box.getCenter(new THREE.Vector3());
   let best = null, bd2 = 1e9; const v = new THREE.Vector3();
-  lista.forEach(m => { const p = m.geometry.attributes.position, ix = m.geometry.index, n = ix ? ix.count : p.count, passo = Math.max(1, Math.floor(n / 500)); for (let k = 0; k < n; k += passo) { v.fromBufferAttribute(p, ix ? ix.getX(k) : k).applyMatrix4(m.matrixWorld); const d = v.distanceToSquared(c); if (d < bd2) { bd2 = d; best = v.clone(); } } });
+  lista.forEach(m => { const p = m.geometry.attributes.position, ix = m.geometry.index, n = ix ? ix.count : p.count, passo = Math.max(1, Math.floor(n / 500)); for (let k = 0; k < n; k += passo) { v.fromBufferAttribute(p, ix ? ix.getX(k) : k).applyMatrix4(m.matrixWorld); let d = v.distanceToSquared(c); if (m.userData.sulcoSup) d += 6 * Math.abs(m.geometry.attributes.peso.getX(ix.getX(k)) - 0.45); if (d < bd2) { bd2 = d; best = v.clone(); } } });
   return (ANC[key] = best);
 }
 function nomeL(id) { const n = NOMES[id]; if (state.lingua === 'la' && n && n[0]) return n[0]; if (state.lingua === 'en' && n) return n[1]; return META[id] ? META[id].name : id; }

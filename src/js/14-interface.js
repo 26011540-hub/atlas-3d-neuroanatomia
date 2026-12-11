@@ -108,7 +108,7 @@ function setTroncoIso(on) {
     Object.keys(GROUPS).forEach(k => state.groupOn[k] = (k === 'stem' || k === 'cereb' || k === 'ped' || k === 'nc')); syncLayerUI();
     if (state.nervos === 'inteiro') setNervos('curto');
     state.hideL = state.hideR = false; syncHemiUI(); vistaTronco('ventral');
-  } else { Object.keys(GROUPS).forEach(k => state.groupOn[k] = (k === 'cortex' || k === 'art')); syncLayerUI(); setNervos('inteiro'); setView('lateral'); }
+  } else { Object.keys(GROUPS).forEach(k => state.groupOn[k] = (k === 'cortex' || k === 'art' || k === 'stem' || k === 'cereb' || k === 'ped')); syncLayerUI(); setNervos('inteiro'); setView('lateral'); }
   applyVisibility(); applyAppearance(); renderInfo(); markList();
 }
 $('#tiBtn').addEventListener('click', () => { if (state.bol.on) setBolachas(false); if (!state.troncoIso) setTroncoIso(true); });
@@ -148,7 +148,7 @@ $('#lesao').addEventListener('change', e => {
 $('#reset').addEventListener('click', () => {
   state.licao = null; renderLicao(); if (state.troncoIso) setTroncoIso(false); setNervos('inteiro'); state.removidos.clear(); state.pilhaRem = []; state.bisturi = false; $('#bisturiBtn').setAttribute('aria-pressed', 'false'); renderBisturi(); setSeparado(false);
   state.sel = null; state.cortexOp = 1; state.hideL = state.hideR = false; $('#op').value = 1; $('#opv').textContent = '100%'; state.fluxo = false; $('#fluxo').checked = false; state.territ = state.avc = false; state.lesao = false; state.les = null; $('#lesao').checked = false; $('#territ').checked = $('#avc').checked = false; $('#legenda').hidden = true; $('#passos').hidden = true; setInflada(false);
-  Object.keys(GROUPS).forEach(k => state.groupOn[k] = (k === 'cortex' || k === 'art')); syncLayerUI(); syncHemiUI();
+  Object.keys(GROUPS).forEach(k => state.groupOn[k] = (k === 'cortex' || k === 'art' || k === 'stem' || k === 'cereb' || k === 'ped')); syncLayerUI(); syncHemiUI();
   applyVisibility(); applyAppearance(); renderInfo(); markList(); setView('lateral'); camGoal.dist = 40;
 });
 
@@ -205,7 +205,7 @@ function limparVista() {
   state.les = null; state.lesao = false; $('#lesao').checked = false; state.avc = false; $('#avc').checked = false;
   state.territ = false; $('#territ').checked = false; $('#legenda').hidden = true; state.fluxo = false; $('#fluxo').checked = false; $('#passos').hidden = true;
   state.cortexOp = 1; $('#op').value = 1; $('#opv').textContent = '100%';
-  Object.keys(GROUPS).forEach(k => state.groupOn[k] = (k === 'cortex' || k === 'art')); syncLayerUI();
+  Object.keys(GROUPS).forEach(k => state.groupOn[k] = (k === 'cortex' || k === 'art' || k === 'stem' || k === 'cereb' || k === 'ped')); syncLayerUI();
 }
 function nextQuestion() {
   limparVista();

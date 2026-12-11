@@ -1,69 +1,48 @@
 /* ===== ARTÉRIAS =====
-   Troncos da base: trajeto esquemático. Ramos corticais: apoiados sobre a malha (envelope) e guiados
-   pelas bordas entre regiões (sulco central, pré-central, pós-central, do cíngulo, calcarino, parietoccipital). */
+   Uma árvore só, desenhada para este cérebro (dados em 01-arterias-dados.js): troncos da base por fora das estruturas,
+   ramos da cerebral média saindo pelo sulco lateral, ramos corticais encostados na superfície e seguindo os sulcos.
+   Trajetos e nomes: Machado, cap. 18; carótida em quatro partes: Prometheus, p. 246. */
+const ART_FINO = new THREE.Color('#f58a78'), ART_GROSSO = new THREE.Color('#b3161c');
+const VEIA_FINA = new THREE.Color('#8fb4f5'), VEIA_GROSSA = new THREE.Color('#2b52b0');
+const artCor = (r, v) => (v ? VEIA_FINA : ART_FINO).clone().lerp(v ? VEIA_GROSSA : ART_GROSSO, Math.pow(clamp01((r - 0.014) / 0.13), 0.6));   // quanto mais grossa, mais escura
+// tubo de calibre variável e pontas fechadas; os ramos de um item viram uma malha só
+function artGeo(ramos, veia) {
+  const pos = [], nor = [], cor = [], idx = [], T = new THREE.Vector3(), U = new THREE.Vector3(), W = new THREE.Vector3(), P = [], V = (x, y, z) => new THREE.Vector3(x, y, z);
+  ramos.forEach(q => {
+    P.length = 0; const R = []; for (let i = 0; i < q.length; i += 4) { P.push(V(q[i] / 200, q[i + 1] / 200, q[i + 2] / 200)); R.push(q[i + 3] / 2000); }
+    const n = P.length, rm = Math.max(...R), lados = rm < 0.03 ? 5 : (rm < 0.07 ? 7 : (rm < 0.12 ? 10 : 14)), b0 = pos.length / 3;
+    const anel = (p, r, t, k) => { const c = artCor(Math.max(r, R[Math.min(k, n - 1)]), veia); for (let j = 0; j < lados; j++) { const a = j / lados * 2 * Math.PI, x = Math.cos(a), y = Math.sin(a), nx = x * U.x + y * W.x, ny = x * U.y + y * W.y, nz = x * U.z + y * W.z; pos.push(p.x + r * nx, p.y + r * ny, p.z + r * nz); nor.push(nx + t * T.x, ny + t * T.y, nz + t * T.z); cor.push(c.r, c.g, c.b); } };
+    for (let i = 0; i < n; i++) {
+      T.subVectors(P[Math.min(n - 1, i + 1)], P[Math.max(0, i - 1)]).normalize();
+      if (!i) U.set(Math.abs(T.y) < 0.9 ? 0 : 1, Math.abs(T.y) < 0.9 ? 1 : 0, 0);
+      U.addScaledVector(T, -U.dot(T)).normalize(); W.crossVectors(T, U);
+      if (!i) { anel(P[0], R[0] * 0.02, -3, 0); anel(V().copy(P[0]).addScaledVector(T, R[0] * 0.1), R[0] * 0.7, -1, 0); }
+      anel(i ? P[i] : V().copy(P[0]).addScaledVector(T, R[0] * 0.35), R[i], 0, i);
+      if (i === n - 1) { anel(V().copy(P[i]).addScaledVector(T, R[i] * 0.7), R[i] * 0.7, 1, i); anel(V().copy(P[i]).addScaledVector(T, R[i]), R[i] * 0.02, 3, i); }
+    }
+    const an = (pos.length / 3 - b0) / lados;
+    for (let i = 0; i < an - 1; i++) for (let j = 0; j < lados; j++) { const a = b0 + i * lados + j, e = b0 + i * lados + (j + 1) % lados; idx.push(a, e, a + lados, e, e + lados, a + lados); }
+  });
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(cor, 3)); g.setIndex(idx); g.normalizeNormals(); return g;
+}
+Object.keys(ART_MIMIR).forEach(k => {
+  const [id, l] = k.split('|'), g = artGeo(ART_MIMIR[k], META[id].grp === 'ven');
+  (l === '0' ? [0] : [1, -1]).forEach(sx => { const m = new THREE.Mesh(g, stdMat('#ffffff', { vertexColors: true })); if (sx < 0) m.scale.x = -1; m.userData.mimir = true; register(id, m, sx); });
+});
+[['aci', ['aci_cerv', 'aci_petr', 'aci_cav', 'aci_cer']], ['a_temp', ['a_tempant', 'a_tempmed', 'a_temppost']], ['a_fbm', ['a_polfront']]].forEach(q => q[1].forEach(id => ITEMS[id].meshes.forEach(m => { m.userData.pai = q[0]; itemOf(q[0]).meshes.push(m); })));
+// apoios usados também pelas veias e pelas vias
 // perfil ventral mediano do tronco (da malha real): a basilar corre sobre o ventre da ponte
 const TR = MARCOS.tronco;
 const ventral = (i, d) => [0, TR.perfil[i][0] - 0.408 * d, TR.perfil[i][1] + 0.913 * d];
 const BAS_T = ventral(TR.iSup, 0.22), BAS_B = ventral(TR.iInf, 0.22);
 const ACI_T = [1.2, -1.3, 1.5];       // término da carótida interna, lateral ao quiasma
 const esp = (sx, p) => [p[0] * sx, p[1], p[2]];
-// carótida interna (Prometheus, p. 246): cervical (sobe medial à jugular), petrosa (no canal carótico, dobra para frente e medialmente),
-// cavernosa (curva em S dentro do seio cavernoso) e cerebral (sobe até a bifurcação, lateral ao quiasma)
-partes(['aci_cerv', 'aci_petr', 'aci_cav', 'aci_cer'], [[2.35, -8.8, -1.3], [2.3, -7.4, -1.15], [2.25, -5.6, -0.95],
-  [2.2, -4.6, -0.8], [2.0, -4.15, -0.45], [1.6, -3.98, 0.05], [1.25, -3.85, 0.4],
-  [1.12, -3.2, 0.55], [1.05, -2.55, 0.78], [1.0, -2.4, 1.2], [1.0, -2.4, 1.72], [1.05, -2.18, 2.05], [1.12, -1.9, 1.95],
-  [1.15, -1.62, 1.75], ACI_T], [0, 2, 6, 12, 14], u => 0.21 - 0.03 * u, 'aci');
-tube('acm', sx => { const ci = cen(sx, 'insula'); return [esp(sx, ACI_T), [sx * 2.1, -1.4, 1.6], [sx * 2.9, -1.05, 1.6], desl(ci, sx * 0.25, -0.7, 0.4)]; }, 0.17, 0.15, { seg: 40 });
-tube('acm2', sx => { const ci = cen(sx, 'insula'); return [desl(ci, sx * 0.25, -0.7, 0.4), desl(ci, sx * 0.32, 0.2, -0.3), desl(ci, sx * 0.45, 0.65, -1.3)].concat(surf(sx, [S(sx, 0.8)], 0.08)); }, 0.15, 0.11, { galhos: 'lat', gfr: [0.9], seg: 50 });
-tube('a_oft', sx => [[sx * 1.13, -1.8, 1.88], [sx * 1.2, -1.95, 2.6], [sx * 1.5, Math.min(-1.95, ENV[sx].inf(1.5, 3.6) - 0.55), 3.6]], 0.07, 0.06, { seg: 24, rad: 7 });
-[0, 1, 2, 3, 4].forEach(i => {
-  const x1 = 1.85 + i * 0.24;
-  tube('lenticulo', [[x1, -1.32, 1.55 - i * 0.03], [x1 + 0.15, -0.6, 1.35], [x1 + 0.35, 0.3, 1.1], [x1 + 0.4, 1.0 + (i % 2) * 0.2, 0.9]], 0.05, 0.035, { seg: 24, rad: 6 });
-});
-tube('a_fbl', sx => surf(sx, [S(sx, 0.03), cen(sx, 'parsorbitalis'), mix(cen(sx, 'parsorbitalis'), cen(sx, 'lateralorbitofrontal'), 0.55)]), 0.07, 0.04, { galhos: 'lat', seg: 30, rad: 6 });
-function sulco(sx, n) { const b = emOrdem(bd.apply(null, [sx].concat(Array.prototype.slice.call(arguments, 2))), p => p[1], n); return [sylvPerto(sx, b[0])].concat(b.slice(0, -1)); }
-tube('a_cent', sx => surf(sx, sulco(sx, 7, 'postcentral|precentral')), 0.07, 0.04, { galhos: 'lat', seg: 44, rad: 6 });
-tube('a_cent', sx => surf(sx, sulco(sx, 7, 'caudalmiddlefrontal|precentral', 'parsopercularis|precentral')), 0.06, 0.035, { galhos: 'lat', seg: 44, rad: 6 });
-tube('a_par', sx => surf(sx, sulco(sx, 7, 'postcentral|supramarginal', 'postcentral|superiorparietal')), 0.06, 0.035, { galhos: 'lat', seg: 44, rad: 6 });
-tube('a_par', sx => surf(sx, [S(sx, 0.93), cen(sx, 'supramarginal'), mix(cen(sx, 'supramarginal'), cen(sx, 'superiorparietal'), 0.6)]), 0.06, 0.035, { galhos: 'lat', seg: 30, rad: 6 });
-tube('a_ang', sx => { const a = S(sx, 1), c = cen(sx, 'inferiorparietal'); return surf(sx, [a, mix(a, c, 0.55), c, mix(c, cen(sx, 'lateraloccipital'), 0.4)]); }, 0.07, 0.04, { galhos: 'lat', seg: 34, rad: 6 });
-[[0.14, 0.35, 'a_tempant'], [0.45, -0.25, 'a_tempmed'], [0.78, -0.9, 'a_temppost']].forEach(q => {
-  tube(q[2], sx => { const a = S(sx, q[0]); return surf(sx, [a, desl(a, 0, -1.2, q[1] * 0.5), desl(a, 0, -2.4, q[1])]); }, 0.06, 0.035, { galhos: 'lat', gfr: [0.6, 0.95], seg: 24, rad: 6 });
-});
 // ACA
-tube('aca1', [ACI_T, [0.7, -1.02, 1.8], [0.14, -0.93, 1.97]], 0.13, 0.12);
-tube('acomA', [[-0.14, -0.93, 1.97], [0, -0.93, 1.99], [0.14, -0.93, 1.97]], 0.09, 0.09, { mid: true });
 const arcoCaloso = (sx, a0, a1) => arco(bd(sx, 'caudalanteriorcingulate|unknown', 'rostralanteriorcingulate|unknown', 'posteriorcingulate|unknown', 'isthmuscingulate|unknown'), a0, a1, 14).map(p => fora(p, 0.12));
 const arcoCingulo = (sx) => arco(bd(sx, 'caudalanteriorcingulate|superiorfrontal', 'rostralanteriorcingulate|superiorfrontal', 'posteriorcingulate|superiorfrontal', 'paracentral|posteriorcingulate'), 5, 130, 15);
-tube('pericalosa', sx => [[sx * 0.14, -0.93, 1.97], [sx * 0.15, -0.45, 2.45]].concat(medP(sx, arcoCaloso(sx, -60, 150))), 0.1, 0.07, { galhos: 'med', gfr: [0.45, 0.62, 0.8, 0.97], seg: 100, rad: 8 });
-tube('calmarg', sx => { const pc = arcoCaloso(sx, -10, 20); return medP(sx, pc.slice(0, 1).concat(arcoCingulo(sx))); }, 0.07, 0.05, { galhos: 'med', seg: 60, rad: 7 });
-tube('calmarg', sx => { const cg = arcoCingulo(sx), c = cen(sx, 'paracentral'); return medP(sx, [cg[cg.length - 1], c, [0, ENV[sx].topo(c[2]) - 0.35, c[2] - 0.1]]); }, 0.05, 0.035, { galhos: 'med', seg: 24, rad: 6 });   // ramo paracentral
-tube('heubner', [[0.2, -0.9, 2.05], [0.9, -0.95, 2.1], [1.5, -0.8, 2.0], [1.7, -0.2, 2.1], [1.6, 0.4, 2.3]], 0.07, 0.05, { seg: 30, rad: 7 });
-tube('a_polfront', sx => { const a = arcoCaloso(sx, -60, -20)[0] || [0, 0.2, 3.2], b = cen(sx, 'frontalpole'); return medP(sx, [a, mix(a, b, 0.5), mix(a, b, 0.9)]); }, 0.06, 0.04, { galhos: 'med', gfr: [0.6, 0.95], seg: 24, rad: 6 });
-tube('a_fbm', sx => { const a = [0, -0.45, 2.45], b = cen(sx, 'medialorbitofrontal'); return medP(sx, [a, mix(a, b, 0.6), desl(b, 0, -0.35, 0.7)]); }, 0.06, 0.04, { galhos: 'med', gfr: [0.6, 0.95], seg: 24, rad: 6 });
-tube('pcom', [[1.2, -1.35, 1.4], [1.1, -1.3, 0.5], [0.9, BAS_T[1] + 0.1, BAS_T[2] + 0.2]], 0.08, 0.08);
-tube('coroant', [[1.3, -1.35, 1.35], [1.8, -1.25, 0.6], [2.4, -1.1, -0.3], [3.0, -1.2, -0.9], [3.5, -1.4, -0.7]], 0.07, 0.05, { seg: 30, rad: 7 });
 // sistema vertebrobasilar
-tube('vertebral', [[2.5, -9.2, -2.55], [2.55, -7.9, -2.65], [2.6, -6.95, -2.8], [2.55, -6.62, -3.3], [2.2, -6.55, -3.95], [1.6, -6.4, -4.15], [1.15, -6.1, -3.85], [1.08, -5.95, -3.3], [1.1, BAS_B[1] - 1.2, BAS_B[2] - 0.75], [0.3, BAS_B[1] - 0.15, BAS_B[2] - 0.08]], 0.17, 0.17, { seg: 90, reto: true });
-tube('basilar', (function () { const p = []; for (let i = TR.iInf; i > TR.iSup; i -= 2) p.push(ventral(i, 0.22)); p.push(BAS_T); return p; })(), 0.2, 0.2, { mid: true, seg: 60 });
-[TR.iPonte - 3, TR.iPonte, TR.iPonte + 3].forEach(i => { const p = ventral(i, 0.2); tube('a_pont', [[0.15, p[1], p[2]], [0.9, p[1] - 0.05, p[2] - 0.25], [1.45, p[1] - 0.1, p[2] - 0.8]], 0.05, 0.035, { seg: 16, rad: 6 }); });
-(function () { const p = ventral(TR.iPonte + 2, 0.2); tube('a_labir', [[0.15, p[1], p[2]], [1.3, p[1] - 0.1, p[2] - 0.5], [2.4, p[1] - 0.05, p[2] - 0.9], [3.3, p[1] + 0.1, p[2] - 1.0]], 0.05, 0.04, { seg: 24, rad: 6 }); })();
-tube('a_espant', (function () { const p = [[0, BAS_B[1] - 0.25, BAS_B[2] - 0.12]]; for (let i = TR.iInf + 2; i < TR.perfil.length; i += 2) p.push(ventral(i, 0.1)); return p; })(), 0.07, 0.06, { mid: true, seg: 24, rad: 7 });
-tube('pica', [[1.0, BAS_B[1] - 1.0, BAS_B[2] - 0.6], [1.6, -5.4, -3.4], [1.9, -5.45, -4.6], [1.6, -5.2, -6.0]], 0.09, 0.06, { seg: 30, rad: 7 });
-tube('aica', [desl(ventral(TR.iPonte + 4, 0.2), 0.2, 0, 0), [1.4, -3.4, -1.5], [2.6, -3.9, -2.2], [3.5, -4.4, -2.9]], 0.08, 0.06, { seg: 30, rad: 7 });
-tube('sca', [desl(ventral(TR.iSup + 2, 0.2), 0.15, 0, 0), [1.3, -1.45, -1.1], [1.9, -1.4, -2.2], [2.0, -1.25, -3.6], [2.2, -1.35, -4.8]], 0.08, 0.06, { seg: 30, rad: 7 });
 // ACP
 const calc = sx => emOrdem(bd(sx, 'cuneus|pericalcarine', 'lingual|pericalcarine'), p => -p[2], 6);
-tube('acp1', sx => [BAS_T, [sx * 0.45, BAS_T[1] + 0.06, BAS_T[2] + 0.13], [sx * 0.9, BAS_T[1] + 0.1, BAS_T[2] + 0.2]], 0.16, 0.16, { seg: 20 });
-tube('acp', sx => [[sx * 0.9, BAS_T[1] + 0.1, BAS_T[2] + 0.2], [sx * 1.7, -0.9, -1.0], [sx * 2.0, -0.8, -1.8], [sx * 1.5, -0.3, -2.7], [sx * 0.9, 0.2, -3.3]].concat(medP(sx, calc(sx).slice(0, 1))), 0.16, 0.1, { seg: 70 });
-tube('a_calc', sx => medP(sx, calc(sx)), 0.07, 0.05, { galhos: 'med', seg: 30, rad: 7 });
-tube('a_parocc', sx => medP(sx, calc(sx).slice(0, 1).concat(emOrdem(bd(sx, 'cuneus|precuneus'), p => p[1], 5))), 0.06, 0.04, { galhos: 'med', seg: 30, rad: 7 });
-tube('a_dorsalcc', sx => medP(sx, calc(sx).slice(0, 1).concat(arco(bd(sx, 'isthmuscingulate|unknown', 'posteriorcingulate|unknown'), 120, 215, 16).reverse().map(p => fora(p, 0.14)))), 0.06, 0.04, { galhos: 'med', gfr: [0.7, 0.95], seg: 36, rad: 7 });
-tube('a_tempinf', sx => [[sx * 2.0, -0.85, -1.6]].concat(infP(sx, [[2.5, -1.9], [3.1, -2.8], [3.5, -3.9], [3.4, -5.0]])), 0.06, 0.04, { galhos: 'inf', seg: 30, rad: 7 });
-tube('a_tempinf', sx => [[sx * 2.0, -0.85, -1.4]].concat(infP(sx, [[2.6, -0.9], [3.0, 0.0], [3.3, 0.9]])), 0.06, 0.04, { galhos: 'inf', seg: 30, rad: 7 });
-tube('talamoperf', [[0.5, BAS_T[1] + 0.08, BAS_T[2] + 0.1], [0.7, -0.5, -0.7], [1.0, 0.3, -0.8]], 0.05, 0.04, { seg: 20, rad: 6 });
-tube('talamoperf', [[0.3, BAS_T[1] + 0.08, BAS_T[2] + 0.1], [0.4, -0.6, -0.3], [0.6, 0.0, -0.2]], 0.05, 0.04, { seg: 20, rad: 6 });
-tube('coropost', [[2.0, -0.8, -1.8], [2.3, 0.0, -2.3], [2.0, 1.2, -2.0], [1.3, 1.8, -1.0]], 0.05, 0.04, { seg: 30, rad: 6 });
 
 /* ===== VEIAS E SEIOS ===== */
 const SSS0 = 12, SSS1 = 197;
@@ -90,10 +69,5 @@ tube('spsup', sx => [[sx * 1.3, -2.35, 0.5]].concat(infP(sx, [[2.6, -0.9], [3.9,
 tube('spinf', [[1.1, -2.6, 0.4], [1.9, -4.2, -1.2], [3.3, -5.6, -2.45]], 0.09, 0.09);
 tube('vint', [[0.25, 1.0, 0.95], [0.22, 1.25, -0.3], [0.2, 1.1, -1.3], [0.1, 0.65, -1.9]], 0.07, 0.08);
 tube('basal', [[1.3, -1.25, 1.2], [1.9, -1.2, 0.0], [2.1, -0.9, -1.3], [1.6, -0.2, -2.2], [0.6, 0.4, -2.3], [0.1, 0.5, -2.15]], 0.07, 0.09, { seg: 50 });
-tube('silv', sx => surf(sx, [S(sx, 0.9), S(sx, 0.7), S(sx, 0.5), S(sx, 0.3), S(sx, 0.1)], 0.1).concat([[sx * 3.9, -1.7, 3.3], [sx * 2.8, -2.15, 3.0], [sx * 1.8, -2.3, 2.3], [sx * 1.1, -2.25, 1.7]]), 0.08, 0.1, { seg: 70, rad: 7 });
-tube('trolard', sx => { const a = S(sx, 0.55), c = cen(sx, 'postcentral'); return surf(sx, [a, mix(a, c, 0.6), c, desl(c, -sx * 1.2, 1.6, -0.2), desl(c, -sx * 2.6, 2.8, -0.3)], 0.1).concat([desl(sssEm(c[2] - 0.3), sx * 0.3, 0, 0)]); }, 0.07, 0.06, { galhos: 'lat', gfr: [0.3, 0.6], seg: 44, rad: 7 });
-tube('labbe', sx => { const a = S(sx, 0.7); return surf(sx, [a, desl(a, 0, -1.0, -1.0), desl(a, 0, -2.0, -2.4), desl(a, 0, -2.5, -3.6)], 0.1).concat([esp(sx, ST[3])]); }, 0.06, 0.07, { galhos: 'lat', gfr: [0.3, 0.6], seg: 44, rad: 7 });
-[5.6, 4.2, 2.8, 1.2, -0.4, -2.0, -3.6, -5.2].forEach(z0 => {
-  tube('vsup', sx => surf(sx, [[sx * 5.5, 2.8, z0], [sx * 4.6, 4.7, z0 - 0.1], [sx * 2.6, 6.6, z0 - 0.1]], 0.1).concat([desl(sssEm(z0 - 0.1), sx * 0.3, 0, 0)]), 0.05, 0.06, { galhos: 'lat', gfr: [0.35, 0.65], seg: 24, rad: 6 });
-});
+// veias superficiais (silv, trolard, labbe, vsup, vinf): na árvore de 01-arterias-dados.js
 

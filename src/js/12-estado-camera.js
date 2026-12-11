@@ -13,7 +13,7 @@ function applyVisibility() {
   Object.keys(grpObj).forEach(k => grpObj[k].visible = !!state.groupOn[k] && (!state.inflada || k === 'cortex'));
   ALLMESH.forEach(m => {
     const s = m.userData.side;
-    m.visible = !((s === 1 && state.hideL) || (s === -1 && state.hideR)) && !escondeNervo(m) && !(state.troncoIso && (SEP_MESH.indexOf(m) >= 0 || TI_FORA[m.userData.id] || /^nu/.test(m.userData.id) || m.userData.intra)) && !(m.userData.tuboPed && (state.separado || state.troncoIso)) && (!m.userData.cortePed || state.separado || state.troncoIso) && !(state.removidos.has(m.userData.id + '|' + m.userData.side) || state.removidos.has(m.userData.id + '|0')) && !(state.vistaBase && (META[m.userData.id].grp === 'art' || META[m.userData.id].grp === 'ven') && !BASE_FICA[m.userData.id]) && (!m.userData.sulco || state.sulcos || m.userData.id === state.sel || (state.licao && state.licao.set[m.userData.id])) && (!m.userData.corte || state.hideR || state.hideL) && (m.userData.les === undefined || (state.lesao && (!viaSel || m.userData.id === viaSel)));
+    m.visible = !!(!((s === 1 && state.hideL) || (s === -1 && state.hideR)) && !escondeNervo(m) && !(state.troncoIso && (SEP_MESH.indexOf(m) >= 0 || TI_FORA[m.userData.id] || /^nu/.test(m.userData.id) || m.userData.intra)) && !(m.userData.tuboPed && (state.separado || state.troncoIso)) && (!m.userData.cortePed || state.separado || state.troncoIso) && !(state.removidos.has(m.userData.id + '|' + m.userData.side) || state.removidos.has(m.userData.id + '|0')) && !(state.vistaBase && (META[m.userData.id].grp === 'art' || META[m.userData.id].grp === 'ven') && !BASE_FICA[m.userData.id]) && (!m.userData.sulco || (state.sulcos && m.userData.id !== 'fis_long') || m.userData.id === state.sel || (state.licao && state.licao.set[m.userData.id])) && (!m.userData.corte || state.hideR || state.hideL) && (m.userData.les === undefined || (state.lesao && (!viaSel || m.userData.id === viaSel))));
   });
 }
 const tmpC = new THREE.Color();
@@ -23,7 +23,7 @@ function applyAppearance() {
   if (typeof CB !== 'undefined' && CB.corte && (state.sel || '') !== ultimoCorte) { ultimoCorte = state.sel || ''; CB.corte(state.sel); }
   const sel = state.sel, target = sel ? selId(sel) : null;
   const iso = state.isolate && !!sel;
-  const selCortex = !!sel && (REGIONS.indexOf(sel) >= 0 || /^s_/.test(sel));   // sulco selecionado: o córtex continua opaco
+  const selCortex = !!sel && (REGIONS.indexOf(sel) >= 0 || /^s_|^fis_long/.test(sel));   // sulco selecionado: o córtex continua opaco
   const escondida = !!sel && OCULTAS.indexOf(sel) >= 0;
   const oc = oclusao();
   const fantasma = (state.fluxo || (iso && (!selCortex || escondida) && !(oc && oc.cortex))) && !state.inflada;   // córtex quase transparente para mostrar o que está dentro
@@ -143,7 +143,7 @@ function stepInflada(dt) {
 }
 const hintEl = document.querySelector('.hint'), HINT0 = hintEl.textContent;
 function setInflada(on) {
-  state.inflada = !!on;
+  state.inflada = !!on; if (on && !state.groupOn.cortex) { state.groupOn.cortex = true; syncLayerUI(); }   // a vista inflada só mostra o córtex
   const b = document.getElementById('btnInfl'); if (b) b.setAttribute('aria-pressed', on ? 'true' : 'false');
   hintEl.textContent = on ? 'Vista inflada: o córtex é desdobrado para mostrar o fundo dos sulcos (cinza escuro). Estruturas profundas e vasos ficam ocultos nesta vista.' : HINT0;
   applyVisibility(); applyAppearance();

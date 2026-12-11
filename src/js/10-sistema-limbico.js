@@ -20,9 +20,6 @@ cortexMeshes.forEach(m => {
   m.userData.lobo = L; itemOf(L).meshes.push(m);
   if (dk === 'parahippocampal' || dk === 'entorhinal') { m.userData.pai = 'lobo_limb'; itemOf('lobo_limb').meshes.push(m); }   // giro para-hipocampal: lobo temporal e lobo límbico
 });
-// fissura longitudinal do cérebro: linha na margem superior, entre os hemisférios
-tube('fis_long', lin(14, 195, 50).map(a => CONT.pt(a, -0.02)), 0.045, 0.045, { mid: true, seg: 160, rad: 6 });
-ITEMS.fis_long.meshes.forEach(m => { m.userData.sulco = true; m.userData.fis = true; });
 
 // ---- giro subcaloso (área septal): abaixo do rostro do corpo caloso, à frente da lâmina terminal
 fita('gsubcal', sx => medP(sx, [[0, 0.3, 2.85], [0, 0.0, 2.55], [0, -0.35, 2.2], [0, -0.7, 1.85], [0, -0.95, 1.65]], 0.03), u => 0.2 - 0.06 * u, 0.035, { up: [1, 0, 0] });

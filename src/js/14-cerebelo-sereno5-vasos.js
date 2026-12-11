@@ -92,7 +92,7 @@ function cbvContar(m) {
 function cbvPassada() {
   if (!CBV.pronto) return;
   const porGeo = new Map();
-  CBV.ITENS.forEach(id => (ITEMS[id] ? ITEMS[id].meshes : []).forEach(m => { if (m.userData.cbvOk || !m.geometry || !m.geometry.attributes.position) return; const k = m.geometry.uuid; (porGeo.get(k) || porGeo.set(k, { geo: m.geometry, inst: [], id }).get(k)).inst.push(m); }));
+  CBV.ITENS.forEach(id => (ITEMS[id] ? ITEMS[id].meshes : []).forEach(m => { if (m.userData.cbvOk || m.userData.mimir || !m.geometry || !m.geometry.attributes.position) return; const k = m.geometry.uuid; (porGeo.get(k) || porGeo.set(k, { geo: m.geometry, inst: [], id }).get(k)).inst.push(m); }));
   if (!porGeo.size) return;
   porGeo.forEach(({ geo, inst, id }) => {
     const folga = CBV.FOLGA[META[id].grp] || 0.05, r = CBV.relatorio[id] || (CBV.relatorio[id] = { antes: 0, depois: 0, vertices: 0 });

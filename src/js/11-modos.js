@@ -130,7 +130,7 @@ function campoSVG(c) {
     '<text x="40" y="72" text-anchor="middle" font-size="10" fill="currentColor">olho esquerdo</text><text x="120" y="72" text-anchor="middle" font-size="10" fill="currentColor">olho direito</text></svg><figcaption>Campo visual; em preto, a parte perdida.</figcaption></figure>';
 }   // ficam translúcidos quando a camada dos nervos está ligada, para mostrar os núcleos
 
-const state = { sel: null, isolate: true, cortexOp: 1, groupOn: {}, hideL: false, hideR: false, quiz: null, inflada: false, fluxo: false, territ: false, avc: false, lesao: false, les: null, separado: false, troncoIso: false, nervos: 'inteiro', bisturi: false, removidos: new Set(), pilhaRem: [], rotulos: false, ocultar: false, sulcos: false, licao: null, lingua: 'pt', qmodo: 'est' };
+const state = { sel: null, isolate: true, cortexOp: 1, groupOn: {}, hideL: false, hideR: false, quiz: null, inflada: false, fluxo: false, territ: false, avc: false, lesao: false, les: null, separado: false, troncoIso: false, nervos: 'inteiro', bisturi: false, removidos: new Set(), pilhaRem: [], rotulos: false, ocultar: false, sulcos: true, licao: null, lingua: 'pt', qmodo: 'est' };
 Object.keys(GROUPS).forEach(k => state.groupOn[k] = (k === 'cortex' || k === 'art' || k === 'stem' || k === 'cereb' || k === 'ped'));   // abertura: córtex, artérias reais e tronco com o cerebelo real
 
 /* ===== LÍQUOR (Machado, cap. 8) ===== */

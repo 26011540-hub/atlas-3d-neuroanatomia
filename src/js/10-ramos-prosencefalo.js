@@ -31,34 +31,39 @@ nv('n_timp', [[3.0, -6.2, -1.75], [3.25, -5.1, -1.55], [3.45, -4.35, -1.05], [3.
 [['nc5', ['g_trig', 'n_oft', 'n_max', 'n_mand', 'n_v1ramos', 'n_infraorb', 'n_alvinf', 'n_lingual', 'n_auriculo']], ['nc7', ['g_genic', 'n_petmaior', 'n_corda', 'n7_ramos']], ['nc9', ['g_ix', 'n_timp']], ['nc10', ['g_x']]].forEach(q => q[1].forEach(id => ITEMS[id].meshes.forEach(m => { m.userData.pai = q[0]; itemOf(q[0]).meshes.push(m); })));
 
 /* ===== PROSENCÉFALO E ENVOLTÓRIOS (Machado, cap. 7 e 8) ===== */
-// sulcos: linha sobre a superfície, ao longo das bordas da parcelação
-const linhaS = (sx, chave, n, pares) => emOrdem(bd.apply(null, [sx].concat(pares)), chave, n);
-const SUL_DEF = {
-  s_central: [sx => linhaS(sx, p => p[1], 9, ['postcentral|precentral']), 0],
-  s_precentral: [sx => linhaS(sx, p => p[1], 9, ['caudalmiddlefrontal|precentral', 'parsopercularis|precentral', 'precentral|superiorfrontal']), 0],
-  s_poscentral: [sx => linhaS(sx, p => p[1], 8, ['postcentral|supramarginal', 'postcentral|superiorparietal']), 0],
-  s_fronsup: [sx => linhaS(sx, p => -p[2], 8, ['caudalmiddlefrontal|superiorfrontal', 'rostralmiddlefrontal|superiorfrontal']), 0],
-  s_froninf: [sx => linhaS(sx, p => -p[2], 7, ['parstriangularis|rostralmiddlefrontal', 'caudalmiddlefrontal|parsopercularis', 'parsorbitalis|rostralmiddlefrontal']), 0],
-  s_tempsup: [sx => linhaS(sx, p => -p[2], 9, ['middletemporal|superiortemporal', 'bankssts|middletemporal']), 0],
-  s_tempinf: [sx => linhaS(sx, p => -p[2], 8, ['inferiortemporal|middletemporal']), 0],
-  s_intrapar: [sx => linhaS(sx, p => -p[2], 7, ['inferiorparietal|superiorparietal', 'superiorparietal|supramarginal']), 0],
-  s_lateral: [sx => lin(0, 1, 10).map(u => { const p = S(sx, u); return [p[0], p[1] - 0.12, p[2]]; }), 0],
-  s_occtemp: [sx => linhaS(sx, p => -p[2], 7, ['fusiform|inferiortemporal']), 2],
-  s_colateral: [sx => linhaS(sx, p => -p[2], 7, ['fusiform|parahippocampal', 'fusiform|lingual']), 2],
-  s_olfat: [sx => linhaS(sx, p => -p[2], 5, ['lateralorbitofrontal|medialorbitofrontal']), 2],
-  s_calcarino: [sx => calc(sx), 1],
-  s_parocc: [sx => linhaS(sx, p => p[1], 6, ['cuneus|precuneus']), 1],
-  s_corpcal: [sx => arcoCaloso(sx, -60, 215), 1],
-  s_cingulo: [sx => arcoCingulo(sx), 1],
-  s_marginal: [sx => linhaS(sx, p => p[1], 5, ['paracentral|precuneus']), 1],
-  s_subpar: [sx => linhaS(sx, p => -p[2], 5, ['posteriorcingulate|precuneus', 'isthmuscingulate|precuneus']), 1],
-  s_paracent: [sx => linhaS(sx, p => p[1], 5, ['paracentral|superiorfrontal']), 1]
+// sulcos: a própria superfície do sulco (paredes e fundo), na malha do córtex. Cada pedaço usa as posições e normais da região
+// (acompanha a vista inflada) e tem só os seus triângulos; a transparência da cor vai da borda, invisível, ao fundo, escuro.
+const sulSombra = sh => {   // opacidade por vértice (o three r128 não tem cor com alfa)
+  sh.vertexShader = 'attribute float peso; varying float vPeso;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vPeso = peso;');
+  sh.fragmentShader = 'varying float vPeso;\n' + sh.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\n diffuseColor.a *= 0.8 * smoothstep(0.0, 0.75, vPeso); if (diffuseColor.a < 0.02) discard;');
 };
-Object.keys(SUL_DEF).forEach(id => {
-  const f = SUL_DEF[id][0], face = SUL_DEF[id][1];
-  tube(id, sx => { const p = f(sx); return face === 1 ? medP(sx, p, 0.02) : (face === 2 ? p.map(q => [q[0], q[1] - 0.04, q[2]]) : surf(sx, p, 0.025)); }, 0.035, 0.035, { seg: 70, rad: 6 });
-  ITEMS[id].meshes.forEach(m => { m.userData.sulco = true; m.userData.fis = true; });
-});
+(function () {
+  cortexMeshes.forEach(m => {
+    const t = SUL_V[m.userData.dk]; if (!t) return;
+    const g = m.geometry, n = g.attributes.position.count, b = atob(t.slice(1)), cod = new Uint8Array(n);
+    if (!g.userData.sulcos) {
+      if (t[0] === 'r') { let k = 0; for (let i = 0; i < b.length; i += 2) { const v = b.charCodeAt(i), r = b.charCodeAt(i + 1) + 1; cod.fill(v, k, k + r); k += r; } } else for (let i = 0; i < n; i++) cod[i] = b.charCodeAt(i);
+      const I = g.index.array, tri = {}; g.userData.sulcos = [];
+      for (let i = 0; i < I.length; i += 3) { const a = cod[I[i]] >> 3, c = cod[I[i + 1]] >> 3, d = cod[I[i + 2]] >> 3, k = a && (a === c || a === d) ? a : (c && c === d ? c : 0); if (k) (tri[k] || (tri[k] = [])).push(I[i], I[i + 1], I[i + 2]); }
+      const p = g.attributes.position, v = new THREE.Vector3();
+      Object.keys(tri).forEach(k => {
+        const s = new THREE.BufferGeometry(), peso = new Float32Array(n);
+        for (let i = 0; i < n; i++) peso[i] = (cod[i] >> 3) === +k ? (cod[i] & 7) / 7 : 0;
+        s.setAttribute('position', p); s.setAttribute('normal', g.attributes.normal); s.setAttribute('peso', new THREE.BufferAttribute(peso, 1)); s.setIndex(tri[k]);
+        s.boundingBox = new THREE.Box3(); tri[k].forEach(i => s.boundingBox.expandByPoint(v.fromBufferAttribute(p, i)));
+        g.computeBoundingSphere(); s.boundingSphere = g.boundingSphere.clone(); s.boundingSphere.radius *= 1.6;
+        g.userData.sulcos.push([SUL_IDS[k - 1], s]);
+      });
+    }
+    g.userData.sulcos.forEach(([id, s]) => {
+      const q = new THREE.Mesh(s, new THREE.MeshStandardMaterial({ color: META[id].color, roughness: 0.9, metalness: 0, side: THREE.DoubleSide, transparent: true, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2 }));
+      q.material.onBeforeCompile = sulSombra;
+      q.matrixAutoUpdate = false; q.matrix.copy(m.matrix); q.renderOrder = 3; q.frustumCulled = false;
+      q.userData = { sulco: true, fis: true, sulcoSup: true };
+      register(id, q, m.userData.side, 'cortex');
+    });
+  });
+})();
 // septo pelúcido: lâmina mediana entre o corpo caloso e o fórnice
 (function () {
   const top = lin(0.02, 0.62, 24).map(u => CCC.getPointAt(u)), baixo = [[-0.6, 1.62], [-0.1, 1.6], [0.4, 1.53], [0.8, 1.36], [1.05, 1.06], [1.17, 0.72], [1.4, 0.48], [2.0, 0.41], [2.6, 0.43]];

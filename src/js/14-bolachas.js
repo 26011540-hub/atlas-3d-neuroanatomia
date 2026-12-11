@@ -681,7 +681,7 @@ function setBolachas(on) {
   } else {
     renderer.clippingPlanes = []; bolGrp.visible = false; B.foco = false; bolMontarFoco(); bolOrientacao(); if (bolSvg) { bolSvg.innerHTML = ''; bolRotAnt = ''; }
     document.getElementById('modoExplorar').setAttribute('aria-pressed', 'true'); document.getElementById('grpVistas').hidden = false;
-    Object.keys(GROUPS).forEach(k => state.groupOn[k] = (k === 'cortex' || k === 'art')); syncLayerUI(); state.sel = null; setView('lateral');
+    Object.keys(GROUPS).forEach(k => state.groupOn[k] = (k === 'cortex' || k === 'art' || k === 'stem' || k === 'cereb' || k === 'ped')); syncLayerUI(); state.sel = null; setView('lateral');
   }
   applyVisibility(); applyAppearance(); renderInfo(); markList();
 }

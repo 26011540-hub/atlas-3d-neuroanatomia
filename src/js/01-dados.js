@@ -626,7 +626,7 @@ CONF(['n_oft', 'n_max', 'n_mand'], 'Os forames constam da tabela da p. 95 do cap
 CONF(['g_x'], 'Os nomes jugular e nodoso estão no cap. 10; a posição exata em relação ao forame jugular é aproximada.');
 
 /* ---- prosencéfalo e envoltórios: notas e avisos ---- */
-SULCOS.forEach(q => NOTA(q[0], 'Linha traçada sobre a superfície, ao longo da borda entre as regiões da parcelação Desikan-Killiany que este sulco separa. Os limites automáticos nem sempre caem no fundo do sulco: posição aproximada.'));
+SULCOS.forEach(q => NOTA(q[0], 'Mostrado na própria malha: as paredes e o fundo do sulco, calculados pela profundidade do córtex junto à borda entre as regiões que ele separa (parcelação Desikan-Killiany). As pontas são aproximadas.'));
 CONF(['s_olfat'], 'Traçado pela borda entre as regiões orbitofrontais medial e lateral da parcelação, que só aproxima o sulco olfatório.');
 CONF(['aderencia'], 'Aparece só como rótulo na figura 7.1; o texto lido não a descreve. Inconstante.');
 CONF(['fimbria', 'giroden'], 'Aparecem como rótulos na figura 7.3; o texto lido só cita a fímbria pela ligação do fórnice ao hipocampo. Forma esquemática sobre a malha real do hipocampo.');

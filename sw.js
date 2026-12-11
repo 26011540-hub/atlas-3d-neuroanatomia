@@ -4,7 +4,7 @@
    - Núcleo (córtex, bibliotecas, ícones, modelos da abertura): guardado na instalação; o app abre sem internet.
    - Demais modelos (models/, dados_brainder/): guardados na primeira vez que são usados e atualizados em segundo plano.
    - three.js e fontes (CDN): guardados na primeira visita, cópia local daí em diante. */
-const VERSAO = '38a0fd28332b';
+const VERSAO = '06a3bad98879';
 const NUCLEO = 'mimir-nucleo-' + VERSAO, MODELOS = 'mimir-modelos', EXTERNOS = 'mimir-externos';
 const LISTA_NUCLEO = [
   './', './atlas-3d-neuroanatomia.html', './index.html', './manifest.webmanifest',
