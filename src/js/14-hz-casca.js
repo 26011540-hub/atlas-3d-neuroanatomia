@@ -8,18 +8,21 @@
    Os controles existentes são só movidos (os eventos continuam valendo); a casca roda depois que o atlas monta. */
 const CASCA = { folha: 'baixa' };
 const cascaCel = () => window.matchMedia('(max-width: 899px)').matches;
+// ícones próprios do Mímir, no traço geométrico da marca (cantos vivos, linhas retas)
 const CASCA_ICONES = {
-  inicio: '<path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/>',
-  explorar: '<path d="M5 13c-1-5 3-9 8-9s7 3 7 6c0 2-1 3-3 3h-1c-1 1-3 2-5 1H9c-2 1-4 0-4-1z"/><path d="M12 4c-1 3 0 5-1 8M7 10c2-1 5 0 8 1"/>',
-  cortes: '<rect x="4" y="5" width="16" height="4" rx="1"/><rect x="4" y="11" width="16" height="4" rx="1"/><rect x="4" y="17" width="16" height="2.5" rx="1"/>',
-  tronco: '<path d="M10 3h4l-.5 7 .5 5-1 6h-2l-1-6 .5-5z"/>',
-  cerebelo: '<ellipse cx="12" cy="13" rx="8" ry="5.5"/><path d="M5 12c3-1 5 1 7 0s5-1 7 0M6 15c3 0 4 1 6 0s4-1 6 0"/>',
-  estudar: '<path d="M4 6c3-1 5-1 8 1v13c-3-2-5-2-8-1zM20 6c-3-1-5-1-8 1v13c3-2 5-2 8-1z"/>',
-  teste: '<circle cx="12" cy="12" r="8"/><path d="M9 12l2 2 4-4"/>',
-  buscar: '<circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/>',
-  painel: '<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M14 5v14"/>'
+  inicio: '<path d="M3 11 12 4l9 7M5.5 9.5V20h13V9.5M10 20v-5h4v5M12 4 9.5 1.8M12 4l2.5-2.2"/>',
+  explorar: '<path d="M11 4.5H7.5L4 8v8l3.5 3.5H11zM13 4.5h3.5L20 8v8l-3.5 3.5H13zM8 8.5v3.5h2M16 8.5v3.5h-2M7.5 15.5H10M16.5 15.5H14"/>',
+  cortes: '<path d="M4 7.5 7.5 4H20l-3.5 3.5zM4 13.5 7.5 10H20l-3.5 3.5zM4 19.5 7.5 16H20l-3.5 3.5z"/>',
+  tronco: '<path d="M9.5 3h5v3l2 2v4l-2 2v7h-5v-7l-2-2V8l2-2zM7.5 8h9M7.5 12h9"/>',
+  cerebelo: '<path d="M3 10l3-4h12l3 4v3l-4 5h-3l-2-2-2 2H7l-4-5zM12 6v10M5 10h4.5M14.5 10H19M6 13.5h3.5M14.5 13.5H18"/>',
+  estudar: '<path d="M3 5h7l2 2 2-2h7v14h-7l-2 2-2-2H3zM12 7v14"/>',
+  teste: '<path d="M12 3l8 3v7l-8 8-8-8V6zM8.5 12l2.5 2.5 4.5-5"/>',
+  buscar: '<path d="M9 4h4l3 3v4l-3 3H9l-3-3V7zM15 14l5 5"/>',
+  painel: '<path d="M3 5h18v14H3zM15 5v14"/>',
+  bisturi: '<path d="M4 20 15 9l3 3L8 20zM15 9l4-4 1 1-2 6"/>',
+  inflar: '<path d="M8.5 6.5h7l2 2v7l-2 2h-7l-2-2v-7zM3 3l3 3M21 3l-3 3M3 21l3-3M21 21l-3-3"/>'
 };
-const cascaIcone = k => '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' + CASCA_ICONES[k] + '</svg>';
+const cascaIcone = k => '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" stroke-miterlimit="6">' + CASCA_ICONES[k] + '</svg>';
 const CASCA_PORTAS = [
   { k: 'explorar', t: 'Explorar o encéfalo', d: 'Gire, aproxime e clique em giros, núcleos, vasos e nervos. Cada estrutura abre uma ficha com função, irrigação e clínica.' },
   { k: 'cortes', t: 'Cortes coronais', d: 'As 12 bolachas do gabarito da Unicamp, com nomes, ventrículos vazados e teste por face.' },

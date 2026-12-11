@@ -555,12 +555,15 @@ function bolOrientacao() {
   const marcas = BOL_Z.map(z => { const L = linha(z); return '<line x1="' + L[0].toFixed(1) + '" y1="' + L[1].toFixed(1) + '" x2="' + (L[0] + (L[2] - L[0]) * 0.07).toFixed(1) + '" y2="' + (L[1] + (L[3] - L[1]) * 0.07).toFixed(1) + '" stroke="#8fb3bb" stroke-width=".6"/>'; }).join('');
   o.hidden = false;
   o.innerHTML = '<svg viewBox="0 0 120 84" width="132" height="92">' +
-    '<path d="M12,44 C9,25 28,10 58,10 C88,10 108,22 108,40 C108,50 102,55 95,55 L84,55 C77,61 66,60 60,56 L41,58 C30,62 15,58 12,44 Z" fill="#e9dccb" stroke="#6b5248" stroke-width="1"/>' +
-    '<path d="M44,40 C52,30 70,30 78,40" fill="none" stroke="#a9c3d1" stroke-width="3" stroke-linecap="round"/>' +
-    '<ellipse cx="91" cy="61" rx="14" ry="8" fill="#d8c6b4" stroke="#6b5248" stroke-width="1"/>' +
-    '<path d="M68,55 C70,64 72,70 72,80 L78,80 C78,70 77,62 76,55 Z" fill="#e2cdb9" stroke="#6b5248" stroke-width="1"/>' + marcas +
-    '<polygon points="' + [La[0], La[1], Lb[0], Lb[1], Lb[2], Lb[3], La[2], La[3]].map(v => v.toFixed(1)).join(',') + '" fill="rgba(230,70,60,.28)"/>' +
-    '<line x1="' + Lv[0].toFixed(1) + '" y1="' + Lv[1].toFixed(1) + '" x2="' + Lv[2].toFixed(1) + '" y2="' + Lv[3].toFixed(1) + '" stroke="#e6463c" stroke-width="1.4"/>' +
+    /* traço geométrico, como os ícones: contorno do encéfalo, sulco central, corpo caloso, cerebelo e tronco */
+    '<g fill="rgba(231,224,210,.08)" stroke="#e7e0d2" stroke-width="1.1" stroke-linejoin="miter" stroke-linecap="square">' +
+    '<path d="M12 44 L12 30 L22 17 L38 11 L58 10 L80 11 L98 18 L107 30 L108 44 L102 54 L84 55 L76 59 L62 57 L41 58 L24 58 Z"/>' +
+    '<path d="M78 58 L86 54 L100 55 L106 61 L100 68 L86 69 L78 64 Z"/>' +
+    '<path d="M68 56 L76 56 L78 66 L78 76 L72 76 L71 66 Z"/></g>' +
+    '<g fill="none" stroke="#e7e0d2" stroke-width=".8" opacity=".7" stroke-linecap="square"><path d="M62 10 L60 20 L64 26 L60 31"/><path d="M84 61 H101 M82 65 H102"/></g>' +
+    '<path d="M46 42 L41 37 L47 32 L66 30 L80 33 L83 38" fill="none" stroke="#8fb3bb" stroke-width="2.4" stroke-linejoin="miter"/>' + marcas +
+    '<polygon points="' + [La[0], La[1], Lb[0], Lb[1], Lb[2], Lb[3], La[2], La[3]].map(v => v.toFixed(1)).join(',') + '" fill="rgba(196,85,59,.32)"/>' +
+    '<line x1="' + Lv[0].toFixed(1) + '" y1="' + Lv[1].toFixed(1) + '" x2="' + Lv[2].toFixed(1) + '" y2="' + Lv[3].toFixed(1) + '" stroke="#e0674a" stroke-width="1.6"/>' +
     '<text x="60" y="83" text-anchor="middle">Altura do corte ' + B.n + ' (face ' + B.face + ')</text></svg>';
   o.title = 'Esquema próprio do Mímir: encéfalo em vista lateral, polo frontal à esquerda. A faixa vermelha é a fatia; a linha, a face que se vê.';
 }

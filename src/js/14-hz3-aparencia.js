@@ -36,6 +36,10 @@ function aparModos() {
     const b = document.getElementById(id); if (!b || b.querySelector('svg')) return;
     b.innerHTML = cascaIcone(ic) + '<span>' + txt + '</span>'; b.classList.add('com-ic');
   });
+  [['bisturiBtn', 'bisturi', 'Bisturi'], ['btnInfl', 'inflar', 'Vista inflada']].forEach(([id, ic, txt]) => {
+    const b = document.getElementById(id); if (!b || b.querySelector('svg')) return;
+    b.innerHTML = cascaIcone(ic) + '<span>' + txt + '</span>'; b.classList.add('com-ic');
+  });
 }
 // tema: auto (segue o sistema), claro ou escuro
 function aparTema(t) {

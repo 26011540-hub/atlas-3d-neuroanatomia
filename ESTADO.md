@@ -191,3 +191,13 @@ da página atende `fetch`, `GLTFLoader.load` e `img.src` com as cópias embutida
 sem service worker, manifesto e botões "Instalar"/"Guardar tudo". Testado por `file://` no Chrome: abre em 4,8 s, sem
 erros, modos Cortes, Tronco e Cerebelo abrem; só pede fontes do Google (cai nas do sistema sem internet). `dist/` fora do
 git. Rodar sempre depois de `embutir_glb.mjs` (usa `offline.json`).
+
+## Ícones e marca (10/12/2026)
+Nova marca do Mímir (desenho próprio, paleta M2 escolhida pelo autor): crânio de frente, inteiro da metade para baixo,
+calota aberta em linha de serra mostrando o encéfalo em giros, barba viking em fios retos com a medula no fio do meio,
+disco ferrugem ao fundo. Gerada por `scripts/gerar_icone.mjs` (`icones/mimir.svg`; PNGs 180/192/512/maskable gerados no
+Chrome sem janela). Ícones internos (`CASCA_ICONES`) redesenhados no mesmo traço geométrico (cantos vivos), com ícones
+novos para Bisturi e Vista inflada. Esquema "Altura do corte" (`bolOrientacao`) refeito no mesmo traço: contorno, sulco
+central, corpo caloso em arco, cerebelo e tronco; os planos continuam calculados do modelo. A gravura e a marca enviadas
+pelo autor serviram só de referência de estilo. Capturas em `capturas/icones-1/`. O arquivo único precisa ser gerado de
+novo para levar a marca nova.
