@@ -220,8 +220,8 @@ applyAppearance = function () {
 const _rotCbsg = stepRotulos;
 stepRotulos = function () {
   if (!CBSG.on || !CBT.painel) return _rotCbsg();
-  const salva = CBT.anc, salvaF = CBT.fisMalhas; CBT.anc = []; CBT.fisMalhas = [];
-  _rotCbsg(); CBT.anc = salva; CBT.fisMalhas = salvaF;
+  const salva = CBT.anc, nivel0 = CBT.ancNivel, salvaF = CBT.fisMalhas; CBT.anc = []; CBT.fisMalhas = [];
+  _rotCbsg(); if (CBT.ancNivel === nivel0) CBT.anc = salva; /* âncoras recalculadas aqui dentro (sagital como primeira vista): ficam as novas */ CBT.fisMalhas = salvaF;
   if (CBT.cbRotEl.hidden || CBT.rot === 'nenhum') return;
   const w = canvas.clientWidth, h = canvas.clientHeight, caixas = [], usados = new Set(), _p = new THREE.Vector3();
   CBT.cbRotEl.querySelectorAll('.cbrot').forEach(e => { if (!e.dataset.sag) e.hidden = true; });

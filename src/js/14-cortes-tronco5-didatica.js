@@ -8,7 +8,7 @@
      (Weber, Benedikt, Millard-Gubler, Wallenberg) acendendo juntas as estruturas lesadas; "seguir a via";
      teste por clique. Textos das síndromes escritos pelo Mímir a partir do Machado (cap. 19). */
 TC_GR.ped = 1;   // pedúnculos cerebelares também entram no corte
-const TCD4 = { cam: { contorno: true, nucNC: true, nucOutros: true, tratos: true, nervos: true, vent: true, rotulos: true }, nivelRot: 'essencial', hover: null, via: null, sind: null, quiz: null, onde: null };
+const TCD4 = { cam: { contorno: true, nucNC: true, nucOutros: true, tratos: true, nervos: true, vent: true, rotulos: true }, nivelRot: 'essencial', hover: null, via: null, sind: null, lado: 'E', quiz: null, onde: null };   // lado: o da lesão nas síndromes (E ou D do paciente)
 // ---- cores do corte (estilo de livro)
 const TCD4_BEGE = '#ead6bf';
 const TCD4_COR = {
@@ -45,15 +45,21 @@ bolPintar = function (S, opts) {
     if (cat && cat !== 'tecido' && !TCD4.cam[cat]) hex = TCD4_BEGE;                                          // camada desligada: vira tecido
     c.set(hex); return (cache[v] = [c.r * 255, c.g * 255, c.b * 255, cat]); };
   const realce = new Set([opts.sel, TCD4.hover].filter(Boolean)), lesao = TCD4.sind ? new Set(TCD4.sind.ids) : null, via = TCD4.via;
+  const partes = new Set(['mesenc', 'ponte', 'bulbo', 'medula'].map(n => BOL_IDS.indexOf(n)).filter(i => i > 0));
   const casa = (nm, set) => set.has(nm) || bolPais(nm).some(p => set.has(p));
   for (let k = 0; k < id.length; k++) {
     const v = id[k]; if (!v) continue;
     const q = rgb(v), nm = BOL_IDS[v], x = k % NX, y = (k / NX) | 0; let r = q[0], gg = q[1], b = q[2];
     if (nm === 'freticular' && TCD4.cam.nucOutros && ((x % 5 === 0 && y % 5 === 0) || ((x + 2) % 5 === 0 && (y + 2) % 5 === 0))) { r *= 0.62; gg *= 0.6; b *= 0.58; }   // pontilhado
-    const viz = (x > 0 && id[k - 1] !== v) || (x < NX - 1 && id[k + 1] !== v) || (k >= NX && id[k - NX] !== v) || (k < id.length - NX && id[k + NX] !== v);
+    const dif = w => w !== v && !(partes.has(v) && partes.has(w));   // a divisa mesencéfalo/ponte/bulbo é só separação das malhas: sem linha
+    const viz = (x > 0 && dif(id[k - 1])) || (x < NX - 1 && dif(id[k + 1])) || (k >= NX && dif(id[k - NX])) || (k < id.length - NX && dif(id[k + NX]));
     if (viz) { const fora = (x > 0 && !id[k - 1]) || (x < NX - 1 && !id[k + 1]) || (k >= NX && !id[k - NX]) || (k < id.length - NX && !id[k + NX]);
       if (fora) { if (TCD4.cam.contorno) { r = 70; gg = 52; b = 40; } } else if (q[3] !== 'tecido' || TCD4.cam.contorno) { r *= 0.7; gg *= 0.7; b *= 0.7; } }
-    if (lesao) { if (casa(nm, lesao) && x >= NX / 2 - 2) { /* lesão de um lado só: o esquerdo do paciente (à direita da tela) */ r = r * 0.35 + 200; gg = gg * 0.35 + 30; b = b * 0.35 + 40; } else { const l = (r + gg + b) / 3; r = r * 0.45 + l * 0.55; gg = gg * 0.45 + l * 0.55; b = b * 0.45 + l * 0.55; } }
+    if (lesao) {   // lesão de um lado só: o esquerdo do paciente fica à direita da tela
+      const dir = TCD4.lado === 'D', noLado = dir ? x <= NX / 2 + 2 : x >= NX / 2 - 2; let pega = noLado && casa(nm, lesao);
+      if (dir && noLado && !pega) { const me = BOL_IDS[id[y * NX + NX - 1 - x]]; pega = !!me && META[me] && META[me].grp === 'vias' && casa(me, lesao); }   // as vias só têm malha do lado esquerdo: na lesão à direita, espelhadas
+      if (pega) { r = r * 0.35 + 200; gg = gg * 0.35 + 30; b = b * 0.35 + 40; } else { const l = (r + gg + b) / 3; r = r * 0.45 + l * 0.55; gg = gg * 0.45 + l * 0.55; b = b * 0.45 + l * 0.55; }
+    }
     else if (via && nm === via) { r = r * 0.3 + 178; gg = gg * 0.3 + 150; b = b * 0.3 + 10; }
     else if (realce.size && casa(nm, realce)) { r = r + (255 - r) * 0.45; gg = gg + (230 - gg) * 0.45; b = b * 0.55; }
     if (opts.alvo && nm === opts.alvo) { r = r + (255 - r) * 0.55; gg = gg + (230 - gg) * 0.55; b *= 0.45; }
@@ -119,7 +125,7 @@ function tcd4Painel() {
       '<label title="O modelo não separa substância cinzenta e branca; use o fundo RM real"><input type="checkbox" disabled> Cinzenta e branca</label><label title="Os vasos do tronco ainda não entram no corte"><input type="checkbox" disabled> Vasos</label></div>' +
       '<div class="lin">Rótulos: <span class="seg-d"><button type="button" data-tnr="essencial">Essencial</button><button type="button" data-tnr="completo">Completo</button></span>' +
       ' Seguir a via: <select data-tvia><option value="">—</option>' + ['v_cs', 'v_cn', 'v_lm', 'v_st', 'v_aud', 'v_vest'].filter(id => META[id]).map(id => '<option value="' + id + '">' + esc(META[id].name.split(':')[0]) + '</option>').join('') + '</select></div>' +
-      '<div class="lin">Síndromes: ' + Object.keys(TCD4_SIND).map(k => '<button type="button" data-tsind="' + k + '">' + esc(TCD4_SIND[k].nome) + '</button>').join('') + ' <button type="button" data-tquiz title="Esconde os rótulos e pede para clicar na estrutura">Teste por clique</button></div></details>' +
+      '<div class="lin">Síndromes: ' + Object.keys(TCD4_SIND).map(k => '<button type="button" data-tsind="' + k + '">' + esc(TCD4_SIND[k].nome) + '</button>').join('') + ' Lado da lesão: <span class="seg-d"><button type="button" data-tlado="D">Direito</button><button type="button" data-tlado="E">Esquerdo</button></span> <button type="button" data-tquiz title="Esconde os rótulos e pede para clicar na estrutura">Teste por clique</button></div></details>' +
       '<div class="tcq" hidden></div><div class="leg"><b>Núcleos dos nervos cranianos (colunas):</b> ' + Object.values(COLF).map(q => '<span><i style="background:' + q[1] + '"></i>' + esc(q[0]) + '</span>').join('') +
       '<br><b>Vias:</b> <span><i style="background:' + TCD4_COR.v_lm + '"></i>ascendentes (frias)</span><span><i style="background:' + TCD4_COR.v_cs + '"></i>descendentes (quentes)</span><span><i style="background:' + TCD4_COR.flm + '"></i>fascículo longitudinal medial</span><span><i class="pont"></i>formação reticular</span><span><i style="background:#2f7ba8"></i>ventrículo (cavidade)</span></div>';
     el.querySelector('.tccorpo').after(p);
@@ -127,11 +133,13 @@ function tcd4Painel() {
     p.querySelectorAll('[data-tnr]').forEach(b => b.addEventListener('click', () => { TCD4.nivelRot = b.dataset.tnr; tcd4Painel(); tcd4Rotulos(); }));
     p.querySelector('[data-tvia]').addEventListener('change', ev => tcd4Via(ev.target.value || null));
     p.querySelectorAll('[data-tsind]').forEach(b => b.addEventListener('click', () => tcd4Sindrome(TCD4.sind && TCD4.sind.k === b.dataset.tsind ? null : b.dataset.tsind)));
+    p.querySelectorAll('[data-tlado]').forEach(b => b.addEventListener('click', () => tcd4Lado(b.dataset.tlado)));
     p.querySelector('[data-tquiz]').addEventListener('click', () => tcd4Quiz(!TCD4.quiz));
   }
   p.hidden = !tcd4Ativo();
   p.querySelectorAll('[data-tnr]').forEach(b => b.setAttribute('aria-pressed', b.dataset.tnr === TCD4.nivelRot ? 'true' : 'false'));
   p.querySelectorAll('[data-tsind]').forEach(b => b.setAttribute('aria-pressed', TCD4.sind && TCD4.sind.k === b.dataset.tsind ? 'true' : 'false'));
+  p.querySelectorAll('[data-tlado]').forEach(b => b.setAttribute('aria-pressed', b.dataset.tlado === TCD4.lado ? 'true' : 'false'));
   p.querySelector('[data-tquiz]').setAttribute('aria-pressed', TCD4.quiz ? 'true' : 'false');
   p.querySelector('[data-tvia]').value = TCD4.via || '';
 }
@@ -139,14 +147,20 @@ function tcd4Repintar() { TCF.cache.forEach(S => { S._pint = null; S._pintE = nu
 
 // ---- síndromes alternas do tronco (Machado, cap. 19; texto do Mímir)
 const TCD4_SIND = {
-  weber: { nome: 'Weber', nivel: 2.6, ids: ['pedunc', 'v_cs', 'v_cn', 'nc3'], lugar: 'base do pedúnculo cerebral (mesencéfalo)', vaso: 'ramos da artéria cerebral posterior para a base do pedúnculo',
-    sinais: [['Fibras do nervo oculomotor (III)', 'paralisia do III do mesmo lado: ptose, midríase e olho desviado para fora'], ['Trato corticospinal (ainda não cruzado)', 'hemiplegia do lado oposto'], ['Trato corticonuclear', 'paralisia facial central e de outros músculos da cabeça do lado oposto']] },
-  benedikt: { nome: 'Benedikt', nivel: 2.0, ids: ['nc3', 'nu3', 'rubro', 'v_lm', 'v_st'], lugar: 'tegmento do mesencéfalo', vaso: 'ramos da artéria cerebral posterior para o tegmento',
-    sinais: [['Fibras do nervo oculomotor (III)', 'paralisia do III do mesmo lado'], ['Núcleo rubro', 'tremor e movimentos involuntários do lado oposto'], ['Lemnisco medial e lemnisco espinal', 'perda de sensibilidade do lado oposto do corpo']] },
-  millard: { nome: 'Millard-Gubler', nivel: 'pi', ids: ['v_cs', 'baseponte', 'nc6', 'nc7', 'nu7'], lugar: 'base da ponte, na sua parte inferior', vaso: 'ramos paramedianos da artéria basilar',
-    sinais: [['Trato corticospinal (ainda não cruzado)', 'hemiplegia do lado oposto'], ['Fibras do nervo abducente (VI)', 'paralisia do reto lateral do mesmo lado (estrabismo convergente)'], ['Fibras ou núcleo do facial (VII), se a lesão se estende', 'paralisia facial periférica do mesmo lado']] },
-  wallenberg: { nome: 'Wallenberg', nivel: 'ba', ids: ['nuesp5', 'v_st', 'nuamb', 'pci', 'nuvest'], lugar: 'parte lateral do bulbo', vaso: 'artéria cerebelar inferior posterior (ou a vertebral)',
-    sinais: [['Núcleo e trato espinal do trigêmeo', 'perda de dor e temperatura na face do mesmo lado'], ['Trato espinotalâmico lateral (já cruzado)', 'perda de dor e temperatura no corpo do lado oposto'], ['Núcleo ambíguo', 'disfagia, disfonia e paralisia do véu palatino do mesmo lado'], ['Pedúnculo cerebelar inferior', 'ataxia do mesmo lado'], ['Núcleos vestibulares', 'vertigem, náuseas e nistagmo'], ['Fibras simpáticas descendentes (sem malha no modelo)', 'síndrome de Horner do mesmo lado']] } };
+  weber: { nome: 'Weber', pg: 'p. 180 e fig. 19.8 (p. 181)', nota: 'O vaso não é citado nesse trecho do livro: a confirmar.', nivel: 'cs', ids: ['pedunc', 'v_cs', 'v_cn', 'nc3'], lugar: 'base do pedúnculo cerebral (mesencéfalo)', vaso: 'ramos da artéria cerebral posterior para a base do pedúnculo',
+    sinais: [['Fibras do nervo oculomotor (III)', 'paralisia do III do mesmo lado: ptose, midríase e olho desviado para fora'], ['Trato corticospinal (ainda não cruzado)', 'hemiparesia do lado oposto'], ['Trato corticonuclear', 'paralisia facial central e de outros músculos da cabeça do lado oposto']] },
+  benedikt: { nome: 'Benedikt', pg: 'p. 180-181 e fig. 19.8', nota: 'O vaso não é citado nesse trecho do livro: a confirmar. O lemnisco trigeminal ainda não tem malha no modelo.', nivel: 'cs', ids: ['nc3', 'nu3', 'rubro', 'v_lm', 'v_st'], lugar: 'tegmento do mesencéfalo', vaso: 'ramos da artéria cerebral posterior para o tegmento',
+    sinais: [['Fibras do nervo oculomotor (III)', 'paralisia do III do mesmo lado'], ['Núcleo rubro', 'tremores e movimentos anormais do lado oposto'], ['Lemniscos medial, espinal e trigeminal', 'anestesia da metade do corpo do lado oposto, inclusive da cabeça (esta pelo lemnisco trigeminal)']] },
+  millard: { nome: 'Millard-Gubler', pg: 'p. 179 e fig. 19.5', nota: 'O vaso não é citado nesse trecho do livro: a confirmar.', nivel: 'pi', ids: ['v_cs', 'baseponte', 'nc6', 'nc7', 'nu7'], lugar: 'base da ponte, na sua parte inferior', vaso: 'ramos paramedianos da artéria basilar',
+    sinais: [['Trato corticospinal (ainda não cruzado)', 'hemiparesia do lado oposto'], ['Fibras do nervo abducente (VI)', 'paralisia do reto lateral do mesmo lado: estrabismo convergente e diplopia'], ['Fibras do nervo facial (VII), quando a lesão se estende para o lado', 'paralisia facial periférica do mesmo lado']] },
+  wallenberg: { nome: 'Wallenberg', pg: 'p. 177 e fig. 19.3', nota: 'Os sinais vestibulares não estão na lista do Machado: a confirmar em outra fonte.', nivel: 'ba', ids: ['nuesp5', 'v_st', 'nuamb', 'pci', 'nuvest'], lugar: 'parte dorsolateral do bulbo', vaso: 'artéria cerebelar inferior posterior, ramo da vertebral',
+    sinais: [['Núcleo e trato espinal do trigêmeo', 'perda de dor e temperatura na face do mesmo lado'], ['Trato espinotalâmico lateral (já cruzado)', 'perda de dor e temperatura no corpo do lado oposto'], ['Núcleo ambíguo', 'disfagia e disfonia, por paralisia dos músculos da faringe e da laringe'], ['Pedúnculo cerebelar inferior', 'incoordenação dos movimentos (ataxia) na metade do corpo do mesmo lado'], ['Núcleos vestibulares', 'vertigem, náuseas e nistagmo'], ['Fibras simpáticas descendentes (sem malha no modelo)', 'pode aparecer síndrome de Horner do mesmo lado']] } };
+// troca o lado da lesão: o corte acende do outro lado e a ficha diz de que lado fica cada sinal
+function tcd4Lado(l) { TCD4.lado = l === 'D' ? 'D' : 'E'; tcd4Painel(); if (TCD4.sind) { tcd4Repintar(); renderInfo(); } }
+function tcd4ComLado(t) {
+  const m = TCD4.lado === 'D' ? 'direito' : 'esquerdo', o = TCD4.lado === 'D' ? 'esquerdo' : 'direito';
+  return t.replace(/mesmo lado/g, 'mesmo lado (' + m + ')').replace(/lado oposto/g, 'lado oposto (' + o + ')');
+}
 function tcd4Sindrome(k) {
   TCD4.sind = k ? Object.assign({ k }, TCD4_SIND[k]) : null;
   if (k) { TCD4.via = null; state.sel = null; const nv = TCD4_SIND[k].nivel; if (typeof nv === 'number') tcEntrar(nv, true); else setCorteTronco(nv); }   // número: altura f onde as estruturas lesadas aparecem no modelo
@@ -209,9 +223,9 @@ function tcd4Clique(id) {
 })();
 
 // ---- ficha no painel de informação: níveis onde a estrutura aparece e síndromes
-function tcd4Onde() {   // índice de presença por parada (faces reduzidas, preparado aos poucos)
+function tcd4Onde() {   // índice de presença por parada (preparado aos poucos)
   if (TCD4.onde) return TCD4.onde; TCD4.onde = {};
-  let i = 0; const passo = () => { if (i >= TC_PARADAS.length) return; const P = TC_PARADAS[i++], S = tcFaceF(P.f, true); TCD4.onde[P.k] = new Set(Object.keys(S.sec.pres).filter(nm => S.sec.pres[nm] && S.sec.pres[nm].p)); tcOcioso(passo); };
+  let i = 0; const passo = () => { if (i >= TC_PARADAS.length) { TCD4.ondePronto = true; if (state.sel) renderInfo(); return; } const P = TC_PARADAS[i++], pres = bolSecao(0, tcPlano({ f: P.f, res: 0.021 })).pres; TCD4.onde[P.k] = new Set(Object.keys(pres).filter(nm => pres[nm] && pres[nm].p)); tcOcioso(passo); };   // resolução média: na do movimento, os tratos finos sumiam da ponte
   tcOcioso(passo); return TCD4.onde;
 }
 const _infoD = renderInfo;
@@ -221,11 +235,11 @@ renderInfo = function () {
   let h = '';
   if (TCD4.sind) {
     const s = TCD4.sind; h += '<div class="tcsind"><p class="eyebrow">Síndrome alterna do tronco</p><h3>Síndrome de ' + esc(s.nome) + '</h3><p><b>Lesão:</b> ' + esc(s.lugar) + '. <b>Vaso:</b> ' + esc(s.vaso) + '.</p><ul>' +
-      s.sinais.map(q => '<li><b>' + esc(q[0]) + ':</b> ' + esc(q[1]) + '</li>').join('') + '</ul><p class="muted">Lesão desenhada do lado esquerdo do paciente (à direita da tela): as estruturas lesadas estão acesas em vermelho no corte; "mesmo lado" e "lado oposto" se referem a esse lado. Machado, Neuroanatomia Funcional, cap. 19 (considerações anatomoclínicas); texto do Mímir.</p></div>';
+      s.sinais.map(q => '<li><b>' + esc(q[0]) + ':</b> ' + esc(tcd4ComLado(q[1])) + '</li>').join('') + '</ul><p class="tclado">Lado da lesão: <button type="button" class="chipmini" data-tladoi="D" aria-pressed="' + (TCD4.lado === 'D') + '">Direito</button> <button type="button" class="chipmini" data-tladoi="E" aria-pressed="' + (TCD4.lado === 'E') + '">Esquerdo</button></p><p class="muted">As estruturas lesadas estão acesas em vermelho no corte. ' + (TCD4.lado === 'D' ? 'A direita do paciente fica à esquerda da tela.' : 'A esquerda do paciente fica à direita da tela.') + ' ' + esc(s.nota) + ' Machado, Neuroanatomia Funcional, 4ª ed., cap. 19, ' + esc(s.pg) + '; texto do Mímir.</p></div>';
   } else if (state.sel && META[state.sel]) {
     const id = state.sel, onde = tcd4Onde(), em = TC_PARADAS.filter(P => onde[P.k] && (onde[P.k].has(id) || [...onde[P.k]].some(nm => bolPais(nm).indexOf(id) >= 0)));
     const nomes = typeof NOMES !== 'undefined' && NOMES[id] ? NOMES[id] : null;
-    if (nomes) h += '<p class="muted" style="font-size:12.5px"><b>Latim:</b> ' + esc(nomes[0]) + (nomes[1] ? ' · <b>inglês:</b> ' + esc(nomes[1]) : '') + '</p>';
+    if (nomes && !infoEl.querySelector('.nomes')) h += '<p class="muted" style="font-size:12.5px"><b>Latim:</b> ' + esc(nomes[0]) + (nomes[1] ? ' · <b>inglês:</b> ' + esc(nomes[1]) : '') + '</p>';
     if (em.length) h += '<p style="font-size:12.5px"><b>Aparece também em:</b> ' + em.map(P => '<button type="button" class="chipmini" data-tir="' + P.k + '">' + esc(P.curto) + '</button>').join(' ') + '</p>';
     const ss = Object.keys(TCD4_SIND).filter(k => TCD4_SIND[k].ids.indexOf(id) >= 0);
     if (ss.length) h += '<p style="font-size:12.5px"><b>Entra nas síndromes:</b> ' + ss.map(k => '<button type="button" class="chipmini" data-tsi="' + k + '">' + esc(TCD4_SIND[k].nome) + '</button>').join(' ') + '</p>';
@@ -234,6 +248,7 @@ renderInfo = function () {
   if (!h) return;
   const d = document.createElement('div'); d.className = 'tcd4info'; d.innerHTML = h; infoEl.prepend(d);
   d.querySelectorAll('[data-tir]').forEach(b => b.addEventListener('click', () => setCorteTronco(b.dataset.tir)));
+  d.querySelectorAll('[data-tladoi]').forEach(b => b.addEventListener('click', () => tcd4Lado(b.dataset.tladoi)));
   d.querySelectorAll('[data-tsi]').forEach(b => b.addEventListener('click', () => tcd4Sindrome(b.dataset.tsi)));
 };
 
@@ -242,7 +257,7 @@ renderInfo = function () {
 function tcd4Alvo(S) {
   if (S._alvo) return S._alvo;
   const sec = S.sec, NX = sec.NX, NY = sec.NY, res = 13 / NX; let x0 = 1e9, x1 = -1, y0 = 1e9, y1 = -1;
-  for (let y = 0; y < NY; y += 2) for (let x = 0; x < NX; x += 2) { const v = sec.id[y * NX + x]; if (!v) continue; const nm = BOL_IDS[v], g = META[nm] && META[nm].grp; if (g === 'nc' && !/^nu/.test(nm) || g === 'ped' || nm === 'cerebelo' || /^cb_/.test(nm)) continue; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+  for (let y = 0; y < NY; y += 2) for (let x = 0; x < NX; x += 2) { const v = sec.id[y * NX + x]; if (!v) continue; const nm = BOL_IDS[v], g = META[nm] && META[nm].grp; if (g === 'nc' && !/^nu/.test(nm) || g === 'ped' || g === 'vias' || g === 'vent' || nm === 'cerebelo' || /^cb_/.test(nm)) continue; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
   if (x1 < 0) return (S._alvo = { cx: 0, cy: 1.4, lado: 6.4 });
   const cx = -6.5 + (x0 + x1) / 2 * res, cy = 6.2 - (y0 + y1) / 2 * res, lado = Math.max(2.6, Math.min(6.4, Math.max(x1 - x0, y1 - y0) * res * 1.3));
   return (S._alvo = { cx: 0 * cx, cy, lado });   // centro horizontal na linha média (o corte é simétrico)
@@ -263,4 +278,4 @@ const _mostrarD = tcMostrarF;
 tcMostrarF = function (f, final) { const k0 = state.tc.nivel; _mostrarD(f, final); if (final && TCD4.quiz && state.tc.nivel !== k0) tcd4Pergunta(); };
 // as cores da legenda são as mesmas do 3D: as vias ganham as cores por sistema no atlas todo
 ['v_cs', 'v_cn', 'v_lm', 'v_st', 'v_aud', 'v_vest'].forEach(id => { if (META[id] && TCD4_COR[id]) META[id].color = TCD4_COR[id]; });
-if (/debug/.test(location.hash)) window.tcd4Debug = { TCD4, tcd4Sindrome, tcd4Via, tcd4Quiz, tcd4Clique, tcd4Rotulos, TCD4_SIND };
+if (/debug/.test(location.hash)) window.tcd4Debug = { TCD4, tcd4Lado, tcd4Sindrome, tcd4Via, tcd4Quiz, tcd4Clique, tcd4Rotulos, TCD4_SIND };

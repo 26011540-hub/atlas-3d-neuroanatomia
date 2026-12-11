@@ -201,3 +201,12 @@ novos para Bisturi e Vista inflada. Esquema "Altura do corte" (`bolOrientacao`) 
 central, corpo caloso em arco, cerebelo e tronco; os planos continuam calculados do modelo. A gravura e a marca enviadas
 pelo autor serviram só de referência de estilo. Capturas em `capturas/icones-1/`. O arquivo único precisa ser gerado de
 novo para levar a marca nova.
+
+## Conteúdo, etapa 1 (11/12/2026)
+Relatório: `docs/conteudo_etapa1.md`. Glossário, síndromes e créditos conferidos; nomes em latim e inglês cruzados com a TA2; plano dos cortes do mesencéfalo corrigido (`tcEixoAlto`); lado da lesão (`tcd4Lado`); "Onde mais aparece" com tronco e cerebelo; busca com siglas e epônimos (`BUSCA_SIN`). Para pesquisar no Machado: extrair as páginas (`scripts/extrair_paginas_pdf.cjs`) e passar o OCR do Windows, sempre fora do projeto. Página impressa = imagem m menos 4 nos caps. 10 a 13, menos 2 nos caps. 17 a 19.
+
+## Bolachas coronais a 23 graus (11/12/2026)
+Relatório: `docs/coronais_planos_24.md`. Inclinação e posições tiradas das linhas de corte da Unicamp; ventrículo lateral calculado com os pedaços juntos (`bolVentMask`); vãos classificados em ventrículo, miolo do cerebelo ou fresta (`bolFrestas`).
+
+## Bolachas: cerebelo real e cores por sistema (11/12/2026)
+Relatório: `docs/bolachas_cores.md`. Em `src/js/14-bolachas.js`: `bolCbPinta` (corte das superfícies do Sereno), `BOL_SIS` e `bolSistema` (famílias de cor), `bolZonas` (ampliar), `bolRotUso` (nomes ou números), painel em barra (`.compacto`).

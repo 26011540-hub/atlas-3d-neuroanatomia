@@ -18,14 +18,29 @@ const TC_LIVRE = { k: 'livre', nome: '', f: 0, fonte: 'modelo', gab: [] }; TC_NI
 
 // ---- eixo do tronco com extrapolação nas pontas (eixoTronco para no primeiro e no último ponto do perfil)
 const TC_PERF = MARCOS.tronco.perfil, TC_NP = TC_PERF.length - 1;
+// Do diencéfalo à ponte alta a face ventral engana o eixo: ela recua na fossa interpeduncular, atrás da ponte, e o plano
+// saía inclinado ao contrário (colículo superior e núcleo rubro nunca caíam no mesmo corte). Ali o plano tem inclinação
+// fixa, a mesma dos cortes da RM (18 graus, eixo MNI 17:38 levado ao modelo), e desce pelos marcos do próprio modelo:
+// f -> distância ao longo do eixo. Entre a ponte alta (5,5) e a média (13) ele se une, sem salto, ao eixo antigo.
+const TC_INC = Math.atan2(0.31, 0.951), TC_ALT = [[-1.5, -0.5], [0.5, -1.15], [2.6, -1.75], [4, -2.1], [5.5, -2.5]], TC_JUNTA = 13;
+const tcEixoAlto = f => {
+  const n = [Math.cos(TC_INC), Math.sin(TC_INC)], L = TC_ALT, i = Math.max(0, Math.min(L.length - 2, L.findIndex(q => q[0] > f) < 0 ? L.length - 2 : L.findIndex(q => q[0] > f) - 1));
+  const s = L[i][1] + (L[i + 1][1] - L[i][1]) * (f - L[i][0]) / (L[i + 1][0] - L[i][0]), t = -0.333;   // t: distância do centro à face ventral
+  return { V: [0, n[0] * s + n[1] * t, n[1] * s - n[0] * t], ang: TC_INC };
+};
 function tcEixoF(f) {
-  if (f >= 0 && f <= TC_NP) return eixoTronco(f);
+  if (f < TC_JUNTA) {
+    let e = tcEixoAlto(Math.min(f, 5.5)), V = e.V, ang = e.ang;
+    if (f > 5.5) { const b = eixoTronco(TC_JUNTA), k = (f - 5.5) / (TC_JUNTA - 5.5), ab = Math.atan2(b.cr[2], b.cr[1]); V = [0, V[1] + (b.V[1] - V[1]) * k, V[2] + (b.V[2] - V[2]) * k]; ang += (ab - ang) * k; }
+    return { V, cr: [0, Math.cos(ang), Math.sin(ang)], dor: [0, Math.sin(ang), -Math.cos(ang)] };
+  }
+  if (f <= TC_NP) return eixoTronco(f);
   const fim = f > TC_NP, e = eixoTronco(fim ? TC_NP : 0), a = TC_PERF[fim ? TC_NP : 0], b = TC_PERF[fim ? TC_NP - 1 : 1], L = Math.hypot(a[0] - b[0], a[1] - b[1]), d = fim ? -(f - TC_NP) : -f;
   return { V: [0, e.V[1] + e.cr[1] * d * L, e.V[2] + e.cr[2] * d * L], cr: e.cr, dor: e.dor };
 }
 tcPlano = function (N) {
   const e = tcEixoF(N.f), p = 0.9, O = [0, e.V[1] + e.dor[1] * p, e.V[2] + e.dor[2] * p];
-  return { O, n: e.cr, u: [1, 0, 0], v: e.dor, X0: -6.5, X1: 6.5, Y0: -1.6, Y1: 6.2, RES: N.res || (BOL_TOQUE ? 0.02 : 0.014), filtro: m => TC_GR[META[m.userData.id].grp] };
+  return { O, n: e.cr, u: [1, 0, 0], v: e.dor, X0: -6.5, X1: 6.5, Y0: -1.6, Y1: 6.2, RES: N.res || (BOL_TOQUE ? 0.02 : 0.014), filtro: m => TC_GR[META[m.userData.id].grp] && !/^vlat/.test(m.userData.id) };   // os cornos dos ventrículos laterais passam atrás do mesencéfalo e não são do corte do tronco
 };
 
 // ---- faces: cache com limite; resolução reduzida (3x) para o movimento, cheia quando o corte para

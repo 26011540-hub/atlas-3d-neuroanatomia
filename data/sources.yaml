@@ -88,14 +88,14 @@ fontes:
     tipo: referencia
 
   - id: coulombe2021
-    nome: "Coulombe et al. 2021, A Topographic Atlas of the Human Brainstem (Front. Neuroanat. 15:627656)"
+    nome: "Coulombe et al. 2021, A Topographic Atlas of the Human Brainstem in the Ponto-Mesencephalic Junction Plane (Front. Neuroanat. 15:627656)"
     url_original: "https://www.frontiersin.org/articles/10.3389/fnana.2021.627656/full"
     doi: "10.3389/fnana.2021.627656"
     licenca: "CC BY 4.0"
     comercial_permitido: true
     share_alike: false
-    credito_exato: "Referência para conferir e redesenhar os contornos dos núcleos e tratos do tronco: Coulombe V et al. A Topographic Atlas of the Human Brainstem. Front Neuroanat 2021;15:627656 (título completo e autores a conferir) (CC BY 4.0). Nenhuma prancha está no atlas."
-    credito_conferido: false   # licença conferida na página da revista (21/11/2026); título e autores escritos de memória
+    credito_exato: "Referência para conferir e redesenhar os contornos dos núcleos e tratos do tronco: Coulombe V, Saikali S, Goetz L, Takech MA, Philippe É, Parent A, Parent M. A Topographic Atlas of the Human Brainstem in the Ponto-Mesencephalic Junction Plane. Front Neuroanat 2021;15:627656. doi:10.3389/fnana.2021.627656 (CC BY 4.0). Nenhuma prancha está no atlas."
+    credito_conferido: true    # licença conferida na página da revista (21/11/2026); título, autores e DOI conferidos no PubMed, PMID 34483849 (11/12/2026)
     usado_hoje: true
     tipo: referencia
     observacao: "consulta para revisar os contornos do Mímir; pranchas CC BY poderiam ser adaptadas com crédito, mas o Mímir redesenha"
@@ -105,8 +105,8 @@ fontes:
     licenca: "CC BY 4.0 (artigo); volumes sem repositório público encontrado"
     comercial_permitido: true
     share_alike: false
-    credito_exato: "Referência de posição dos núcleos do tronco sobre RM: Agostinelli LJ et al. J Neurosci 2023;43(2):221-239, PMC9838717 (CC BY 4.0; autores e DOI a conferir). Nada do artigo está no atlas."
-    credito_conferido: false   # licença conferida no PMC (21/11/2026); DOI e autores escritos de memória
+    credito_exato: "Referência de posição dos núcleos do tronco sobre RM: Agostinelli LJ, Seaman SC, Saper CB, Fykstra DP, Hefti MM, Koscik TR, Dlouhy BJ, Bassuk AG. Human Brainstem and Cerebellum Atlas: Chemoarchitecture and Cytoarchitecture Paired to MRI. J Neurosci 2023;43(2):221-239. doi:10.1523/JNEUROSCI.0587-22.2022 (CC BY 4.0). Nada do artigo está no atlas."
+    credito_conferido: true    # licença conferida no PMC (21/11/2026); título, autores e DOI conferidos no PubMed, PMID 36442999 (11/12/2026)
     usado_hoje: true
     tipo: referencia
     observacao: "só consulta de posição"
@@ -330,8 +330,8 @@ fontes:
     licenca: "CC BY-NC-SA 4.0"
     comercial_permitido: false
     share_alike: true
-    credito_exato: "BigBrain: Amunts K, Lepage C, Borgeat L, et al. Science 2013;340:1472–1475. BigBrain Release 2015, CC BY-NC-SA 4.0."
-    credito_conferido: false   # licença conferida no License.txt do FTP oficial (21/11/2026); autores, título e DOI do artigo ainda de memória
+    credito_exato: "Amunts K, Lepage C, Borgeat L, et al. BigBrain: an ultrahigh-resolution 3D human brain model. Science 2013;340(6139):1472–1475. doi:10.1126/science.1235381. BigBrain Release 2015, CC BY-NC-SA 4.0."
+    credito_conferido: true    # licença conferida no License.txt do FTP oficial (21/11/2026); autores, título e DOI conferidos no PubMed, PMID 23788795 (11/12/2026)
     espaco: "MNI ICBM152 2009b simétrico (volume já registrado pelo projeto BigBrain)"
     downloads:
       - arquivo: "full8_200um_2009b_sym.nii.gz"

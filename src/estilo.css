@@ -197,7 +197,11 @@ details.grp li button.on { background: var(--accent); color: var(--accent-ink); 
 @media (max-width: 600px) { .stage .bolori { transform: scale(.8); transform-origin: bottom right; } }
 .stage svg.bolrot { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; z-index: 2; }
 .stage svg.bolrot .rt { pointer-events: all; cursor: pointer; }
-.stage svg.bolrot text { font: 600 11px var(--f-body); paint-order: stroke; stroke: rgba(8,14,18,.88); stroke-width: 3px; }
+.stage svg.bolrot .fundo { fill: rgba(10,18,22,.82); }
+.stage svg.bolrot .rt.on .fundo { fill: #10181b; stroke: #ffd23f; stroke-width: 1; }
+.stage svg.bolrot .sob { fill: none; stroke: rgba(8,14,18,.75); stroke-width: 3.4; }
+.stage svg.bolrot .num text { font: 700 11.5px var(--f-body); stroke: none; }
+.stage svg.bolrot text { font: 600 12.5px var(--f-body); paint-order: stroke; stroke: rgba(8,14,18,.88); stroke-width: 3px; }
 .stage svg.bolrot .rt.on text { font-weight: 700; }
 .bolpainel.compacto .extra { display: none; }
 @media (max-width: 600px) { .bollista { max-height: none; } .bolpainel { font-size: 12px; left: 6px; bottom: 6px; padding: 7px 8px; } .bolpainel .bolnivel { display: none; } }
@@ -435,6 +439,9 @@ abbr.termo:hover::after, abbr.termo:focus::after { content: attr(data-def); posi
 .glos dl { margin: 8px 0 0; display: grid; grid-template-columns: max-content 1fr; gap: 4px 12px; font-size: 13.5px; }
 .glos dt { font-weight: 700; color: var(--accent); }
 .glos dd { margin: 0; }
+.glos-ref { display: block; color: var(--muted); font-size: 11.5px; }
+.tcdid .seg-d button[data-tlado], .chipmini { min-height: 24px; }
+.tcd4info .chipmini[aria-pressed="true"] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
 @media (max-width: 520px) { .glos dl { grid-template-columns: 1fr; } .glos dd { margin-bottom: 6px; } }
 .revisao { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
 .rev-on { margin: 0; font-weight: 600; color: var(--accent); }
@@ -494,3 +501,34 @@ abbr.termo:hover::after, abbr.termo:focus::after { content: attr(data-def); posi
 /* desempenho: nada de desfoque de fundo sobre o canvas 3D (era refeito a cada quadro ao girar) */
 .views .grupo, .chipbtn, .views .grupo .chipbtn { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
 .views .grupo { background: var(--glass); }
+
+/* Cortes coronais: painel em barra fina, lista por sistema */
+.bolpainel.compacto { left: 10px; right: 10px; bottom: 10px; max-width: none; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 16px; padding: 7px 12px; overflow: visible; }
+.bolpainel.compacto .hud-cab { display: contents; }
+.bolpainel.compacto #bolN { order: 1; } .bolpainel.compacto #bolStatus { order: 1; } .bolpainel.compacto .bolregua { order: 2; } .bolpainel.compacto .bolface { order: 3; } .bolpainel.compacto .bolzona { order: 4; } .bolpainel.compacto .bolmais { order: 5; } .bolpainel.compacto .hud-x { order: 6; }
+.bolpainel.compacto .hud-cab .hud-esp { display: none; }
+.bolpainel.compacto .hud-ic, .bolpainel.compacto .hud-tit, .bolpainel.compacto .bolnivel { display: none; }
+.bolpainel.compacto .hud-cab #bolN { margin: 0; white-space: nowrap; color: var(--hud-ink); }
+.bolpainel.compacto .bolregua { flex: 1 1 190px; max-width: 420px; flex-wrap: nowrap; }
+.bolpainel.compacto .lin { flex-wrap: nowrap; }
+.bolpainel:not(.compacto) { max-height: calc(100% - 120px); overflow-y: auto; }
+.bolsis { display: grid; gap: 8px; margin: 8px 0; }
+.bolsis h4 { margin: 0 0 2px; font-size: 11.5px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.bolsis button { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 28px; padding: 2px 6px; border: 0; border-radius: 8px; background: none; color: var(--ink); font: inherit; font-size: 14px; text-align: left; cursor: pointer; }
+.bolsis button:hover, .bolsis button:focus-visible { background: var(--chip); }
+.bolsis i { flex: none; width: 16px; height: 16px; border-radius: 5px; border: 1px solid rgba(0,0,0,.35); box-shadow: 0 0 0 1px rgba(255,255,255,.12); }
+.bolsis .n { flex: none; min-width: 18px; color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; text-align: right; }
+.bolpainel .ct { display: none; }
+@media (max-width: 700px) {
+  .stage.em-cortes .views .grupo { display: none; }
+  .bolpainel .lg { display: none; } .bolpainel .ct { display: inline; }
+  .bolpainel.compacto { left: 6px; right: 6px; gap: 6px 4px; padding: 7px 8px; justify-content: space-between; }
+  .bolpainel.compacto .rotl, .bolpainel.compacto #bolStatus { display: none; }
+  .bolpainel.compacto button { padding: 6px 7px; font-size: 12px; min-height: 32px; white-space: nowrap; }
+  .bolpainel.compacto .lin { gap: 4px; }
+  .bolpainel.compacto #bolN { font-size: 12.5px; }
+  .bolpainel.compacto .bolregua { flex: 1 1 60%; max-width: none; }
+  .bolpainel.compacto .bolregua input { min-width: 60px; }
+  .bolpainel.compacto .hud-x { order: 3; } .bolpainel.compacto .bolface { order: 4; } .bolpainel.compacto .bolzona { order: 5; } .bolpainel.compacto .bolmais { order: 6; }
+  .stage .bolori { transform: scale(.7); transform-origin: bottom right; right: 6px; }
+}

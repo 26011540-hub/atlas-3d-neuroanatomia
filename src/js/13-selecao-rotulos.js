@@ -95,7 +95,7 @@ function ancoraDe(id, esq) {
   lista.forEach(m => { const p = m.geometry.attributes.position, ix = m.geometry.index, n = ix ? ix.count : p.count, passo = Math.max(1, Math.floor(n / 500)); for (let k = 0; k < n; k += passo) { v.fromBufferAttribute(p, ix ? ix.getX(k) : k).applyMatrix4(m.matrixWorld); const d = v.distanceToSquared(c); if (d < bd2) { bd2 = d; best = v.clone(); } } });
   return (ANC[key] = best);
 }
-function nomeL(id) { const n = NOMES[id]; if (state.lingua === 'la' && n) return n[0]; if (state.lingua === 'en' && n) return n[1]; return META[id] ? META[id].name : id; }
+function nomeL(id) { const n = NOMES[id]; if (state.lingua === 'la' && n && n[0]) return n[0]; if (state.lingua === 'en' && n) return n[1]; return META[id] ? META[id].name : id; }
 function stepRotulos() {
   const lic = state.licao, livre = !(state.quiz && !state.quiz.revealed) && !state.inflada;
   const on = (state.rotulos || !!lic) && livre;

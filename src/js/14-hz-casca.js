@@ -104,13 +104,17 @@ function cascaMontarFolha() {
   alca.addEventListener('pointerup', e => { if (y0 === null) return; const dy = e.clientY - y0; y0 = null; if (Math.abs(dy) < 25) return; const ordem = ['baixa', 'meia', 'cheia'], i = ordem.indexOf(CASCA.folha); cascaFolha(ordem[Math.max(0, Math.min(2, i + (dy < 0 ? 1 : -1)))]); e.preventDefault(); });
   cascaFolha('baixa');
 }
-function cascaFolha(f) { CASCA.folha = f; const side = document.querySelector('.side'); if (side) { side.dataset.folha = f; if (f === 'baixa') side.scrollTop = 0; } marca(); }
+function cascaFolha(f) { CASCA.folha = f; const side = document.querySelector('.side'); if (side) { side.dataset.folha = f; if (f === 'baixa') side.scrollTop = 0; } if (state.bol && state.bol.on && state.bol.foco && cascaCel()) bolCamera(); marca(); }
 // escolher uma estrutura no celular abre a ficha pela metade
 const _selCasca = select;
 select = function (id, opt) { _selCasca(id, opt); if (id && cascaCel() && CASCA.folha === 'baixa' && document.querySelector('.side')) cascaFolha('meia'); };
 
 // ---- busca em qualquer modo
 const cascaNorm = t => String(t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+// siglas e nomes antigos que ainda aparecem em aula e prova: só ajudam a achar, não mudam o nome da ficha
+const BUSCA_SIN = { aca1: 'ACA', acp: 'ACP', sca: 'ACS SCA', aica: 'AICA', pica: 'PICA', aqueduto: 'Sylvius', s_lateral: 'fissura de Sylvius', s_central: 'Rolando', fmonro: 'Monro', abmed: 'Magendie', ablat: 'Luschka',
+  galeno: 'veia de Galeno', basal: 'veia de Rosenthal', torcula: 'Herófilo', heubner: 'Heubner', lenticulo: 'lentículo-estriadas', meynert: 'Meynert', gfi_op: 'área de Broca', gfi_tr: 'área de Broca', subtal: 'corpo de Luys', nuew: 'Edinger-Westphal',
+  pineal: 'epífise', hipofise: 'pituitária', amigdala: 'tonsila', putame: 'putâmen', cc: 'CC', v_cs: 'trato piramidal', nc1: 'I par', nc2: 'II par', nc3: 'III par', nc4: 'IV par', nc5: 'V par', nc6: 'VI par', nc7: 'VII par', nc8: 'VIII par', nc9: 'IX par', nc10: 'X par vago', nc11: 'XI par', nc12: 'XII par' };
 function cascaMontarBusca() {
   const el = document.createElement('div'); el.id = 'busca'; el.className = 'busca'; el.hidden = true; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Buscar estrutura');
   el.innerHTML = '<div class="busca-caixa"><div class="busca-topo">' + cascaIcone('buscar') + '<input type="search" id="buscaTxt" placeholder="Buscar: putame, ACM, nervo facial, pons…" autocomplete="off" aria-label="Nome da estrutura"><button type="button" class="busca-fechar" aria-label="Fechar">✕</button></div><ol class="busca-res" id="buscaRes"></ol><p class="busca-dica">Português, latim ou inglês. Enter abre o primeiro resultado.</p></div>';
@@ -121,8 +125,9 @@ function cascaMontarBusca() {
     const out = [];
     Object.keys(META).forEach(id => {
       if (!ITEMS[id] || !ITEMS[id].meshes.length) return;
-      const n = typeof NOMES !== 'undefined' && NOMES[id] ? NOMES[id] : null, alvos = [META[id].name, n && n[0], n && n[1]].filter(Boolean).map(cascaNorm);
+      const n = typeof NOMES !== 'undefined' && NOMES[id] ? NOMES[id] : null, alvos = [META[id].name, n && n[0], n && n[1], BUSCA_SIN[id]].filter(Boolean).map(cascaNorm);
       let s = -1; alvos.forEach(a => { const i = a.indexOf(q); if (i >= 0) { const v = (i === 0 ? 3 : (a[i - 1] === ' ' ? 2 : 1)) - a.length / 200; if (v > s) s = v; } });
+      if (s < 0 && q.indexOf(' ') > 0) { const pal = q.split(/\s+/), junto = ' ' + alvos.join(' '); if (pal.every(w => junto.indexOf(' ' + w) >= 0)) s = 0.5 - alvos[0].length / 200; }   // todas as palavras, em qualquer ordem
       if (s >= 0) out.push([s, id]);
     });
     return out.sort((a, b) => b[0] - a[0]).slice(0, 30).map(x => x[1]);

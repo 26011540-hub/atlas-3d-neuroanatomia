@@ -1,38 +1,39 @@
 /* ===== DIDÁTICA (interface, etapa 4) =====
-   - Ficha: "Onde mais aparece" (faces das bolachas pelo gabarito da Unicamp e lições que usam a estrutura, com atalhos).
+   - Ficha: "Onde mais aparece" (faces das bolachas pelo gabarito da Unicamp, níveis do corte
+     do tronco, modo cerebelo e lições que usam a estrutura, com atalhos).
    - Glossário: termos de posição, de componentes funcionais e clínicos marcados na ficha (toque ou passe o mouse) e
      lista completa no início da aba Lições. Definições escritas pelo Mímir.
    - Revisão: teste "Clique na estrutura" só com as que você mais erra (progresso guardado no aparelho).
    - Volta guiada na primeira visita (4 a 5 passos, pode pular) e dicas que somem depois de usadas. */
 
 // ---- glossário (texto próprio do Mímir; nomenclatura conforme Machado, Neuroanatomia Funcional, 4ª ed.)
-const GLOSSARIO = [
-  ['rostral', 'Na direção da parte da frente do encéfalo (o polo frontal). No tronco encefálico e na medula, quer dizer "mais para cima", em direção ao cérebro.'],
-  ['caudal', 'O oposto de rostral. No tronco encefálico e na medula, quer dizer "mais para baixo"; no cérebro, "mais para trás".'],
-  ['dorsal', 'No tronco encefálico e na medula, o lado de trás (posterior). No cérebro, por causa da curvatura do eixo do sistema nervoso, quer dizer o lado de cima.'],
-  ['ventral', 'No tronco encefálico e na medula, o lado da frente (anterior). No cérebro, quer dizer o lado de baixo, a base.'],
-  ['ipsilateral', 'Do mesmo lado. Uma lesão com sinal ipsilateral mostra o sinal no mesmo lado da lesão.'],
-  ['contralateral', 'Do lado oposto. Por causa das decussações, muitas lesões do encéfalo dão sinais do lado contrário ao da lesão.'],
-  ['aferente', 'Que chega: fibra ou via que leva informação para o sistema nervoso central ou para a estrutura de que se fala.'],
-  ['eferente', 'Que sai: fibra ou via que leva o comando do sistema nervoso central (ou da estrutura de que se fala) para fora.'],
-  ['somático', 'Ligado à "parede" do corpo: pele, músculos esqueléticos, articulações. Somática é a forma feminina.'],
-  ['visceral', 'Ligado às vísceras, aos vasos e às glândulas. No componente "visceral especial" entram também a gustação e os músculos que vêm dos arcos branquiais.'],
-  ['decussação', 'Lugar onde fibras cruzam o plano mediano e passam para o lado oposto (por exemplo, a decussação das pirâmides).'],
-  ['comissura', 'Feixe de fibras que liga estruturas iguais dos dois lados (por exemplo, o corpo caloso e as comissuras anterior e posterior).'],
-  ['lemnisco', 'Feixe de fibras sensitivas em forma de fita, que sobe pelo tronco encefálico (lemniscos medial, lateral e espinal).'],
-  ['pedúnculo', 'Feixe grosso que liga duas partes do encéfalo, como um "cabo" (pedúnculos cerebrais e pedúnculos cerebelares).'],
-  ['hemiplegia', 'Paralisia de metade do corpo, direita ou esquerda.'],
-  ['hemiparesia', 'Fraqueza (paralisia parcial) de metade do corpo.'],
-  ['hemianopsia', 'Perda da visão em metade do campo visual.'],
-  ['ataxia', 'Falta de coordenação dos movimentos, sem que haja fraqueza muscular.'],
-  ['disartria', 'Dificuldade de articular as palavras por alteração motora; a linguagem em si está preservada.'],
-  ['afasia', 'Alteração da linguagem (compreender ou produzir), em geral por lesão do córtex do hemisfério dominante.'],
-  ['diplopia', 'Visão dupla.'],
-  ['ptose', 'Queda da pálpebra superior.'],
-  ['anosmia', 'Perda do olfato.'],
-  ['nistagmo', 'Movimentos oscilatórios involuntários dos olhos.']
+const GLOSSARIO = [   // termo, definição, onde foi conferida
+  ['rostral', 'Na direção da parte da frente do encéfalo (o polo frontal). No tronco encefálico e na medula, quer dizer "mais para cima", em direção ao cérebro.', 'Prometheus, Cabeça e Neuroanatomia, p. 185'],
+  ['caudal', 'O oposto de rostral. No tronco encefálico e na medula, quer dizer "mais para baixo"; no cérebro, "mais para trás".', 'Prometheus, Cabeça e Neuroanatomia, p. 185'],
+  ['dorsal', 'No tronco encefálico e na medula, o lado de trás (posterior). No cérebro, por causa da curvatura do eixo do sistema nervoso, quer dizer o lado de cima.', 'Prometheus, p. 185; Machado, cap. 5, p. 43'],
+  ['ventral', 'No tronco encefálico e na medula, o lado da frente (anterior). No cérebro, quer dizer o lado de baixo, a base.', 'Prometheus, p. 185; Machado, cap. 5, p. 43'],
+  ['ipsilateral', 'Do mesmo lado. Uma lesão com sinal ipsilateral mostra o sinal no mesmo lado da lesão.', 'Machado, cap. 13, p. 126'],
+  ['contralateral', 'Do lado oposto. Por causa das decussações, muitas lesões do encéfalo dão sinais do lado contrário ao da lesão.', 'Machado, cap. 13, p. 126'],
+  ['aferente', 'Que chega: fibra ou via que leva informação para o sistema nervoso central ou para a estrutura de que se fala.', 'Machado, cap. 2, p. 12'],
+  ['eferente', 'Que sai: fibra ou via que leva o comando do sistema nervoso central (ou da estrutura de que se fala) para fora.', 'Machado, cap. 2, p. 12'],
+  ['somático', 'Ligado à "parede" do corpo: pele, músculos esqueléticos, articulações. Somática é a forma feminina.', 'Machado, cap. 2, p. 13'],
+  ['visceral', 'Ligado às vísceras, aos vasos e às glândulas. No componente "visceral especial" entram também a gustação, a olfação e os músculos que vêm dos arcos branquiais.', 'Machado, cap. 2, p. 13, e cap. 10, p. 96'],
+  ['decussação', 'Cruzamento oblíquo: fibras que passam para o lado oposto e seguem mais ou menos na mesma direção (por exemplo, a decussação das pirâmides).', 'Machado, cap. 13, p. 123'],
+  ['comissura', 'Cruzamento em ângulo reto com o plano mediano: fibras que ligam os dois lados e, por isso, correm em direções opostas (por exemplo, o corpo caloso e as comissuras anterior e posterior).', 'Machado, cap. 13, p. 123'],
+  ['lemnisco', 'O nome significa fita: feixes de fibras sensitivas que levam impulsos ao tálamo (lemniscos medial, lateral, espinal e trigeminal).', 'Machado, cap. 13, p. 123'],
+  ['pedúnculo', 'Feixe grosso que liga duas partes do encéfalo, como um "cabo" (pedúnculos cerebrais e pedúnculos cerebelares).', 'Machado, cap. 5, p. 44 e 47'],
+  ['hemiplegia', 'Paralisia de metade do corpo, direita ou esquerda.', 'Machado, cap. 19, p. 173'],
+  ['hemiparesia', 'Fraqueza (paralisia parcial) de metade do corpo.', 'Machado, cap. 19, p. 173'],
+  ['hemianopsia', 'Perda da visão em metade do campo visual.', 'Machado, cap. 29, p. 280'],
+  ['ataxia', 'Falta de coordenação dos movimentos voluntários: erram a força, a extensão e a direção.', 'Machado, cap. 22, p. 211'],
+  ['disartria', 'Dificuldade de articular as palavras por alteração motora; a linguagem em si está preservada.', 'Porto, Semiologia Médica, 8ª ed., cap. 172'],
+  ['afasia', 'Distúrbio da linguagem por lesão das áreas corticais da linguagem, sem que as vias motoras ou sensitivas da fonação expliquem o quadro.', 'Machado, cap. 26, p. 244-245'],
+  ['diplopia', 'Visão dupla.', 'Machado, cap. 19, p. 179'],
+  ['ptose', 'Queda da pálpebra superior.', 'Machado, cap. 19, p. 180'],
+  ['anosmia', 'Perda do olfato.', 'Porto, Semiologia Médica, 8ª ed., cap. 6'],
+  ['nistagmo', 'Movimento oscilatório dos olhos, de vaivém. Pode aparecer em lesões vestibulares ou cerebelares.', 'Machado, cap. 17, p. 156']
 ];
-const GLOS_REF = 'Definições escritas pelo Mímir, com a nomenclatura do Machado, Neuroanatomia Funcional, 4ª ed. (página a conferir).';
+const GLOS_REF = 'Definições escritas pelo Mímir, conferidas na fonte indicada em cada termo. Machado: Neuroanatomia Funcional, 4ª ed.; Prometheus: Atlas de Anatomia, Cabeça e Neuroanatomia.';
 // formas que contam na marcação: plural e feminino
 const GLOS_RE = GLOSSARIO.map(([t, d]) => {
   const raiz = t.replace(/o$/, '[oa]').replace(/ão$/, '(ão|ões)');
@@ -65,23 +66,54 @@ function ondeMaisAparece(id) {
   const ids = new Set([id]); if (typeof bolPais === 'function') { /* o próprio item; peças de um item-pai contam pelo pai */ }
   const faces = []; (typeof GAB !== 'undefined' ? GAB : []).forEach((c, i) => ['a', 'b'].forEach(f => { if ((c[f] || []).indexOf(id) >= 0) faces.push([i + 1, f]); }));
   const lic = []; LICOES.forEach((T, ti) => T.l.forEach((L, li) => { if (L.i.indexOf(id) >= 0) lic.push([ti, li, T.t, L.n]); }));
-  return { faces, lic };
+  return { faces, lic, tronco: ondeTronco(id), cereb: ondeCerebelo(id) };
+}
+// níveis do tronco: a estrutura precisa estar no corte do modelo e fazer parte do gabarito do nível (ou ser núcleo de nervo
+// craniano ou via longa); assim não entram ramos de nervo que só passam por fora. A presença vem do índice do modo tronco.
+const ONDE_LONGAS = new Set(['v_cs', 'v_cn', 'v_lm', 'v_st', 'flm', 'freticular']), ONDE_GR = new Set(['stem', 'nc', 'vias', 'vent', 'ped']);
+function ondeTronco(id) {
+  if (!META[id] || !ONDE_GR.has(META[id].grp) || tcd4Ativo()) return [];
+  const onde = tcd4Onde(), nuc = /^nu/.test(id) || ONDE_LONGAS.has(id);
+  return TC_PARADAS.filter(P => onde[P.k] && (nuc || TC_NIVEIS.find(q => q.k === P.k).gab.indexOf(id) >= 0) && (onde[P.k].has(id) || [...onde[P.k]].some(nm => bolPais(nm).indexOf(id) >= 0)));
+}
+// modo cerebelo: a vista em que a estrutura fica de frente; no verme e nos núcleos, também o corte sagital
+const ONDE_CB_VENTRAL = /^(cb_nodulo|cb_uvula|cb_tonsila|cb_floculo|cb_fn|cb_lingula|f_postlat|f_pospir|pcs|pcm|pci|pica|aica)$/, ONDE_CB_SUP = /^(cb_ant|cb_central|cb_asa|cb_culmen|cb_quadant|cb_quadpost|cb_declive|f_prima|f_precent|f_preculm|sca|v_vermsup|v_cerebsup)$/;
+const ONDE_CB_SAG = /^(vermis|arbvida|cb_cbm|cb_lingula|cb_central|cb_culmen|cb_declive|cb_folium|cb_tuber|cb_piramide|cb_uvula|cb_nodulo|f_prima)$/;
+function ondeCerebelo(id) {
+  const m = META[id]; if (!m || CBT.painel || !ITEMS[id] || !ITEMS[id].meshes.length) return [];
+  const eh = m.grp === 'cereb' || m.grp === 'ped' || ['pica', 'aica', 'sca', 'v_vermsup', 'v_verminf', 'v_cerebsup', 'v_cerebinf'].indexOf(id) >= 0; if (!eh) return [];
+  const v = ONDE_CB_VENTRAL.test(id) ? ['ventral', 'Vista ventral'] : (ONDE_CB_SUP.test(id) ? ['superior', 'Vista superior'] : ['dorsal', 'Vista dorsal']);
+  return ONDE_CB_SAG.test(id) ? [v, ['sagital', 'Corte sagital']] : [v];
 }
 function ondeHtml(id) {
-  const o = ondeMaisAparece(id); if (!o.faces.length && !o.lic.length) return '';
+  const o = ondeMaisAparece(id); if (!o.faces.length && !o.lic.length && !o.tronco.length && !o.cereb.length) return '';
   let h = '<h3>Onde mais aparece</h3><div class="onde">';
   if (o.faces.length) h += '<p class="onde-rot">Cortes coronais</p><div class="onde-chips">' + o.faces.slice(0, 12).map(([n, f]) => '<button type="button" class="chipbtn" data-onde-corte="' + n + '" data-onde-face="' + f + '" title="Abrir a fatia ' + n + ', face ' + (f === 'a' ? 'anterior' : 'posterior') + '">' + n + f + '</button>').join('') + '</div>';
+  if (o.tronco.length) h += '<p class="onde-rot">Cortes do tronco</p><div class="onde-chips">' + o.tronco.map(P => '<button type="button" class="chipbtn" data-onde-tronco="' + P.k + '" title="Abrir o tronco neste corte">' + esc(P.curto) + '</button>').join('') + '</div>';
+  if (o.cereb.length) h += '<p class="onde-rot">Modo cerebelo</p><div class="onde-chips">' + o.cereb.map(([v, t]) => '<button type="button" class="chipbtn" data-onde-cb="' + v + '">' + t + '</button>').join('') + '</div>';
   if (o.lic.length) h += '<p class="onde-rot">Lições</p><div class="onde-chips">' + o.lic.slice(0, 6).map(([ti, li, t, n]) => '<button type="button" class="chipbtn" data-onde-lic="' + ti + '-' + li + '" title="' + esc(t) + '">' + esc(n) + '</button>').join('') + '</div>';
   return h + '</div>';
 }
 function ondeLigar(raiz, id) {
   raiz.querySelectorAll('[data-onde-corte]').forEach(b => b.addEventListener('click', () => {
+    if (state.troncoIso) document.getElementById('modoExplorar').click();
     const n = +b.dataset.ondeCorte; state.bol.face = b.dataset.ondeFace === 'b' && n < 12 ? 'b' : 'a';
     if (!state.bol.on) setBolachas(true);
     bolIr(n, { foco: true }); setTimeout(() => { select(id, { focus: false }); }, 50);
   }));
+  raiz.querySelectorAll('[data-onde-tronco]').forEach(b => b.addEventListener('click', () => {
+    if (state.bol.on) setBolachas(false); if (CBT.painel) setCbPainel(false);
+    if (!state.troncoIso) document.getElementById('tiBtn').click();
+    setCorteTronco(b.dataset.ondeTronco); setTimeout(() => select(id, { focus: false }), 60);
+  }));
+  raiz.querySelectorAll('[data-onde-cb]').forEach(b => b.addEventListener('click', () => {
+    if (state.bol.on) setBolachas(false);
+    if (!CBT.painel) document.getElementById('cbBtn').click();
+    if (b.dataset.ondeCb === 'sagital') setSagital(true); else { cbtVista(b.dataset.ondeCb); const g = META[id].grp; if (!state.groupOn[g]) { state.groupOn[g] = true; syncLayerUI(); applyVisibility(); } }
+    setTimeout(() => select(id, { focus: false }), 60);
+  }));
   raiz.querySelectorAll('[data-onde-lic]').forEach(b => b.addEventListener('click', () => {
-    const [ti, li] = b.dataset.ondeLic.split('-').map(Number); if (state.bol.on) setBolachas(false);
+    const [ti, li] = b.dataset.ondeLic.split('-').map(Number); if (state.bol.on) setBolachas(false); if (state.troncoIso) document.getElementById('modoExplorar').click();
     const t = document.querySelector('[data-panel=licP]'); if (t) t.click(); abrirLicao(ti, li);
   }));
 }
@@ -101,7 +133,7 @@ renderInfo = function () {
 function glosLista() {
   const lp = document.getElementById('licP'); if (!lp || lp.querySelector('.glos')) return;
   const d = document.createElement('details'); d.className = 'glos';
-  d.innerHTML = '<summary>Glossário de termos (' + GLOSSARIO.length + ')</summary><dl>' + GLOSSARIO.map(([t, def]) => '<dt>' + esc(t) + '</dt><dd>' + esc(def) + '</dd>').join('') + '</dl><p class="fonte">' + GLOS_REF + '</p>';
+  d.innerHTML = '<summary>Glossário de termos (' + GLOSSARIO.length + ')</summary><dl>' + GLOSSARIO.map(([t, def, ref]) => '<dt>' + esc(t) + '</dt><dd>' + esc(def) + ' <small class="glos-ref">' + esc(ref) + '</small></dd>').join('') + '</dl><p class="fonte">' + GLOS_REF + '</p>';
   lp.prepend(d);
 }
 
