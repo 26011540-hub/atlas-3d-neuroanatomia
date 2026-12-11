@@ -51,4 +51,7 @@ function setFonteTerritorios(fonte) {
   }));
 })();
 // os territórios abrem pela fonte real (JHU): carrega em segundo plano; o esquema do Machado continua no botão Esquema
-setTimeout(() => setFonteTerritorios('jhu'), 0);
+// o atlas JHU (0,9 MB) é a fonte padrão, mas só desce quando os territórios são ligados (antes vinha na abertura)
+JHU.fonte = 'jhu'; setTimeout(() => document.querySelectorAll('[data-jhu]').forEach(b => b.setAttribute('aria-pressed', b.dataset.jhu === 'jhu' ? 'true' : 'false')), 0);
+const _apJhu = applyAppearance;
+applyAppearance = function () { _apJhu(); if ((state.territ || (typeof oclusao === 'function' && oclusao())) && JHU.fonte === 'jhu' && !JHU.carga) setFonteTerritorios('jhu'); };   // territórios ou modo AVC

@@ -144,3 +144,43 @@ Feita a reforma das 12 bolachas coronais que ficou para depois do tronco (Parte 
 - C4: ventrículos vazados com molde 3D (`bolVentMask`, `BOL_MOLDE_MAT`, botão "Ventrículos vazados"), frestas escuras (`bolFrestas`), esquema da altura do corte (`bolOrientacao`), pré-pintura em segundo plano (`bolPrePintarFoco`).
 - C5: presença refeita depois das cavidades (`bolPres`); revisão das 23 faces contra o gabarito.
 - Planos inclinados (10/12/2026): referencial próprio das bolachas (`BOL_INCL` = -15 graus, `bolMundoDe`, `bolLocalY/Z`; `bolGrp` é o referencial inclinado; molde e recorte pela normal `BOL_N`). Relatório: `docs/coronais_planos.md`.
+
+## Interface e aplicativo, etapa 1: otimização (10/12/2026)
+Plano: `docs/interface_etapa0.md`; relatório: `docs/interface_etapa1.md`.
+- O córtex saiu do HTML: `src/js/15-carga.js` busca `dados_brainder/cortex.glb` com progresso (o HTML caiu de 5,2 para 0,86 MB; `scripts/embutir_glb.mjs` não embute mais o GLB).
+- Cache de geometria no aparelho (IndexedDB `mimir`, loja `geo`): cerebelo (`03-cortex-cerebelo.js`, chave `cb..._v2`) e tronco (`04-tronco.js`, chave `tronco..._v1`). Mudou o cálculo, aumentar o `_v`.
+- Sob demanda: territórios JHU (ao ligar territórios ou o modo AVC) e cerebelo com folhas (ao chegar perto).
+
+## Interface e aplicativo, etapa 2: aplicativo (PWA) (10/12/2026)
+Relatório: `docs/interface_etapa2.md`.
+- `manifest.webmanifest` e ícones próprios em `icones/` (gerados de `icones/mimir.svg`; o servidor local grava os PNG pela rota `POST /__icone/`).
+- Service worker: fonte em `src/sw.js`; o build grava `sw.js` (versão = impressão digital da página) e `offline.json` (lista de todos os modelos).
+- Botões "Instalar o app" (Android e computador; no iPhone mostra o caminho) e "Guardar tudo para usar sem internet" (19 MB).
+- Progresso do estudo no aparelho: `src/js/14-a-progresso.js` (`localStorage` `mimir-progresso`), ligado aos testes do atlas, das bolachas e do tronco e às lições.
+
+## Interface e aplicativo, etapa 3: nova estrutura (10/12/2026)
+Relatório: `docs/interface_etapa3.md`. Tudo em `src/js/14-hz-casca.js` (roda depois que o atlas monta; só move os controles existentes) e no fim de `src/estilo.css` ("Casca do aplicativo").
+- Tela de início com as portas e "Continuar de onde parei" (`localStorage` `mimir-ultimo`; `mimir-inicio` = abrir sempre).
+- Celular (< 900 px): 3D em tela cheia, barra inferior, ficha que sobe de baixo (`.side[data-folha]`: baixa, meia, cheia).
+- Computador: botões Início, Buscar e Painel (recolhe o painel).
+- Busca em qualquer modo (português, latim, inglês, sem acento; tecla /).
+- Camadas: O que ver · Atalhos · Para estudar · Avançado (fonte dos modelos, com nomes claros).
+- Bolachas no celular abrem em "Números" até o estudante escolher (`mimir-rot`).
+
+## Interface e aplicativo, etapa 4: didática (10/12/2026)
+Relatório: `docs/interface_etapa4.md`. Código: `src/js/14-hz2-didatica.js` (+ o sorteio da revisão em `nextQuestion`, `14-interface.js`).
+- Ficha: "Onde mais aparece" (faces das bolachas e lições, com atalhos) e termos do glossário marcados (passar o mouse ou tocar).
+- Glossário de 24 termos no topo da aba Lições.
+- Revisão do que mais erra (`state.qRevisao`), também pela tela de início.
+- Volta guiada na primeira visita (`mimir-tour`), "Rever a volta guiada" na tela de início; a dica de girar some depois do primeiro giro (`mimir-girou`).
+
+## Interface e aplicativo, etapa 5: aparência (10/12/2026)
+Relatório: `docs/interface_etapa5.md`. Código: `src/js/14-hz3-aparencia.js` e o fim de `src/estilo.css` ("Aparência").
+- Painéis dos modos com cabeçalho padrão (ícone, título, Opções, ×) e estilo HUD único (`--hud-*`); "Voltar a explorar" virou o ×.
+- Ícones nos botões de modo; "Bolachas" se chama "Cortes" na barra (o painel diz "Cortes coronais").
+- Tema Automático/Claro/Escuro na tela de início (`mimir-tema`, aplicado no `<head>`).
+- Transições (painéis, troca de modo, início) respeitando "reduzir movimento"; tela de carregamento com logo e barra de progresso.
+
+## Interface e aplicativo, etapa 6: revisão e publicação (10/12/2026)
+Relatório: `docs/interface_etapa6.md`. Acessibilidade (nomes, contraste, `lang`, diálogos modais), testes em computador, tablet e celular, desempenho medido contra `d1a6ea0` (1ª abertura 5,6 → 4,8 s; próximas 2,4 s; 50 fps). Service worker registrado só depois que o modelo abre; sem `backdrop-filter` sobre o canvas. O HTML não abre mais com duplo clique (o córtex é arquivo à parte): usar o Pages ou `node scripts/servidor.mjs`.
+

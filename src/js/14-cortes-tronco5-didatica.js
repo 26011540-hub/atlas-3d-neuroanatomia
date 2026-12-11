@@ -193,7 +193,7 @@ function tcd4Pergunta() {
 function tcd4Clique(id) {
   const q = TCD4.quiz;
   if (q && q.alvo) {
-    q.feitas++; const certo = id === q.alvo || bolPais(id).indexOf(q.alvo) >= 0, txt = (META[q.alvo].f || '').split('. ')[0];
+    q.feitas++; const certo = id === q.alvo || bolPais(id).indexOf(q.alvo) >= 0, txt = (META[q.alvo].f || '').split('. ')[0]; progResposta(q.alvo, certo, 'tronco');
     if (certo) { q.ok++; q.msg = '<span class="ok">Certo.</span> ' + esc(txt) + '.'; }
     else q.msg = '<span class="erro">Não: você clicou em ' + esc(id ? META[id].name : 'nada') + '.</span> ' + esc(META[q.alvo].name) + ': ' + esc(txt) + '.';
     tcd4Pergunta(); return;

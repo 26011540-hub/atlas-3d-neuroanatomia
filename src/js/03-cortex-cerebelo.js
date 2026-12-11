@@ -110,33 +110,49 @@ const CB = (function () {
     let P = new Float32Array(n0 * 3); for (let i = 0; i < n0; i++) { v.fromBufferAttribute(p, i).applyMatrix4(src.matrix); P[i * 3] = v.x; P[i * 3 + 1] = v.y; P[i * 3 + 2] = v.z; }
     let I = new Uint32Array(g.index.array);
     let t0 = performance.now(); const soma = (k) => { TEMPOS['cb_' + k] = (TEMPOS['cb_' + k] || 0) + Math.round(performance.now() - t0); t0 = performance.now(); };
-    [P, I] = refina(P, I, window.matchMedia && matchMedia('(pointer: coarse)').matches ? 0.11 : 0.085);   // superfície lisa: só as fissuras na geometria
-    soma('refina1');
-    { const kc = [], kq = (Q, i) => { if (kc[i] === undefined) kc[i] = classifica(Q[i * 3], Q[i * 3 + 1], Q[i * 3 + 2]).k; return kc[i]; };
-      [P, I] = refina(P, I, 0, (a, b, d, Q) => d > 0.03 && kq(Q, a) !== kq(Q, b)); }   // afina a malha só onde passa uma fissura: borda limpa
-    soma('refina2');
-    const n = P.length / 3, [viz, borda] = vizinhos(n, I);
-    soma('vizinhos'); taubin(P, viz, borda, 4); soma('taubin');
-    const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(P, 3)); geo.setIndex(new THREE.BufferAttribute(I, 1)); geo.computeVertexNormals();
-    const N = geo.attributes.normal.array, cor = new Float32Array(n * 3), cls = new Array(n);
-    for (let i = 0; i < n; i++) {
-      const c = cls[i] = classifica(P[i * 3], P[i * 3 + 1], P[i * 3 + 2]);
-      const rr = Math.hypot(P[i * 3 + 1] - F[1], P[i * 3 + 2] - F[2]);
-      const folha = smooth(1.4, 2.8, rr) * (0.5 + 0.5 * Math.cos(2 * Math.PI * c.t / 2.2));   // folhas: só no sombreado (cor), sem relevo
-      let d = 0;
-      for (let f = 0; f < 8; f++) { const dt = (c.t - fisAng(c.ax, f)) / 1.5; d += FIS[f][3] * Math.exp(-dt * dt); }   // fissuras
-      if (borda[i]) d = 0;
-      P[i * 3] -= N[i * 3] * d; P[i * 3 + 1] -= N[i * 3 + 1] * d; P[i * 3 + 2] -= N[i * 3 + 2] * d;
-      const sh = Math.max(0.4, Math.min(1, 1.04 - d * 3.2 - folha * 0.16)); cor[i * 3] = cor[i * 3 + 1] = cor[i * 3 + 2] = sh;
-    }
-    geo.attributes.position.needsUpdate = true; geo.computeVertexNormals(); geo.setAttribute('color', new THREE.BufferAttribute(cor, 3)); soma('classifica');
-    // triângulos por lóbulo; os que cruzam uma fissura formam a própria fissura
-    const grupos = {};
-    for (let i = 0; i < I.length; i += 3) {
-      const a = cls[I[i]], b = cls[I[i + 1]], c = cls[I[i + 2]];
-      const kmin = Math.min(a.k, b.k, c.k), kmax = Math.max(a.k, b.k, c.k);
-      const id = kmax !== kmin ? FIS[kmin][0] : a.L, lobo = kmax !== kmin ? null : a.lobo;
-      const gk = id + '|' + (lobo || ''); (grupos[gk] = grupos[gk] || []).push(I[i], I[i + 1], I[i + 2]);
+    // refinamento, suavização, classificação por lóbulo e divisão em peças (~2 s no computador, mais no celular): o resultado
+    // fica guardado no aparelho (IndexedDB, 15-carga.js) e as próximas aberturas pulam o cálculo. A chave muda se a malha,
+    // o tipo de tela ou a versão do cálculo mudarem (aumentar _v quando mudar qualquer passo abaixo).
+    const toque = window.matchMedia && matchMedia('(pointer: coarse)').matches, chaveGeo = 'cb' + (verme ? 'v' : 'h') + n0 + (toque ? 't' : 'm') + '_v2';
+    const guardado = window.MIMIR_GEO && window.MIMIR_GEO[chaveGeo];
+    let geo, grupos;
+    if (guardado && guardado.P && guardado.N && guardado.C && guardado.G) {
+      P = new Float32Array(guardado.P); I = null;
+      geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(P, 3)); geo.setAttribute('normal', new THREE.BufferAttribute(new Float32Array(guardado.N), 3)); geo.setAttribute('color', new THREE.BufferAttribute(new Float32Array(guardado.C), 3));
+      grupos = {}; Object.keys(guardado.G).forEach(gk => { grupos[gk] = new Uint32Array(guardado.G[gk]); });
+      soma('cache');
+    } else {
+      let borda;
+        [P, I] = refina(P, I, toque ? 0.11 : 0.085);   // superfície lisa: só as fissuras na geometria
+        soma('refina1');
+        { const kc = [], kq = (Q, i) => { if (kc[i] === undefined) kc[i] = classifica(Q[i * 3], Q[i * 3 + 1], Q[i * 3 + 2]).k; return kc[i]; };
+          [P, I] = refina(P, I, 0, (a, b, d, Q) => d > 0.03 && kq(Q, a) !== kq(Q, b)); }   // afina a malha só onde passa uma fissura: borda limpa
+        soma('refina2');
+        const vb = vizinhos(P.length / 3, I); borda = vb[1];
+        soma('vizinhos'); taubin(P, vb[0], borda, 4); soma('taubin');
+      const n = P.length / 3;
+      geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(P, 3)); geo.setIndex(new THREE.BufferAttribute(I, 1)); geo.computeVertexNormals();
+      const N = geo.attributes.normal.array, cor = new Float32Array(n * 3), cls = new Array(n);
+      for (let i = 0; i < n; i++) {
+        const c = cls[i] = classifica(P[i * 3], P[i * 3 + 1], P[i * 3 + 2]);
+        const rr = Math.hypot(P[i * 3 + 1] - F[1], P[i * 3 + 2] - F[2]);
+        const folha = smooth(1.4, 2.8, rr) * (0.5 + 0.5 * Math.cos(2 * Math.PI * c.t / 2.2));   // folhas: só no sombreado (cor), sem relevo
+        let d = 0;
+        for (let f = 0; f < 8; f++) { const dt = (c.t - fisAng(c.ax, f)) / 1.5; d += FIS[f][3] * Math.exp(-dt * dt); }   // fissuras
+        if (borda[i]) d = 0;
+        P[i * 3] -= N[i * 3] * d; P[i * 3 + 1] -= N[i * 3 + 1] * d; P[i * 3 + 2] -= N[i * 3 + 2] * d;
+        const sh = Math.max(0.4, Math.min(1, 1.04 - d * 3.2 - folha * 0.16)); cor[i * 3] = cor[i * 3 + 1] = cor[i * 3 + 2] = sh;
+      }
+      geo.attributes.position.needsUpdate = true; geo.computeVertexNormals(); geo.setAttribute('color', new THREE.BufferAttribute(cor, 3)); soma('classifica');
+      // triângulos por lóbulo; os que cruzam uma fissura formam a própria fissura
+      grupos = {};
+      for (let i = 0; i < I.length; i += 3) {
+        const a = cls[I[i]], b = cls[I[i + 1]], c = cls[I[i + 2]];
+        const kmin = Math.min(a.k, b.k, c.k), kmax = Math.max(a.k, b.k, c.k);
+        const id = kmax !== kmin ? FIS[kmin][0] : a.L, lobo = kmax !== kmin ? null : a.lobo;
+        const gk = id + '|' + (lobo || ''); (grupos[gk] = grupos[gk] || []).push(I[i], I[i + 1], I[i + 2]);
+      }
+      if (window.MIMIR_GEO_NOVO) { const G = {}; Object.keys(grupos).forEach(gk => { G[gk] = Uint32Array.from(grupos[gk]).buffer; }); window.MIMIR_GEO_NOVO[chaveGeo] = { P: P.slice().buffer, N: geo.attributes.normal.array.slice().buffer, C: geo.attributes.color.array.slice().buffer, G }; }
     }
     const pai = verme ? 'vermis' : 'cerebelo', criadas = [];
     Object.keys(grupos).forEach(gk => {
@@ -152,7 +168,7 @@ const CB = (function () {
         criadas.push(m);
       });
     });
-    return { geo, P, cls };
+    return { geo, P };   // cls fica só no cálculo (no caminho do cache ela não existe)
   }
   // tira as malhas lisas e põe as novas
   const fonte = { cerebelo: ITEMS.cerebelo.meshes[0], vermis: ITEMS.vermis.meshes[0] };

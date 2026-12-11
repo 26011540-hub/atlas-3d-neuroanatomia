@@ -7,9 +7,16 @@ import path from 'node:path';
 
 const RAIZ = path.resolve(import.meta.dirname, '..');
 const PORTA = +(process.argv[2] || process.env.PORT || 8765);
-const TIPOS = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.glb': 'model/gltf-binary', '.png': 'image/png' };
+const TIPOS = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.glb': 'model/gltf-binary', '.png': 'image/png', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json', '.webp': 'image/webp', '.css': 'text/css', '.bin': 'application/octet-stream' };
 
 http.createServer((req, res) => {
+  // só para desenvolvimento: grava os ícones PNG gerados no navegador a partir de icones/mimir.svg (nada mais pode ser gravado)
+  if (req.method === 'POST' && req.url.startsWith('/__icone/')) {
+    const nome = req.url.slice(9).split('?')[0];
+    if (!/^mimir-(180|192|512|maskable-512)\.png$/.test(nome)) { res.writeHead(400); res.end('nome invalido'); return; }
+    const partes = []; req.on('data', c => partes.push(c)); req.on('end', () => { fs.writeFileSync(path.join(RAIZ, 'icones', nome), Buffer.concat(partes)); res.writeHead(200); res.end('ok'); });
+    return;
+  }
   let p = decodeURIComponent(req.url.split('?')[0]);
   if (p === '/') p = '/atlas-3d-neuroanatomia.html';
   const arq = path.join(RAIZ, path.normalize(p));

@@ -214,7 +214,8 @@ function nextQuestion() {
   if (modo === 'clique') {
     let pool;
     if (state.licao) { abrirLicao(state.licao.ti, state.licao.li); pool = state.licao.ids.filter(id => ITEMS[id] && ITEMS[id].meshes.length); }
-    else pool = LISTABLE.filter(id => ITEMS[id] && ITEMS[id].meshes.length && ['cortex', 'stem', 'cereb', 'ped', 'dien', 'deep', 'limbic', 'nc', 'art', 'ven'].indexOf(META[id].grp) >= 0 && !/^(s_|f_|nu)/.test(id));
+    else if (state.qRevisao && state.qRevisao.length) pool = state.qRevisao.filter(id => ITEMS[id] && ITEMS[id].meshes.length);   // revisão: só as que você mais erra (14-hz2-didatica.js)
+    if (!state.licao && !(pool && pool.length)) pool = LISTABLE.filter(id => ITEMS[id] && ITEMS[id].meshes.length && ['cortex', 'stem', 'cereb', 'ped', 'dien', 'deep', 'limbic', 'nc', 'art', 'ven'].indexOf(META[id].grp) >= 0 && !/^(s_|f_|nu)/.test(id));
     const t = sorteia(pool);
     if (!state.licao) {
       const g = META[t].grp; state.groupOn[g] = true; syncLayerUI();
@@ -295,13 +296,13 @@ function renderQuiz() {
 }
 function responderClique(id, ok) {
   const q = state.quiz; if (!q || q.revealed) return;
-  q.revealed = true; q.chosen = id; q.correct = ok; qScore.total++; if (ok) qScore.ok++;
+  q.revealed = true; q.chosen = id; q.correct = ok; qScore.total++; if (ok) qScore.ok++; progResposta(q.target, ok, 'atlas');
   state.sel = q.target; state.isolate = true; $('#iso').checked = true; applyVisibility(); applyAppearance();
   renderQuiz(); renderInfo(); markList();
 }
 function answer(id) {
   const q = state.quiz; if (!q || q.revealed) return;
-  q.revealed = true; q.chosen = id; q.correct = id === q.target; qScore.total++; if (q.correct) qScore.ok++;
+  q.revealed = true; q.chosen = id; q.correct = id === q.target; qScore.total++; if (q.correct) qScore.ok++; progResposta(q.target, q.correct, 'atlas');
   if (q.modo !== 'est') mostrarResposta();
   renderQuiz(); renderInfo();
 }
@@ -349,7 +350,7 @@ const LICOES = [
 const licEl = $('#licBody');
 function abrirLicao(ti, li) {
   if (state.bol.on) setBolachas(false);
-  const L = LICOES[ti].l[li];
+  const L = LICOES[ti].l[li]; progLicao(ti, li);
   state.licao = { ti, li, ids: L.i.filter(id => ITEMS[id] && ITEMS[id].meshes.length), set: {} }; state.licao.ids.forEach(id => state.licao.set[id] = 1);
   state.sel = null; state.realce = null; state.les = null; state.lesao = false; $('#lesao').checked = false;
   setView(L.v); setSeparado(!!L.sep);

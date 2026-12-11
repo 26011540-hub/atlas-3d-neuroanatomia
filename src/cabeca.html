@@ -1,4 +1,5 @@
 <!doctype html>
+<html lang="pt-BR">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mímir: Atlas 3D de Neuroanatomia</title>
@@ -7,6 +8,51 @@
 <meta name="author" content="Gustavo de Castro Moreira">
 <meta name="copyright" content="© 2026 Gustavo de Castro Moreira. Código MIT; conteúdo próprio CC BY-NC-SA 4.0; modelos de terceiros com a licença de cada fonte; uso não comercial.">
 <meta name="claude:viewport-fit-sides" content="cover">
+<!-- aplicativo (PWA): manifesto, ícones e cores da barra do sistema -->
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="icones/mimir.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="icones/mimir-192.png">
+<link rel="apple-touch-icon" href="icones/mimir-180.png">
+<meta name="theme-color" content="#0d6b7c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mímir">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script>
+// tema escolhido no app (claro ou escuro), aplicado antes de desenhar a página
+try { const t = localStorage.getItem('mimir-tema'); if (t === 'claro') document.documentElement.dataset.theme = 'light'; else if (t === 'escuro') document.documentElement.dataset.theme = 'dark'; } catch (e) {}
+// service worker (funciona sem internet depois da primeira visita) e botão "Instalar o app"
+(function () {
+  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) addEventListener('load', () => { const reg = () => navigator.serviceWorker.register('sw.js').catch(e => console.warn('service worker', e)); /* depois que o modelo abriu: a instalação baixa ~6 MB e não deve disputar com a carga */ setTimeout(() => (window.requestIdleCallback ? requestIdleCallback(reg, { timeout: 8000 }) : reg()), 6000); });
+  const instalado = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  let pedido = null;
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); pedido = e; mostrar(); });
+  addEventListener('appinstalled', () => { pedido = null; const b = document.getElementById('instalarApp'); if (b) b.hidden = true; });
+  function mostrar() { const b = document.getElementById('instalarApp'); if (b && !instalado()) b.hidden = false; }
+  // "guardar tudo": o service worker baixa todos os modelos (cortes da RM, cerebelo com folhas, vias, territórios…)
+  addEventListener('DOMContentLoaded', () => {
+    const box = document.getElementById('offlineBox'), bt = document.getElementById('offlineBtn'), tx = document.getElementById('offlineTxt');
+    if (!box || !('serviceWorker' in navigator)) return;
+    navigator.serviceWorker.ready.then(reg => {
+      box.hidden = false;
+      fetch('offline.json').then(r => r.json()).then(L => { tx.textContent = (L.bytes / 1048576).toFixed(0) + ' MB, uma vez só'; bt.onclick = () => {
+        bt.disabled = true; tx.textContent = 'Guardando ' + L.arquivos.length + ' arquivos…';
+        navigator.serviceWorker.addEventListener('message', e => { if (e.data && e.data.tipo === 'guardado') { tx.textContent = 'Pronto: o Mímir inteiro funciona sem internet neste aparelho.'; try { localStorage.setItem('mimir-offline', L.versao); } catch (x) {} } });
+        (reg.active || navigator.serviceWorker.controller).postMessage({ tipo: 'guardar', urls: L.arquivos });
+      }; if (localStorage.getItem('mimir-offline')) tx.textContent = 'Já guardado neste aparelho (pode guardar de novo para atualizar).'; }).catch(() => { box.hidden = true; });
+    });
+  });
+  addEventListener('DOMContentLoaded', () => {
+    const b = document.getElementById('instalarApp'), dica = document.getElementById('instalarDica'); if (!b) return;
+    if (ios && !instalado()) b.hidden = false;   // no iPhone e no iPad não há pedido automático: o botão explica o caminho
+    b.addEventListener('click', () => {
+      if (pedido) { pedido.prompt(); pedido.userChoice.finally(() => { pedido = null; b.hidden = true; }); return; }
+      if (dica) dica.hidden = !dica.hidden;
+    });
+  });
+})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">

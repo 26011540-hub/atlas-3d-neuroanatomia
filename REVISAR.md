@@ -272,3 +272,8 @@ Base: Ângelo Machado, Neuroanatomia Funcional, 4ª ed. (Atheneu). No atlas, est
 - Os 12 planos (`BOL_Z` em `src/js/14-bolachas.js`) agora são inclinados -15 graus (alto do plano mais para a frente) e foram reposicionados por um ajuste ao gabarito da Unicamp, exigindo que cada corte mantenha as estruturas que o nomeiam (rubro e substância negra nos cortes 5 e 6, corpo geniculado lateral no 7, colículos, pineal e aqueduto no 7 e 8, IV ventrículo e denteado no 8 e 9). É um ajuste empírico ao modelo, não uma medida da peça: conferir se a inclinação combina com a das fatias da Unicamp.
 - Gabarito presente nas faces: 339 de 454 (antes 287). Perdas: nervo óptico na face 3a; fórnice e III ventrículo na 3b e 4a.
 
+## Interface, etapa 4: didática (10/12/2026)
+- Glossário (`GLOSSARIO` em `src/js/14-hz2-didatica.js`, 24 termos): definições escritas pelo Mímir; conferir com o Machado e pôr a página (hoje: "página a conferir"). Em especial dorsal e ventral no cérebro (flexura) e os componentes "visceral especial".
+- "Onde mais aparece" usa só o gabarito da Unicamp (faces das bolachas) e as lições; não inclui os níveis do tronco nem o cerebelo.
+- Revisão "o que mais erro": estruturas com mais erros do que acertos, até 20; só no teste "Clique na estrutura".
+

@@ -610,7 +610,7 @@ function bolNovaPergunta() {
   bolRepintar(B.n); renderInfo();
 }
 function bolResponder(o) {
-  const q = state.bol.quiz; if (!q) return; q.feitas++;
+  const q = state.bol.quiz; if (!q) return; q.feitas++; progResposta(q.alvo, o === q.alvo, 'bolachas');
   if (o === q.alvo) { q.ok++; q.msg = 'certo: ' + bolNome(q.alvo); } else q.msg = 'era ' + bolNome(q.alvo);
   bolNovaPergunta();
 }

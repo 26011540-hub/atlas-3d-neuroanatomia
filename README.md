@@ -2,13 +2,15 @@
 
 **Autor: Gustavo de Castro Moreira** · © 2026 · código MIT, conteúdo próprio CC BY-NC-SA 4.0, uso não comercial (ver [LICENSE](LICENSE))
 
-O Mímir é um atlas 3D interativo para estudo de neuroanatomia, criado por Gustavo de Castro Moreira, estudante de Medicina, com base em Ângelo Machado, *Neuroanatomia Funcional*, 4ª ed. Roda no navegador, em um único arquivo HTML, sem instalação.
+O Mímir é um atlas 3D interativo para estudo de neuroanatomia, criado por Gustavo de Castro Moreira, estudante de Medicina, com base em Ângelo Machado, *Neuroanatomia Funcional*, 4ª ed. Roda no navegador e pode ser instalado como aplicativo no celular e no computador, funcionando também sem internet.
 
 *Sobre o nome:* na mitologia nórdica, Mímir guarda a fonte da sabedoria e da memória; depois de sua morte, Odin conserva sua cabeça e continua a consultá-la. Uma cabeça que guarda o conhecimento.
 
 **Abrir no navegador:** https://26011540-hub.github.io/atlas-3d-neuroanatomia/
 
-Ou baixe `atlas-3d-neuroanatomia.html` e abra com duplo clique (precisa de internet para carregar o three.js).
+**Instalar como aplicativo:** no Android e no computador, abra o link no Chrome ou no Edge e toque em "Instalar o app" (na tela de início do Mímir) ou no ícone de instalar da barra de endereço. No iPhone e no iPad, abra no Safari, toque em Compartilhar e depois em "Adicionar à Tela de Início". Depois da primeira visita, o app abre sem internet; "Guardar tudo para usar sem internet" baixa de uma vez todos os modelos (19 MB).
+
+Para abrir o arquivo localmente, sirva a pasta com `node scripts/servidor.mjs` e abra http://localhost:8765/ (o córtex e os modelos são arquivos à parte; abrir o HTML com duplo clique não funciona mais).
 
 ## O que tem
 - Córtex real (malha de um cérebro, parcelação Desikan-Killiany), vista inflada e 19 sulcos selecionáveis.
@@ -23,6 +25,8 @@ Ou baixe `atlas-3d-neuroanatomia.html` e abra com duplo clique (precisa de inter
 - Cortes transversais do tronco (7 níveis, do mesencéfalo ao bulbo fechado) em 3D com esquema 2D ao lado, e cortes esquemáticos da medula cervical, torácica e lombar.
 - Bisturi: clique para remover estruturas e ver o que está por baixo, com desfazer.
 - Estudo: 27 lições guiadas com pinos numerados, nomes em português, latim e inglês, teste de identificação (estrutura, clique no modelo, artéria e lesão), rótulos ocultáveis.
+- Aplicativo: tela de início com as portas de cada modo e "continuar de onde parei", navegação de aplicativo no celular (3D em tela cheia, barra inferior, ficha que sobe de baixo), busca em português, latim ou inglês, tema claro ou escuro, volta guiada na primeira visita.
+- Didática: ficha com "onde mais aparece" (cortes e lições), glossário de termos marcado no texto, progresso guardado no aparelho e revisão das estruturas que você mais erra.
 
 Fontes: Ângelo Machado, *Neuroanatomia Funcional*, 4ª ed. (texto) e Prometheus, *Cabeça e Neuroanatomia* (conferência e referência visual; nenhuma figura dos livros está no atlas).
 

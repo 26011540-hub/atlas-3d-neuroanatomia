@@ -1,6 +1,6 @@
 # Fontes, licenças e processamento do Mímir: Atlas 3D de Neuroanatomia
 
-Gerado por `scripts/relatorio_fontes.mjs` a partir de `data/sources.yaml` em 2026-12-10. Não editar à mão: editar o manifesto e gerar de novo.
+Gerado por `scripts/relatorio_fontes.mjs` a partir de `data/sources.yaml` em 2026-12-11. Não editar à mão: editar o manifesto e gerar de novo.
 
 Autor: Gustavo de Castro Moreira, Universidade Estadual de Ponta Grossa (UEPG), curso de Medicina.
 

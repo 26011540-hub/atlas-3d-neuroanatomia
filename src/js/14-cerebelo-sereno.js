@@ -154,7 +154,12 @@ applyAppearance = function () {
 };
 // troca de nível de detalhe quando a câmera se aproxima ou se afasta
 const _pcCbs = placeCamera;
-placeCamera = function () { _pcCbs(); if (CBS.modo === 'atlas' || CBS.modo === 'estudo') return; const n = cbsNivel(CBS.modo); if (n !== CBS.ultimo) { CBS.ultimo = n; applyVisibility(); applyAppearance(); } };
+// a malha com as folhas (2,2 MB) só desce quando a câmera chega perto do cerebelo pela primeira vez (antes vinha logo na abertura)
+function cbsFolhasSobDemanda() {
+  if (CBS_TOQUE || CBS.malhas.folhas || CBS.pedindoFolhas || cam.dist > CBS_PERTO + 6) return;
+  CBS.pedindoFolhas = true; cbsCarregar('folhas').then(() => { CBS.ultimo = null; applyVisibility(); applyAppearance(); marca(); }).catch(e => console.warn(e));
+}
+placeCamera = function () { _pcCbs(); if (CBS.modo === 'atlas' || CBS.modo === 'estudo') return; cbsFolhasSobDemanda(); const n = cbsNivel(CBS.modo); if (n !== CBS.ultimo) { CBS.ultimo = n; applyVisibility(); applyAppearance(); } };
 function setCerebeloModo(modo, inicial) {
   CBS.modo = modo;
   document.querySelectorAll('[data-cbm]').forEach(b => b.setAttribute('aria-pressed', b.dataset.cbm === modo ? 'true' : 'false'));
@@ -162,7 +167,7 @@ function setCerebeloModo(modo, inicial) {
   const nivel = modo === 'estudo' ? 'estudo' : (CBS.malhas.folhas ? 'folhas' : 'leve'), st = document.getElementById('cbsStatus');
   if (st) st.textContent = CBS.malhas[nivel] ? '' : 'Carregando o cerebelo real…';
   cbsCarregarNucleos();
-  cbsCarregar(nivel).then(m => { if (st) st.textContent = ''; if (nivel === 'leve' && !CBS_TOQUE) cbsCarregar('folhas').then(() => { CBS.ultimo = null; applyVisibility(); applyAppearance(); marca(); }).catch(e => console.warn(e)); cbsAplicarCores(m, modo === 'lobos'); if (!inicial && !state.groupOn.cereb) { state.groupOn.cereb = true; syncLayerUI(); } applyVisibility(); applyAppearance(); })
+  cbsCarregar(nivel).then(m => { if (st) st.textContent = ''; cbsAplicarCores(m, modo === 'lobos'); if (!inicial && !state.groupOn.cereb) { state.groupOn.cereb = true; syncLayerUI(); } applyVisibility(); applyAppearance(); })
     .catch(e => { if (st) st.textContent = 'Não foi possível carregar ' + CBS_ARQ[nivel] + '.'; console.warn(e); CBS.modo = 'atlas'; setCerebeloModo('atlas'); });
 }
 // visibilidade: com o cerebelo real, o do atlas (lóbulos e fissuras) some; só o nível escolhido aparece

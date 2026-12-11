@@ -4,7 +4,7 @@ Gerado automaticamente de `data/sources.yaml` por `scripts/gerar_creditos.mjs`. 
 Selos: **NC** = uso não comercial; **SA** = derivados sob a mesma licença.
 
 ## Autoria própria
-Mímir, autoria própria de Gustavo de Castro Moreira: textos didáticos, rótulos em português, formas esquemáticas e roteiros de estudo, com base em Ângelo Machado, Neuroanatomia Funcional, 4ª ed.
+Mímir, autoria própria de Gustavo de Castro Moreira: textos didáticos, rótulos em português, glossário, formas esquemáticas, roteiros de estudo, ícone e interface do aplicativo, com base em Ângelo Machado, Neuroanatomia Funcional, 4ª ed.
 
 ## Dados 3D em uso no atlas
 - **Brain for Blender** [SA]. Brain for Blender, Anderson M. Winkler (brainder.org), CC BY-SA 3.0. Licença: CC BY-SA 3.0. https://brainder.org/brain-for-blender/

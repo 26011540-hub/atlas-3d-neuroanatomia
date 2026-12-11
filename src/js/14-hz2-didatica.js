@@ -1,0 +1,192 @@
+/* ===== DIDÁTICA (interface, etapa 4) =====
+   - Ficha: "Onde mais aparece" (faces das bolachas pelo gabarito da Unicamp e lições que usam a estrutura, com atalhos).
+   - Glossário: termos de posição, de componentes funcionais e clínicos marcados na ficha (toque ou passe o mouse) e
+     lista completa no início da aba Lições. Definições escritas pelo Mímir.
+   - Revisão: teste "Clique na estrutura" só com as que você mais erra (progresso guardado no aparelho).
+   - Volta guiada na primeira visita (4 a 5 passos, pode pular) e dicas que somem depois de usadas. */
+
+// ---- glossário (texto próprio do Mímir; nomenclatura conforme Machado, Neuroanatomia Funcional, 4ª ed.)
+const GLOSSARIO = [
+  ['rostral', 'Na direção da parte da frente do encéfalo (o polo frontal). No tronco encefálico e na medula, quer dizer "mais para cima", em direção ao cérebro.'],
+  ['caudal', 'O oposto de rostral. No tronco encefálico e na medula, quer dizer "mais para baixo"; no cérebro, "mais para trás".'],
+  ['dorsal', 'No tronco encefálico e na medula, o lado de trás (posterior). No cérebro, por causa da curvatura do eixo do sistema nervoso, quer dizer o lado de cima.'],
+  ['ventral', 'No tronco encefálico e na medula, o lado da frente (anterior). No cérebro, quer dizer o lado de baixo, a base.'],
+  ['ipsilateral', 'Do mesmo lado. Uma lesão com sinal ipsilateral mostra o sinal no mesmo lado da lesão.'],
+  ['contralateral', 'Do lado oposto. Por causa das decussações, muitas lesões do encéfalo dão sinais do lado contrário ao da lesão.'],
+  ['aferente', 'Que chega: fibra ou via que leva informação para o sistema nervoso central ou para a estrutura de que se fala.'],
+  ['eferente', 'Que sai: fibra ou via que leva o comando do sistema nervoso central (ou da estrutura de que se fala) para fora.'],
+  ['somático', 'Ligado à "parede" do corpo: pele, músculos esqueléticos, articulações. Somática é a forma feminina.'],
+  ['visceral', 'Ligado às vísceras, aos vasos e às glândulas. No componente "visceral especial" entram também a gustação e os músculos que vêm dos arcos branquiais.'],
+  ['decussação', 'Lugar onde fibras cruzam o plano mediano e passam para o lado oposto (por exemplo, a decussação das pirâmides).'],
+  ['comissura', 'Feixe de fibras que liga estruturas iguais dos dois lados (por exemplo, o corpo caloso e as comissuras anterior e posterior).'],
+  ['lemnisco', 'Feixe de fibras sensitivas em forma de fita, que sobe pelo tronco encefálico (lemniscos medial, lateral e espinal).'],
+  ['pedúnculo', 'Feixe grosso que liga duas partes do encéfalo, como um "cabo" (pedúnculos cerebrais e pedúnculos cerebelares).'],
+  ['hemiplegia', 'Paralisia de metade do corpo, direita ou esquerda.'],
+  ['hemiparesia', 'Fraqueza (paralisia parcial) de metade do corpo.'],
+  ['hemianopsia', 'Perda da visão em metade do campo visual.'],
+  ['ataxia', 'Falta de coordenação dos movimentos, sem que haja fraqueza muscular.'],
+  ['disartria', 'Dificuldade de articular as palavras por alteração motora; a linguagem em si está preservada.'],
+  ['afasia', 'Alteração da linguagem (compreender ou produzir), em geral por lesão do córtex do hemisfério dominante.'],
+  ['diplopia', 'Visão dupla.'],
+  ['ptose', 'Queda da pálpebra superior.'],
+  ['anosmia', 'Perda do olfato.'],
+  ['nistagmo', 'Movimentos oscilatórios involuntários dos olhos.']
+];
+const GLOS_REF = 'Definições escritas pelo Mímir, com a nomenclatura do Machado, Neuroanatomia Funcional, 4ª ed. (página a conferir).';
+// formas que contam na marcação: plural e feminino
+const GLOS_RE = GLOSSARIO.map(([t, d]) => {
+  const raiz = t.replace(/o$/, '[oa]').replace(/ão$/, '(ão|ões)');
+  return { t, d, re: new RegExp('(^|[^\\p{L}])(' + raiz + 's?)(?![\\p{L}])', 'iu') };
+});
+function glosMarcar(raiz) {
+  const usados = new Set();
+  raiz.querySelectorAll('p:not(.eyebrow):not(.fonte):not(.nomes)').forEach(p => {
+    const andar = no => {
+      if (no.nodeType === 1) { if (!/^(ABBR|BUTTON|A)$/.test(no.tagName)) [...no.childNodes].forEach(andar); return; }
+      if (no.nodeType !== 3) return;
+      // marca, em ordem, cada termo ainda não usado neste texto; o resto do texto continua sendo examinado
+      let atual = no;
+      while (atual) {
+        let melhor = null;
+        for (const g of GLOS_RE) { if (usados.has(g.t)) continue; const m = g.re.exec(atual.nodeValue); if (m && (!melhor || m.index < melhor.m.index)) melhor = { g, m }; }
+        if (!melhor) break;
+        const { g, m } = melhor; usados.add(g.t);
+        const ini = m.index + m[1].length, termo = atual.splitText(ini), resto = termo.splitText(m[2].length);
+        const ab = document.createElement('abbr'); ab.className = 'termo'; ab.tabIndex = 0; ab.dataset.def = g.d; ab.setAttribute('aria-description', g.d); ab.textContent = termo.nodeValue;
+        termo.replaceWith(ab); atual = resto;
+      }
+    };
+    [...p.childNodes].forEach(andar);
+  });
+}
+
+// ---- "Onde mais aparece"
+function ondeMaisAparece(id) {
+  const ids = new Set([id]); if (typeof bolPais === 'function') { /* o próprio item; peças de um item-pai contam pelo pai */ }
+  const faces = []; (typeof GAB !== 'undefined' ? GAB : []).forEach((c, i) => ['a', 'b'].forEach(f => { if ((c[f] || []).indexOf(id) >= 0) faces.push([i + 1, f]); }));
+  const lic = []; LICOES.forEach((T, ti) => T.l.forEach((L, li) => { if (L.i.indexOf(id) >= 0) lic.push([ti, li, T.t, L.n]); }));
+  return { faces, lic };
+}
+function ondeHtml(id) {
+  const o = ondeMaisAparece(id); if (!o.faces.length && !o.lic.length) return '';
+  let h = '<h3>Onde mais aparece</h3><div class="onde">';
+  if (o.faces.length) h += '<p class="onde-rot">Cortes coronais</p><div class="onde-chips">' + o.faces.slice(0, 12).map(([n, f]) => '<button type="button" class="chipbtn" data-onde-corte="' + n + '" data-onde-face="' + f + '" title="Abrir a fatia ' + n + ', face ' + (f === 'a' ? 'anterior' : 'posterior') + '">' + n + f + '</button>').join('') + '</div>';
+  if (o.lic.length) h += '<p class="onde-rot">Lições</p><div class="onde-chips">' + o.lic.slice(0, 6).map(([ti, li, t, n]) => '<button type="button" class="chipbtn" data-onde-lic="' + ti + '-' + li + '" title="' + esc(t) + '">' + esc(n) + '</button>').join('') + '</div>';
+  return h + '</div>';
+}
+function ondeLigar(raiz, id) {
+  raiz.querySelectorAll('[data-onde-corte]').forEach(b => b.addEventListener('click', () => {
+    const n = +b.dataset.ondeCorte; state.bol.face = b.dataset.ondeFace === 'b' && n < 12 ? 'b' : 'a';
+    if (!state.bol.on) setBolachas(true);
+    bolIr(n, { foco: true }); setTimeout(() => { select(id, { focus: false }); }, 50);
+  }));
+  raiz.querySelectorAll('[data-onde-lic]').forEach(b => b.addEventListener('click', () => {
+    const [ti, li] = b.dataset.ondeLic.split('-').map(Number); if (state.bol.on) setBolachas(false);
+    const t = document.querySelector('[data-panel=licP]'); if (t) t.click(); abrirLicao(ti, li);
+  }));
+}
+// a ficha ganha "Onde mais aparece" e os termos do glossário (só quando mostra uma estrutura e não está em teste)
+const _infoDid = renderInfo;
+renderInfo = function () {
+  _infoDid();
+  const id = state.sel && typeof selId === 'function' ? selId(state.sel) : state.sel;
+  if (!id || !META[id] || (state.quiz && !state.quiz.revealed) || (state.bol && state.bol.quiz)) return;
+  if (state.ocultar && typeof REVELADO !== 'undefined' && !REVELADO[state.sel]) return;
+  const fonte = infoEl.querySelector('.fonte'), html = ondeHtml(id);
+  if (html) { const div = document.createElement('div'); div.innerHTML = html; if (fonte) infoEl.insertBefore(div, fonte); else infoEl.appendChild(div); ondeLigar(div, id); }
+  glosMarcar(infoEl);
+};
+
+// ---- glossário na aba Lições
+function glosLista() {
+  const lp = document.getElementById('licP'); if (!lp || lp.querySelector('.glos')) return;
+  const d = document.createElement('details'); d.className = 'glos';
+  d.innerHTML = '<summary>Glossário de termos (' + GLOSSARIO.length + ')</summary><dl>' + GLOSSARIO.map(([t, def]) => '<dt>' + esc(t) + '</dt><dd>' + esc(def) + '</dd>').join('') + '</dl><p class="fonte">' + GLOS_REF + '</p>';
+  lp.prepend(d);
+}
+
+// ---- revisão: o teste de clique só com as estruturas que você mais erra
+function revisaoIniciar() {
+  const L = typeof progMaisErradas === 'function' ? progMaisErradas(20).map(x => x.id).filter(id => ITEMS[id] && ITEMS[id].meshes.length) : [];
+  if (!L.length) return false;
+  if (state.bol && state.bol.on) setBolachas(false);
+  state.qRevisao = L; state.qmodo = 'clique'; state.licao = null;
+  const t = document.querySelector('[data-panel=quizP]'); if (state.quiz) endQuiz();
+  if (t) t.click(); if (!state.quiz) startQuiz();
+  return true;
+}
+const _rqDid = renderQuiz;
+renderQuiz = function () {
+  _rqDid();
+  const body = document.getElementById('quizBody'); if (!body || !state.quiz) return;
+  const n = typeof progMaisErradas === 'function' ? progMaisErradas(20).length : 0, box = document.createElement('div'); box.className = 'revisao';
+  if (state.qRevisao && state.qRevisao.length) box.innerHTML = '<p class="rev-on">Revisão: ' + (state.qRevisao.length > 1 ? 'só as ' + state.qRevisao.length + ' estruturas que você mais errou' : 'só a estrutura que você mais errou') + '.</p><button type="button" class="btn" id="revSair">Voltar ao teste completo</button>';
+  else if (n) box.innerHTML = '<button type="button" class="btn primary" id="revIr">Revisar o que mais erro (' + n + ')</button>';
+  else return;
+  body.prepend(box);
+  const ir = box.querySelector('#revIr'), sair = box.querySelector('#revSair');
+  if (ir) ir.addEventListener('click', revisaoIniciar);
+  if (sair) sair.addEventListener('click', () => { state.qRevisao = null; endQuiz(); startQuiz(); renderQuiz(); });
+};
+const _eqDid = endQuiz;
+endQuiz = function () { _eqDid(); if (!document.querySelector('[data-panel=quizP][aria-selected="true"]')) state.qRevisao = null; };
+
+// ---- volta guiada (primeira visita) e dicas que somem
+const TOUR_COMPUTADOR = [
+  ['#gl', 'Gire e aproxime', 'Arraste para girar o encéfalo, use a rodinha para aproximar e o botão direito (ou Shift) para mover.'],
+  ['.side .info', 'A ficha', 'Clique em qualquer estrutura: a ficha mostra função, irrigação, clínica e onde mais ela aparece. Termos sublinhados têm explicação.'],
+  ['[data-panel=layersP]', 'O que ver', 'Na aba Camadas você liga grupos, usa atalhos prontos (Willis, seio cavernoso, vias) e as ferramentas de estudo.'],
+  ['#cascaBuscar', 'Buscar', 'Procure qualquer estrutura pelo nome, em português, latim ou inglês. Atalho: tecla /.'],
+  ['.views [aria-label="Modo"]', 'Modos', 'Troque entre o encéfalo inteiro, os cortes coronais, o tronco e o cerebelo. A casa volta à tela de início.']
+];
+const TOUR_CELULAR = [
+  ['#gl', 'Gire e aproxime', 'Arraste com um dedo para girar e use dois dedos para aproximar.'],
+  ['.alca', 'A ficha', 'Toque numa estrutura e a ficha sobe daqui. Puxe a alça para abrir mais ou recolher.'],
+  ['.navbar [data-nav="cortes"]', 'Cortes', 'As 12 bolachas coronais, com o gabarito da Unicamp.'],
+  ['.navbar [data-nav="estudar"]', 'Estudar', 'Lições, teste e a revisão do que você mais erra.'],
+  ['.navbar [data-nav="buscar"]', 'Buscar', 'Procure qualquer estrutura pelo nome.']
+];
+function tourIniciar(forcar) {
+  let feito = false; try { feito = localStorage.getItem('mimir-tour') === 'feito'; } catch (e) {}
+  if (feito && !forcar) return;
+  const passos = (cascaCel() ? TOUR_CELULAR : TOUR_COMPUTADOR).filter(p => { const e = document.querySelector(p[0]); return e && e.getClientRects().length; });
+  if (!passos.length) return;
+  let i = 0; const v = document.createElement('div'); v.className = 'tour'; v.setAttribute('role', 'dialog'); v.setAttribute('aria-modal', 'true'); v.setAttribute('aria-label', 'Volta guiada');
+  v.innerHTML = '<div class="tour-foco"></div><div class="tour-caixa"><p class="tour-n"></p><h3></h3><p class="tour-txt"></p><div class="tour-bts"><button type="button" class="btn" data-t="pular">Pular</button><button type="button" class="btn primary" data-t="prox">Próximo</button></div></div>';
+  document.body.appendChild(v);
+  const foco = v.querySelector('.tour-foco'), cx = v.querySelector('.tour-caixa');
+  const fim = () => { v.remove(); try { localStorage.setItem('mimir-tour', 'feito'); } catch (e) {} };
+  const mostra = () => {
+    const [sel, tit, txt] = passos[i], e = document.querySelector(sel), r = e.getBoundingClientRect(), m = 6;
+    foco.style.cssText = 'left:' + (r.left - m) + 'px;top:' + (r.top - m) + 'px;width:' + (r.width + 2 * m) + 'px;height:' + (r.height + 2 * m) + 'px';
+    v.querySelector('.tour-n').textContent = (i + 1) + ' de ' + passos.length; v.querySelector('h3').textContent = tit; v.querySelector('.tour-txt').textContent = txt;
+    v.querySelector('[data-t=prox]').textContent = i === passos.length - 1 ? 'Começar' : 'Próximo';
+    // a caixa fica onde houver espaço: abaixo, acima ou no meio
+    const W = innerWidth, H = innerHeight, cw = Math.min(340, W - 24); cx.style.width = cw + 'px';
+    const ch = cx.offsetHeight || 160; let top = r.bottom + 14; if (top + ch > H - 12) top = r.top - ch - 14; if (top < 12) top = Math.max(12, (H - ch) / 2);
+    cx.style.left = Math.max(12, Math.min(W - cw - 12, r.left + r.width / 2 - cw / 2)) + 'px'; cx.style.top = top + 'px';
+  };
+  v.addEventListener('click', ev => { const b = ev.target.closest('[data-t]'); if (!b) return; if (b.dataset.t === 'pular' || i === passos.length - 1) return fim(); i++; mostra(); });
+  addEventListener('keydown', function esc(ev) { if (ev.key === 'Escape' && v.isConnected) { fim(); removeEventListener('keydown', esc); } });
+  mostra(); setTimeout(mostra, 50);
+}
+// a dica "arraste para girar" some depois do primeiro giro
+function dicasSomem() {
+  let girou = false; try { girou = localStorage.getItem('mimir-girou') === 'sim'; } catch (e) {}
+  const h = document.querySelector('.hint'); if (girou && h) h.hidden = true;
+  const gl = document.getElementById('gl'); if (!gl) return; let x0 = null;
+  gl.addEventListener('pointerdown', e => { x0 = [e.clientX, e.clientY]; });
+  gl.addEventListener('pointerup', e => { if (!x0) return; if (Math.hypot(e.clientX - x0[0], e.clientY - x0[1]) > 30) { try { localStorage.setItem('mimir-girou', 'sim'); } catch (x) {} if (h) h.hidden = true; } x0 = null; });
+}
+// liga tudo depois da casca: a volta guiada começa quando a tela de início fecha (na primeira visita)
+setTimeout(() => {
+  try {
+    glosLista(); dicasSomem();
+    const ini = document.getElementById('inicio');
+    const pe = ini && ini.querySelector('.ini-pe'); if (pe) { const b = document.createElement('button'); b.type = 'button'; b.className = 'ini-link'; b.textContent = 'Rever a volta guiada'; b.addEventListener('click', () => { cascaInicio(false); setTimeout(() => tourIniciar(true), 300); }); pe.appendChild(b); }
+    const rev = ini && ini.querySelector('.ini-rev'); if (rev) { rev.classList.add('ini-rev-bt'); rev.setAttribute('role', 'button'); rev.tabIndex = 0; rev.textContent += ' Revisar agora ›'; rev.addEventListener('click', () => { cascaInicio(false); if (!revisaoIniciar()) return; if (cascaCel()) cascaFolha('cheia'); }); }
+    if (ini && !ini.hidden) new MutationObserver((ms, ob) => { if (ini.hidden) { ob.disconnect(); setTimeout(() => tourIniciar(false), 400); } }).observe(ini, { attributes: true, attributeFilter: ['hidden'] });
+    else setTimeout(() => tourIniciar(false), 800);
+  } catch (e) { console.error('didática', e); }
+}, 0);
+if (/debug/.test(location.hash)) window.didDebug = { tourIniciar, revisaoIniciar, ondeMaisAparece, GLOSSARIO };

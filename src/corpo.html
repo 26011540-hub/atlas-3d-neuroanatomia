@@ -64,12 +64,14 @@
     <svg class="pinos" id="pinos" aria-hidden="true"></svg>
     <div class="legtec" id="legtec" aria-label="Legenda por tecido"></div>
     <div class="rotulos" id="rotulos" aria-hidden="true"></div>
-    <div class="load" id="load">Carregando a malha do córtex…</div>
+    <div class="load" id="load"><div class="load-caixa"><img src="icones/mimir.svg" alt="" class="load-logo"><b>Mímir</b><div class="load-barra"><i id="loadBarra"></i></div><span id="loadTxt">Carregando o encéfalo…</span></div></div>
     <div class="hint">Arraste para girar, role para aproximar, botão direito ou Shift para mover. Clique em uma estrutura.</div>
   </section>
 
   <aside class="side">
-    <div class="marca"><span class="marca-nome">Mímir<i>.</i></span><span class="marca-sub">Atlas 3D de Neuroanatomia</span></div>
+    <div class="marca"><span class="marca-nome">Mímir<i>.</i></span><span class="marca-sub">Atlas 3D de Neuroanatomia</span><button type="button" id="instalarApp" class="instalar" hidden title="Instalar o Mímir como aplicativo: abre em tela cheia e funciona sem internet">Instalar o app</button></div>
+    <p class="instalar-dica" id="instalarDica" hidden>No iPhone ou iPad: toque em <b>Compartilhar</b> (o quadrado com a seta) e depois em <b>Adicionar à Tela de Início</b>. No computador, use o ícone de instalar na barra de endereço do navegador.</p>
+    <div class="offline" id="offlineBox" hidden><button type="button" id="offlineBtn">Guardar tudo para usar sem internet</button><span id="offlineTxt"></span></div>
     <div class="info" id="info" aria-live="polite"></div>
     <p class="aviso">Modelo idealizado: na prática há variação individual.</p>
     <div class="card">
@@ -156,7 +158,7 @@
         </ul>
         <h3>Autoria própria</h3>
         <ul>
-          <li>Mímir, autoria própria de Gustavo de Castro Moreira: textos didáticos, rótulos em português, formas esquemáticas e roteiros de estudo, com base em Ângelo Machado, Neuroanatomia Funcional, 4ª ed. Formas aproximadas e itens "a confirmar" ficam listados em REVISAR.md.</li>
+          <li>Mímir, autoria própria de Gustavo de Castro Moreira: textos didáticos, rótulos em português, glossário, formas esquemáticas, roteiros de estudo, ícone e interface do aplicativo, com base em Ângelo Machado, Neuroanatomia Funcional, 4ª ed. Formas aproximadas e itens "a confirmar" ficam listados em REVISAR.md.</li>
         </ul>
         <h3>Texto e gabarito</h3>
         <ul>
@@ -194,4 +196,3 @@
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/libs/meshopt_decoder.js"></script>
 <!-- Dados gerados por scripts/converter_brainder.mjs e gravados aqui por scripts/embutir_glb.mjs. Não editar à mão. -->
 <script id="marcos" type="application/json">/*@@MARCOS@@*/</script>
-<script id="glb64" type="application/octet-stream">/*@@GLB@@*/</script>

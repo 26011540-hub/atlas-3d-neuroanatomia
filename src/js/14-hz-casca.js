@@ -1,0 +1,195 @@
+/* ===== CASCA DO APLICATIVO (interface, etapa 3: nova estrutura) =====
+   - Tela de início com as "portas" (Explorar, Cortes, Tronco, Cerebelo, Lições, Teste) e "Continuar de onde parei".
+   - Celular (< 900 px): o 3D ocupa a tela, barra inferior (Início, Explorar, Cortes, Estudar, Buscar) e o painel vira
+     uma ficha que sobe de baixo (baixa, meia, cheia).
+   - Computador: botões Início, Buscar e Painel (recolhe o painel lateral) na barra do modelo.
+   - Camadas reorganizadas em linguagem de estudante: O que ver · Atalhos · Para estudar · Avançado (fonte dos modelos).
+   - Busca em qualquer modo: nome em português, latim ou inglês, sem precisar de acento.
+   Os controles existentes são só movidos (os eventos continuam valendo); a casca roda depois que o atlas monta. */
+const CASCA = { folha: 'baixa' };
+const cascaCel = () => window.matchMedia('(max-width: 899px)').matches;
+const CASCA_ICONES = {
+  inicio: '<path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/>',
+  explorar: '<path d="M5 13c-1-5 3-9 8-9s7 3 7 6c0 2-1 3-3 3h-1c-1 1-3 2-5 1H9c-2 1-4 0-4-1z"/><path d="M12 4c-1 3 0 5-1 8M7 10c2-1 5 0 8 1"/>',
+  cortes: '<rect x="4" y="5" width="16" height="4" rx="1"/><rect x="4" y="11" width="16" height="4" rx="1"/><rect x="4" y="17" width="16" height="2.5" rx="1"/>',
+  tronco: '<path d="M10 3h4l-.5 7 .5 5-1 6h-2l-1-6 .5-5z"/>',
+  cerebelo: '<ellipse cx="12" cy="13" rx="8" ry="5.5"/><path d="M5 12c3-1 5 1 7 0s5-1 7 0M6 15c3 0 4 1 6 0s4-1 6 0"/>',
+  estudar: '<path d="M4 6c3-1 5-1 8 1v13c-3-2-5-2-8-1zM20 6c-3-1-5-1-8 1v13c3-2 5-2 8-1z"/>',
+  teste: '<circle cx="12" cy="12" r="8"/><path d="M9 12l2 2 4-4"/>',
+  buscar: '<circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/>',
+  painel: '<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M14 5v14"/>'
+};
+const cascaIcone = k => '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' + CASCA_ICONES[k] + '</svg>';
+const CASCA_PORTAS = [
+  { k: 'explorar', t: 'Explorar o encéfalo', d: 'Gire, aproxime e clique em giros, núcleos, vasos e nervos. Cada estrutura abre uma ficha com função, irrigação e clínica.' },
+  { k: 'cortes', t: 'Cortes coronais', d: 'As 12 bolachas do gabarito da Unicamp, com nomes, ventrículos vazados e teste por face.' },
+  { k: 'tronco', t: 'Tronco e medula', d: 'Cortes transversais do mesencéfalo ao bulbo, núcleos dos nervos cranianos, vias e síndromes.' },
+  { k: 'cerebelo', t: 'Cerebelo', d: 'Lóbulos, fissuras, núcleos, corpo medular, vias e síndromes cerebelares.' },
+  { k: 'estudar', t: 'Lições', d: 'Roteiros curtos que acendem só o que importa em cada tema.' },
+  { k: 'teste', t: 'Teste rápido', d: 'Clique na estrutura pedida. Seus erros ficam guardados para revisar depois.' }
+];
+const CASCA_MODO = { explorar: 'modoExplorar', cortes: 'bolBtn', tronco: 'tiBtn', cerebelo: 'cbBtn' };
+
+// ---- ir para uma porta
+function cascaIr(k) {
+  cascaInicio(false);
+  if (CASCA_MODO[k]) { const b = document.getElementById(CASCA_MODO[k]); if (b && b.getAttribute('aria-pressed') !== 'true') b.click(); try { localStorage.setItem('mimir-ultimo', k); } catch (e) {} if (cascaCel()) cascaFolha(k === 'explorar' ? 'baixa' : 'baixa'); return; }
+  const aba = k === 'teste' ? 'quizP' : 'licP', t = document.querySelector('[data-panel=' + aba + ']');
+  const ex = document.getElementById('modoExplorar'); if (ex && ex.getAttribute('aria-pressed') !== 'true') ex.click();
+  if (t) t.click(); if (cascaCel()) cascaFolha('cheia'); else { document.querySelector('.app').classList.remove('sem-painel'); t && t.scrollIntoView({ block: 'nearest' }); }
+}
+
+// ---- tela de início
+function cascaMontarInicio() {
+  const el = document.createElement('div'); el.id = 'inicio'; el.className = 'inicio'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Início do Mímir');
+  let ult = null; try { ult = localStorage.getItem('mimir-ultimo'); } catch (e) {}
+  const p = typeof progLer === 'function' ? progLer() : null, nErr = typeof progMaisErradas === 'function' ? progMaisErradas(50).length : 0;
+  el.innerHTML = '<div class="ini-corpo">' +
+    '<header class="ini-topo"><img src="icones/mimir.svg" alt="" class="ini-logo"><div><h1>Mímir<i>.</i></h1><p>Atlas 3D de Neuroanatomia</p></div></header>' +
+    '<p class="ini-frase">Estude o encéfalo girando, cortando e testando. Comece por uma das portas abaixo.</p>' +
+    (ult && CASCA_MODO[ult] ? '<button type="button" class="ini-continuar" data-porta="' + ult + '">' + cascaIcone(ult) + '<span><b>Continuar de onde parei</b><small>' + CASCA_PORTAS.find(q => q.k === ult).t + (p && p.testes ? ' · ' + p.testes + (p.testes > 1 ? ' respostas' : ' resposta') + ' no teste' : '') + '</small></span></button>' : '') +
+    '<div class="ini-portas">' + CASCA_PORTAS.map(q => '<button type="button" class="ini-porta" data-porta="' + q.k + '"><span class="ini-ic">' + cascaIcone(q.k) + '</span><b>' + q.t + '</b><small>' + q.d + '</small></button>').join('') + '</div>' +
+    (nErr ? '<p class="ini-rev">Você tem ' + nErr + ' estrutura' + (nErr > 1 ? 's' : '') + ' para revisar no teste.</p>' : '') +
+    '<div class="ini-app" id="iniApp"></div>' +
+    '<footer class="ini-pe"><label><input type="checkbox" id="iniSempre"> Abrir sempre por esta tela</label><button type="button" class="ini-link" id="iniCred">Créditos e fontes</button></footer></div>';
+  document.body.appendChild(el);
+  el.addEventListener('click', ev => { const b = ev.target.closest('[data-porta]'); if (b) cascaIr(b.dataset.porta); });
+  // instalar e guardar para usar sem internet passam a morar aqui
+  const app = el.querySelector('#iniApp'); ['instalarApp', 'instalarDica', 'offlineBox'].forEach(id => { const n = document.getElementById(id); if (n) app.appendChild(n); });
+  const sempre = el.querySelector('#iniSempre'); let abrir = true; try { abrir = localStorage.getItem('mimir-inicio') !== 'nao'; } catch (e) {}
+  sempre.checked = abrir; sempre.addEventListener('change', () => { try { localStorage.setItem('mimir-inicio', sempre.checked ? 'sim' : 'nao'); } catch (e) {} });
+  el.querySelector('#iniCred').addEventListener('click', () => { cascaInicio(false); const t = document.querySelector('[data-panel=credP]'); if (t) t.click(); if (cascaCel()) cascaFolha('cheia'); else document.querySelector('.app').classList.remove('sem-painel'); });
+  addEventListener('keydown', ev => { if (ev.key === 'Escape' && !el.hidden) cascaInicio(false); });
+  cascaInicio(abrir);
+}
+function cascaInicio(on) { const el = document.getElementById('inicio'); if (!el) return; el.hidden = !on; document.body.classList.toggle('com-inicio', !!on); if (on) { const b = el.querySelector('.ini-continuar, .ini-porta'); if (b) b.focus({ preventScroll: true }); } marca(); }
+
+// ---- barra inferior (celular) e botões da barra do modelo (computador)
+function cascaMontarNav() {
+  const nav = document.createElement('nav'); nav.className = 'navbar'; nav.setAttribute('aria-label', 'Navegação principal');
+  const itens = [['inicio', 'Início'], ['explorar', 'Explorar'], ['cortes', 'Cortes'], ['estudar', 'Estudar'], ['buscar', 'Buscar']];
+  nav.innerHTML = itens.map(([k, t]) => '<button type="button" data-nav="' + k + '">' + cascaIcone(k) + '<span>' + t + '</span></button>').join('');
+  document.body.appendChild(nav);
+  nav.addEventListener('click', ev => { const b = ev.target.closest('[data-nav]'); if (!b) return; const k = b.dataset.nav;
+    if (k === 'inicio') cascaInicio(true); else if (k === 'buscar') cascaBusca(true); else cascaIr(k); });
+  // computador: Início e Buscar no começo da barra; Painel no fim
+  const views = document.querySelector('.views'), modo = views && views.querySelector('[aria-label="Modo"]');
+  if (modo) {
+    const ini = document.createElement('button'); ini.type = 'button'; ini.className = 'chipbtn ic'; ini.title = 'Início'; ini.setAttribute('aria-label', 'Início'); ini.innerHTML = cascaIcone('inicio'); ini.addEventListener('click', () => cascaInicio(true)); modo.prepend(ini);
+  }
+  const g = document.createElement('div'); g.className = 'grupo casca-dir'; g.setAttribute('role', 'group'); g.setAttribute('aria-label', 'Busca e painel');
+  g.innerHTML = '<button type="button" class="chipbtn" id="cascaBuscar" title="Buscar estrutura (tecla /)">' + cascaIcone('buscar') + '<span>Buscar</span></button><button type="button" class="chipbtn" id="cascaPainel" aria-pressed="true" title="Mostrar ou recolher o painel">' + cascaIcone('painel') + '<span>Painel</span></button>';
+  views.appendChild(g);
+  g.querySelector('#cascaBuscar').addEventListener('click', () => cascaBusca(true));
+  g.querySelector('#cascaPainel').addEventListener('click', e => { const app = document.querySelector('.app'), sem = !app.classList.toggle('sem-painel'); e.currentTarget.setAttribute('aria-pressed', sem ? 'true' : 'false'); setTimeout(marca, 50); });
+  // o botão de navegação acompanha o modo ativo
+  const marcaNav = () => { const ativo = { modoExplorar: 'explorar', bolBtn: 'cortes' }; let k = null; Object.keys(ativo).forEach(id => { const b = document.getElementById(id); if (b && b.getAttribute('aria-pressed') === 'true') k = ativo[id]; }); nav.querySelectorAll('[data-nav]').forEach(b => b.classList.toggle('on', b.dataset.nav === k)); };
+  ['modoExplorar', 'bolBtn', 'tiBtn', 'cbBtn'].forEach(id => { const b = document.getElementById(id); if (b) new MutationObserver(marcaNav).observe(b, { attributes: true, attributeFilter: ['aria-pressed'] }); });
+  ['modoExplorar', 'bolBtn', 'tiBtn', 'cbBtn'].forEach(id => { const b = document.getElementById(id); if (b) b.addEventListener('click', () => { const k = { modoExplorar: 'explorar', bolBtn: 'cortes', tiBtn: 'tronco', cbBtn: 'cerebelo' }[id]; try { localStorage.setItem('mimir-ultimo', k); } catch (e) {} }); });
+  marcaNav();
+}
+
+// ---- ficha que sobe de baixo (celular)
+function cascaMontarFolha() {
+  const side = document.querySelector('.side'); if (!side) return;
+  const alca = document.createElement('button'); alca.type = 'button'; alca.className = 'alca'; alca.setAttribute('aria-label', 'Abrir ou recolher o painel'); alca.innerHTML = '<span></span>';
+  side.prepend(alca);
+  alca.addEventListener('click', () => cascaFolha(CASCA.folha === 'baixa' ? 'meia' : (CASCA.folha === 'meia' ? 'cheia' : 'baixa')));
+  // arrastar a alça para cima ou para baixo
+  let y0 = null;
+  alca.addEventListener('pointerdown', e => { y0 = e.clientY; alca.setPointerCapture(e.pointerId); });
+  alca.addEventListener('pointerup', e => { if (y0 === null) return; const dy = e.clientY - y0; y0 = null; if (Math.abs(dy) < 25) return; const ordem = ['baixa', 'meia', 'cheia'], i = ordem.indexOf(CASCA.folha); cascaFolha(ordem[Math.max(0, Math.min(2, i + (dy < 0 ? 1 : -1)))]); e.preventDefault(); });
+  cascaFolha('baixa');
+}
+function cascaFolha(f) { CASCA.folha = f; const side = document.querySelector('.side'); if (side) { side.dataset.folha = f; if (f === 'baixa') side.scrollTop = 0; } marca(); }
+// escolher uma estrutura no celular abre a ficha pela metade
+const _selCasca = select;
+select = function (id, opt) { _selCasca(id, opt); if (id && cascaCel() && CASCA.folha === 'baixa' && document.querySelector('.side')) cascaFolha('meia'); };
+
+// ---- busca em qualquer modo
+const cascaNorm = t => String(t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+function cascaMontarBusca() {
+  const el = document.createElement('div'); el.id = 'busca'; el.className = 'busca'; el.hidden = true; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Buscar estrutura');
+  el.innerHTML = '<div class="busca-caixa"><div class="busca-topo">' + cascaIcone('buscar') + '<input type="search" id="buscaTxt" placeholder="Buscar: putame, ACM, nervo facial, pons…" autocomplete="off" aria-label="Nome da estrutura"><button type="button" class="busca-fechar" aria-label="Fechar">✕</button></div><ol class="busca-res" id="buscaRes"></ol><p class="busca-dica">Português, latim ou inglês. Enter abre o primeiro resultado.</p></div>';
+  document.body.appendChild(el);
+  const txt = el.querySelector('#buscaTxt'), res = el.querySelector('#buscaRes');
+  const achar = q => {
+    q = cascaNorm(q).trim(); if (q.length < 2) return [];
+    const out = [];
+    Object.keys(META).forEach(id => {
+      if (!ITEMS[id] || !ITEMS[id].meshes.length) return;
+      const n = typeof NOMES !== 'undefined' && NOMES[id] ? NOMES[id] : null, alvos = [META[id].name, n && n[0], n && n[1]].filter(Boolean).map(cascaNorm);
+      let s = -1; alvos.forEach(a => { const i = a.indexOf(q); if (i >= 0) { const v = (i === 0 ? 3 : (a[i - 1] === ' ' ? 2 : 1)) - a.length / 200; if (v > s) s = v; } });
+      if (s >= 0) out.push([s, id]);
+    });
+    return out.sort((a, b) => b[0] - a[0]).slice(0, 30).map(x => x[1]);
+  };
+  const mostra = () => { const L = achar(txt.value); res.innerHTML = L.map(id => { const g = GROUPS[META[id].grp]; return '<li><button type="button" data-id="' + id + '"><i style="background:' + (META[id].color || '#999') + '"></i><b>' + esc(META[id].name) + '</b><small>' + esc(g ? g.name : '') + '</small></button></li>'; }).join('') || (txt.value.trim().length >= 2 ? '<li class="vazio">Nada encontrado.</li>' : ''); };
+  txt.addEventListener('input', mostra);
+  txt.addEventListener('keydown', e => { if (e.key === 'Enter') { const b = res.querySelector('button[data-id]'); if (b) b.click(); } if (e.key === 'Escape') cascaBusca(false); });
+  res.addEventListener('click', e => { const b = e.target.closest('button[data-id]'); if (b) cascaAbrirEstrutura(b.dataset.id); });
+  el.querySelector('.busca-fechar').addEventListener('click', () => cascaBusca(false));
+  el.addEventListener('click', e => { if (e.target === el) cascaBusca(false); });
+  addEventListener('keydown', e => { if (e.key === '/' && !/input|textarea/i.test(document.activeElement.tagName)) { e.preventDefault(); cascaBusca(true); } });
+}
+function cascaBusca(on) { const el = document.getElementById('busca'); if (!el) return; el.hidden = !on; if (on) { cascaInicio(false); const t = el.querySelector('input'); t.value = ''; el.querySelector('#buscaRes').innerHTML = ''; setTimeout(() => t.focus(), 30); } }
+function cascaAbrirEstrutura(id) {
+  cascaBusca(false);
+  const ex = document.getElementById('modoExplorar'); if (ex && ex.getAttribute('aria-pressed') !== 'true') ex.click();
+  const g = META[id] && META[id].grp; if (g && !state.groupOn[g]) { state.groupOn[g] = true; syncLayerUI(); applyVisibility(); }
+  select(id, { focus: true });
+  if (cascaCel()) cascaFolha('meia'); else document.querySelector('.app').classList.remove('sem-painel');
+}
+
+// ---- Camadas em linguagem de estudante
+function cascaCamadas() {
+  const L = document.getElementById('layers'); if (!L || L.dataset.casca) return; L.dataset.casca = '1';
+  const linha = el => el && (el.closest('.row') || el.closest('.btnrow') || el.closest('.slider') || el);
+  const pega = sel => { const e = typeof sel === 'string' ? L.querySelector(sel) : sel; return e ? linha(e) : null; };
+  const secao = (titulo, sub) => { const s = document.createElement('section'); s.className = 'cam-sec'; s.innerHTML = '<h4>' + titulo + '</h4>' + (sub ? '<p class="cam-sub">' + sub + '</p>' : ''); return s; };
+  // 1. o que ver
+  const ver = secao('O que ver', 'Ligue e desligue os grupos de estruturas.');
+  [L.querySelector('.layer-groups'), pega('#allOn')].forEach(n => n && ver.appendChild(n));
+  // 2. atalhos: cada um monta uma vista pronta
+  const at = secao('Atalhos', 'Vistas prontas para temas que caem muito.'), grade = document.createElement('div'); grade.className = 'cam-atalhos'; at.appendChild(grade);
+  [['#willis', 'Polígono de Willis'], ['#nervos', 'Tronco, nervos e núcleos'], ['#tiBtn2', 'Tronco e medula'], ['#cavernoso', 'Seio cavernoso'], ['#verVias', 'Grandes vias'], ['#sepBtn', 'Separar o cerebelo']].forEach(([s, t]) => { const b = L.querySelector(s); if (b) { b.classList.add('atalho'); b.textContent = t; grade.appendChild(b); } });
+  const liq = pega('#fluxo'); if (liq) at.appendChild(liq); const passos = L.querySelector('#passos'); if (passos) at.appendChild(passos);
+  // 3. para estudar
+  const est = secao('Para estudar');
+  ['#territ', '#legenda', '#avc', '#lesao', '#cirSeg', '#nervSeg', '#legendaNC', '#hideL', '#hideR', '#op', '#iso', '#auto', '#linguaSeg', '#sulcosOn', '#rotOn', '#rotOcultar'].forEach(s => { const n = s === '#legenda' || s === '#legendaNC' ? L.querySelector(s) : pega(s); if (n && n !== L) est.appendChild(n); });
+  const opRot = document.createElement('div'); opRot.className = 'cam-rot'; opRot.textContent = 'Transparência do córtex'; const sl = est.querySelector('.slider'); if (sl) est.insertBefore(opRot, sl);
+  const bist = L.querySelector('#bistLista'); if (bist) est.appendChild(bist);
+  // 4. avançado: de onde vem cada modelo (desenho do Mímir ou dados reais)
+  const av = document.createElement('details'); av.className = 'cam-sec cam-av'; av.innerHTML = '<summary><h4>Avançado: fonte dos modelos</h4></summary><p class="cam-sub">Cada parte pode vir do desenho didático do Mímir ou de dados reais de pesquisa (RM, histologia, tratografia). A fonte de cada um está em Créditos.</p>';
+  const nomes = { massp: 'RM real (MASSP)', hcp: 'Fibras reais (HCP)', real: 'Atlas reais', jhu: 'Atlas (JHU)' };
+  ['#cbmSeg', '#mspSeg', '#vkSeg', '#hcpSeg', '#hcpTipos', '#f5Seg', '[data-tb]', '[data-jhu]'].forEach(s => { const n = s === '#hcpTipos' ? L.querySelector(s) : pega(s); if (n) av.appendChild(n); });   // hcpTipos: filtro dos tipos de fibra, junto da fonte das vias
+  av.querySelectorAll('[data-msp="massp"]').forEach(b => b.textContent = nomes.massp);
+  av.querySelectorAll('[data-hcp="hcp"]').forEach(b => b.textContent = nomes.hcp);
+  av.querySelectorAll('[data-jhu="jhu"]').forEach(b => b.textContent = nomes.jhu);
+  av.querySelectorAll('[data-tb="real"]').forEach(b => b.textContent = 'Reais (TopBrain)');
+  av.querySelectorAll('[data-tb="esquema"], [data-msp="esquema"], [data-hcp="esquema"], [data-f5="esquema"], [data-vkn="esquema"], [data-jhu="esquema"]').forEach(b => b.textContent = 'Desenho');
+  // o que sobrou fica em "Mais", sem perder nada; os títulos antigos saem
+  const resto = [...L.children].filter(n => !n.classList.contains('sect') && n.textContent.trim());   // linhas vazias (o que se moveu delas) saem
+  [...L.children].filter(n => !n.classList.contains('sect') && !n.textContent.trim() && !n.querySelector('input, button, svg')).forEach(n => n.remove());
+  L.querySelectorAll(':scope > .sect').forEach(n => n.remove());
+  [ver, at, est, av].forEach(s => L.appendChild(s));
+  if (resto.length) { const mais = secao('Mais'); resto.forEach(n => mais.appendChild(n)); if (mais.children.length > 1) L.appendChild(mais); }
+}
+
+// ---- bolachas no celular: com tela estreita, as colunas de nomes deixam o corte minúsculo; abre em "Números" (a lista
+// numerada já está na ficha de baixo) até o estudante escolher outro modo de rótulo
+function cascaRotulosCel() {
+  document.querySelectorAll('[data-br]').forEach(b => b.addEventListener('click', ev => { if (ev.isTrusted) try { localStorage.setItem('mimir-rot', b.dataset.br); } catch (e) {} }));
+  const bb = document.getElementById('bolBtn'); if (!bb) return;
+  bb.addEventListener('click', () => setTimeout(() => {
+    let esc = null; try { esc = localStorage.getItem('mimir-rot'); } catch (e) {}
+    const alvo = esc || (cascaCel() ? 'numeros' : null), b = alvo && document.querySelector('[data-br="' + alvo + '"]');
+    if (b && b.getAttribute('aria-pressed') !== 'true') b.click();
+  }, 0));
+}
+// ---- monta tudo depois que o atlas terminou de montar
+setTimeout(() => {
+  try { cascaMontarNav(); cascaMontarFolha(); cascaMontarBusca(); cascaCamadas(); cascaRotulosCel(); cascaMontarInicio(); } catch (e) { console.error('casca', e); }
+  document.body.classList.add('casca');
+}, 0);
+if (/debug/.test(location.hash)) window.cascaDebug = { cascaIr, cascaInicio, cascaBusca, cascaFolha, CASCA };

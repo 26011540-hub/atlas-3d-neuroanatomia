@@ -154,7 +154,7 @@ function renderTcInfo() {
   const t = infoEl.querySelector('#tcTeste'); if (t) t.addEventListener('click', () => { state.tc.quiz = { ok: 0, feitas: 0, alvo: null }; tcPergunta(); });
 }
 function tcPergunta() { const N = TC_NIVEIS.find(q => q.k === state.tc.nivel), L = tcLista(N), q = state.tc.quiz; if (L.length < 2) { state.tc.quiz = null; return; } const resto = L.filter(x => x !== q.alvo), a = resto[Math.floor(Math.random() * resto.length)]; q.alvo = a; q.ops = L.filter(x => x !== a).sort(() => Math.random() - 0.5).slice(0, 3).concat([a]).sort(() => Math.random() - 0.5); tcAtualizar(); }
-function tcResponder(o) { const q = state.tc.quiz; if (!q) return; q.feitas++; if (o === q.alvo) { q.ok++; q.msg = 'certo: ' + bolNome(q.alvo); } else q.msg = 'era ' + bolNome(q.alvo); tcPergunta(); }
+function tcResponder(o) { const q = state.tc.quiz; if (!q) return; q.feitas++; progResposta(q.alvo, o === q.alvo, 'tronco'); if (o === q.alvo) { q.ok++; q.msg = 'certo: ' + bolNome(q.alvo); } else q.msg = 'era ' + bolNome(q.alvo); tcPergunta(); }
 function tcAtualizar() { const N = TC_NIVEIS.find(q => q.k === state.tc.nivel); if (N) { tcPintar(N); tcRender2D(); } renderInfo(); marca(); }
 function setCorteTronco(k) {
   state.tc.nivel = k || null; state.tc.quiz = null; state.sel = null;

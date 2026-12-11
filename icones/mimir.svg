@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Ícone do Mímir (autoria própria): encéfalo em perfil, polo frontal à esquerda, com o acento azul-petróleo do app.
+       Desenho dentro da zona segura de 80% para servir também de ícone "maskable". -->
+  <defs>
+    <linearGradient id="f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14303a"/><stop offset="1" stop-color="#081318"/></linearGradient>
+    <linearGradient id="c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6ecdf"/><stop offset="1" stop-color="#e2cdb8"/></linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#f)"/>
+  <!-- hemisfério -->
+  <path d="M112 262 C100 190 150 128 236 118 C318 108 392 140 408 206 C418 248 404 282 372 292 L332 292 C312 314 280 316 260 302 L196 308 C152 318 118 300 112 262 Z" fill="url(#c)" stroke="#6b5248" stroke-width="8" stroke-linejoin="round"/>
+  <!-- sulcos principais (central e lateral) -->
+  <path d="M262 124 C252 168 268 196 250 236" fill="none" stroke="#a88672" stroke-width="10" stroke-linecap="round"/>
+  <path d="M168 244 C214 226 262 236 318 254" fill="none" stroke="#a88672" stroke-width="10" stroke-linecap="round"/>
+  <path d="M330 156 C318 188 340 206 330 232" fill="none" stroke="#c4a693" stroke-width="7" stroke-linecap="round"/>
+  <path d="M184 166 C206 182 196 206 214 222" fill="none" stroke="#c4a693" stroke-width="7" stroke-linecap="round"/>
+  <!-- cerebelo e tronco -->
+  <path d="M336 298 C366 296 398 306 398 330 C398 352 368 362 340 356 C318 352 306 336 314 318 Z" fill="#d8c3ae" stroke="#6b5248" stroke-width="7"/>
+  <path d="M286 300 C292 336 296 360 294 394 L318 394 C318 360 314 330 308 300 Z" fill="#e2cdb9" stroke="#6b5248" stroke-width="7" stroke-linejoin="round"/>
+  <!-- acento: o plano de corte -->
+  <path d="M286 96 L254 412" stroke="#52c6d6" stroke-width="12" stroke-linecap="round" opacity="0.95"/>
+</svg>
