@@ -40,3 +40,6 @@ Trajetos e nomes: Machado, cap. 18. Carótida em quatro partes: Prometheus, p. 2
 - **Telas:** celular simulado.
 
 Sem erros de JavaScript. Não testado em celular real. Capturas em `capturas/arterias-sulcos/`.
+
+## Correção: basilar dentro da ponte (11/12/2026)
+A malha do tronco é dividida em peças (a base da ponte, o sulco basilar e cada acidente são peças separadas) e o volume de apoio só lia mesencéfalo, ponte e bulbo. Faltava a frente da ponte, e a basilar era encostada no fundo do buraco, até 9 mm para dentro. `volumes_cena.py` agora lê todas as peças (tronco de 24 cm³, antes 12), e a árvore foi recalculada. Conferido contra a malha: a linha central da basilar fica 1,7 mm para fora, igual ao seu raio (1,5 a 1,7 mm). A espinal posterior, que entrava até 0,9 mm no bulbo, também foi trazida para fora.

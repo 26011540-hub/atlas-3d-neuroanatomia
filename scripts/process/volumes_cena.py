@@ -42,7 +42,8 @@ def sdf(b): return (nd.distance_transform_edt(~b)-nd.distance_transform_edt(b)).
 if __name__ == '__main__':
     cx=[e for e in J if e['g']=='cortex' and not e['su'] and e['s']==1 and e['vis']]
     H=nd.binary_fill_holes(enche(*junta(cx)))
-    tr=[e for i in ('mesenc','ponte','bulbo') for e in J if e['id']==i]; v=nd.binary_fill_holes(enche(*junta(tr))); print('tronco',v.sum()*G**3); T=v.copy()
+    nt=next(e['nv'] for e in J if e['id']=='mesenc'); tr=[e for e in J if e['g']=='stem' and e['nv']==nt]   # todas as peças da malha do tronco: a base da ponte e cada acidente são peças separadas
+    v=nd.binary_fill_holes(enche(*junta(tr))); print('tronco',v.sum()*G**3); T=v.copy()
     for e in [e for e in J if (e['id']=='cb_sereno' and e['niv']=='estudo') or e['id'] in('medula','pedunc','pcm')]:
         try: v=nd.binary_fill_holes(enche(*malha(e)))
         except ValueError: continue

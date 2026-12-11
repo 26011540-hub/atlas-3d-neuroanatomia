@@ -216,7 +216,7 @@ for q in((.12,1.9,-.2,-1.0),(.22,2.0,-.1,-1.5),(.34,1.75,.05,-2.0)): p=p2.P[int(
 peq('talamoperf',p1,.25,[(.28,-.75,-.35),(.5,-.1,-.4),(.65,.35,-.5)],.025,.013); peq('talamoperf',p1,.55,[(.5,-.7,-.5),(.75,-.05,-.8),(1.0,.5,-.9)],.025,.013)
 peq('coropost',p2,.4,[(2.25,-.1,-2.3),(1.95,1.1,-2.0),(1.3,1.75,-1.0)],.03,.016)
 P=spline([vert.P[int(.12*len(vert.P))],A(.1,-4.9,-2.05),A(0,-5.3,-2.35),A(0,-5.9,-2.95),A(0,-6.5,-3.4)]); P=encosta(P,sT,.04,it=10,ini=3); novo('a_espant',P[P[:,0]>=-.01],vert,.035,.03)
-P=voltas([vert.P[int(.42*len(vert.P))],A(1.0,-5.5,-3.5),A(.45,-5.7,-3.95),A(.4,-6.4,-4.4)],sT,.04,sig=.1); novo('a_espost',P,vert,.03,.025)
+P=voltas([vert.P[int(.42*len(vert.P))],A(1.0,-5.5,-3.5),A(.45,-5.7,-3.95),A(.4,-6.4,-4.4)],sT,.04,sig=.1); P=encosta(P,sT,.035,it=14,ini=3,so_fora=True); novo('a_espost',P,vert,.03,.025)
 # ---- veias cerebrais superficiais (raiz no seio, pontas na periferia)
 def vmalha(i): return np.concatenate([malha(e)[0] for e in J if e['id']==i and e['s']!=-1])
 SSS=vmalha('sss'); STR=vmalha('stransv'); STR=STR[STR[:,0]>0]
