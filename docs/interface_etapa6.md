@@ -77,3 +77,6 @@ interface (commit `d1a6ea0`) nas mesmas condições.
     início;
   - depois de instalar, desligue a internet e abra o app.
 - **No iPhone:** Safari › Compartilhar › Adicionar à Tela de Início.
+
+**Confirmado pelo autor (10/12/2026), no Chrome:** o app instalou e abriu sem internet. A falha do service worker era
+só do navegador embutido do Claude.
