@@ -54,8 +54,8 @@ interface (commit `d1a6ea0`) nas mesmas condições.
 - **Por quê:** desde a etapa 1, o córtex é um arquivo à parte, e o navegador não lê arquivos vizinhos aberto assim
   (`file://`).
 - **O que funciona:** no GitHub Pages está tudo certo; localmente, basta servir a pasta com `node scripts/servidor.mjs`.
-- **Se você usa ou distribui o HTML avulso:** dá para gerar também uma versão "arquivo único", com o córtex embutido,
-  como antes.
+- **Arquivo único (feito em 10/12/2026):** `node scripts/arquivo_unico.mjs` gera `dist/mimir-arquivo-unico.html`, que abre
+  com duplo clique, sem internet (ver README).
 
 ## Publicação
 

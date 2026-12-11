@@ -12,6 +12,11 @@ O Mímir é um atlas 3D interativo para estudo de neuroanatomia, criado por Gust
 
 Para abrir o arquivo localmente, sirva a pasta com `node scripts/servidor.mjs` e abra http://localhost:8765/ (o córtex e os modelos são arquivos à parte; abrir o HTML com duplo clique não funciona mais).
 
+**Arquivo único (abre com duplo clique, sem internet e sem servidor):** `node scripts/embutir_glb.mjs` e depois
+`node scripts/arquivo_unico.mjs` geram `dist/mimir-arquivo-unico.html` (cerca de 27 MB), com three.js (de `vendor/`), o
+córtex e todos os modelos embutidos. Não tem instalação como aplicativo nem guarda progresso entre navegadores; as fontes
+do Google são usadas se houver internet, senão as do sistema. O arquivo não vai para o git (`dist/` é ignorado).
+
 ## O que tem
 - Córtex real (malha de um cérebro, parcelação Desikan-Killiany), vista inflada e 19 sulcos selecionáveis.
 - Núcleos da base, diencéfalo, sistema límbico e ventrículos (malhas reais), com o ventrículo lateral por partes; cápsulas interna, externa e extrema e claustro em lâminas; fórnice, hipófise (adeno e neuro) e vias ópticas em formas orgânicas.

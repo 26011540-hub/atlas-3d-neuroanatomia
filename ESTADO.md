@@ -184,3 +184,10 @@ Relatório: `docs/interface_etapa5.md`. Código: `src/js/14-hz3-aparencia.js` e 
 ## Interface e aplicativo, etapa 6: revisão e publicação (10/12/2026)
 Relatório: `docs/interface_etapa6.md`. Acessibilidade (nomes, contraste, `lang`, diálogos modais), testes em computador, tablet e celular, desempenho medido contra `d1a6ea0` (1ª abertura 5,6 → 4,8 s; próximas 2,4 s; 50 fps). Service worker registrado só depois que o modelo abre; sem `backdrop-filter` sobre o canvas. O HTML não abre mais com duplo clique (o córtex é arquivo à parte): usar o Pages ou `node scripts/servidor.mjs`.
 
+## Arquivo único (10/12/2026)
+`scripts/arquivo_unico.mjs` gera `dist/mimir-arquivo-unico.html` (26,9 MB; 514 arquivos embutidos em base64, mais
+three.js r128, GLTFLoader e meshopt_decoder copiados em `vendor/`, MIT, com `vendor/LEIAME.md`). Um adaptador no início
+da página atende `fetch`, `GLTFLoader.load` e `img.src` com as cópias embutidas; ícones de `<img>`/`<link>` viram data URI;
+sem service worker, manifesto e botões "Instalar"/"Guardar tudo". Testado por `file://` no Chrome: abre em 4,8 s, sem
+erros, modos Cortes, Tronco e Cerebelo abrem; só pede fontes do Google (cai nas do sistema sem internet). `dist/` fora do
+git. Rodar sempre depois de `embutir_glb.mjs` (usa `offline.json`).

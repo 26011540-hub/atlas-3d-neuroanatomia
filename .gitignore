@@ -33,3 +33,6 @@ referencias/
 # Parte C (tronco e bolachas): imagens de inspiração e livros de consulta local (direitos autorais): nunca publicar
 docs/inspiracao/
 docs/referencias/
+
+# arquivo único gerado por scripts/arquivo_unico.mjs (~26 MB): distribuir à parte, não versionar
+dist/
