@@ -592,3 +592,57 @@ body.com-inicio .navbar button[data-nav="inicio"] { color: var(--accent); }
 .stage .seg { border-color: var(--hud-line); }
 .stage .seg button { background: var(--hud-btn); color: var(--hud-ink); }
 .stage input[type=range] { color-scheme: dark; }
+
+/* ===== Tronco e medula: corte no palco, barra fina e gaveta ===== */
+#tipainel.compacto { left: 10px; right: 10px; bottom: 10px; max-width: none; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 16px; padding: 7px 12px; overflow: visible; z-index: 6; }
+#tipainel.compacto .hud-cab { display: contents; } #tipainel.compacto .hud-ic, #tipainel.compacto .hud-tit, #tipainel.compacto .hud-esp, #tipainel .hud-cab .bolmais, #tipainel.compacto .tcl-extra { display: none; }
+#tipainel .hud-x { order: 9; } #tipainel .tcl-fim { order: 8; }
+#tipainel.compacto .lin { flex-wrap: nowrap; }
+#tipainel .forte { background: var(--hud-on); border-color: var(--hud-on); color: #04191c; }
+.stage:not(.em-corte) #tipainel .tcl-b, .stage.em-corte #tipainel .tcl-a, #tipainel.compacto .tcl-m, #tipainel button[hidden] { display: none; }
+.stage.em-medula #tipainel.compacto .tcl-m { display: flex; order: 2; }
+/* o mesmo corte no modelo: do painel sobra só a gaveta, quando aberta */
+.stage.corte-3d .tc2d { background: none; border: 0; box-shadow: none; padding: 0; pointer-events: none; }
+.stage.corte-3d .tc2d > :not(.tcgaveta) { display: none !important; }
+.stage.corte-3d .tc2d .tcgaveta { pointer-events: auto; max-height: 34vh; padding: 10px 12px; background: var(--hud-bg); border: 1px solid var(--hud-line); border-radius: var(--hud-raio); }
+#tclNome { min-width: 10ch; color: var(--hud-ink); } #tclFaixa { display: none; }
+#tipainel button:disabled { opacity: .4; cursor: default; }
+.stage.em-corte .tc2d { display: flex; flex-direction: column; gap: 6px; max-height: none; padding: 10px; overflow: hidden; background: #0c1519; }
+.stage.em-corte .tc2d[hidden] { display: none; }
+.tc2d .tccab { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 14px; }
+.tc2d .tccab .tct { margin: 0; font-size: 15px; } .tc2d .tccab .tcfundo { margin: 0; }
+.stage.em-corte .tc2d .tccorpo { flex: 1; min-height: 0; display: flex; gap: 8px; }
+.stage.em-corte .tc2d .tcimg, .stage.em-corte .tc2d .tcrm { flex: 1; min-width: 0; position: relative; display: flex; align-items: center; justify-content: center; }
+.stage.em-corte .tc2d .tcimg[hidden], .stage.em-corte .tc2d .tcrm[hidden] { display: none; }
+.stage.em-corte .tc2d .tcimg canvas { background: none; }
+.stage.em-corte .tc2d .tcdica { min-height: 0; margin: 0; text-align: center; } .stage.em-corte .tc2d .tcdica:empty { display: none; }
+.stage.em-corte .tc2d .tcs { font-size: 11px; line-height: 1.35; max-height: 2.7em; overflow: hidden; }
+.tcgaveta { display: none; }
+.tc2d.aberta .tcgaveta { display: flex; flex-direction: column; gap: 10px; flex: none; max-height: 42%; padding: 10px 2px 4px; overflow-y: auto; border-top: 1px solid var(--hud-line); }
+.tcgaveta details.tcmais > summary, .tcgaveta .leg { display: none !important; }
+.tcgaveta .tcopc, .tcgaveta .tcdid { margin: 0; font-size: 13px; }
+.tcgaveta button, .tcgaveta select { font-size: 12.5px !important; padding: 4px 9px !important; border-radius: 8px !important; }
+.tc2d svg.tcrot { z-index: 2; } .tc2d svg.tcrot .sob { fill: none; stroke: rgba(8,14,18,.75); stroke-width: 3.4; }
+.tc2d svg.tcrot .fundo { fill: rgba(10,18,22,.82); } .tc2d svg.tcrot .rt.on .fundo { fill: #10181b; stroke: #ffd23f; stroke-width: 1; }
+.tc2d svg.tcrot text { font: 600 12.5px var(--f-body); stroke: none; } .tc2d svg.tcrot .num text { font: 700 11.5px var(--f-body); }
+.tc2d .tcori { font-size: 12px; color: var(--hud-muted); }
+.tcregua .parada { font-size: 11.5px; } .tcregua { width: 118px; }
+.tc2d > .tcq { background: rgba(255,210,63,.1); border: 1px solid rgba(255,210,63,.4); border-radius: 8px; padding: 8px 10px; font-size: 14px; } .tc2d > .tcq[hidden] { display: none; }
+@media (max-width: 899px) {
+  .stage.em-tronco .views .grupo { display: none; }
+  #tipainel.compacto { left: 6px; right: 6px; gap: 6px 5px; padding: 7px 8px; justify-content: space-between; }
+  #tipainel.compacto button { padding: 6px 8px; font-size: 12px; min-height: 32px; white-space: nowrap; }
+  #tipainel.compacto .tcl-nav { flex: 1 1 100%; } #tclFaixa { display: block; flex: 1; min-width: 60px; } #tclNome { min-width: 0; font-size: 12.5px; white-space: nowrap; }
+  .stage.em-corte .tc2d .tcregua { display: none; }
+  .stage.em-corte .tc2d { padding: 8px; }
+  .tc2d .tccab .tct { display: none; } .tc2d .tccab { justify-content: center; }
+  }
+.stage.so-corte #gl { visibility: hidden; }
+@media (max-width: 899px) { .stage.em-medula #tipainel.compacto .tcl-m { flex: 1 1 100%; } .stage.em-medula #tipainel.compacto .tcl-m button { flex: 1; } }
+/* cada vista mostra só os ajustes que têm efeito nela */
+.stage.so-corte .tcgaveta .tcopc, .stage.corte-3d .tcgaveta > :not(.tcopc), .stage.em-medula .tcgaveta > * { display: none !important; }
+.stage.em-corte .tc2d.aberta .tcregua { display: none; }
+.stage.em-corte #tipainel.compacto { gap: 6px 10px; } .stage.em-corte #tipainel.compacto .tcl-fim { gap: 5px; }
+.stage.em-corte #tipainel.compacto button { padding: 4px 8px; }
+.stage.em-medula #tclOp { display: none; }
+@media (max-width: 899px) { .stage.em-corte #tipainel.compacto button { padding: 6px 8px; } .stage.em-corte #tipainel.compacto .tcl-fim { flex: 1; justify-content: space-between; } #tipainel.compacto .tcl-a { flex: none; } }

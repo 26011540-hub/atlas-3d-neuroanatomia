@@ -40,7 +40,7 @@ function tcEixoF(f) {
 }
 tcPlano = function (N) {
   const e = tcEixoF(N.f), p = 0.9, O = [0, e.V[1] + e.dor[1] * p, e.V[2] + e.dor[2] * p];
-  return { O, n: e.cr, u: [1, 0, 0], v: e.dor, X0: -6.5, X1: 6.5, Y0: -1.6, Y1: 6.2, RES: N.res || (BOL_TOQUE ? 0.02 : 0.014), filtro: m => TC_GR[META[m.userData.id].grp] && !/^vlat/.test(m.userData.id) };   // os cornos dos ventrículos laterais passam atrás do mesencéfalo e não são do corte do tronco
+  return { O, n: e.cr, u: [1, 0, 0], v: e.dor, X0: -6.5, X1: 6.5, Y0: -1.6, Y1: 6.2, RES: N.res || (BOL_TOQUE ? 0.012 : 0.008), filtro: m => TC_GR[META[m.userData.id].grp] && !/^(vlat|v_papez$|v_opt$|v_nb$|v_hip$|v_cereb$)/.test(m.userData.id) };   // os cornos dos ventrículos laterais passam atrás do mesencéfalo e não são do corte do tronco
 };
 
 // ---- faces: cache com limite; resolução reduzida (3x) para o movimento, cheia quando o corte para
@@ -49,8 +49,9 @@ const tcChave = f => Math.round(f * 4) / 4;
 function tcFaceF(f, baixa) {
   const fk = tcChave(f), k = fk + (baixa ? 'b' : 'a');
   let S = TCF.cache.get(k); if (S) { TCF.cache.delete(k); TCF.cache.set(k, S); return S; }
-  S = { sec: bolSecao(0, tcPlano({ f: fk, res: (BOL_TOQUE ? 0.02 : 0.014) * (baixa ? 3 : 1) })), f: fk, baixa };
+  S = { sec: bolSecao(0, tcPlano({ f: fk, res: baixa ? 0.04 : (BOL_TOQUE ? 0.012 : 0.008) })), f: fk, baixa };
   TCF.cache.set(k, S);
+  { const cheias = [...TCF.cache.keys()].filter(q => /a$/.test(q)); while (cheias.length > 5) { const q = cheias.shift(), S0 = TCF.cache.get(q); if (S0 === TC_CACHE.livre || S0 === S) continue; if (S0.tex) S0.tex.dispose(); TCF.cache.delete(q); } }   // as faces em resolução cheia pesam: só as últimas ficam guardadas
   while (TCF.cache.size > TCF.MAX) { const [k0, S0] = TCF.cache.entries().next().value; if (S0 === TC_CACHE.livre) break; if (S0.tex) S0.tex.dispose(); TCF.cache.delete(k0); }
   return S;
 }
@@ -94,7 +95,7 @@ function tcMostrarF(f, final) {
   let N;
   if (para) {   // parada: se a face cheia ainda não existe, mostra a reduzida agora e troca pela cheia quando o navegador estiver ocioso
     N = TC_NIVEIS.find(q => q.k === para.k); state.tc.nivel = N.k;
-    if (!TC_CACHE[N.k]) { TC_CACHE[N.k] = tcFaceF(N.f, true); tcRefinar(f, N); }
+    if (!TC_CACHE[N.k] || TC_CACHE[N.k].baixa) { TC_CACHE[N.k] = tcFaceF(N.f, true); tcRefinar(f, N); }   // .baixa: quem passou rápido por aqui cancelou o refinamento; refaz
   }
   else {
     N = TC_LIVRE; N.f = f; N.nome = tcNomeLivre(f); N.gab = tcGabLivre(f).filter(id => META[id]); state.tc.nivel = 'livre';

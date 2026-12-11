@@ -113,7 +113,7 @@ function cascaMontarFolha() {
   alca.addEventListener('pointerup', e => { if (y0 === null) return; const dy = e.clientY - y0; y0 = null; if (Math.abs(dy) < 25) return; const ordem = ['baixa', 'meia', 'cheia'], i = ordem.indexOf(CASCA.folha); cascaFolha(ordem[Math.max(0, Math.min(2, i + (dy < 0 ? 1 : -1)))]); e.preventDefault(); });
   cascaFolha('baixa');
 }
-function cascaFolha(f) { CASCA.folha = f; const side = document.querySelector('.side'); if (side) { side.dataset.folha = f; if (f === 'baixa') side.scrollTop = 0; } if (state.bol && state.bol.on && state.bol.foco && cascaCel()) bolCamera(); marca(); }
+function cascaFolha(f) { CASCA.folha = f; const side = document.querySelector('.side'); if (side) { side.dataset.folha = f; if (f === 'baixa') side.scrollTop = 0; } if (state.bol && state.bol.on && state.bol.foco && cascaCel()) bolCamera(); if (state.troncoIso && state.tc.nivel && typeof tclLayout === 'function') tclLayout(); marca(); }
 // escolher uma estrutura no celular abre a ficha pela metade
 const _selCasca = select;
 select = function (id, opt) { _selCasca(id, opt); if (id && cascaCel() && CASCA.folha === 'baixa' && document.querySelector('.side')) cascaFolha('meia'); };

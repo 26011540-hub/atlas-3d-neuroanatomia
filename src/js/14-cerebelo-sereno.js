@@ -95,7 +95,7 @@ function cbsCarregar(nivel) {
     cbsCores(geo);
     const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: '#ffffff', vertexColors: true, roughness: 0.82, metalness: 0 }));
     m.userData.cbsNivel = nivel; register('cb_sereno', m, 0); m.userData.base = META.cb_sereno.color;
-    CBS.malhas[nivel] = m; ok(m);
+    CBS.malhas[nivel] = m; applyVisibility(); marca(); ok(m);   // quem chega depois obedece ao modo em uso (no tronco isolado, a malha nova aparecia atrás)
   }, undefined, falha));
 }
 // cores por vértice: dois jogos, guardados para trocar de modo sem recalcular (cor única com sombra das folhas; lobos e lóbulos com as fissuras)

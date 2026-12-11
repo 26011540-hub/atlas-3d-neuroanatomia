@@ -213,3 +213,6 @@ Relatório: `docs/bolachas_cores.md`. Em `src/js/14-bolachas.js`: `bolCbPinta` (
 
 ## Visual: início com a marca e tema claro (11/12/2026)
 Relatório: `docs/visual_marca.md`. Tela de início como prancha anatômica (`PRANCHA` em `src/js/14-hz-casca.js`; figura em `src/js/14-gz-marca.js`, gerada por `scripts/gerar_icone.mjs`). Controles sobre o palco usam `--hud-*` nos dois temas.
+
+## Tronco e medula: corte grande e barra fina (11/12/2026)
+Layout em `src/js/14-hz4-tronco.js`; detalhes em `docs/tronco_visual.md`. Os limites de largura (`tclDuplo` 1250 px, `tclLivre` 260 px) decidem 3D ao lado e nomes ou números.

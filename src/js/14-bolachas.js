@@ -164,6 +164,9 @@ function bolSecao(z, G) {
   }
   // lâminas: traços com espessura
   laminas.forEach(L => { const S = L.seg, rr = Math.max(1, L.w / G.RES / 2); for (let i = 0; i < S.length; i += 5) { const x1 = px(S[i]), y1 = py(S[i + 1]), x2 = px(S[i + 2]), y2 = py(S[i + 3]), n = Math.max(1, Math.ceil(Math.hypot(x2 - x1, y2 - y1))); for (let k = 0; k <= n; k++) { const cx = x1 + (x2 - x1) * k / n, cy = y1 + (y2 - y1) * k / n; for (let r = Math.floor(cy - rr); r <= cy + rr; r++) for (let c = Math.floor(cx - rr); c <= cx + rr; c++) if (c >= 0 && c < NX && r >= 0 && r < NY && (c - cx) * (c - cx) + (r - cy) * (r - cy) <= rr * rr && !(L.dura && tipo[r * NX + c])) { id[r * NX + c] = L.own; tipo[r * NX + c] = 0; } } } });   // a dura (foice, tentório) só aparece nos espaços: não risca o tecido
+  if (G.filtro) {   // tronco: as vias só têm malha do lado esquerdo; o corte as mostra dos dois lados, por espelho, sobre o tecido
+    const via = {}, tec = {}; for (let r = 0; r < NY; r++) for (let c = NX >> 1; c < NX; c++) { const k = r * NX + c, v = id[k]; if (!v) continue; let e = via[v]; if (e === undefined) e = via[v] = META[BOL_IDS[v]] && META[BOL_IDS[v]].grp === 'vias'; if (!e) continue; const m = r * NX + NX - 1 - c, w = id[m]; if (!w) continue; let t = tec[w]; if (t === undefined) { const q = META[BOL_IDS[w]]; t = tec[w] = !!q && q.grp === 'stem' && !/^(rubro|snegra|nuoliva|nugrac|nucun|nupont|locus|flm)$/.test(BOL_IDS[w]); } if (t) id[m] = v; }
+  }
   const pres = bolPres({ id, tipo, NX, NY });
   return { z, id, tipo, pres, NX, NY, G, cbReal: !!real };
 }

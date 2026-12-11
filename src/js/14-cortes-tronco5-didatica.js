@@ -45,8 +45,9 @@ bolPintar = function (S, opts) {
     if (cat && cat !== 'tecido' && !TCD4.cam[cat]) hex = TCD4_BEGE;                                          // camada desligada: vira tecido
     c.set(hex); return (cache[v] = [c.r * 255, c.g * 255, c.b * 255, cat]); };
   const realce = new Set([opts.sel, TCD4.hover].filter(Boolean)), lesao = TCD4.sind ? new Set(TCD4.sind.ids) : null, via = TCD4.via;
-  const partes = new Set(['mesenc', 'ponte', 'bulbo', 'medula'].map(n => BOL_IDS.indexOf(n)).filter(i => i > 0));
   const casa = (nm, set) => set.has(nm) || bolPais(nm).some(p => set.has(p));
+  const realca = realce.size && Object.keys(sec.pres).some(nm => sec.pres[nm] && sec.pres[nm].p && casa(nm, realce));   // escolhida fora deste corte: nada esmaece
+  const partes = new Set(['mesenc', 'ponte', 'bulbo', 'medula'].map(n => BOL_IDS.indexOf(n)).filter(i => i > 0));
   for (let k = 0; k < id.length; k++) {
     const v = id[k]; if (!v) continue;
     const q = rgb(v), nm = BOL_IDS[v], x = k % NX, y = (k / NX) | 0; let r = q[0], gg = q[1], b = q[2];
@@ -61,7 +62,12 @@ bolPintar = function (S, opts) {
       if (pega) { r = r * 0.35 + 200; gg = gg * 0.35 + 30; b = b * 0.35 + 40; } else { const l = (r + gg + b) / 3; r = r * 0.45 + l * 0.55; gg = gg * 0.45 + l * 0.55; b = b * 0.45 + l * 0.55; }
     }
     else if (via && nm === via) { r = r * 0.3 + 178; gg = gg * 0.3 + 150; b = b * 0.3 + 10; }
-    else if (realce.size && casa(nm, realce)) { r = r + (255 - r) * 0.45; gg = gg + (230 - gg) * 0.45; b = b * 0.55; }
+    else if (realca) {   // estrutura escolhida: cor viva e contorno amarelo em volta; o resto esmaece
+      const perto = q => id[q] && casa(BOL_IDS[id[q]], realce);
+      if (casa(nm, realce)) { if (!viz) { r = r * 0.92 + 20; gg = gg * 0.92 + 20; b = b * 0.92 + 12; } }
+      else if ((x > 2 && (perto(k - 3) || perto(k - 1))) || (x < NX - 3 && (perto(k + 3) || perto(k + 1))) || (y > 2 && (perto(k - NX * 3) || perto(k - NX))) || (y < NY - 3 && (perto(k + NX * 3) || perto(k + NX)))) { r = 255; gg = 214; b = 40; }
+      else { const l = (r * 0.3 + gg * 0.59 + b * 0.11) * 0.55 + 62; r = r * 0.16 + l * 0.84; gg = gg * 0.16 + l * 0.84; b = b * 0.16 + l * 0.86; }
+    }
     if (opts.alvo && nm === opts.alvo) { r = r + (255 - r) * 0.55; gg = gg + (230 - gg) * 0.55; b *= 0.45; }
     D[k * 4] = r; D[k * 4 + 1] = gg; D[k * 4 + 2] = b; D[k * 4 + 3] = 255;
   }
@@ -259,7 +265,7 @@ function tcd4Alvo(S) {
   const sec = S.sec, NX = sec.NX, NY = sec.NY, res = 13 / NX; let x0 = 1e9, x1 = -1, y0 = 1e9, y1 = -1;
   for (let y = 0; y < NY; y += 2) for (let x = 0; x < NX; x += 2) { const v = sec.id[y * NX + x]; if (!v) continue; const nm = BOL_IDS[v], g = META[nm] && META[nm].grp; if (g === 'nc' && !/^nu/.test(nm) || g === 'ped' || g === 'vias' || g === 'vent' || nm === 'cerebelo' || /^cb_/.test(nm)) continue; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
   if (x1 < 0) return (S._alvo = { cx: 0, cy: 1.4, lado: 6.4 });
-  const cx = -6.5 + (x0 + x1) / 2 * res, cy = 6.2 - (y0 + y1) / 2 * res, lado = Math.max(2.6, Math.min(6.4, Math.max(x1 - x0, y1 - y0) * res * 1.3));
+  const cx = -6.5 + (x0 + x1) / 2 * res, cy = 6.2 - (y0 + y1) / 2 * res, lado = Math.max(2.2, Math.min(6.4, Math.max(x1 - x0, y1 - y0) * res * 1.06));
   return (S._alvo = { cx: 0 * cx, cy, lado });   // centro horizontal na linha média (o corte é simétrico)
 }
 function tcd4Caixa(S, final) {
