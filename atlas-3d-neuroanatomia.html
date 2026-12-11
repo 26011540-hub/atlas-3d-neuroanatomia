@@ -13,7 +13,7 @@
 <link rel="icon" type="image/svg+xml" href="icones/mimir.svg">
 <link rel="icon" type="image/png" sizes="192x192" href="icones/mimir-192.png">
 <link rel="apple-touch-icon" href="icones/mimir-180.png">
-<meta name="theme-color" content="#0d6b7c">
+<meta name="theme-color" content="#0d1518">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Mímir">
@@ -396,26 +396,8 @@ details.grp li button.on { background: var(--accent); color: var(--accent-ink); 
   .navbar, .side .alca { display: none; }
 }
 /* tela de início */
-.inicio { position: fixed; inset: 0; z-index: 50; overflow-y: auto; background: radial-gradient(120% 90% at 50% 0%, var(--stage-a), var(--bg) 70%); padding: max(18px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom)); }
+.inicio { position: fixed; inset: 0; z-index: 50; overflow-y: auto; background: var(--ini-fundo); padding: max(18px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom)); }
 .inicio[hidden] { display: none; }
-.ini-corpo { max-width: 980px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
-.ini-topo { display: flex; align-items: center; gap: 14px; }
-.ini-logo { width: 64px; height: 64px; border-radius: 16px; box-shadow: 0 6px 20px rgba(0,0,0,.25); }
-.ini-topo h1 { font: 700 40px/1 var(--f-display); margin: 0; letter-spacing: -0.02em; }
-.ini-topo h1 i { font-style: normal; color: var(--accent); }
-.ini-topo p { margin: 4px 0 0; color: var(--muted); font-weight: 600; }
-.ini-frase { margin: 2px 0 4px; font-size: 16px; color: var(--ink); max-width: 60ch; }
-.ini-portas { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
-.ini-porta, .ini-continuar { text-align: left; display: flex; flex-direction: column; gap: 6px; padding: 16px; border-radius: 16px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; font: inherit; transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease; }
-.ini-porta:hover, .ini-continuar:hover { transform: translateY(-2px); border-color: var(--accent); box-shadow: 0 8px 24px rgba(0,0,0,.18); }
-.ini-porta b, .ini-continuar b { font: 700 18px/1.2 var(--f-display); }
-.ini-porta small, .ini-continuar small { color: var(--muted); font-size: 13.5px; line-height: 1.4; }
-.ini-ic { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--chip); color: var(--accent); }
-.ini-ic svg { width: 24px; height: 24px; }
-.ini-continuar { flex-direction: row; align-items: center; gap: 14px; background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
-.ini-continuar span { display: flex; flex-direction: column; gap: 2px; }
-.ini-continuar small { color: inherit; opacity: .85; }
-.ini-continuar svg { width: 28px; height: 28px; }
 .ini-rev { margin: 0; font-weight: 600; color: var(--accent); }
 .ini-app { display: flex; flex-direction: column; gap: 6px; }
 .ini-app .instalar { align-self: flex-start; margin: 0; }
@@ -474,11 +456,6 @@ body.com-inicio { overflow: hidden; }
   .navbar button.on { color: var(--accent); }
   body.com-inicio .navbar { z-index: 55; }
   .inicio { bottom: calc(56px + env(safe-area-inset-bottom)); }
-  .ini-topo h1 { font-size: 32px; }
-  .ini-portas { grid-template-columns: 1fr 1fr; gap: 8px; }
-  .ini-porta { padding: 12px; }
-  .ini-porta small { display: none; }
-  .ini-porta b { font-size: 15.5px; }
   .busca { padding-top: max(16px, env(safe-area-inset-top)); }
   /* painéis dos modos ficam no pé do 3D, acima da ficha */
   body.casca .tipainel { max-height: 46%; overflow-y: auto; }
@@ -591,6 +568,89 @@ abbr.termo:hover::after, abbr.termo:focus::after { content: attr(data-def); posi
   .bolpainel.compacto .hud-x { order: 3; } .bolpainel.compacto .bolface { order: 4; } .bolpainel.compacto .bolzona { order: 5; } .bolpainel.compacto .bolmais { order: 6; }
   .stage .bolori { transform: scale(.7); transform-origin: bottom right; right: 6px; }
 }
+
+/* ===== MARCA: tela de início como prancha anatômica (visual, 12/2026) =====
+   Ferrugem é a cor da marca (disco, medula, ação principal da tela de início); o azul-petróleo continua sendo a cor de
+   comando dentro do app; vermelho e azul seguem reservados para artérias e veias. */
+:root { --ini-fundo: #e9eef0; --mk-traco: #17262c; --mk-osso: #fbfaf6; --mk-disco: #b04a35; --mk-fio: #b04a35; --mk-atras: #fbfaf6; --marca: #9c3b29; --marca-acao: #9c3b29; }
+:root[data-theme="dark"] { --ini-fundo: #0d1518; --mk-traco: #e7e0d2; --mk-osso: #10181b; --mk-disco: #7a2e26; --mk-fio: #d8634a; --mk-atras: #e7e0d2; --marca: #e58a72; --marca-acao: #ad4530; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --ini-fundo: #0d1518; --mk-traco: #e7e0d2; --mk-osso: #10181b; --mk-disco: #7a2e26; --mk-fio: #d8634a; --mk-atras: #e7e0d2; --marca: #e58a72; --marca-acao: #ad4530; } }
+.ini-corpo { max-width: 980px; min-height: 100%; margin: 0 auto; display: flex; flex-direction: column; justify-content: center; gap: 20px; }
+.ini-topo h1 { font: 700 60px/.95 var(--f-display); letter-spacing: -.035em; margin: 0; color: var(--ink); }
+.ini-topo p { margin: 8px 0 0; font-size: 17px; color: var(--muted); }
+.ini-marca { display: none; }
+.ini-porta, .ini-continuar { font: inherit; color: var(--ink); background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
+.ini-porta b, .ini-continuar b { display: block; font: 700 18px/1.2 var(--f-display); letter-spacing: -.01em; }
+.ini-porta small, .ini-continuar small { display: block; margin-top: 4px; font-size: 15px; line-height: 1.4; color: var(--muted); }
+.ini-ic svg, .ini-continuar svg { width: 26px; height: 26px; flex: none; }
+.prancha { position: relative; width: 980px; height: 456px; margin-top: -76px; }
+.prancha-fig { position: absolute; inset: 0; width: 100%; height: 100%; }
+.prancha .ini-porta { position: absolute; width: 268px; border-radius: 4px; }
+.prancha .ini-ic { display: none; }
+.prancha .ini-porta b { font-size: 25px; line-height: 32px; }
+.prancha .ini-porta small { margin-top: 2px; }
+.pr-explorar, .pr-cerebelo { left: 30px; text-align: right; }
+.pr-cortes, .pr-tronco { left: 682px; }
+.pr-explorar { top: 104px; } .pr-cerebelo { top: 224px; } .pr-cortes { top: 129px; } .pr-tronco { top: 378px; }
+.prancha-fig .li { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+.prancha-fig .sob { fill: none; stroke: var(--ini-fundo); stroke-width: 6; }
+.prancha-fig .ch circle { fill: var(--ink); stroke: var(--ini-fundo); stroke-width: 2.5; }
+.prancha-fig .ch-cerebelo .li { stroke-dasharray: 5 4; }
+.prancha-fig .mk > g { transition: opacity .18s ease; }
+.prancha[data-aceso] .mk > g:not(:where(.mk-disco, .mk-osso)) { opacity: .28; }
+.prancha[data-aceso="explorar"] .mk > .mk-encefalo, .prancha[data-aceso="cortes"] .mk > .mk-serra, .prancha[data-aceso="tronco"] .mk > .mk-medula, .prancha[data-aceso="cerebelo"] .mk > .mk-cerebelo { opacity: 1; }
+.prancha[data-aceso="cortes"] .mk-serra path { stroke: var(--mk-fio); stroke-width: 15; }
+.prancha[data-aceso="cerebelo"] .mk-cerebelo path { stroke-width: 10; }
+.prancha[data-aceso="tronco"] .mk-medula path { stroke-width: 18; }
+.prancha .ini-porta:hover b, .prancha .ini-porta:focus-visible b, .ini-acoes .ini-porta:hover b { color: var(--marca); }
+.ini-porta:focus-visible, .ini-continuar:focus-visible, .ini-link:focus-visible { outline: 2px solid var(--marca); outline-offset: 5px; }
+.ini-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 40px; }
+.ini-continuar { display: flex; align-items: center; gap: 14px; padding: 13px 22px 13px 18px; background: var(--marca-acao); color: #fff; clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px); }
+.ini-continuar small { margin-top: 1px; font-size: 14px; color: inherit; }
+.ini-continuar:hover { filter: brightness(1.08); }
+.ini-continuar:focus-visible { outline-offset: -5px; outline-color: #fff; }
+.ini-acoes .ini-porta { display: flex; align-items: center; gap: 12px; }
+.ini-acoes .ini-ic { color: var(--marca); display: flex; }
+.ini-acoes .ini-porta small { margin-top: 0; }
+.ini-rev { color: var(--marca); }
+.ini-link { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--marca); }
+.marca-nome i { color: var(--marca); }
+@media (prefers-reduced-motion: no-preference) {
+  .inicio:not([hidden]) .ch .li { stroke-dasharray: 190; animation: prancha-risca .55s .12s ease-out both; }
+  .inicio:not([hidden]) .ch-cerebelo .li { stroke-dasharray: 5 4; animation: none; }
+}
+@keyframes prancha-risca { from { stroke-dashoffset: 190; } to { stroke-dashoffset: 0; } }
+@media (max-width: 1019px) {
+  .ini-corpo { max-width: 620px; justify-content: flex-start; gap: 14px; }
+  .ini-topo { display: flex; justify-content: space-between; align-items: center; }
+  .ini-topo h1 { font-size: 50px; } .ini-topo p { font-size: 16px; }
+  .ini-marca { display: block; height: 118px; width: auto; flex: none; }
+  .ini-acoes { display: contents; }
+  .ini-topo { order: 0; } .ini-continuar { order: 1; } .prancha { order: 2; } .ini-acoes .ini-porta { order: 3; } .ini-rev { order: 4; } .ini-app { order: 5; } .ini-pe { order: 6; }
+  .prancha { width: auto; height: auto; margin: 0; display: flex; flex-direction: column; gap: 14px; }
+  .prancha-fig { display: none; }
+  .prancha .ini-porta, .ini-acoes .ini-porta { position: static; width: 100%; display: flex; align-items: flex-start; gap: 14px; text-align: left; padding: 3px 0; }
+  .prancha .ini-ic, .ini-acoes .ini-ic { display: flex; color: var(--marca); padding-top: 1px; }
+  .prancha .ini-porta b, .ini-acoes .ini-porta b { font-size: 20px; line-height: 1.25; }
+  .prancha .ini-porta small, .ini-acoes .ini-porta small { font-size: 14.5px; margin-top: 1px; }
+}
+/* na tela de início, a barra de baixo marca "Início" */
+body.com-inicio .navbar button.on { color: var(--muted); }
+body.com-inicio .navbar button[data-nav="inicio"] { color: var(--accent); }
+/* carregamento: a mesma ferrugem, sem degradê */
+.load-barra i { background: #d8634a; }
+/* sobre o palco, que é escuro nos dois temas, a barra usa as cores do palco (no tema claro ficava num cinza turvo) */
+.stage .views .grupo { background: var(--hud-bg); border-color: var(--hud-line); }
+.stage .views .chipbtn { color: var(--hud-ink); }
+.stage .views .grupo .chipbtn:hover { border-color: var(--hud-line); background: var(--hud-btn); }
+.stage .views .grupo .chipbtn[aria-pressed="true"] { background: var(--hud-on); border-color: var(--hud-on); color: #04191c; }
+.stage .views .grupo .vrot { color: var(--hud-muted); }
+.stage .rot:not(.on):not(.fis) { background: rgba(10, 18, 23, .86); color: var(--hud-ink); border-color: var(--hud-line); }
+.stage .rot.on, .rot.pin.on, .rot.pin.on b { background: var(--hud-on); color: #04191c; border-color: var(--hud-on); }
+.stage .tc2d button[aria-pressed="true"], .stage .tc2d .tcopc button[aria-pressed="true"], .stage .tc2d .tcdid button[aria-pressed="true"] { background: var(--hud-on); border-color: var(--hud-on); color: #04191c; }
+.stage .seg { border-color: var(--hud-line); }
+.stage .seg button { background: var(--hud-btn); color: var(--hud-ink); }
+.stage input[type=range] { color-scheme: dark; }
 </style>
 
 <div class="app">
@@ -7696,6 +7756,8 @@ applyVisibility = function () {
   });
 };
 document.querySelectorAll('[data-f5]').forEach(b => b.addEventListener('click', () => setNucleosReais(b.dataset.f5)));
+/* Gerado por scripts/gerar_icone.mjs: a marca do Mímir em partes (viewBox 88 62 336 440). Não editar à mão. */
+const MARCA_PARTES = "<g class=\"mk-disco\"><circle cx=\"256\" cy=\"246\" r=\"164\" fill=\"var(--mk-disco)\"/></g><g class=\"mk-cerebelo\"><path d=\"M140 258 L114 268 L104 290 L110 314 L134 328 L154 326\" fill=\"none\" stroke=\"var(--mk-atras)\" stroke-width=\"6\" stroke-dasharray=\"9 8\" stroke-linejoin=\"round\"/><path d=\"M372 258 L398 268 L408 290 L402 314 L378 328 L358 326\" fill=\"none\" stroke=\"var(--mk-atras)\" stroke-width=\"6\" stroke-dasharray=\"9 8\" stroke-linejoin=\"round\"/></g><g class=\"mk-osso\"><path d=\"M256 74 L214 74 L182 84 L158 104 L142 132 L136 166 L138 214 L138 222 L138 300 L164 334 L150 342 L150 392 L256 488 L256 96 Z\" fill=\"var(--mk-osso)\"/><path d=\"M256 74 L298 74 L330 84 L354 104 L370 132 L376 166 L374 214 L374 222 L374 300 L348 334 L362 342 L362 392 L256 488 L256 96 Z\" fill=\"var(--mk-osso)\"/></g><g class=\"mk-encefalo\"><path d=\"M248 204 L248 76 L214 74 L182 84 L158 104 L142 132 L136 166 L138 204\" fill=\"none\" stroke=\"var(--mk-traco)\" stroke-width=\"14\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M264 204 L264 76 L298 74 L330 84 L354 104 L370 132 L376 166 L374 204\" fill=\"none\" stroke=\"var(--mk-traco)\" stroke-width=\"14\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M224 84 L224 114 L196 114 L196 96\" fill=\"none\" stroke=\"var(--mk-traco)\" stroke-width=\"12\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M288 84 L288 114 L316 114 L316 96\" fill=\"none\" stroke=\"var(--mk-traco)\" stroke-width=\"12\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M164 124 L192 140 L222 140 L222 168\" fill=\"none\" stroke=\"var(--mk-traco)\" stroke-width=\"12\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M348 124 L320 140 L290 140 L290 168\" fill=\"none\" stroke=\"var(--mk-traco)\" stroke-width=\"12\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M140 172 L170 172 L170 196 L198 196 L198 170\" fill=\"none\" stroke=\"var(--mk-traco)\" stroke-width=\"12\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M372 172 L342 172 L342 196 L314 196 L314 170\" fill=\"none\" stroke=\"var(--mk-traco)\" stroke-width=\"12\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><g class=\"mk-cranio\"><path d=\"M138 222 L138 300 L164 334 L190 334 L190 352\" fill=\"none\" stroke=\"var(--mk-traco)\" stroke-width=\"16\" stroke-linejoin=\"miter\" stroke-linecap=\"square\"/><path d=\"M374 222 L374 300 L348 334 L322 334 L322 352\" fill=\"none\" stroke=\"var(--mk-traco)\" stroke-width=\"16\" stroke-linejoin=\"miter\" stroke-linecap=\"square\"/><path d=\"M168 244 L236 244 L236 266 L216 292 L184 292 L168 274 Z\" fill=\"var(--mk-traco)\"/><path d=\"M344 244 L276 244 L276 266 L296 292 L328 292 L344 274 Z\" fill=\"var(--mk-traco)\"/><path d=\"M256 290 L270 326 L256 334 L242 326 Z\" fill=\"var(--mk-traco)\"/><path d=\"M204 348 H308 V378 H204 Z\" fill=\"none\" stroke=\"var(--mk-traco)\" stroke-width=\"12\"/><path d=\"M225 348 V378\" stroke=\"var(--mk-traco)\" stroke-width=\"8\"/><path d=\"M246 348 V378\" stroke=\"var(--mk-traco)\" stroke-width=\"8\"/><path d=\"M267 348 V378\" stroke=\"var(--mk-traco)\" stroke-width=\"8\"/><path d=\"M288 348 V378\" stroke=\"var(--mk-traco)\" stroke-width=\"8\"/><path d=\"M176 392 L176 408\" fill=\"none\" stroke=\"var(--mk-traco)\" stroke-width=\"14\" stroke-linejoin=\"miter\" stroke-linecap=\"square\"/><path d=\"M202 392 L202 438\" fill=\"none\" stroke=\"var(--mk-traco)\" stroke-width=\"14\" stroke-linejoin=\"miter\" stroke-linecap=\"square\"/><path d=\"M228 392 L228 462\" fill=\"none\" stroke=\"var(--mk-traco)\" stroke-width=\"14\" stroke-linejoin=\"miter\" stroke-linecap=\"square\"/><path d=\"M284 392 L284 462\" fill=\"none\" stroke=\"var(--mk-traco)\" stroke-width=\"14\" stroke-linejoin=\"miter\" stroke-linecap=\"square\"/><path d=\"M310 392 L310 438\" fill=\"none\" stroke=\"var(--mk-traco)\" stroke-width=\"14\" stroke-linejoin=\"miter\" stroke-linecap=\"square\"/><path d=\"M336 392 L336 408\" fill=\"none\" stroke=\"var(--mk-traco)\" stroke-width=\"14\" stroke-linejoin=\"miter\" stroke-linecap=\"square\"/><path d=\"M150 342 L150 392 L256 488 L362 392 L362 342\" fill=\"none\" stroke=\"var(--mk-traco)\" stroke-width=\"14\" stroke-linejoin=\"miter\" stroke-linecap=\"square\"/></g><g class=\"mk-serra\"><path d=\"M132 208 L148 222 L164 208 L180 222 L196 208 L212 222 L228 208 L244 222 L260 208 L276 222 L292 208 L308 222 L324 208 L340 222 L356 208 L372 222\" fill=\"none\" stroke=\"var(--mk-traco)\" stroke-width=\"12\" stroke-linejoin=\"miter\" stroke-linecap=\"square\"/></g><g class=\"mk-medula\"><path d=\"M256 392 L256 476\" fill=\"none\" stroke=\"var(--mk-fio)\" stroke-width=\"14\" stroke-linejoin=\"miter\" stroke-linecap=\"square\"/></g>";
 /* ===== MODO CIRCUITO (Fase 5): Papez e alças direta e indireta dos núcleos da base =====
    Esquema próprio do Mímir sobre as estruturas reais (MASSP, Allen, Neudorfer) quando carregadas, ou sobre os esquemas.
    O trajeto passa pelo centro de cada estação (no hemisfério esquerdo); fórnice e giro do cíngulo entram como vários
@@ -7881,13 +7943,17 @@ const CASCA_ICONES = {
 };
 const cascaIcone = k => '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" stroke-miterlimit="6">' + CASCA_ICONES[k] + '</svg>';
 const CASCA_PORTAS = [
-  { k: 'explorar', t: 'Explorar o encéfalo', d: 'Gire, aproxime e clique em giros, núcleos, vasos e nervos. Cada estrutura abre uma ficha com função, irrigação e clínica.' },
-  { k: 'cortes', t: 'Cortes coronais', d: 'As 12 bolachas do gabarito da Unicamp, com nomes, ventrículos vazados e teste por face.' },
-  { k: 'tronco', t: 'Tronco e medula', d: 'Cortes transversais do mesencéfalo ao bulbo, núcleos dos nervos cranianos, vias e síndromes.' },
-  { k: 'cerebelo', t: 'Cerebelo', d: 'Lóbulos, fissuras, núcleos, corpo medular, vias e síndromes cerebelares.' },
-  { k: 'estudar', t: 'Lições', d: 'Roteiros curtos que acendem só o que importa em cada tema.' },
-  { k: 'teste', t: 'Teste rápido', d: 'Clique na estrutura pedida. Seus erros ficam guardados para revisar depois.' }
+  { k: 'explorar', t: 'Explorar o encéfalo', d: 'Gire, aproxime e toque em giros, núcleos, vasos e nervos.' },
+  { k: 'cortes', t: 'Cortes coronais', d: 'As 12 bolachas do gabarito da Unicamp, com uma cor para cada sistema.' },
+  { k: 'cerebelo', t: 'Cerebelo', d: 'Lóbulos, fissuras, núcleos, vias e síndromes.' },
+  { k: 'tronco', t: 'Tronco e medula', d: 'Cortes do mesencéfalo ao bulbo, com núcleos, vias e síndromes.' },
+  { k: 'estudar', t: 'Lições', d: 'Roteiros curtos, um tema por vez' },
+  { k: 'teste', t: 'Teste rápido', d: 'Toque na estrutura pedida' }
 ];
+// a tela de início é uma prancha anatômica: a marca no centro e as portas como nomes, com linha de chamada até a parte que
+// representam (giros, linha de serra, fio da medula; o cerebelo, tracejado, porque fica atrás). Coordenadas em 980 x 452.
+const PRANCHA = { explorar: 'M312 120H408', cortes: 'M668 145H585', cerebelo: 'M312 240H346', tronco: 'M668 394H490' };
+const PRANCHA_PONTO = { explorar: [408, 120], cortes: [585, 145], cerebelo: [346, 240], tronco: [490, 394] };
 const CASCA_MODO = { explorar: 'modoExplorar', cortes: 'bolBtn', tronco: 'tiBtn', cerebelo: 'cbBtn' };
 
 // ---- ir para uma porta
@@ -7904,16 +7970,21 @@ function cascaMontarInicio() {
   const el = document.createElement('div'); el.id = 'inicio'; el.className = 'inicio'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Início do Mímir');
   let ult = null; try { ult = localStorage.getItem('mimir-ultimo'); } catch (e) {}
   const p = typeof progLer === 'function' ? progLer() : null, nErr = typeof progMaisErradas === 'function' ? progMaisErradas(50).length : 0;
+  const porta = k => { const q = CASCA_PORTAS.find(x => x.k === k); return '<button type="button" class="ini-porta pr-' + k + '" data-porta="' + k + '"><span class="ini-ic">' + cascaIcone(k) + '</span><span class="ini-tx"><b>' + q.t + '</b><small>' + q.d + '</small></span></button>'; };
   el.innerHTML = '<div class="ini-corpo">' +
-    '<header class="ini-topo"><img src="icones/mimir.svg" alt="" class="ini-logo"><div><h1>Mímir<i>.</i></h1><p>Atlas 3D de Neuroanatomia</p></div></header>' +
-    '<p class="ini-frase">Estude o encéfalo girando, cortando e testando. Comece por uma das portas abaixo.</p>' +
-    (ult && CASCA_MODO[ult] ? '<button type="button" class="ini-continuar" data-porta="' + ult + '">' + cascaIcone(ult) + '<span><b>Continuar de onde parei</b><small>' + CASCA_PORTAS.find(q => q.k === ult).t + (p && p.testes ? ' · ' + p.testes + (p.testes > 1 ? ' respostas' : ' resposta') + ' no teste' : '') + '</small></span></button>' : '') +
-    '<div class="ini-portas">' + CASCA_PORTAS.map(q => '<button type="button" class="ini-porta" data-porta="' + q.k + '"><span class="ini-ic">' + cascaIcone(q.k) + '</span><b>' + q.t + '</b><small>' + q.d + '</small></button>').join('') + '</div>' +
+    '<header class="ini-topo"><div><h1>Mímir</h1><p>Atlas 3D de neuroanatomia</p></div><svg class="ini-marca" viewBox="88 62 336 440" aria-hidden="true">' + MARCA_PARTES + '</svg></header>' +
+    '<div class="prancha"><svg class="prancha-fig" viewBox="0 0 980 452" aria-hidden="true"><g class="mk" transform="translate(246.8 -53) scale(.95)">' + MARCA_PARTES + '</g>' +
+    Object.keys(PRANCHA).map(k => '<g class="ch ch-' + k + '"><path class="sob" d="' + PRANCHA[k] + '"/><path class="li" d="' + PRANCHA[k] + '"/><circle cx="' + PRANCHA_PONTO[k][0] + '" cy="' + PRANCHA_PONTO[k][1] + '" r="5"/></g>').join('') + '</svg>' +
+    ['explorar', 'cortes', 'cerebelo', 'tronco'].map(porta).join('') + '</div>' +
+    '<div class="ini-acoes">' + (ult && CASCA_MODO[ult] ? '<button type="button" class="ini-continuar" data-porta="' + ult + '">' + cascaIcone(ult) + '<span><b>Continuar em ' + { explorar: 'Explorar', cortes: 'Cortes', tronco: 'Tronco', cerebelo: 'Cerebelo' }[ult] + '</b>' + (p && p.testes ? '<small>' + p.testes + (p.testes > 1 ? ' respostas' : ' resposta') + ' no teste até agora</small>' : '') + '</span></button>' : '') + porta('estudar') + porta('teste') + '</div>' +
     (nErr ? '<p class="ini-rev">Você tem ' + nErr + ' estrutura' + (nErr > 1 ? 's' : '') + ' para revisar no teste.</p>' : '') +
     '<div class="ini-app" id="iniApp"></div>' +
     '<footer class="ini-pe"><label><input type="checkbox" id="iniSempre"> Abrir sempre por esta tela</label><button type="button" class="ini-link" id="iniCred">Créditos e fontes</button></footer></div>';
   document.body.appendChild(el);
   el.addEventListener('click', ev => { const b = ev.target.closest('[data-porta]'); if (b) cascaIr(b.dataset.porta); });
+  // passar o mouse ou focar uma porta acende a parte dela na figura, como no resto do app
+  const pr = el.querySelector('.prancha'), acende = ev => { const b = ev.target.closest && ev.target.closest('.prancha .ini-porta'); if (b) pr.dataset.aceso = b.dataset.porta; else delete pr.dataset.aceso; };
+  el.addEventListener('pointerover', acende); el.addEventListener('focusin', acende); pr.addEventListener('pointerleave', () => { delete pr.dataset.aceso; });
   // instalar e guardar para usar sem internet passam a morar aqui
   const app = el.querySelector('#iniApp'); ['instalarApp', 'instalarDica', 'offlineBox'].forEach(id => { const n = document.getElementById(id); if (n) app.appendChild(n); });
   const sempre = el.querySelector('#iniSempre'); let abrir = true; try { abrir = localStorage.getItem('mimir-inicio') !== 'nao'; } catch (e) {}
@@ -7922,7 +7993,7 @@ function cascaMontarInicio() {
   addEventListener('keydown', ev => { if (ev.key === 'Escape' && !el.hidden) cascaInicio(false); });
   cascaInicio(abrir);
 }
-function cascaInicio(on) { const el = document.getElementById('inicio'); if (!el) return; el.hidden = !on; document.body.classList.toggle('com-inicio', !!on); if (on) { const b = el.querySelector('.ini-continuar, .ini-porta'); if (b) b.focus({ preventScroll: true }); } marca(); }
+function cascaInicio(on) { const el = document.getElementById('inicio'); if (!el) return; el.hidden = !on; document.body.classList.toggle('com-inicio', !!on); if (on) { const b = el.querySelector('.ini-continuar') || el.querySelector('.ini-porta'); if (b) b.focus({ preventScroll: true }); delete el.querySelector('.prancha').dataset.aceso; } marca(); }
 
 // ---- barra inferior (celular) e botões da barra do modelo (computador)
 function cascaMontarNav() {
@@ -8316,6 +8387,7 @@ function aparPaineis() {
 }
 // ícones nos botões de modo; "Bolachas" vira "Cortes" (o título explica que são as bolachas coronais)
 function aparModos() {
+  const cb = document.getElementById('cbpainel'), mais = document.getElementById('cbMais'); if (cb && mais && !cb.classList.contains('min')) mais.click();   // o painel do cerebelo abre recolhido: aberto, tampava o modelo
   [['modoExplorar', 'explorar', 'Explorar'], ['bolBtn', 'cortes', 'Cortes'], ['tiBtn', 'tronco', 'Tronco e medula'], ['cbBtn', 'cerebelo', 'Cerebelo']].forEach(([id, ic, txt]) => {
     const b = document.getElementById(id); if (!b || b.querySelector('svg')) return;
     b.innerHTML = cascaIcone(ic) + '<span>' + txt + '</span>'; b.classList.add('com-ic');
@@ -8330,7 +8402,7 @@ function aparTema(t) {
   const r = document.documentElement; if (t === 'claro') r.dataset.theme = 'light'; else if (t === 'escuro') r.dataset.theme = 'dark'; else delete r.dataset.theme;
   try { localStorage.setItem('mimir-tema', t); } catch (e) {}
   document.querySelectorAll('[data-tema-app]').forEach(b => b.setAttribute('aria-pressed', b.dataset.temaApp === t ? 'true' : 'false'));
-  const meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.content = r.dataset.theme === 'light' ? '#eaf0f3' : (r.dataset.theme === 'dark' ? '#090f13' : '#0d6b7c');
+  const meta = document.querySelector('meta[name="theme-color"]'); if (meta) { const esc = r.dataset.theme ? r.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; meta.content = esc ? '#0d1518' : '#e9eef0'; }
 }
 function aparTemaControle() {
   const pe = document.querySelector('#inicio .ini-pe'); if (!pe || pe.querySelector('.tema-app')) return;

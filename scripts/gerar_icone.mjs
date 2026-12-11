@@ -49,3 +49,15 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
 </g>
 </svg>`;
 fs.writeFileSync(new URL('./' + SAIDA, import.meta.url), svg);
+// a mesma marca em partes, com as cores por variável CSS, para a tela de início (só na paleta padrão)
+if (!process.argv.slice(2).length) {
+  const cor = t => t.split(TINTA).join('var(--mk-traco)').split(DISCO).join('var(--mk-disco)').split(ACENTO).join('var(--mk-fio)').split(FUNDO).join('var(--mk-osso)');
+  const atras = [[140, 258], [114, 268], [104, 290], [110, 314], [134, 328], [154, 326]];   // cerebelo, atrás do crânio: tracejado
+  const g = (c, t) => '<g class="mk-' + c + '">' + cor(t) + '</g>';
+  const partes = g('disco', `<circle cx="256" cy="246" r="164" fill="${DISCO}"/>`) +
+    '<g class="mk-cerebelo">' + par((q, w) => `<path d="${esp2(q)}" fill="none" stroke="var(--mk-atras)" stroke-width="${w}" stroke-dasharray="9 8" stroke-linejoin="round"/>`, atras, 6) + '</g>' +
+    g('osso', par(forma, [[256, 74], [214, 74], [182, 84], [158, 104], [142, 132], [136, 166], [138, 214], [138, 222], [138, 300], [164, 334], [150, 342], [150, 392], [256, 488], [256, 96]], FUNDO)) +
+    g('encefalo', par(linhaE, hem, 14) + par(linhaE, giro1, 12) + par(linhaE, giro2, 12) + par(linhaE, giro3, 12)) + g('cranio', par(linha, cranio, 16) + par(forma, orbita) + forma(nariz) + dentes.join('') + fios.join('')) +
+    g('serra', linha(serra, 12)) + g('medula', linha([[256, 392], [256, 476]], 14, ACENTO));
+  fs.writeFileSync(new URL('../src/js/14-gz-marca.js', import.meta.url), '/* Gerado por scripts/gerar_icone.mjs: a marca do Mímir em partes (viewBox 88 62 336 440). Não editar à mão. */\nconst MARCA_PARTES = ' + JSON.stringify(partes) + ';\n');
+}

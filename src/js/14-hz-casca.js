@@ -24,13 +24,17 @@ const CASCA_ICONES = {
 };
 const cascaIcone = k => '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" stroke-miterlimit="6">' + CASCA_ICONES[k] + '</svg>';
 const CASCA_PORTAS = [
-  { k: 'explorar', t: 'Explorar o encéfalo', d: 'Gire, aproxime e clique em giros, núcleos, vasos e nervos. Cada estrutura abre uma ficha com função, irrigação e clínica.' },
-  { k: 'cortes', t: 'Cortes coronais', d: 'As 12 bolachas do gabarito da Unicamp, com nomes, ventrículos vazados e teste por face.' },
-  { k: 'tronco', t: 'Tronco e medula', d: 'Cortes transversais do mesencéfalo ao bulbo, núcleos dos nervos cranianos, vias e síndromes.' },
-  { k: 'cerebelo', t: 'Cerebelo', d: 'Lóbulos, fissuras, núcleos, corpo medular, vias e síndromes cerebelares.' },
-  { k: 'estudar', t: 'Lições', d: 'Roteiros curtos que acendem só o que importa em cada tema.' },
-  { k: 'teste', t: 'Teste rápido', d: 'Clique na estrutura pedida. Seus erros ficam guardados para revisar depois.' }
+  { k: 'explorar', t: 'Explorar o encéfalo', d: 'Gire, aproxime e toque em giros, núcleos, vasos e nervos.' },
+  { k: 'cortes', t: 'Cortes coronais', d: 'As 12 bolachas do gabarito da Unicamp, com uma cor para cada sistema.' },
+  { k: 'cerebelo', t: 'Cerebelo', d: 'Lóbulos, fissuras, núcleos, vias e síndromes.' },
+  { k: 'tronco', t: 'Tronco e medula', d: 'Cortes do mesencéfalo ao bulbo, com núcleos, vias e síndromes.' },
+  { k: 'estudar', t: 'Lições', d: 'Roteiros curtos, um tema por vez' },
+  { k: 'teste', t: 'Teste rápido', d: 'Toque na estrutura pedida' }
 ];
+// a tela de início é uma prancha anatômica: a marca no centro e as portas como nomes, com linha de chamada até a parte que
+// representam (giros, linha de serra, fio da medula; o cerebelo, tracejado, porque fica atrás). Coordenadas em 980 x 452.
+const PRANCHA = { explorar: 'M312 120H408', cortes: 'M668 145H585', cerebelo: 'M312 240H346', tronco: 'M668 394H490' };
+const PRANCHA_PONTO = { explorar: [408, 120], cortes: [585, 145], cerebelo: [346, 240], tronco: [490, 394] };
 const CASCA_MODO = { explorar: 'modoExplorar', cortes: 'bolBtn', tronco: 'tiBtn', cerebelo: 'cbBtn' };
 
 // ---- ir para uma porta
@@ -47,16 +51,21 @@ function cascaMontarInicio() {
   const el = document.createElement('div'); el.id = 'inicio'; el.className = 'inicio'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Início do Mímir');
   let ult = null; try { ult = localStorage.getItem('mimir-ultimo'); } catch (e) {}
   const p = typeof progLer === 'function' ? progLer() : null, nErr = typeof progMaisErradas === 'function' ? progMaisErradas(50).length : 0;
+  const porta = k => { const q = CASCA_PORTAS.find(x => x.k === k); return '<button type="button" class="ini-porta pr-' + k + '" data-porta="' + k + '"><span class="ini-ic">' + cascaIcone(k) + '</span><span class="ini-tx"><b>' + q.t + '</b><small>' + q.d + '</small></span></button>'; };
   el.innerHTML = '<div class="ini-corpo">' +
-    '<header class="ini-topo"><img src="icones/mimir.svg" alt="" class="ini-logo"><div><h1>Mímir<i>.</i></h1><p>Atlas 3D de Neuroanatomia</p></div></header>' +
-    '<p class="ini-frase">Estude o encéfalo girando, cortando e testando. Comece por uma das portas abaixo.</p>' +
-    (ult && CASCA_MODO[ult] ? '<button type="button" class="ini-continuar" data-porta="' + ult + '">' + cascaIcone(ult) + '<span><b>Continuar de onde parei</b><small>' + CASCA_PORTAS.find(q => q.k === ult).t + (p && p.testes ? ' · ' + p.testes + (p.testes > 1 ? ' respostas' : ' resposta') + ' no teste' : '') + '</small></span></button>' : '') +
-    '<div class="ini-portas">' + CASCA_PORTAS.map(q => '<button type="button" class="ini-porta" data-porta="' + q.k + '"><span class="ini-ic">' + cascaIcone(q.k) + '</span><b>' + q.t + '</b><small>' + q.d + '</small></button>').join('') + '</div>' +
+    '<header class="ini-topo"><div><h1>Mímir</h1><p>Atlas 3D de neuroanatomia</p></div><svg class="ini-marca" viewBox="88 62 336 440" aria-hidden="true">' + MARCA_PARTES + '</svg></header>' +
+    '<div class="prancha"><svg class="prancha-fig" viewBox="0 0 980 452" aria-hidden="true"><g class="mk" transform="translate(246.8 -53) scale(.95)">' + MARCA_PARTES + '</g>' +
+    Object.keys(PRANCHA).map(k => '<g class="ch ch-' + k + '"><path class="sob" d="' + PRANCHA[k] + '"/><path class="li" d="' + PRANCHA[k] + '"/><circle cx="' + PRANCHA_PONTO[k][0] + '" cy="' + PRANCHA_PONTO[k][1] + '" r="5"/></g>').join('') + '</svg>' +
+    ['explorar', 'cortes', 'cerebelo', 'tronco'].map(porta).join('') + '</div>' +
+    '<div class="ini-acoes">' + (ult && CASCA_MODO[ult] ? '<button type="button" class="ini-continuar" data-porta="' + ult + '">' + cascaIcone(ult) + '<span><b>Continuar em ' + { explorar: 'Explorar', cortes: 'Cortes', tronco: 'Tronco', cerebelo: 'Cerebelo' }[ult] + '</b>' + (p && p.testes ? '<small>' + p.testes + (p.testes > 1 ? ' respostas' : ' resposta') + ' no teste até agora</small>' : '') + '</span></button>' : '') + porta('estudar') + porta('teste') + '</div>' +
     (nErr ? '<p class="ini-rev">Você tem ' + nErr + ' estrutura' + (nErr > 1 ? 's' : '') + ' para revisar no teste.</p>' : '') +
     '<div class="ini-app" id="iniApp"></div>' +
     '<footer class="ini-pe"><label><input type="checkbox" id="iniSempre"> Abrir sempre por esta tela</label><button type="button" class="ini-link" id="iniCred">Créditos e fontes</button></footer></div>';
   document.body.appendChild(el);
   el.addEventListener('click', ev => { const b = ev.target.closest('[data-porta]'); if (b) cascaIr(b.dataset.porta); });
+  // passar o mouse ou focar uma porta acende a parte dela na figura, como no resto do app
+  const pr = el.querySelector('.prancha'), acende = ev => { const b = ev.target.closest && ev.target.closest('.prancha .ini-porta'); if (b) pr.dataset.aceso = b.dataset.porta; else delete pr.dataset.aceso; };
+  el.addEventListener('pointerover', acende); el.addEventListener('focusin', acende); pr.addEventListener('pointerleave', () => { delete pr.dataset.aceso; });
   // instalar e guardar para usar sem internet passam a morar aqui
   const app = el.querySelector('#iniApp'); ['instalarApp', 'instalarDica', 'offlineBox'].forEach(id => { const n = document.getElementById(id); if (n) app.appendChild(n); });
   const sempre = el.querySelector('#iniSempre'); let abrir = true; try { abrir = localStorage.getItem('mimir-inicio') !== 'nao'; } catch (e) {}
@@ -65,7 +74,7 @@ function cascaMontarInicio() {
   addEventListener('keydown', ev => { if (ev.key === 'Escape' && !el.hidden) cascaInicio(false); });
   cascaInicio(abrir);
 }
-function cascaInicio(on) { const el = document.getElementById('inicio'); if (!el) return; el.hidden = !on; document.body.classList.toggle('com-inicio', !!on); if (on) { const b = el.querySelector('.ini-continuar, .ini-porta'); if (b) b.focus({ preventScroll: true }); } marca(); }
+function cascaInicio(on) { const el = document.getElementById('inicio'); if (!el) return; el.hidden = !on; document.body.classList.toggle('com-inicio', !!on); if (on) { const b = el.querySelector('.ini-continuar') || el.querySelector('.ini-porta'); if (b) b.focus({ preventScroll: true }); delete el.querySelector('.prancha').dataset.aceso; } marca(); }
 
 // ---- barra inferior (celular) e botões da barra do modelo (computador)
 function cascaMontarNav() {

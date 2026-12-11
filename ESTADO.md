@@ -210,3 +210,6 @@ Relatório: `docs/coronais_planos_24.md`. Inclinação e posições tiradas das 
 
 ## Bolachas: cerebelo real e cores por sistema (11/12/2026)
 Relatório: `docs/bolachas_cores.md`. Em `src/js/14-bolachas.js`: `bolCbPinta` (corte das superfícies do Sereno), `BOL_SIS` e `bolSistema` (famílias de cor), `bolZonas` (ampliar), `bolRotUso` (nomes ou números), painel em barra (`.compacto`).
+
+## Visual: início com a marca e tema claro (11/12/2026)
+Relatório: `docs/visual_marca.md`. Tela de início como prancha anatômica (`PRANCHA` em `src/js/14-hz-casca.js`; figura em `src/js/14-gz-marca.js`, gerada por `scripts/gerar_icone.mjs`). Controles sobre o palco usam `--hud-*` nos dois temas.

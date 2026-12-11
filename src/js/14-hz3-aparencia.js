@@ -32,6 +32,7 @@ function aparPaineis() {
 }
 // ícones nos botões de modo; "Bolachas" vira "Cortes" (o título explica que são as bolachas coronais)
 function aparModos() {
+  const cb = document.getElementById('cbpainel'), mais = document.getElementById('cbMais'); if (cb && mais && !cb.classList.contains('min')) mais.click();   // o painel do cerebelo abre recolhido: aberto, tampava o modelo
   [['modoExplorar', 'explorar', 'Explorar'], ['bolBtn', 'cortes', 'Cortes'], ['tiBtn', 'tronco', 'Tronco e medula'], ['cbBtn', 'cerebelo', 'Cerebelo']].forEach(([id, ic, txt]) => {
     const b = document.getElementById(id); if (!b || b.querySelector('svg')) return;
     b.innerHTML = cascaIcone(ic) + '<span>' + txt + '</span>'; b.classList.add('com-ic');
@@ -46,7 +47,7 @@ function aparTema(t) {
   const r = document.documentElement; if (t === 'claro') r.dataset.theme = 'light'; else if (t === 'escuro') r.dataset.theme = 'dark'; else delete r.dataset.theme;
   try { localStorage.setItem('mimir-tema', t); } catch (e) {}
   document.querySelectorAll('[data-tema-app]').forEach(b => b.setAttribute('aria-pressed', b.dataset.temaApp === t ? 'true' : 'false'));
-  const meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.content = r.dataset.theme === 'light' ? '#eaf0f3' : (r.dataset.theme === 'dark' ? '#090f13' : '#0d6b7c');
+  const meta = document.querySelector('meta[name="theme-color"]'); if (meta) { const esc = r.dataset.theme ? r.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; meta.content = esc ? '#0d1518' : '#e9eef0'; }
 }
 function aparTemaControle() {
   const pe = document.querySelector('#inicio .ini-pe'); if (!pe || pe.querySelector('.tema-app')) return;

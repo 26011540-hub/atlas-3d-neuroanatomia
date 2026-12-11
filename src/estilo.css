@@ -337,26 +337,8 @@ details.grp li button.on { background: var(--accent); color: var(--accent-ink); 
   .navbar, .side .alca { display: none; }
 }
 /* tela de início */
-.inicio { position: fixed; inset: 0; z-index: 50; overflow-y: auto; background: radial-gradient(120% 90% at 50% 0%, var(--stage-a), var(--bg) 70%); padding: max(18px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom)); }
+.inicio { position: fixed; inset: 0; z-index: 50; overflow-y: auto; background: var(--ini-fundo); padding: max(18px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom)); }
 .inicio[hidden] { display: none; }
-.ini-corpo { max-width: 980px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
-.ini-topo { display: flex; align-items: center; gap: 14px; }
-.ini-logo { width: 64px; height: 64px; border-radius: 16px; box-shadow: 0 6px 20px rgba(0,0,0,.25); }
-.ini-topo h1 { font: 700 40px/1 var(--f-display); margin: 0; letter-spacing: -0.02em; }
-.ini-topo h1 i { font-style: normal; color: var(--accent); }
-.ini-topo p { margin: 4px 0 0; color: var(--muted); font-weight: 600; }
-.ini-frase { margin: 2px 0 4px; font-size: 16px; color: var(--ink); max-width: 60ch; }
-.ini-portas { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
-.ini-porta, .ini-continuar { text-align: left; display: flex; flex-direction: column; gap: 6px; padding: 16px; border-radius: 16px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; font: inherit; transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease; }
-.ini-porta:hover, .ini-continuar:hover { transform: translateY(-2px); border-color: var(--accent); box-shadow: 0 8px 24px rgba(0,0,0,.18); }
-.ini-porta b, .ini-continuar b { font: 700 18px/1.2 var(--f-display); }
-.ini-porta small, .ini-continuar small { color: var(--muted); font-size: 13.5px; line-height: 1.4; }
-.ini-ic { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--chip); color: var(--accent); }
-.ini-ic svg { width: 24px; height: 24px; }
-.ini-continuar { flex-direction: row; align-items: center; gap: 14px; background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
-.ini-continuar span { display: flex; flex-direction: column; gap: 2px; }
-.ini-continuar small { color: inherit; opacity: .85; }
-.ini-continuar svg { width: 28px; height: 28px; }
 .ini-rev { margin: 0; font-weight: 600; color: var(--accent); }
 .ini-app { display: flex; flex-direction: column; gap: 6px; }
 .ini-app .instalar { align-self: flex-start; margin: 0; }
@@ -415,11 +397,6 @@ body.com-inicio { overflow: hidden; }
   .navbar button.on { color: var(--accent); }
   body.com-inicio .navbar { z-index: 55; }
   .inicio { bottom: calc(56px + env(safe-area-inset-bottom)); }
-  .ini-topo h1 { font-size: 32px; }
-  .ini-portas { grid-template-columns: 1fr 1fr; gap: 8px; }
-  .ini-porta { padding: 12px; }
-  .ini-porta small { display: none; }
-  .ini-porta b { font-size: 15.5px; }
   .busca { padding-top: max(16px, env(safe-area-inset-top)); }
   /* painéis dos modos ficam no pé do 3D, acima da ficha */
   body.casca .tipainel { max-height: 46%; overflow-y: auto; }
@@ -532,3 +509,86 @@ abbr.termo:hover::after, abbr.termo:focus::after { content: attr(data-def); posi
   .bolpainel.compacto .hud-x { order: 3; } .bolpainel.compacto .bolface { order: 4; } .bolpainel.compacto .bolzona { order: 5; } .bolpainel.compacto .bolmais { order: 6; }
   .stage .bolori { transform: scale(.7); transform-origin: bottom right; right: 6px; }
 }
+
+/* ===== MARCA: tela de início como prancha anatômica (visual, 12/2026) =====
+   Ferrugem é a cor da marca (disco, medula, ação principal da tela de início); o azul-petróleo continua sendo a cor de
+   comando dentro do app; vermelho e azul seguem reservados para artérias e veias. */
+:root { --ini-fundo: #e9eef0; --mk-traco: #17262c; --mk-osso: #fbfaf6; --mk-disco: #b04a35; --mk-fio: #b04a35; --mk-atras: #fbfaf6; --marca: #9c3b29; --marca-acao: #9c3b29; }
+:root[data-theme="dark"] { --ini-fundo: #0d1518; --mk-traco: #e7e0d2; --mk-osso: #10181b; --mk-disco: #7a2e26; --mk-fio: #d8634a; --mk-atras: #e7e0d2; --marca: #e58a72; --marca-acao: #ad4530; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --ini-fundo: #0d1518; --mk-traco: #e7e0d2; --mk-osso: #10181b; --mk-disco: #7a2e26; --mk-fio: #d8634a; --mk-atras: #e7e0d2; --marca: #e58a72; --marca-acao: #ad4530; } }
+.ini-corpo { max-width: 980px; min-height: 100%; margin: 0 auto; display: flex; flex-direction: column; justify-content: center; gap: 20px; }
+.ini-topo h1 { font: 700 60px/.95 var(--f-display); letter-spacing: -.035em; margin: 0; color: var(--ink); }
+.ini-topo p { margin: 8px 0 0; font-size: 17px; color: var(--muted); }
+.ini-marca { display: none; }
+.ini-porta, .ini-continuar { font: inherit; color: var(--ink); background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
+.ini-porta b, .ini-continuar b { display: block; font: 700 18px/1.2 var(--f-display); letter-spacing: -.01em; }
+.ini-porta small, .ini-continuar small { display: block; margin-top: 4px; font-size: 15px; line-height: 1.4; color: var(--muted); }
+.ini-ic svg, .ini-continuar svg { width: 26px; height: 26px; flex: none; }
+.prancha { position: relative; width: 980px; height: 456px; margin-top: -76px; }
+.prancha-fig { position: absolute; inset: 0; width: 100%; height: 100%; }
+.prancha .ini-porta { position: absolute; width: 268px; border-radius: 4px; }
+.prancha .ini-ic { display: none; }
+.prancha .ini-porta b { font-size: 25px; line-height: 32px; }
+.prancha .ini-porta small { margin-top: 2px; }
+.pr-explorar, .pr-cerebelo { left: 30px; text-align: right; }
+.pr-cortes, .pr-tronco { left: 682px; }
+.pr-explorar { top: 104px; } .pr-cerebelo { top: 224px; } .pr-cortes { top: 129px; } .pr-tronco { top: 378px; }
+.prancha-fig .li { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+.prancha-fig .sob { fill: none; stroke: var(--ini-fundo); stroke-width: 6; }
+.prancha-fig .ch circle { fill: var(--ink); stroke: var(--ini-fundo); stroke-width: 2.5; }
+.prancha-fig .ch-cerebelo .li { stroke-dasharray: 5 4; }
+.prancha-fig .mk > g { transition: opacity .18s ease; }
+.prancha[data-aceso] .mk > g:not(:where(.mk-disco, .mk-osso)) { opacity: .28; }
+.prancha[data-aceso="explorar"] .mk > .mk-encefalo, .prancha[data-aceso="cortes"] .mk > .mk-serra, .prancha[data-aceso="tronco"] .mk > .mk-medula, .prancha[data-aceso="cerebelo"] .mk > .mk-cerebelo { opacity: 1; }
+.prancha[data-aceso="cortes"] .mk-serra path { stroke: var(--mk-fio); stroke-width: 15; }
+.prancha[data-aceso="cerebelo"] .mk-cerebelo path { stroke-width: 10; }
+.prancha[data-aceso="tronco"] .mk-medula path { stroke-width: 18; }
+.prancha .ini-porta:hover b, .prancha .ini-porta:focus-visible b, .ini-acoes .ini-porta:hover b { color: var(--marca); }
+.ini-porta:focus-visible, .ini-continuar:focus-visible, .ini-link:focus-visible { outline: 2px solid var(--marca); outline-offset: 5px; }
+.ini-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 40px; }
+.ini-continuar { display: flex; align-items: center; gap: 14px; padding: 13px 22px 13px 18px; background: var(--marca-acao); color: #fff; clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px); }
+.ini-continuar small { margin-top: 1px; font-size: 14px; color: inherit; }
+.ini-continuar:hover { filter: brightness(1.08); }
+.ini-continuar:focus-visible { outline-offset: -5px; outline-color: #fff; }
+.ini-acoes .ini-porta { display: flex; align-items: center; gap: 12px; }
+.ini-acoes .ini-ic { color: var(--marca); display: flex; }
+.ini-acoes .ini-porta small { margin-top: 0; }
+.ini-rev { color: var(--marca); }
+.ini-link { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--marca); }
+.marca-nome i { color: var(--marca); }
+@media (prefers-reduced-motion: no-preference) {
+  .inicio:not([hidden]) .ch .li { stroke-dasharray: 190; animation: prancha-risca .55s .12s ease-out both; }
+  .inicio:not([hidden]) .ch-cerebelo .li { stroke-dasharray: 5 4; animation: none; }
+}
+@keyframes prancha-risca { from { stroke-dashoffset: 190; } to { stroke-dashoffset: 0; } }
+@media (max-width: 1019px) {
+  .ini-corpo { max-width: 620px; justify-content: flex-start; gap: 14px; }
+  .ini-topo { display: flex; justify-content: space-between; align-items: center; }
+  .ini-topo h1 { font-size: 50px; } .ini-topo p { font-size: 16px; }
+  .ini-marca { display: block; height: 118px; width: auto; flex: none; }
+  .ini-acoes { display: contents; }
+  .ini-topo { order: 0; } .ini-continuar { order: 1; } .prancha { order: 2; } .ini-acoes .ini-porta { order: 3; } .ini-rev { order: 4; } .ini-app { order: 5; } .ini-pe { order: 6; }
+  .prancha { width: auto; height: auto; margin: 0; display: flex; flex-direction: column; gap: 14px; }
+  .prancha-fig { display: none; }
+  .prancha .ini-porta, .ini-acoes .ini-porta { position: static; width: 100%; display: flex; align-items: flex-start; gap: 14px; text-align: left; padding: 3px 0; }
+  .prancha .ini-ic, .ini-acoes .ini-ic { display: flex; color: var(--marca); padding-top: 1px; }
+  .prancha .ini-porta b, .ini-acoes .ini-porta b { font-size: 20px; line-height: 1.25; }
+  .prancha .ini-porta small, .ini-acoes .ini-porta small { font-size: 14.5px; margin-top: 1px; }
+}
+/* na tela de início, a barra de baixo marca "Início" */
+body.com-inicio .navbar button.on { color: var(--muted); }
+body.com-inicio .navbar button[data-nav="inicio"] { color: var(--accent); }
+/* carregamento: a mesma ferrugem, sem degradê */
+.load-barra i { background: #d8634a; }
+/* sobre o palco, que é escuro nos dois temas, a barra usa as cores do palco (no tema claro ficava num cinza turvo) */
+.stage .views .grupo { background: var(--hud-bg); border-color: var(--hud-line); }
+.stage .views .chipbtn { color: var(--hud-ink); }
+.stage .views .grupo .chipbtn:hover { border-color: var(--hud-line); background: var(--hud-btn); }
+.stage .views .grupo .chipbtn[aria-pressed="true"] { background: var(--hud-on); border-color: var(--hud-on); color: #04191c; }
+.stage .views .grupo .vrot { color: var(--hud-muted); }
+.stage .rot:not(.on):not(.fis) { background: rgba(10, 18, 23, .86); color: var(--hud-ink); border-color: var(--hud-line); }
+.stage .rot.on, .rot.pin.on, .rot.pin.on b { background: var(--hud-on); color: #04191c; border-color: var(--hud-on); }
+.stage .tc2d button[aria-pressed="true"], .stage .tc2d .tcopc button[aria-pressed="true"], .stage .tc2d .tcdid button[aria-pressed="true"] { background: var(--hud-on); border-color: var(--hud-on); color: #04191c; }
+.stage .seg { border-color: var(--hud-line); }
+.stage .seg button { background: var(--hud-btn); color: var(--hud-ink); }
+.stage input[type=range] { color-scheme: dark; }
