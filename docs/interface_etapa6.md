@@ -59,5 +59,21 @@ interface (commit `d1a6ea0`) nas mesmas condições.
 
 ## Publicação
 
-O commit e o envio ao GitHub vêm a seguir; o resultado está no fim do relatório da sessão. Fica para você testar a
-instalação no celular, já com o link público.
+- **Envio:** commits `d1a6ea0` (coronais e plano) e `b00ae59` (interface e aplicativo) enviados ao GitHub; o Pages
+  publicou o `b00ae59`.
+- **Conferido no site público**
+  (https://26011540-hub.github.io/atlas-3d-neuroanatomia/atlas-3d-neuroanatomia.html):
+  - o app abre com a tela de início e o modelo carrega;
+  - manifesto, ícones e córtex são servidos certo (córtex como `model/gltf-binary`);
+  - a página está em contexto seguro (HTTPS).
+- **Service worker: não deu para confirmar aqui.**
+  - No navegador embutido do Claude, o registro no site público falha com "erro desconhecido ao buscar o script".
+  - Porém o `sw.js` é servido certo (200, `application/javascript`) e é idêntico ao que funcionou no localhost
+    (inclusive abrindo com o servidor desligado). O mais provável é uma restrição desse navegador embutido a service
+    workers de sites externos.
+- **Para conferir no seu Chrome (computador ou Android):**
+  - abra o link;
+  - em alguns segundos deve aparecer o ícone de instalar na barra de endereço e o botão "Instalar o app" na tela de
+    início;
+  - depois de instalar, desligue a internet e abra o app.
+- **No iPhone:** Safari › Compartilhar › Adicionar à Tela de Início.
