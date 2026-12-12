@@ -103,16 +103,17 @@ function laminaSag(id, pts) {   // lâmina no plano mediano, pts em (z, y)
   const m = new THREE.Mesh(g, stdMat(META[id].color, { roughness: 0.75 })); m.rotation.y = -Math.PI / 2; m.position.x = 0.002; m.userData.op0 = 0.45; register(id, m, 0); return m;
 }
 {
-  const sup = lin(SSS0, SSS1, 40).map(a => { const p = CONT.pt(a, 0.12); return [p[2], p[1]]; });
-  const reto = [[TORC[2], TORC[1]], [-6.4, tenda(-6.4)], [-4.6, Math.min(0.3, tenda(-4.6))], [-3.2, 0.8]];
-  const livre = [[-3.0, 1.5], [-2.3, 2.4], [-1.0, 2.95], [0.7, 3.15], [2.6, 2.9], [4.35, 1.95]];
-  laminaSag('foice', sup.concat(reto.slice(1), livre));
+  // as bordas são os próprios seios: presa no sagital superior e no reto, livre no sagital inferior
+  const zy = p => [p[2], p[1]], sag = SSSP.map(zy), ret = veiaPts('sreto|0').map(zy).reverse(), inf = veiaPts('sinf|0').map(zy).reverse();
+  laminaSag('foice', sag.concat(ret.slice(1), inf.slice(1)));
+  const occ = veiaPts('socc|0').map(zy), n = occ.length;   // foice do cerebelo: do seio occipital para dentro, estreitando até o forame magno
+  laminaSag('foicecb', occ.concat(occ.map((q, k) => { const t = k / (n - 1), w = 0.75 * Math.sin(Math.PI * Math.min(1, 0.12 + 0.8 * t)); return [q[0] + w * 0.85, q[1] + w * 0.5]; }).reverse()));
 }
-laminaSag('foicecb', [[TORC[2], TORC[1]], [TORC[2] + 0.55, TORC[1] - 1.2], [TORC[2] + 1.6, TORC[1] - 2.3]].concat([CB.sag(-95, 0.18), CB.sag(-60, 0.18), CB.sag(-25, 0.18)].map(p => [p[2], p[1]])));
 (function () {   // tentório: faixa entre a borda presa (seios transverso e petroso superior) e a incisura
   const N = 28;
-  const borda = sx => [TORC].concat(ST.slice(1).map(p => esp(sx, p)), [esp(sx, mix(SIG0, [5.3, SIG0[1] - 1.3, SIG0[2] + 0.6], 0.3))], infP(sx, [[3.9, -2.3], [2.6, -0.9]], 0.25), [[sx * 1.3, -2.35, 0.5]]);
-  const incisura = sx => [[0, 0.8, -3.2], [sx * 0.9, 0.3, -3.05], [sx * 1.7, -0.5, -2.4], [sx * 2.05, -1.15, -1.3], [sx * 1.9, -1.75, -0.1], [sx * 1.35, -2.25, 0.5]];
+  const petr = veiaPts('spsup|1').reverse(), passo = L => L.filter((q, k) => k % 4 === 0 || k === L.length - 1);
+  const borda = sx => passo(veiaPts('stransv|1')).concat(passo(petr).slice(1)).map(p => esp(sx, p));
+  const JG = veiaPts('sreto|0')[0], incisura = sx => [JG, [sx * 1.0, 0.25, -3.05], [sx * 1.85, -0.5, -2.4], [sx * 2.15, -1.15, -1.3], [sx * 1.95, -1.85, -0.1], [sx * 1.3, -2.6, 0.5]];
   [1, -1].forEach(sx => {
     const A = new THREE.CatmullRomCurve3(borda(sx).map(p => new THREE.Vector3(p[0], p[1], p[2]))).getSpacedPoints(N), Bv = new THREE.CatmullRomCurve3(incisura(sx).map(p => new THREE.Vector3(p[0], p[1], p[2]))).getSpacedPoints(N);
     const pos = [], idx = []; for (let i = 0; i <= N; i++) { pos.push(A[i].x, A[i].y, A[i].z, Bv[i].x, Bv[i].y, Bv[i].z); if (i < N) { const a = i * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); } }

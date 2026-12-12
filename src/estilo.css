@@ -719,3 +719,39 @@ body.com-inicio .navbar button[data-nav="inicio"] { color: var(--accent); }
 #medbar.em-licao .medvia { visibility: hidden; }
 /* o corpo cabe no palco, mesmo com a folha aberta */
 .medgente { container-type: size; } .medgente .mcorpo svg { max-height: min(560px, calc(100cqh - 64px)); } @media (max-width: 899px) { .medgente .mcorpo svg { max-height: calc(100cqh - 44px); } }
+
+/* ===== Abertura, tela cheia e botões flutuantes ===== */
+.load { position: fixed; z-index: 90; background: var(--ini-fundo); }
+.load-caixa, .load-caixa b { color: var(--ink); } .load-caixa span { color: var(--muted); }
+.flut { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); z-index: 6; display: flex; flex-direction: column; gap: 8px; pointer-events: none; }
+.flut-b { pointer-events: auto; width: 46px; height: 46px; padding: 0; display: grid; place-items: center; align-content: center; gap: 1px; border-radius: 13px; border: 1px solid var(--hud-line); background: var(--hud-bg); color: var(--hud-ink); cursor: pointer; touch-action: manipulation; }
+.flut-b[hidden] { display: none; }
+.flut-b svg { width: 19px; height: 19px; }
+.flut-b span { font: 600 9.5px/1 var(--f-body); color: var(--hud-muted); }
+.flut-b[aria-pressed="true"] { background: var(--hud-on); color: #06222a; } .flut-b[aria-pressed="true"] span { color: #06222a; }
+.flut-b:hover { border-color: var(--accent); }
+.tela-nome { position: absolute; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 6; max-width: 86%; display: flex; align-items: center; gap: 8px; padding: 9px 15px; border-radius: 999px; background: var(--hud-bg); color: var(--hud-ink); border: 1px solid var(--hud-line); font: 600 15px/1.25 var(--f-body); pointer-events: none; }
+.tela-nome[hidden] { display: none; } .tela-nome i { flex: none; width: 11px; height: 11px; border-radius: 3px; }
+@media (min-width: 900px) { .flut-b.so-cel, .flut-b[data-cheia] { display: none; } body.imersivo .flut-b[data-cheia] { display: grid; } }
+/* tela cheia: só o modelo */
+body.imersivo { overflow: hidden; }
+body.imersivo .stage { position: fixed !important; inset: 0 !important; height: auto !important; min-height: 0; border: 0; border-radius: 0; z-index: 40; }
+body.imersivo .side, body.imersivo .navbar, body.imersivo .views, body.imersivo .hint, body.imersivo .legtec { display: none !important; }
+@media (max-width: 899px) {
+  /* a barra de cima fica com uma linha só: as ferramentas descem para os botões redondos */
+  body.casca .views [aria-label="Ferramentas"], body.casca .views .casca-modelo { display: none; }
+  body.casca .views .casca-col { display: none; }
+  .views .grupo .chipbtn { min-height: 38px; padding: 6px 13px; }
+  .flut-b { width: 52px; height: 50px; }
+  /* no celular os botões ficam deitados: embaixo em Explorar, em cima nos modos que têm painel embaixo */
+  .flut { top: auto; bottom: 12px; right: 0; left: 0; transform: none; flex-direction: row; justify-content: center; gap: 7px; }
+  .flut.em-cima { top: 10px; bottom: auto; justify-content: flex-end; padding-right: 10px; }
+  .flut.na-medula { display: none; }
+  body.imersivo .flut { display: flex; top: auto; bottom: calc(14px + env(safe-area-inset-bottom)); justify-content: center; padding: 0; }
+  body.imersivo .flut.em-cima, body.imersivo .flut.na-medula { top: calc(10px + env(safe-area-inset-top)); bottom: auto; justify-content: flex-end; padding-right: 10px; }
+  .tela-nome { bottom: calc(76px + env(safe-area-inset-bottom)); }
+  body.casca .legtec { bottom: 72px; }
+  .navbar button { min-height: 52px; touch-action: manipulation; }
+  .tipainel button, .cbpainel button, .bolpainel button { min-height: 38px; }
+}
+@media (max-width: 899px) and (max-height: 480px) { .flut-b { width: 42px; height: 42px; } .flut-b span { display: none; } }

@@ -68,11 +68,11 @@ function baseCarregar() {
       const nervo = /^nc/.test(id), geo = cbsGeo(o);
       (lado === 'e' ? [1, -1] : [0]).forEach(sx => {
         const m = new THREE.Mesh(nervo && sx < 0 ? geo.clone() : geo, stdMat(nervo ? vkCor(id) : META[id].color, { roughness: nervo ? 0.45 : 0.55 })); if (sx < 0) m.scale.x = -1;
-        m.userData.semBolacha = true; if (nervo) m.userData.vk = 'nervo'; else m.userData.f5 = true;
+        m.userData.semBolacha = true; m.userData.f5 = true;
         const esq = ITEMS[id] && ITEMS[id].meshes.find(x => x.userData.pai); if (esq) { m.userData.pai = esq.userData.pai; itemOf(esq.userData.pai).meshes.push(m); }
         register(id, m, sx); if (nervo) m.userData.base = vkCor(id);
       });
-      (nervo ? VK : F5).ids.add(id);
+      F5.ids.add(id);
       if (!/^plexo\d$/.test(nid)) META[id].nota = (META[id].nota ? META[id].nota + ' ' : '') + 'No modelo realista: ' + (BASE_FONTE[id] || 'forma modelada pelo Mímir com as proporções dos livros, presa às peças reais vizinhas') + '.';
     });
     ok();
@@ -126,6 +126,7 @@ applyVisibility = function () {
   ALLMESH.forEach(m => {
     const u = m.userData;
     if (u.f5 && !real) { m.visible = m.visible && state.sel === u.id && f5SoReal(u.id); return; }   // no esquemático, a peça que só existe real aparece quando escolhida
+    if (u.f5 && /^nc[12]$/.test(u.id) && state.nervos !== 'inteiro') { m.visible = false; return; }
     if (u.f5) { m.visible = real && m.visible && (!F5_SO_SEL.has(u.id) || escolhido(u.id)) && !(F5_TAL.test(u.id) && !f5VeTalamo()) && !(F5_HIP.test(u.id) && !f5Ve(F5_HIP)); return; }
     if (!real || u.massp || u.hcp || u.vk || u.suit || !F5.ids.size) return;
     if (F5.ids.has(u.id) || (F5_ESCONDE.has(u.id) && !escolhido(u.id)) || u.tratoEsq) m.visible = false;   // o esquema do mesmo item sai

@@ -1,7 +1,7 @@
 /* ===== PARES CRANIANOS: sem, origem (ramo de 2 cm) ou trajeto inteiro ===== */
 const RAMOSET = new Set(RAMOS.map(q => q[0]));
 ['nc3', 'nc6', 'nc7'].forEach(id => ITEMS[id].meshes.slice(0, 2).forEach(m => { m.userData.intra = true; }));   // fibras dentro do tronco (núcleo até a emergência)
-function nervoTubo(m) { const id = m.userData.id; return /^nc\d+$/.test(id) && m.geometry.index && !m.userData.intra && !m.userData.vk; }
+function nervoTubo(m) { const id = m.userData.id; return /^nc\d+$/.test(id) && m.geometry.index && !m.userData.intra && !m.userData.vk && !m.userData.mimir; }
 function aplicaNervos() {
   const curto = state.nervos === 'curto';
   ALLMESH.forEach(m => {
@@ -18,7 +18,7 @@ function aplicaNervos() {
 function escondeNervo(m) {
   const id = m.userData.id;
   if (state.nervos === 'sem') return /^nc\d+$/.test(id) || RAMOSET.has(id);
-  if (state.nervos === 'curto') return RAMOSET.has(id);
+  if (state.nervos === 'curto') return RAMOSET.has(id) || id === 'nc1' || id === 'nc2';   // I e II não saem do tronco
   return false;
 }
 /* ===== TRONCO ISOLADO ===== */

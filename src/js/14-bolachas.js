@@ -58,7 +58,7 @@ function bolChave(m) {
 // cortes do tronco no modelo realista: a oliva pregueada, o grácil, o cuneiforme e os pontinos novos no lugar dos esquemas.
 // true = entra, false = sai, null = a regra comum decide
 const TC_REAL = /^nu(oliva[md]?|grac|cun(ac)?|pont)$/;
-function tcReal(m) { const u = m.userData; return TC_REAL.test(u.id) && MSP.modo === 'massp' && MSP.ids.has(u.id) ? !!u.massp : null; }
+function tcReal(m) { const u = m.userData; return TC_REAL.test(u.id) && MODELO.modo === 'realista' && MSP.ids.has(u.id) ? !!u.massp : null; }
 function bolEntra(m) {
   const u = m.userData, id = u.id;
   if (!META[id] || BOL_FORA[id] || u.les !== undefined || u.corte || u.cortePed || u.semBolacha) return false;   // semBolacha: linhas e malhas carregadas à parte (sem triângulos para cortar)
@@ -455,8 +455,35 @@ function bolFrestas(sec) {
   }
   sec.vent = VM; sec.fresta = F; sec.nFresta = n; sec.nVent = (sec.nVent || 0) + nv;
 }
+// faces prontas: calcular as 12 na hora travava a tela por 7 s num computador e bem mais num celular. Elas vêm de
+// models/cortes_coronais.bin (sequências [símbolo, comprimento] em varint) e .json (tabela de cada face), gravados por
+// bolExportar() no navegador (ver ESTADO.md). Se faltarem, o cálculo antigo continua valendo.
+const BOL_PRONTO = { ix: null, buf: null, carga: null };
+function bolProntoCarregar() {
+  return BOL_PRONTO.carga || (BOL_PRONTO.carga = Promise.all([fetch('models/cortes_coronais.json').then(r => r.ok ? r.json() : Promise.reject(new Error(r.status))), fetch('models/cortes_coronais.bin').then(r => r.ok ? r.arrayBuffer() : Promise.reject(new Error(r.status)))])
+    .then(([ix, b]) => { BOL_PRONTO.ix = ix; BOL_PRONTO.buf = new Uint8Array(b); }).catch(e => { console.warn('cortes prontos', e); }));
+}
+function bolProntoFace(z) {
+  const F = BOL_PRONTO.ix && BOL_PRONTO.ix.faces[z]; if (!F) return null;
+  const n = F.NX * F.NY, id = new Uint16Array(n), tipo = new Uint8Array(n), vent = new Uint8Array(n), fresta = new Uint8Array(n), U = BOL_PRONTO.buf, T = F.simb.map(q => [bolCod(q[0]), q[1], q[2], q[3]]);
+  let p = F.de, k = 0; const v = () => { let r = 0, s = 0, b; do { b = U[p++]; r |= (b & 127) << s; s += 7; } while (b & 128); return r; };
+  while (k < n) { const t = T[v()], f = k + v(); if (t[0]) id.fill(t[0], k, f); if (t[1]) tipo.fill(t[1], k, f); if (t[2]) vent.fill(1, k, f); if (t[3]) fresta.fill(1, k, f); k = f; }
+  return Object.assign({ z, id, tipo, vent, fresta, NX: F.NX, NY: F.NY, cbReal: true, pronta: true, G: Object.assign(bolPlanoCoronal(+z), { RES: (BOL_X1 - BOL_X0) / F.NX }) }, F.resto);
+}
+// grava as faces (só em desenvolvimento): devolve { ix, buf }
+function bolExportar() {
+  const faces = {}, out = []; const v = x => { while (x > 127) { out.push((x & 127) | 128); x >>>= 7; } out.push(x); };
+  BOL_Z.forEach(z => {
+    const s = bolFace(z).sec, n = s.id.length, M = new Map(), simb = [], de = out.length;
+    const cod = k => { const q = s.id[k] + '|' + s.tipo[k] + '|' + (s.vent && s.vent[k] ? 1 : 0) + '|' + (s.fresta && s.fresta[k] ? 1 : 0); let r = M.get(q); if (r === undefined) { r = simb.length; M.set(q, r); simb.push([BOL_IDS[s.id[k]], s.tipo[k], s.vent && s.vent[k] ? 1 : 0, s.fresta && s.fresta[k] ? 1 : 0]); } return r; };
+    let k = 0; while (k < n) { const c = cod(k); let f = k + 1; while (f < n && s.id[f] === s.id[k] && s.tipo[f] === s.tipo[k] && (!s.vent || s.vent[f] === s.vent[k]) && (!s.fresta || s.fresta[f] === s.fresta[k])) f++; v(c); v(f - k); k = f; }
+    faces[z] = { NX: s.NX, NY: s.NY, de, simb, resto: { pres: s.pres, nVent: s.nVent, limpos: s.limpos, caixa: s.caixa, nFresta: s.nFresta } };
+  });
+  return { ix: { faces }, buf: new Uint8Array(out) };
+}
 function bolFace(z) {
   let S = BOL_CACHE[z];
+  if (!S) { const pr = bolProntoFace(z); if (pr) return (BOL_CACHE[z] = { sec: pr }); }
   if (!S) {
     const t0 = performance.now(); S = BOL_CACHE[z] = { sec: bolSecao(z) };
     const i = BOL_Z.indexOf(z), manter = new Set([].concat(GAB[i] ? GAB[i].a : [], GAB[i - 1] ? GAB[i - 1].b : []));   // plano i: face a do corte i+1 e face b do corte i
@@ -487,9 +514,9 @@ function bolPlano(tex, verso) {
 }
 // borda do cartão: quadrados em marcha sobre a máscara da face
 function bolBorda(sec, esp) {
-  const NX = BOL_NX, NY = BOL_NY, id = sec.id, P = 3, pos = [];
+  const NX = sec.NX, NY = sec.NY, id = sec.id, P = 3, pos = [];
   const cheio = (c, r) => c >= 0 && r >= 0 && c < NX && r < NY && id[r * NX + c] > 0 ? 1 : 0;
-  const X = c => BOL_X0 + c * BOL_RES - BOL_CX, Y = r => BOL_Y1 - r * BOL_RES - BOL_CY;
+  const RX = (BOL_X1 - BOL_X0) / NX, RY = (BOL_Y1 - BOL_Y0) / NY, X = c => BOL_X0 + c * RX - BOL_CX, Y = r => BOL_Y1 - r * RY - BOL_CY;
   for (let r = -P; r < NY; r += P) for (let c = -P; c < NX; c += P) {
     const a = cheio(c, r), b = cheio(c + P, r), d = cheio(c + P, r + P), e = cheio(c, r + P), k = a + b * 2 + d * 4 + e * 8; if (k === 0 || k === 15) continue;
     const T = [c + P / 2, r], R = [c + P, r + P / 2], B = [c + P / 2, r + P], L = [c, r + P / 2];
@@ -540,10 +567,24 @@ function bolRepintar(n) {
 }
 function bolRepintarTudo() { for (let n = 1; n <= 12; n++) if (bolCartoes[n]) bolRepintar(n); }
 
+// "Todas separadas" com as faces prontas: um cartão por vez, sem travar a página
+let bolTodasT = 0;
+function bolMontarTodas() {
+  if (bolTodasT) return;
+  const passo = () => { bolTodasT = 0; const B = state.bol; if (!B.on || B.foco) return; let n = 0; for (let d = 0; d < 12 && !n; d++) for (const q of [B.n + d, B.n - d]) if (q >= 1 && q <= 12 && !bolCartoes[q]) { n = q; break; }
+    if (!n) { bolRepintarTudo(); return; } bolMontarCartao(n); bolLayout(); marca(); bolTodasT = setTimeout(passo, 16); };
+  bolTodasT = setTimeout(passo, 16);
+}
 // fatiar aos poucos, sem travar a página
 let bolFila = null;
 function bolPreparar(fim) {
   const status = document.getElementById('bolStatus');
+  if (!BOL_PRONTO.ix && !BOL_PRONTO.falhou) { if (status) status.textContent = 'Abrindo os cortes…'; bolProntoCarregar().then(() => { if (!BOL_PRONTO.ix) BOL_PRONTO.falhou = true; if (state.bol.on) bolPreparar(fim); }); return; }
+  if (BOL_PRONTO.ix) {   // faces prontas: monta só a fatia em foco (as outras quando forem pedidas) ou, em "Todas separadas", uma por quadro
+    if (state.bol.abrirFoco) { state.bol.abrirFoco = false; state.bol.foco = true; state.bol.abre = 0; }
+    if (status) status.textContent = ''; bolMontarCartao(state.bol.n); bolCamera(); if (fim) fim(); else bolAplicar();
+    if (!state.bol.foco) bolMontarTodas(); return;
+  }
   if (bolFila) return; const todos = []; for (let n = 1; n <= 12; n++) todos.push(n);
   const ordem = [state.bol.n].concat(todos.filter(n => n !== state.bol.n));
   if (bolCbReal() && Object.values(BOL_CACHE).some(S => !S.sec.cbReal)) bolZerar();
@@ -650,14 +691,14 @@ function bolCamera() {
 let bolPreFila = null;
 function bolPrePintarFoco() {
   if (bolPreFila) return; bolPreFila = [];
-  for (let n = 1; n <= 12; n++) if (n !== state.bol.n) bolPreFila.push(n);
+  for (let n = 1; n <= 12; n++) if (n !== state.bol.n && (bolCartoes[n] || (BOL_PRONTO.ix && Math.abs(n - state.bol.n) === 1))) bolPreFila.push(n);   // as vizinhas ficam prontas de antemão
   const passo = () => {
     const B = state.bol; if (!B.on || !B.foco || !bolPreFila || !bolPreFila.length) { bolPreFila = null; return; }
-    const n = bolPreFila.shift(), f = bolFaces(n), o = bolOpts(n), Pa = BOL_PINT[f.a + 'a'], Pb = f.b !== null ? BOL_PINT[f.b + 'b'] : null;
+    const n = bolPreFila.shift(); if (!bolCartoes[n]) bolMontarCartao(n); bolLayout(); const f = bolFaces(n), o = bolOpts(n), Pa = BOL_PINT[f.a + 'a'], Pb = f.b !== null ? BOL_PINT[f.b + 'b'] : null;
     if (Pa && Pa.tex) bolPintarC(Pa, o.a); if (Pb && Pb.tex) bolPintarC(Pb, o.b);
-    setTimeout(passo, 40);
+    setTimeout(passo, 60);
   };
-  setTimeout(passo, 300);
+  setTimeout(passo, 500);
 }
 function bolAplicar() {
   const B = state.bol;
@@ -813,7 +854,17 @@ hover = function (e) {
 };
 // visibilidade, aparência e painel de informação levam o modo em conta
 const _visOrig = applyVisibility;
-applyVisibility = function () { _visOrig(); if (state.bol && state.bol.on) { Object.keys(grpObj).forEach(k => grpObj[k].visible = state.bol.foco && !!state.groupOn[k]); if (bolMoldeOn()) ALLMESH.forEach(m => { if (bolEVent(m)) m.visible = false; }); } };
+applyVisibility = function () { _visOrig(); if (state.bol && state.bol.on) { Object.keys(grpObj).forEach(k => grpObj[k].visible = state.bol.foco && !!state.groupOn[k]); if (bolMoldeOn()) ALLMESH.forEach(m => { if (bolEVent(m)) m.visible = false; }); if (state.bol.foco) bolSoFatia(); } };
+// na fatia em foco só se desenham as malhas que passam por ela (as outras eram cortadas depois de processadas: a maior parte do custo)
+const BOL_FX = new Map(), _cxW = new THREE.Vector3();
+function bolSoFatia() {
+  const f = bolFaces(state.bol.n), zt = f.b !== null ? f.b : BOL_POLO[1];
+  ALLMESH.forEach(m => {
+    if (!m.visible) return; let q = BOL_FX.get(m);
+    if (!q) { const g = m.geometry; if (!g.boundingBox) g.computeBoundingBox(); m.updateMatrixWorld(true); const b = g.boundingBox; q = [Infinity, -Infinity]; for (let i = 0; i < 8; i++) { _cxW.set(i & 1 ? b.max.x : b.min.x, i & 2 ? b.max.y : b.min.y, i & 4 ? b.max.z : b.min.z).applyMatrix4(m.matrixWorld); const z = bolLocalZ(_cxW.y, _cxW.z); if (z < q[0]) q[0] = z; if (z > q[1]) q[1] = z; } BOL_FX.set(m, q); }
+    if (q[0] > f.a || q[1] < zt) m.visible = false;
+  });
+}
 const _apOrig = applyAppearance;
 applyAppearance = function () {
   _apOrig();
@@ -926,7 +977,7 @@ stepRotulos = function () { _stepRotB(); bolRotulos(); };
   $b('#bolAnt').addEventListener('click', () => bolIr(state.bol.n - 1));
   $b('#bolProx').addEventListener('click', () => bolIr(state.bol.n + 1));
   $b('#bolRange').addEventListener('input', e => bolIr(+e.target.value));
-  document.querySelectorAll('[data-bv]').forEach(b => b.addEventListener('click', () => { state.bol.abrirFoco = false; state.bol.foco = b.dataset.bv === 'foco'; bolCamera(); bolAplicar(); }));
+  document.querySelectorAll('[data-bv]').forEach(b => b.addEventListener('click', () => { state.bol.abrirFoco = false; state.bol.foco = b.dataset.bv === 'foco'; bolCamera(); bolAplicar(); if (!state.bol.foco && BOL_PRONTO.ix) bolMontarTodas(); }));
   document.querySelectorAll('[data-bf]').forEach(b => b.addEventListener('click', () => { if (b.disabled) return; state.bol.face = b.dataset.bf; if (state.bol.quiz) bolNovaPergunta(); bolCamera(); bolAplicar(); renderInfo(); }));
   document.querySelectorAll('[data-bp]').forEach(b => b.addEventListener('click', () => { state.bol.paleta = b.dataset.bp; bolRepintarTudo(); applyAppearance(); renderBolPainel(); if (!state.sel) renderInfo(); bolRotulos(true); }));
   document.querySelectorAll('[data-bz]').forEach(b => b.addEventListener('click', () => { if (b.disabled) return; state.bol.zona = b.dataset.bz; bolCamera(); renderBolPainel(); bolRotulos(true); marca(); }));
@@ -942,4 +993,4 @@ stepRotulos = function () { _stepRotB(); bolRotulos(); };
 // janela redimensionada, painel aberto ou celular girado: o corte é enquadrado de novo
 if (window.ResizeObserver) { let espera = 0; new ResizeObserver(() => { if (!state.bol.on) return; clearTimeout(espera); espera = setTimeout(() => { if (!state.bol.on) return; bolCamera(); renderBolPainel(); bolRotulos(true); marca(); }, 120); }).observe(stageEl); }
 
-if (/debug/.test(location.hash)) window.bolDbg = { bolSecao, BOL_IDS, BOL_CACHE, BOL_PINT, bolEntra, bolChave, bolMundo };
+if (/debug/.test(location.hash)) window.bolDbg = { bolExportar, BOL_PRONTO, bolSecao, BOL_IDS, BOL_CACHE, BOL_PINT, bolEntra, bolChave, bolMundo };

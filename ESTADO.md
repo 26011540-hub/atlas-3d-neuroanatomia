@@ -240,3 +240,6 @@ Relatório: `docs/realista_etapa1.md`. Botão Realista/Esquemático (`14-h3-mode
 Etapa 2: `base_real.py` -> `models/base_real.glb` (hipófise, quiasma, nervos I e II, bulbo olfatório, pineal, comissuras, lâmina terminal), `baseCarregar()` em 14-g.
 Etapa 3: `tronco_interno_real.py` -> `models/tronco_interno_real.glb` (oliva, acessórios, grácil, cuneiforme, pontinos), carregado em `msCarregar()` (14-d).
 Etapa 4: `fino_real.py` -> `models/fino_real.glb` (fímbria e plexos); corpo trapezoide, olivar superior e reticular em `tronco_interno_real.py`.
+
+## Desempenho, movimento livre, veias e nervos (12/12/2026)
+Relatório: `docs/desempenho_veias_nervos.md`. Cortes com faces prontas (`models/cortes_coronais.*`: **regravar se mudar malha que aparece nos cortes**), `orbitar`/`cam.rol` (giro livre), `14-hz6-tela.js` (tela cheia e botões flutuantes), Tronco sempre esquemático, `01-veias-dados.js` e `01-nervos-dados.js` (+ `10-u-nervos-mimir.js`).

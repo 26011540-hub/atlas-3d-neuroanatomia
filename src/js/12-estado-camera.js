@@ -152,20 +152,44 @@ document.getElementById('btnInfl').addEventListener('click', () => setInflada(!s
 
 /* ===== CÂMERA (órbita própria) ===== */
 const zoomMax = () => MED.on && MED.vista === 'inteira' ? 170 : 90;   // a medula inteira tem 70 cm
+const zoomMin = () => 4;
 const ALVO0 = [0, 0.6, -0.4];
 const cam = { theta: Math.PI / 2, phi: Math.PI / 2 - 0.08, dist: 40, target: new THREE.Vector3(ALVO0[0], ALVO0[1], ALVO0[2]) };
 const camGoal = { theta: cam.theta, phi: cam.phi, dist: cam.dist, target: cam.target.clone() };
 let auto = false;
-function placeCamera() {
-  const sp = Math.sin(cam.phi);
-  camera.position.set(cam.target.x + cam.dist * sp * Math.sin(cam.theta), cam.target.y + cam.dist * Math.cos(cam.phi), cam.target.z + cam.dist * sp * Math.cos(cam.theta));
-  camera.lookAt(cam.target);
+// Movimento livre: theta e phi dizem de onde se olha; rol é o giro da câmera sobre o próprio eixo. Com os três, qualquer
+// orientação é possível (sem polo nem limite). Toda vista pronta escreve theta, e isso endireita (rol volta a zero).
+cam.rol = 0; camGoal.rol = 0;
+{ let th = camGoal.theta; Object.defineProperty(camGoal, 'theta', { get: () => th, set: v => { th = v; camGoal.rol = 0; } }); }
+const _cb = new THREE.Vector3(), _cr = new THREE.Vector3(), _cu = new THREE.Vector3(), _cm = new THREE.Matrix4(), _r0 = new THREE.Vector3(), _u0 = new THREE.Vector3();
+function camBase(theta, phi, rol) {   // _cb: do alvo para a câmera; _cr: direita; _cu: cima
+  const sp = Math.sin(phi); _cb.set(sp * Math.sin(theta), Math.cos(phi), sp * Math.cos(theta)); _r0.set(Math.cos(theta), 0, -Math.sin(theta)); _u0.crossVectors(_cb, _r0);
+  const c = Math.cos(rol), s = Math.sin(rol); _cr.copy(_r0).multiplyScalar(c).addScaledVector(_u0, s); _cu.copy(_u0).multiplyScalar(c).addScaledVector(_r0, -s);
 }
+function placeCamera() {
+  camBase(cam.theta, cam.phi, cam.rol);
+  camera.position.copy(cam.target).addScaledVector(_cb, cam.dist);
+  camera.quaternion.setFromRotationMatrix(_cm.makeBasis(_cr, _cu, _cb)); camera.updateMatrixWorld();
+}
+// gira a câmera em torno dos eixos da tela (dx, dy em radianos) e devolve a orientação em theta, phi e rol
+function orbitar(dx, dy, dr) {
+  camBase(cam.theta, cam.phi, cam.rol);
+  if (dx) { _cb.applyAxisAngle(_cu, -dx); _cr.applyAxisAngle(_cu, -dx); }
+  if (dy) { _cb.applyAxisAngle(_cr, -dy); }
+  _cb.normalize(); const b = _cb.clone(), r = _cr.clone().addScaledVector(b, -_cr.dot(b)).normalize();
+  const phi = Math.acos(Math.max(-1, Math.min(1, b.y))), theta = Math.sin(phi) > 1e-3 ? Math.atan2(b.x, b.z) : cam.theta;
+  camBase(theta, phi, 0); const rol = Math.atan2(r.dot(_u0), r.dot(_r0)) + (dr || 0);
+  camGoal.theta = cam.theta = theta; camGoal.phi = cam.phi = phi; camGoal.rol = cam.rol = rol;
+}
+const deslocar = (dx, dy) => {   // arrasta a estrutura junto com o dedo ou o mouse (dx, dy em pixels)
+  const f = 2 * cam.dist * Math.tan(camera.fov * Math.PI / 360) / Math.max(1, canvas.clientHeight); camBase(cam.theta, cam.phi, cam.rol);
+  camGoal.target.addScaledVector(_cr, -dx * f).addScaledVector(_cu, dy * f); cam.target.copy(camGoal.target);
+};
 function angDiff(a, b) { let d = (b - a) % (Math.PI * 2); if (d > Math.PI) d -= Math.PI * 2; if (d < -Math.PI) d += Math.PI * 2; return d; }
 function stepCamera(dt) {
   const k = 1 - Math.pow(0.0015, dt);
   cam.theta += angDiff(cam.theta, camGoal.theta) * k;
-  cam.phi += (camGoal.phi - cam.phi) * k;
+  cam.phi += (camGoal.phi - cam.phi) * k; cam.rol += angDiff(cam.rol, camGoal.rol) * k;
   cam.dist += (camGoal.dist - cam.dist) * k;
   cam.target.lerp(camGoal.target, k);
 }
@@ -194,12 +218,12 @@ function setView(name) {
   syncHemiUI(); applyVisibility();
   document.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === name ? 'true' : 'false'));
 }
-let dragging = null, moved = 0;
+let dragging = null, moved = 0, pinca = null;
 const pointers = new Map();
 canvas.addEventListener('pointerdown', e => {
   canvas.setPointerCapture(e.pointerId);
   pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-  dragging = { x: e.clientX, y: e.clientY, pan: e.button === 2 || e.shiftKey }; moved = 0; auto = false; syncAuto();
+  dragging = { x: e.clientX, y: e.clientY, pan: e.button === 2 || e.button === 1 || e.shiftKey, rol: e.altKey }; if (pointers.size === 1) moved = 0; pinca = null; auto = false; syncAuto();
 });
 canvas.addEventListener('pointermove', e => {
   const p = pointers.get(e.pointerId);
@@ -210,27 +234,27 @@ canvas.addEventListener('pointermove', e => {
     p.x = e.clientX; p.y = e.clientY;
     const a2 = pointers.get(ids[0]), b2 = pointers.get(ids[1]);
     const d1 = Math.hypot(a2.x - b2.x, a2.y - b2.y);
-    if (d0 > 0) { camGoal.dist = Math.max(8, Math.min(zoomMax(), camGoal.dist * d0 / d1)); cam.dist = camGoal.dist; }
-    moved = 99; return;
+    // dois dedos: aproximar (pinça), mover (os dois juntos) e girar (torcer)
+    if (d0 > 0 && d1 > 0) { camGoal.dist = Math.max(zoomMin(), Math.min(zoomMax(), camGoal.dist * d0 / d1)); cam.dist = camGoal.dist; }
+    const cxa = pinca ? pinca.x : (a.x + b.x) / 2, cya = pinca ? pinca.y : (a.y + b.y) / 2, cx = (a2.x + b2.x) / 2, cy = (a2.y + b2.y) / 2, an = Math.atan2(b2.y - a2.y, b2.x - a2.x);
+    if (pinca) { deslocar(cx - cxa, cy - cya); let da = an - pinca.a; if (da > Math.PI) da -= 2 * Math.PI; if (da < -Math.PI) da += 2 * Math.PI; if (Math.abs(da) < 0.5) orbitar(0, 0, da); }
+    pinca = { x: cx, y: cy, a: an }; moved = 99; return;
   }
   const dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY;
   moved += Math.abs(dx) + Math.abs(dy);
   if (dragging && dragging.pan) {
-    const f = cam.dist * 0.0016, r = new THREE.Vector3(), u = new THREE.Vector3();
-    r.setFromMatrixColumn(camera.matrix, 0); u.setFromMatrixColumn(camera.matrix, 1);
-    camGoal.target.addScaledVector(r, -dx * f).addScaledVector(u, dy * f); cam.target.copy(camGoal.target);
-  } else {
-    camGoal.theta -= dx * 0.0085; camGoal.phi = Math.max(0.08, Math.min(Math.PI - 0.08, camGoal.phi - dy * 0.0085));
-    cam.theta = camGoal.theta; cam.phi = camGoal.phi;
-  }
+    deslocar(dx, dy);
+  } else if (dragging && dragging.rol) orbitar(0, 0, dx * 0.0085);   // Alt: gira no plano da tela
+  else orbitar(dx * 0.0072, dy * 0.0072);
 });
 function endPtr(e) {
-  const had = pointers.has(e.pointerId); pointers.delete(e.pointerId);
+  const had = pointers.has(e.pointerId); pointers.delete(e.pointerId); pinca = null;
   if (had && moved < 5 && pointers.size === 0 && e.type === 'pointerup') pick(e);
   if (pointers.size === 0) dragging = null;
 }
 canvas.addEventListener('pointerup', endPtr);
 canvas.addEventListener('pointercancel', endPtr);
+canvas.addEventListener('lostpointercapture', endPtr);   // sem isto, um dedo perdido continuava "girando" o modelo
 canvas.addEventListener('contextmenu', e => e.preventDefault());
-canvas.addEventListener('wheel', e => { e.preventDefault(); camGoal.dist = Math.max(8, Math.min(zoomMax(), camGoal.dist * Math.exp(e.deltaY * 0.0011))); }, { passive: false });
+canvas.addEventListener('wheel', e => { e.preventDefault(); camGoal.dist = Math.max(zoomMin(), Math.min(zoomMax(), camGoal.dist * Math.exp(e.deltaY * 0.0011))); }, { passive: false });
 

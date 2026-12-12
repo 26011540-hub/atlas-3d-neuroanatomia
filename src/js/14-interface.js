@@ -399,7 +399,7 @@ renderLicao();
 marcaT('fim');
 /* ---- início ---- */
 renderInfo(); markList(); setView('lateral');
-loadEl.hidden = true;
+setTimeout(() => { loadEl.hidden = true; }, 4000);   // a tela de abertura sai quando o Início está pronto (14-hz-casca.js); isto é só garantia
 requestAnimationFrame(frame);
 
 

@@ -691,6 +691,25 @@ assets:
     fonte_adicional: [allen_hra3d]
     processamento: "Modelados pelo Mímir por campos de distância; trajetos tirados do volume de rótulos do prosencéfalo (Allen HRA 3D 2020) e do IV ventrículo do atlas. Script: scripts/process/fino_real.py."
     data_download: "2026-12-12"
+  - id: cerebelo_sereno_toque
+    arquivo: "models/cerebelo_sereno_toque.glb"
+    estrutura: "Superfície do cerebelo com as folhas, versão leve para celular (98 mil triângulos)"
+    fonte: sereno2020
+    fonte_adicional: mimir
+    processamento: "cerebelo_sereno_folhas.glb simplificado a 14% por gltfpack (-si 0.14), com compressão meshopt."
+    data_download: "2026-12-12"
+  - id: cortes_coronais_bin
+    arquivo: "models/cortes_coronais.bin"
+    estrutura: "As 12 faces dos cortes coronais já calculadas (rótulo e tecido de cada ponto)"
+    fonte: mimir
+    processamento: "Calculadas no navegador sobre as malhas do atlas (bolExportar, 14-bolachas.js) e gravadas em sequências comprimidas."
+    data_download: "2026-12-12"
+  - id: cortes_coronais_json
+    arquivo: "models/cortes_coronais.json"
+    estrutura: "Tabela de símbolos e posições de cada face de models/cortes_coronais.bin"
+    fonte: mimir
+    processamento: "Gerado junto com cortes_coronais.bin."
+    data_download: "2026-12-12"
   - id: fase5_curvas
     arquivo: "models/fase5_curvas.json"
     estrutura: "Linhas de eixo do plexo corioide (entrada de fino_real.py), da estria terminal e dos braços dos colículos"

@@ -20,9 +20,9 @@ function rayAt(e) {
 const tip = document.getElementById('tip');
 let lastHover = 0;
 function hover(e) {
-  const now = performance.now(); if (now - lastHover < 70) return; lastHover = now;
+  const now = performance.now(); if (now < lastHover || now - qMov < 150) return; lastHover = now + 70;   // com o modelo em movimento não procura a estrutura sob o mouse
   if (state.quiz && !state.quiz.revealed) { tip.hidden = true; return; }
-  const h = rayAt(e);
+  const h = rayAt(e); lastHover = performance.now() + Math.max(70, (performance.now() - now) * 6);   // a busca custa caro em aparelho lento: espaça conforme o custo
   if (!h) { tip.hidden = true; canvas.style.cursor = 'grab'; return; }
   const meta = META[h.id];
   const hid = loboDoCorte(h);
@@ -198,12 +198,21 @@ new ResizeObserver(resize).observe(stageEl); resize();
 let tPrev = performance.now();
 // Desenha só quando algo muda: câmera em movimento, animação (girar, inflar, líquor, setas) ou interação.
 let camAnt = '';
+// resolução que se adapta: em movimento, se o aparelho não acompanha, desenha com menos pontos; ao parar, volta à nitidez cheia
+const PR0 = renderer.getPixelRatio(); let qEsc = 1, qAgora = 1, qMed = 16, qMov = 0, qAnt = false;
+function qualidade(t, mexendo, real) {
+  if (mexendo) {
+    if (qAnt && real < 400) { qMed += (real - qMed) * 0.2; if (qMed > 34 && qEsc > 0.45) { qEsc = Math.max(0.45, qEsc * 0.8); qMed = 24; } }
+    qMov = t; if (qAgora !== qEsc) { qAgora = qEsc; renderer.setPixelRatio(PR0 * qAgora); }
+  } else if (qAgora !== 1 && t - qMov > 180) { qAgora = 1; renderer.setPixelRatio(PR0); marca(); }
+  qAnt = mexendo;
+}
 function frame(t) {
-  const dt = Math.min(0.05, (t - tPrev) / 1000); tPrev = t;
+  const real = t - tPrev, dt = Math.min(0.05, real / 1000); tPrev = t;
   if (auto) camGoal.theta += dt * 0.5, cam.theta = camGoal.theta;
-  stepInflada(dt); stepFluxo(dt); stepSetas(dt); stepSep(dt); stepBol(dt); stepCamera(dt);
-  const ch = cam.theta.toFixed(4) + ',' + cam.phi.toFixed(4) + ',' + cam.dist.toFixed(3) + ',' + cam.target.x.toFixed(3) + ',' + cam.target.y.toFixed(3) + ',' + cam.target.z.toFixed(3);
-  const mexeu = ch !== camAnt; camAnt = ch;
+  stepInflada(dt); stepFluxo(dt); stepSetas(dt); stepSep(dt); stepBol(dt); stepCamera(Math.min(0.3, real / 1000));   // tempo real: em aparelho lento a câmera chega na mesma hora, sem ficar girando
+  const ch = cam.theta.toFixed(4) + ',' + cam.phi.toFixed(4) + ',' + cam.dist.toFixed(3) + ',' + cam.target.x.toFixed(3) + ',' + cam.target.y.toFixed(3) + ',' + cam.target.z.toFixed(3) + ',' + cam.rol.toFixed(4);
+  const mexeu = ch !== camAnt; camAnt = ch; qualidade(t, mexeu, real);
   const anima = auto || inflT !== (state.inflada ? 1 : 0) || fluxoGrp.visible || setaGrp.visible || (typeof animando === 'function' && animando()) || bolAnimando();
   if (mexeu || anima || sujo > 0) { placeCamera(); renderer.render(scene, camera); stepRotulos(); legenda(); if (sujo > 0) sujo--; }
   requestAnimationFrame(frame);

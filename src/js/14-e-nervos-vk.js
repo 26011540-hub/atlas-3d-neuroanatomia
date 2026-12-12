@@ -83,26 +83,26 @@ const VK_FORA_CURTO = new Set(['vk_coclea', 'vk_labirinto', 'vk_ossiculos', 'vk_
 function vkCortar(curto) {
   const T = [], CEL = 0.5, passo = Math.max(1, Math.floor(TRONCO.length / 2500)); for (let i = 0; i < TRONCO.length; i += passo) T.push(TRONCO[i]);
   ALLMESH.forEach(m => {
-    const u = m.userData; if (u.vk !== 'nervo' || VK_GANG[u.id]) return; const g = m.geometry; if (!g.index || u.vkCurto === curto) return; u.vkCurto = curto;
-    if (!u.ixTodo) { u.ixTodo = g.index; if (!curto) return; }
-    if (curto && !u.ixCurto) {
-      const p = g.attributes.position.array, n = p.length / 3, perto = new Uint8Array(n), memo = new Map(), ix = u.ixTodo.array, out = [];
+    const u = m.userData; if ((u.vk !== 'nervo' && !u.nervoM) || VK_GANG[u.id]) return; const g = m.geometry, gu = g.userData; if (!g.index || !!gu.vkCurto === curto) return; gu.vkCurto = curto;   // na geometria, não na malha: os dois lados dividem a mesma
+    if (!gu.ixTodo) { gu.ixTodo = g.index; if (!curto) return; }
+    if (curto && !gu.ixCurto) {
+      const p = g.attributes.position.array, n = p.length / 3, perto = new Uint8Array(n), memo = new Map(), ix = gu.ixTodo.array, out = [];
       for (let i = 0; i < n; i++) {                                                     // a conta é por célula de 0,5 mm: vértices vizinhos têm a mesma resposta
         const x = Math.abs(p[i * 3]), y = p[i * 3 + 1], z = p[i * 3 + 2], k = Math.round(x * 20) + ',' + Math.round(y * 20) + ',' + Math.round(z * 20); let v = memo.get(k);
         if (v === undefined) { v = 0; for (const q of T) { const dx = q[0] - x, dy = q[1] - y, dz = q[2] - z; if (dx * dx + dy * dy + dz * dz < 4) { v = 1; break; } } memo.set(k, v); }
         perto[i] = v;
       }
       for (let t = 0; t < ix.length; t += 3) if (perto[ix[t]] && perto[ix[t + 1]] && perto[ix[t + 2]]) out.push(ix[t], ix[t + 1], ix[t + 2]);
-      u.ixCurto = new THREE.BufferAttribute(n > 65535 ? new Uint32Array(out) : new Uint16Array(out), 1);
+      gu.ixCurto = new THREE.BufferAttribute(n > 65535 ? new Uint32Array(out) : new Uint16Array(out), 1);
     }
-    g.setIndex(curto ? u.ixCurto : u.ixTodo);
+    g.setIndex(curto ? gu.ixCurto : gu.ixTodo);
   });
 }
 const _visVk = applyVisibility;
 applyVisibility = function () {
   _visVk();
   const real = VK.modo !== 'esquema', completo = VK.modo === 'completo', curto = state.nervos === 'curto', sem = state.nervos === 'sem';
-  if (real && VK.ids.size) vkCortar(curto);
+  vkCortar(curto);
   ALLMESH.forEach(m => {
     const u = m.userData;
     if (u.vk) { m.visible = real && m.visible && !(sem && u.vk === 'nervo') && !(curto && VK_FORA_CURTO.has(u.id)) && (u.vk === 'nervo' || u.vk === 'nucleo' || completo); return; }

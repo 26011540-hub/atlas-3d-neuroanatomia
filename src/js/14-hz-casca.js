@@ -20,6 +20,11 @@ const CASCA_ICONES = {
   teste: '<path d="M12 3l8 3v7l-8 8-8-8V6zM8.5 12l2.5 2.5 4.5-5"/>',
   buscar: '<path d="M9 4h4l3 3v4l-3 3H9l-3-3V7zM15 14l5 5"/>',
   painel: '<path d="M3 5h18v14H3zM15 5v14"/>',
+  cheia: '<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>',
+  sair: '<path d="M9 4v5H4M15 4v5h5M20 15h-5v5M4 15h5v5"/>',
+  reto: '<path d="M12 3v18M8 7l4-4 4 4M4 21h16"/>',
+  centro: '<path d="M12 2v5M12 17v5M2 12h5M17 12h5M9 9h6v6H9z"/>',
+  real: '<path d="M12 3l8 4.500v9L12 21l-8-4.500v-9zM4 7.500l8 4.500 8-4.500M12 12v9"/>',
   bisturi: '<path d="M4 20 15 9l3 3L8 20zM15 9l4-4 1 1-2 6"/>',
   inflar: '<path d="M8.5 6.5h7l2 2v7l-2 2h-7l-2-2v-7zM3 3l3 3M21 3l-3 3M3 21l3-3M21 21l-3-3"/>'
 };
@@ -72,9 +77,9 @@ function cascaMontarInicio() {
   const app = el.querySelector('#iniApp'); ['instalarApp', 'instalarDica'].forEach(id => { const n = document.getElementById(id); if (n) app.appendChild(n); });
   el.querySelector('#iniCred').addEventListener('click', () => { cascaInicio(false); const t = document.querySelector('[data-panel=credP]'); if (t) t.click(); if (cascaCel()) cascaFolha('cheia'); else document.querySelector('.app').classList.remove('sem-painel'); });
   addEventListener('keydown', ev => { if (ev.key === 'Escape' && !el.hidden) cascaInicio(false); });
-  cascaInicio(true);
+  el.style.animation = 'none'; cascaInicio(true);   // na abertura, sem transição: ela deixava ver o atlas por trás
 }
-function cascaInicio(on) { const el = document.getElementById('inicio'); if (!el) return; el.hidden = !on; document.body.classList.toggle('com-inicio', !!on); if (on) { const b = el.querySelector('.ini-continuar') || el.querySelector('.ini-porta'); if (b) b.focus({ preventScroll: true }); delete el.querySelector('.prancha').dataset.aceso; } marca(); }
+function cascaInicio(on) { const el = document.getElementById('inicio'); if (!el) return; if (!on) el.style.animation = ''; el.hidden = !on; document.body.classList.toggle('com-inicio', !!on); if (on) { const b = el.querySelector('.ini-continuar') || el.querySelector('.ini-porta'); if (b) b.focus({ preventScroll: true }); delete el.querySelector('.prancha').dataset.aceso; } marca(); }
 
 // ---- barra inferior (celular) e botões da barra do modelo (computador)
 function cascaMontarNav() {
@@ -90,15 +95,15 @@ function cascaMontarNav() {
     const ini = document.createElement('button'); ini.type = 'button'; ini.className = 'chipbtn ic'; ini.title = 'Início'; ini.setAttribute('aria-label', 'Início'); ini.innerHTML = cascaIcone('inicio'); ini.addEventListener('click', () => cascaInicio(true)); modo.prepend(ini);
   }
   const g = document.createElement('div'); g.className = 'grupo casca-dir'; g.setAttribute('role', 'group'); g.setAttribute('aria-label', 'Busca e painel');
-  g.innerHTML = '<button type="button" class="chipbtn" id="cascaBuscar" title="Buscar estrutura (tecla /)">' + cascaIcone('buscar') + '<span>Buscar</span></button><button type="button" class="chipbtn" id="cascaPainel" aria-pressed="true" title="Mostrar ou recolher o painel">' + cascaIcone('painel') + '<span>Painel</span></button>';
+  g.innerHTML = '<button type="button" class="chipbtn" id="cascaBuscar" title="Buscar estrutura (tecla /)">' + cascaIcone('buscar') + '<span>Buscar</span></button><button type="button" class="chipbtn" id="cascaPainel" aria-pressed="true" title="Mostrar ou recolher o painel">' + cascaIcone('painel') + '<span>Painel</span></button><button type="button" class="chipbtn" data-cheia title="Tela cheia (tecla F)">' + cascaIcone('cheia') + '<span>Tela cheia</span></button>';
   // à direita: Buscar e Painel; embaixo, a forma do modelo (14-h3-modelo.js)
   const col = document.createElement('div'); col.className = 'casca-col'; col.appendChild(g);
   const mo = document.createElement('div'); mo.className = 'grupo casca-modelo'; mo.setAttribute('role', 'group'); mo.setAttribute('aria-label', 'Forma do modelo');
   mo.innerHTML = '<button type="button" class="chipbtn" data-modelo="realista" title="Formas reais, de atlas abertos feitos com cérebros de verdade">Realista</button><button type="button" class="chipbtn" data-modelo="esquematico" title="Desenhos simplificados do Mímir">Esquemático</button>';
   mo.addEventListener('click', e => { const b = e.target.closest('[data-modelo]'); if (b) setModelo(b.dataset.modelo); });
   col.appendChild(mo); views.appendChild(col); modeloBotao();
-  // só em Explorar e Tronco: cortes e medula têm desenho próprio, e o cerebelo tem o seu tema
-  const verMo = () => { mo.hidden = ['bolBtn', 'medBtn', 'cbBtn'].some(id => { const b = document.getElementById(id); return b && b.getAttribute('aria-pressed') === 'true'; }); };
+  // só em Explorar: cortes, tronco e medula têm desenho próprio, e o cerebelo tem o seu tema
+  const verMo = () => { mo.hidden = ['bolBtn', 'tiBtn', 'medBtn', 'cbBtn'].some(id => { const b = document.getElementById(id); return b && b.getAttribute('aria-pressed') === 'true'; }); };
   ['modoExplorar', 'bolBtn', 'tiBtn', 'medBtn', 'cbBtn'].forEach(id => { const b = document.getElementById(id); if (b) new MutationObserver(verMo).observe(b, { attributes: true, attributeFilter: ['aria-pressed'] }); }); verMo();
   if (MODELO.modo === 'esquematico') setModelo('esquematico');
   g.querySelector('#cascaBuscar').addEventListener('click', () => cascaBusca(true));
@@ -216,6 +221,6 @@ function cascaRotulosCel() {
 // ---- monta tudo depois que o atlas terminou de montar
 setTimeout(() => {
   try { cascaMontarNav(); cascaMontarFolha(); cascaMontarBusca(); cascaCamadas(); cascaRotulosCel(); cascaMontarInicio(); } catch (e) { console.error('casca', e); }
-  document.body.classList.add('casca');
+  document.body.classList.add('casca'); telaMontar(); requestAnimationFrame(() => { loadEl.hidden = true; });
 }, 0);
 if (/debug/.test(location.hash)) window.cascaDebug = { cascaIr, cascaInicio, cascaBusca, cascaFolha, CASCA };
