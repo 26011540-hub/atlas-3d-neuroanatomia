@@ -15,7 +15,20 @@
 Coincidência (Dice) com as estruturas do cérebro do Mímir, antes e depois do alinhamento: globo pálido 0,13 -> 0,81; putâmen 0,64 -> 0,94; caudado 0,70 -> 0,88; tálamo 0,69 -> 0,85; hipocampo 0,58 -> 0,89; corpo caloso (faixa mediana) 0,70 -> 0,88; ventrículo lateral 0,42 -> 0,70 (o do Allen é bem maior).
 
 ## Limites
-- Continuam desenhados pelo Mímir: núcleos dos nervos cranianos (exceto III, IV e VI), glândula pineal, hipófise, quiasma, comissura posterior, lâmina terminal, bulbo olfatório, fímbria, plexo corioide e estria terminal. Posição dos gânglios: aproximada.
+- Continuam desenhados pelo Mímir: núcleos dos nervos cranianos (exceto III, IV e VI), fímbria (a hipófise, o quiasma, a pineal, as comissuras, a lâmina terminal e o bulbo olfatório foram refeitos na etapa 2), plexo corioide e estria terminal. Posição dos gânglios: aproximada.
 - Cápsulas e septo pelúcido foram deduzidos do espaço entre as peças vizinhas, não segmentados.
 - Os cortes coronais continuam com as formas do gabarito.
 - A cápsula extrema tem falhas na borda. Divisão do corpo caloso em partes: por proporção do comprimento.
+
+# Etapa 2 (12/12/2026): base do diencéfalo e nervos I e II
+
+- **Hipófise** em três partes contínuas: haste saindo do túber cinéreo, adeno-hipófise em rim com a parte tuberal na frente da haste, e neuro-hipófise encaixada atrás. Forma modelada pelo Mímir.
+- **Quiasma** em X achatado, contínuo com o trato óptico (Allen) e com o nervo óptico (Visible Korean, afinado e levado até o quiasma).
+- **Bulbo e trato olfatórios** no trajeto do Allen, apoiados no córtex do Mímir, com as estrias lateral e medial; filamentos olfatórios saindo do bulbo. O arquivo "Olfactory nerve" do Visible Korean é, na forma, o bulbo: deixou de ser usado.
+- **Pineal** em pinha, presa às comissuras das habênulas e posterior; **lâmina terminal** como folha fina entre a comissura anterior e o quiasma.
+- Correção: ao entrar no Tronco pela segunda vez, os nervos reais sumiam (o corte antigo de 2 cm agia sobre eles).
+- No esquemático, as peças que só existem no realista (núcleos do tálamo, trato óptico) aparecem quando são buscadas.
+
+Script: `scripts/process/base_real.py` -> `comprimir.mjs data/processed/base_real.glb 1` -> `models/base_real.glb` (0,1 MB), carregado por `baseCarregar()` (14-g) quando aparece o diencéfalo ou a camada dos nervos.
+
+Ainda desenhados: maioria dos núcleos dos nervos, fímbria, plexo corioide, estria terminal. Proporções da hipófise e da pineal: a conferir no livro.

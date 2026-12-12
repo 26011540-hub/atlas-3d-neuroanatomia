@@ -671,6 +671,13 @@ assets:
       coincidência Dice de 0,70 a 0,94 depois do registro). Base no Allen HRA 3D 2020; o MASSP divide o hipocampo e o Neudorfer divide o hipotálamo; o cíngulo é a densidade das fibras do HCP1065 (CC BY-SA 4.0); as cápsulas e o septo pelúcido são derivados pelo Mímir (substância branca entre os núcleos; lâmina entre o corpo caloso e o fórnice).
       Gaussiana, marching cubes (scikit-image), Taubin e compressão meshopt. Script: scripts/process/prosencefalo_real.py.
     data_download: "2026-11-19"
+  - id: base_real
+    arquivo: "models/base_real.glb"
+    estrutura: "Hipófise (haste, adeno e neuro-hipófise), quiasma, nervo óptico, filamentos olfatórios, trato e bulbo olfatórios, pineal, comissura posterior, comissura das habênulas e lâmina terminal"
+    fonte: visible_korean
+    fonte_adicional: [allen_hra3d, mimir]
+    processamento: "Nervo óptico: STL do Visible Korean (lado esquerdo, espelhado no app), afinado e com deslocamento suave junto ao quiasma. Quiasma: união suave entre o trato óptico do Allen e o nervo óptico. Trato e bulbo olfatórios: trajeto do Allen, apoiado na face inferior do córtex do Mímir. Hipófise, filamentos olfatórios, pineal, comissuras e lâmina terminal: modeladas pelo Mímir por campos de distância. Script: scripts/process/base_real.py."
+    data_download: "2026-12-12"
   - id: fase5_curvas
     arquivo: "models/fase5_curvas.json"
     estrutura: "Linhas de eixo do plexo corioide, da estria terminal e dos braços dos colículos"

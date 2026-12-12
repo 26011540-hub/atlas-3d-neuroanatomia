@@ -23,13 +23,13 @@ function vkCarregar() {
   if (VK.carga) return VK.carga;
   if (!cbsLoader) { cbsLoader = new THREE.GLTFLoader(); if (window.MeshoptDecoder) cbsLoader.setMeshoptDecoder(window.MeshoptDecoder); }
   const glb = url => new Promise((ok, falha) => cbsLoader.load(url, ok, undefined, falha));
-  VK.carga = Promise.all([glb('models/vk_nervos.glb'), glb('models/vk_cranio_base.glb'), fetch('models/vk_forames.json').then(r => r.json())]).then(([gn, go, fj]) => {
+  VK.carga = Promise.all([glb('models/vk_nervos.glb'), glb('models/vk_cranio_base.glb'), fetch('models/vk_forames.json').then(r => r.json()), baseCarregar()]).then(([gn, go, fj]) => {
     [[gn, false], [go, true]].forEach(([g, osso]) => {
       g.scene.updateMatrixWorld(true);
       g.scene.traverse(o => {
         if (!o.isMesh) return;
         const nome = o.name.includes('__') || META[o.name] ? o.name : ((o.parent && o.parent.name) || ''), id = nome.split('__')[0];
-        if (!META[id]) return;
+        if (!META[id] || /^(nc1|nc2|quiasma)$/.test(id)) return;   // refeitos em base_real.glb
         const mat = osso ? new THREE.MeshStandardMaterial({ color: '#e9dfc6', roughness: 0.7, transparent: true, opacity: 0.28, depthWrite: false, side: THREE.DoubleSide })
           : stdMat(vkCor(id), { roughness: 0.45 });
         const m = new THREE.Mesh(cbsGeo(o), mat); m.userData.vk = osso ? 'osso' : (VK_NUCLEOS.includes(id) ? 'nucleo' : 'nervo');
@@ -79,7 +79,7 @@ function setNervosModo(modo) {
     .catch(e => { if (st) st.textContent = 'Não foi possível carregar os modelos do Visible Korean.'; console.warn(e); setNervosModo('esquema'); });
 }
 // "Origem (2 cm)" nos nervos reais: só os triângulos a menos de 2 cm da superfície do tronco encefálico
-const VK_FORA_CURTO = new Set(['vk_coclea', 'vk_labirinto', 'vk_ossiculos', 'vk_meato_int', 'nc1'].concat(Object.keys(VK_GANG)));
+const VK_FORA_CURTO = new Set(['vk_coclea', 'vk_labirinto', 'vk_ossiculos', 'vk_meato_int', 'nc1', 'nc2'].concat(Object.keys(VK_GANG)));
 function vkCortar(curto) {
   const T = [], CEL = 0.5, passo = Math.max(1, Math.floor(TRONCO.length / 2500)); for (let i = 0; i < TRONCO.length; i += passo) T.push(TRONCO[i]);
   ALLMESH.forEach(m => {

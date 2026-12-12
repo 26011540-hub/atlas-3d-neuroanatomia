@@ -53,6 +53,32 @@ const F5_SO_SEL = new Set(['capsext', 'capsextr', 'hip_ca1', 'hip_ca23', 'girode
 // esquemas sem peça real correspondente que atravessariam as peças reais: saem, mas voltam quando escolhidos
 const F5_ESCONDE = new Set(['alveo', 'subst_inom', 'meynert', 'aderencia', 'giroden', 'subiculo', 'unco', 'gsubcal']);
 const F5 = { modo: 'esquema', carga: null, ids: new Set() };
+// hipófise, quiasma, bulbo olfatório, pineal, comissuras e nervos I e II (scripts/process/base_real.py): servem às camadas
+// do diencéfalo e dos pares cranianos, então a primeira que precisar carrega
+let baseCarga = null;
+const BASE_FONTE = { nc2: 'Visible Korean, com o começo levado ao quiasma', bulbolf: 'trajeto do Allen Human Reference Atlas, apoiado no córtex do Mímir', quiasma: 'união do trato óptico (Allen) com o nervo óptico (Visible Korean), feita pelo Mímir' };
+function baseCarregar() {
+  if (baseCarga) return baseCarga;
+  if (!cbsLoader) { cbsLoader = new THREE.GLTFLoader(); if (window.MeshoptDecoder) cbsLoader.setMeshoptDecoder(window.MeshoptDecoder); }
+  baseCarga = new Promise((ok, falha) => cbsLoader.load('models/base_real.glb', g => {
+    g.scene.updateMatrixWorld(true);
+    g.scene.traverse(o => {
+      if (!o.isMesh) return;
+      const nome = o.name.includes('__') ? o.name : ((o.parent && o.parent.name) || ''), [id, lado] = nome.split('__'); if (!META[id]) return;
+      const nervo = /^nc/.test(id), geo = cbsGeo(o);
+      (lado === 'e' ? [1, -1] : [0]).forEach(sx => {
+        const m = new THREE.Mesh(nervo && sx < 0 ? geo.clone() : geo, stdMat(nervo ? vkCor(id) : META[id].color, { roughness: nervo ? 0.45 : 0.55 })); if (sx < 0) m.scale.x = -1;
+        m.userData.semBolacha = true; if (nervo) m.userData.vk = 'nervo'; else m.userData.f5 = true;
+        const esq = ITEMS[id] && ITEMS[id].meshes.find(x => x.userData.pai); if (esq) { m.userData.pai = esq.userData.pai; itemOf(esq.userData.pai).meshes.push(m); }
+        register(id, m, sx); if (nervo) m.userData.base = vkCor(id);
+      });
+      (nervo ? VK : F5).ids.add(id);
+      META[id].nota = (META[id].nota ? META[id].nota + ' ' : '') + 'No modelo realista: ' + (BASE_FONTE[id] || 'forma modelada pelo Mímir com as proporções dos livros, presa às peças reais vizinhas') + '.';
+    });
+    ok();
+  }, undefined, e => { baseCarga = null; falha(e); }));
+  return baseCarga;
+}
 function f5Carregar() {
   if (F5.carga) return F5.carga;
   if (!cbsLoader) { cbsLoader = new THREE.GLTFLoader(); if (window.MeshoptDecoder) cbsLoader.setMeshoptDecoder(window.MeshoptDecoder); }
@@ -72,14 +98,13 @@ function f5Carregar() {
       if (!F5_NOVOS[id] && !F5.ids.has(id)) META[id].nota = (META[id].nota ? META[id].nota + ' ' : '') + 'No modelo realista, a forma vem de atlas abertos feitos com cérebros reais (ver Créditos), ajustada ao cérebro do Mímir.';
       F5.ids.add(id);
     });
-    // trajetos finos que só existem como linha: plexo corioide e estria terminal, sobre as peças reais; e o trato óptico até o quiasma
+    // trajetos finos que só existem como linha: plexo corioide e estria terminal, sobre as peças reais
     const faz = f => { const n = ALLMESH.length; f(); for (let i = n; i < ALLMESH.length; i++) { ALLMESH[i].userData.f5 = true; ALLMESH[i].userData.semBolacha = true; F5.ids.add(ALLMESH[i].userData.id); } };
     fetch('models/fase5_curvas.json').then(r => r.json()).then(C => {
       faz(() => tube('plexo', C.plexo, plexoR, 0, { seg: 160, rad: 8 }));
       faz(() => tube('estria_t', C.estria_t, 0.035, 0.03, { seg: 90, rad: 8 }));
-      faz(() => fita('trato_optico', [[0.34, -1.16, 0.95], [0.3, -1.24, 1.15], [0.12, -1.3, 1.4]], 0.15, 0.07, { ponta: false }));
       applyVisibility(); applyAppearance();
-    }).catch(e => console.warn('curvas', e)).then(ok);
+    }).catch(e => console.warn('curvas', e)).then(baseCarregar).then(ok, falha);
   }, undefined, falha));
   return F5.carga;
 }
@@ -99,6 +124,7 @@ applyVisibility = function () {
   const real = F5.modo === 'real';
   ALLMESH.forEach(m => {
     const u = m.userData;
+    if (u.f5 && !real) { m.visible = m.visible && state.sel === u.id && f5SoReal(u.id); return; }   // no esquemático, a peça que só existe real aparece quando escolhida
     if (u.f5) { m.visible = real && m.visible && (!F5_SO_SEL.has(u.id) || escolhido(u.id)) && !(F5_TAL.test(u.id) && !f5VeTalamo()) && !(F5_HIP.test(u.id) && !f5Ve(F5_HIP)); return; }
     if (!real || u.massp || u.hcp || u.vk || u.suit || !F5.ids.size) return;
     if (F5.ids.has(u.id) || (F5_ESCONDE.has(u.id) && !escolhido(u.id)) || u.tratoEsq) m.visible = false;   // o esquema do mesmo item sai
@@ -112,5 +138,10 @@ applyAppearance = function () {
   _apF5(); if (F5.modo !== 'real') return; const t = f5VeTalamo(), h = f5Ve(F5_HIP); if (!t && !h) return;
   ALLMESH.forEach(m => { if ((t && m.userData.id === 'talamo') || (h && m.userData.id === 'hipotal')) { m.material.opacity = Math.min(m.material.opacity, 0.18); m.material.transparent = true; m.material.depthWrite = false; } });
 };
-const _selF5 = select; select = function (id, opt) { _selF5(id, opt); if (F5.modo === 'real') applyVisibility(); };
+const f5SoReal = id => !!ITEMS[id] && !ITEMS[id].meshes.some(m => !m.userData.f5);
+const _selF5 = select; select = function (id, opt) {
+  _selF5(id, opt); if (F5.modo === 'real') { applyVisibility(); return; }
+  if (id && (F5_NOVOS[id] || id === 'trato_optico' || id === 'nucleos_septais')) f5Carregar().then(() => { if (state.sel !== id) return; _selF5(id, opt); applyVisibility(); applyAppearance(); });
+  else if (F5.ids.size) applyVisibility();
+};
 document.querySelectorAll('[data-f5]').forEach(b => b.addEventListener('click', () => setNucleosReais(b.dataset.f5)));
