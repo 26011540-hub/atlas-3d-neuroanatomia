@@ -56,15 +56,15 @@ const F5 = { modo: 'esquema', carga: null, ids: new Set() };
 // hipófise, quiasma, bulbo olfatório, pineal, comissuras e nervos I e II (scripts/process/base_real.py): servem às camadas
 // do diencéfalo e dos pares cranianos, então a primeira que precisar carrega
 let baseCarga = null;
-const BASE_FONTE = { nc2: 'Visible Korean, com o começo levado ao quiasma', bulbolf: 'trajeto do Allen Human Reference Atlas, apoiado no córtex do Mímir', quiasma: 'união do trato óptico (Allen) com o nervo óptico (Visible Korean), feita pelo Mímir' };
+const BASE_FONTE = { fimbria: 'faixa modelada pelo Mímir sobre a margem do hipocampo do Allen, até a perna do fórnice', plexo: 'franjas modeladas pelo Mímir na fissura corióidea e no teto do III e do IV ventrículo', nc2: 'Visible Korean, com o começo levado ao quiasma', bulbolf: 'trajeto do Allen Human Reference Atlas, apoiado no córtex do Mímir', quiasma: 'união do trato óptico (Allen) com o nervo óptico (Visible Korean), feita pelo Mímir' };
 function baseCarregar() {
   if (baseCarga) return baseCarga;
   if (!cbsLoader) { cbsLoader = new THREE.GLTFLoader(); if (window.MeshoptDecoder) cbsLoader.setMeshoptDecoder(window.MeshoptDecoder); }
-  baseCarga = new Promise((ok, falha) => cbsLoader.load('models/base_real.glb', g => {
+  const abre = url => new Promise((ok, falha) => cbsLoader.load(url, g => {
     g.scene.updateMatrixWorld(true);
     g.scene.traverse(o => {
       if (!o.isMesh) return;
-      const nome = o.name.includes('__') ? o.name : ((o.parent && o.parent.name) || ''), [id, lado] = nome.split('__'); if (!META[id]) return;
+      const nome = o.name.includes('__') ? o.name : ((o.parent && o.parent.name) || ''), [nid, lado] = nome.split('__'), id = nid.replace(/^plexo\d$/, 'plexo'); if (!META[id]) return;   // os plexos do III e do IV ventrículo são peças à parte do mesmo item
       const nervo = /^nc/.test(id), geo = cbsGeo(o);
       (lado === 'e' ? [1, -1] : [0]).forEach(sx => {
         const m = new THREE.Mesh(nervo && sx < 0 ? geo.clone() : geo, stdMat(nervo ? vkCor(id) : META[id].color, { roughness: nervo ? 0.45 : 0.55 })); if (sx < 0) m.scale.x = -1;
@@ -73,10 +73,11 @@ function baseCarregar() {
         register(id, m, sx); if (nervo) m.userData.base = vkCor(id);
       });
       (nervo ? VK : F5).ids.add(id);
-      META[id].nota = (META[id].nota ? META[id].nota + ' ' : '') + 'No modelo realista: ' + (BASE_FONTE[id] || 'forma modelada pelo Mímir com as proporções dos livros, presa às peças reais vizinhas') + '.';
+      if (!/^plexo\d$/.test(nid)) META[id].nota = (META[id].nota ? META[id].nota + ' ' : '') + 'No modelo realista: ' + (BASE_FONTE[id] || 'forma modelada pelo Mímir com as proporções dos livros, presa às peças reais vizinhas') + '.';
     });
     ok();
-  }, undefined, e => { baseCarga = null; falha(e); }));
+  }, undefined, falha));
+  baseCarga = Promise.all([abre('models/base_real.glb'), abre('models/fino_real.glb')]).catch(e => { baseCarga = null; throw e; });
   return baseCarga;
 }
 function f5Carregar() {
@@ -91,17 +92,17 @@ function f5Carregar() {
       const geo = cbsGeo(o);
       (lado === 'e' ? [1, -1] : [0]).forEach(sx => {           // o arquivo traz o lado esquerdo e a linha média; o direito é o espelho
         const m = new THREE.Mesh(geo, stdMat(META[id].color, { roughness: 0.6 })); if (sx < 0) m.scale.x = -1;
-        m.userData.f5 = true; m.userData.semBolacha = true;
+        m.userData.f5 = true; m.userData.semBolacha = true; if (/^(vlat_|v3$)/.test(id)) m.userData.op0 = 0.42;   // ventrículos translúcidos: deixam ver o plexo
         const esq = ITEMS[id] && ITEMS[id].meshes.find(x => x.userData.pai); if (esq) { m.userData.pai = esq.userData.pai; itemOf(esq.userData.pai).meshes.push(m); }   // parte de um item maior (hipocampo, corpo caloso, ventrículo lateral)
         register(id, m, sx);
       });
       if (!F5_NOVOS[id] && !F5.ids.has(id)) META[id].nota = (META[id].nota ? META[id].nota + ' ' : '') + 'No modelo realista, a forma vem de atlas abertos feitos com cérebros reais (ver Créditos), ajustada ao cérebro do Mímir.';
       F5.ids.add(id);
     });
-    // trajetos finos que só existem como linha: plexo corioide e estria terminal, sobre as peças reais
+    // trajetos finos que só existem como linha: estria terminal, sobre as peças reais
     const faz = f => { const n = ALLMESH.length; f(); for (let i = n; i < ALLMESH.length; i++) { ALLMESH[i].userData.f5 = true; ALLMESH[i].userData.semBolacha = true; F5.ids.add(ALLMESH[i].userData.id); } };
     fetch('models/fase5_curvas.json').then(r => r.json()).then(C => {
-      faz(() => tube('plexo', C.plexo, plexoR, 0, { seg: 160, rad: 8 }));
+      faz(() => fita('fmonro', [[0.05, 0.33, 0.94], [0.2, 0.41, 1.0], [0.38, 0.5, 1.03]], 0.08, 0.11, { ponta: false }));   // forame interventricular, entre a coluna do fórnice e o tálamo
       faz(() => tube('estria_t', C.estria_t, 0.035, 0.03, { seg: 90, rad: 8 }));
       applyVisibility(); applyAppearance();
     }).catch(e => console.warn('curvas', e)).then(baseCarregar).then(ok, falha);

@@ -43,9 +43,12 @@ def fio(P, pts, raio, achata=1.0, up=(0, 1, 0)):
     L = CubicSpline(np.arange(n), pts)(u) if n > 2 else np.stack([np.interp(u, np.arange(n), pts[:, k]) for k in range(3)], 1)
     R = np.interp(u, np.arange(n), raio) if np.ndim(raio) else np.full(len(u), raio); s = 1 / achata; up = K(up, float); up /= np.linalg.norm(up)
     def T(v): return v + (s - 1) * up * (v @ up)[..., None] if achata != 1 else v
-    Q = T(np.moveaxis(P, 0, -1)); A = T(L); d = np.full(P.shape[1:], 1e3, np.float32)
-    for i in range(len(u) - 1):
-        ab = A[i + 1] - A[i]; t = np.clip(((Q - A[i]) @ ab) / (ab @ ab + 1e-12), 0, 1); e = np.linalg.norm(Q - A[i] - t[..., None] * ab, axis=-1) - (R[i] + (R[i + 1] - R[i]) * t); d = np.minimum(d, e)
+    A = T(L); d = np.full(P.shape[1:], 1e3, np.float32); e0 = [P[0][:, 0, 0], P[1][0, :, 0], P[2][0, 0, :]]
+    for i in range(len(u) - 1):                                                  # só a caixa em volta de cada trecho (mais 1,4 mm)
+        mg = max(R[i], R[i + 1]) + .14; c = tuple(slice(*np.searchsorted(e0[k], [min(L[i][k], L[i + 1][k]) - mg, max(L[i][k], L[i + 1][k]) + mg])) for k in range(3))
+        Q = T(np.moveaxis(P[(slice(None),) + c], 0, -1))
+        if not Q.size: continue
+        ab = A[i + 1] - A[i]; t = np.clip(((Q - A[i]) @ ab) / (ab @ ab + 1e-12), 0, 1); e = np.linalg.norm(Q - A[i] - t[..., None] * ab, axis=-1) - (R[i] + (R[i + 1] - R[i]) * t); d[c] = np.minimum(d[c], e)
     return d
 def une(a, b, k): h = np.clip(.5 + .5 * (b - a) / k, 0, 1); return b + (a - b) * h - k * h * (1 - h)
 def tira(a, b, folga): return np.maximum(a, folga - b)

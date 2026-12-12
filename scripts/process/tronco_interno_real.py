@@ -1,4 +1,5 @@
-"""Núcleos próprios do bulbo e da ponte no modelo realista: oliva, olivares acessórios, grácil, cuneiforme e pontinos.
+"""Núcleos próprios do bulbo e da ponte no modelo realista: oliva, olivares acessórios, grácil, cuneiforme, pontinos,
+complexo olivar superior, corpo trapezoide e formação reticular.
 
 Nenhuma fonte aberta usada pelo projeto traz essas formas em detalhe (o Allen dá só o volume da oliva). São modeladas pelo
 Mímir: posição pelas regiões da superfície do próprio tronco (oliva, tubérculos, base da ponte) e forma pela descrição dos
@@ -69,8 +70,30 @@ def main():
     nivel = np.interp(t, tp[o], ii[o]); prof = P[1] * u[0] + P[2] * u[1] - np.interp(t, tp[o], (perf @ u)[o])
     N = nd.gaussian_filter(rng.normal(size=n), (6.5, 1.8, 2.4)); N /= N.std(); N2 = nd.gaussian_filter(rng.normal(size=n), (3, 2.2, 2.2)); N2 /= N2.std(); N = .8 * N + .5 * N2
     feixe = np.exp(-(((P[0] - .5) / .3) ** 2 + ((prof - .5) / .2) ** 2)); N = N - 1.1 * feixe                                                # no meio passam os feixes corticospinais: menos substância cinzenta
-    d = (1.02 - N) * .035; d = np.maximum.reduce([d, T + .07, prof - .88, (4.9 - nivel) * .12, (nivel - 21.2) * .12, P[0] - 1.25])
+    d = (1.02 - N) * .035; d = np.maximum.reduce([d, T + .07, prof - .88, (4.9 - nivel) * .12, (nivel - 21.2) * .12, P[0] - 1.1 - .07 * N2])
     poe("nupont", "e", d, lo, h, 20000, 4, 2.2e-4)
+
+    # ---- corpo trapezoide: fibras transversais dos núcleos cocleares que se entrelaçam na linha média; complexo olivar superior
+    lv = lambda i, prof: K([np.interp(i, ii, perf[:, 0]) + .408 * prof, np.interp(i, ii, perf[:, 1]) - .913 * prof])                      # nível do tronco e profundidade -> y, z
+    P, lo, h = grade((-1.15, -4.15, -3.0), (1.15, -3.2, -1.95), .011); d = None; rng = np.random.default_rng(5); U = K([.913, .408])       # U: ao longo do eixo (cranial)
+    for k in range(26):
+        a, b2 = rng.uniform(-1, 1, 2), rng.uniform(-1, 1, 2); pt = []
+        for x, i, prof, t in ((-1.04, 21.2, 1.2, 0), (-.72, 20.2, 1.2, .2), (-.36, 19.7, 1.12, .38), (0, 19.5, 1.06, .5), (.36, 19.7, 1.12, .62), (.72, 20.2, 1.2, .8), (1.04, 21.2, 1.2, 1)):
+            j = a * (1 - t) + b2 * t; esp = .4 + .6 * np.sin(np.pi * t); q = lv(i, prof) + U * j[0] * .17 * esp + K([.408, -.913]) * j[1] * .075; pt.append([x, *q])
+        e = fio(P, pt, rng.uniform(.013, .019)); d = e if d is None else une(d, e, .008)
+    d = tira(d, outros(P, ("nuesp5",)), .01); poe("ctrap", "m", d, lo, h, 16000, 2)
+    P, lo, h = grade((.35, -3.55, -2.75), (.9, -2.85, -2.0), .01); c = lv(17.8, 1.36)
+    so = [[.52, c[0] - .16, c[1] - .05], [.6, c[0] - .05, c[1] + .03], [.56, c[0] + .06, c[1] - .03], [.64, c[0] + .17, c[1] + .04]]; d = une(fio(P, so, [.045, .06, .055, .035]), elip(P, (.7, c[0] + .01, c[1] - .02), (.045, .11, .05)), .03) + ruido(P, 18, .006); poe("nuolivas", "e", d, lo, h, 2500)
+
+    # ---- formação reticular: rede de malhas abertas no centro do tegmento, do mesencéfalo ao bulbo
+    P, lo, h = grade((.04, -5.45, -3.45), (.9, -.35, -1.2), .017)
+    cam = [[x, *lv(i, p)] for i, p, x in ((1.2, 1.0, .36), (4, 1.0, .38), (6, 1.35, .42), (9, 1.6, .45), (13, 1.65, .45), (17, 1.6, .42), (20.5, 1.2, .38), (23, .85, .36), (25.5, .72, .34), (28, .6, .3))]
+    col = fio(P, cam, [.12, .2, .24, .27, .27, .25, .23, .19, .16, .07]); q = P + .05 * np.sin(P[[1, 2, 0]] * 9 + 1.0); fr = lambda c: 2 * np.pi * q[c[0]] / c[1]
+    X, Y, Zz = fr((0, .34)), 2 * np.pi * (q[1] * .913 + q[2] * .408) / .62, 2 * np.pi * (q[1] * .408 - q[2] * .913) / .34
+    rede = (1.0 - np.abs(np.sin(X) * np.cos(Y) + np.sin(Y) * np.cos(Zz) + np.sin(Zz) * np.cos(X))) * .055
+    d = une(-rede, -col, .03) * -1; d = tira(d, outros(P, tuple(eix)), .02)
+    for c, r in (((.2, -3.19, -2.97), .16), ((.78, -3.68, -2.37), .23), ((.72, -2.23, -2.18), .2), ((.6, c[0], c[1]), .16)): d = tira(d, np.sqrt(sum((P[k] - c[k]) ** 2 for k in range(3))) - r, 0)
+    poe("freticular", "e", np.maximum(d, tronco(P) + .08), lo, h, 16000, 8, 2e-3)
     gravar_glb(PROCESSADO / "tronco_interno_real.glb", out)
 
 

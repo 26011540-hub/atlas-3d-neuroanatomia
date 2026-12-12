@@ -43,3 +43,12 @@ Ainda desenhados: maioria dos núcleos dos nervos, fímbria, plexo corioide, est
 Tudo modelado pelo Mímir (`scripts/process/tronco_interno_real.py` -> `models/tronco_interno_real.glb`): nenhuma fonte aberta que usamos traz essas formas. O script confere que cada peça fica dentro do tronco e desconta os núcleos vizinhos, cujos eixos estão em `data/nucleos_eixos.json` (refazer se `07-nervos.js` mudar). Proporções e nomes dos acessórios: a conferir no Machado, cap. 16.
 
 **Cortes do tronco:** no modelo realista, os cortes usam a oliva pregueada, os acessórios, o grácil, o cuneiforme e os pontinos novos (`tcReal` em `14-bolachas.js`; `tcRefazFaces` em 14-d refaz as faces ao trocar de modelo). Os cortes coronais continuam com as formas do gabarito.
+
+# Etapa 4 (12/12/2026): fímbria, plexos corioides, corpo trapezoide e formação reticular
+
+- **Fímbria:** faixa achatada na margem medial do hipocampo, da cabeça à cauda, que sobe e se torna a perna do fórnice.
+- **Plexos corioides:** franjas irregulares na fissura corióidea dos ventrículos laterais, com o glomo no átrio; passam pelo forame interventricular ao teto do III ventrículo; no IV, forma em T com os braços até os recessos laterais. Ventrículos reais translúcidos para o plexo aparecer. Forame interventricular refeito.
+- **Corpo trapezoide:** fibras transversais que saem dos núcleos cocleares e se entrelaçam na linha média. Novo: complexo olivar superior.
+- **Formação reticular:** malha aberta e translúcida do mesencéfalo ao bulbo. É uma representação da rede, não um contorno real (dito na ficha).
+
+Scripts: `fino_real.py` -> `models/fino_real.glb` (carregado por `baseCarregar()`), e `tronco_interno_real.py`. Tudo modelado pelo Mímir sobre as peças reais vizinhas. Continua simples só a estria terminal (um feixe fino). Nos cortes do tronco, a reticular e o corpo trapezoide seguem com o desenho esquemático, mais legível em 2D.

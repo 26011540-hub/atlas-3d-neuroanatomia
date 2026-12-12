@@ -680,13 +680,20 @@ assets:
     data_download: "2026-12-12"
   - id: tronco_interno_real
     arquivo: "models/tronco_interno_real.glb"
-    estrutura: "Núcleo olivar inferior, olivares acessórios medial e dorsal, núcleos grácil, cuneiforme e cuneiforme acessório, núcleos pontinos"
+    estrutura: "Núcleo olivar inferior, olivares acessórios medial e dorsal, núcleos grácil, cuneiforme e cuneiforme acessório, núcleos pontinos, complexo olivar superior, corpo trapezoide e formação reticular"
     fonte: mimir
     processamento: "Modelados pelo Mímir por campos de distância: posição pelas regiões da superfície do tronco do atlas, forma pela descrição dos livros; cada peça fica dentro do tronco e desconta os núcleos dos nervos cranianos (data/nucleos_eixos.json). Script: scripts/process/tronco_interno_real.py."
     data_download: "2026-12-12"
+  - id: fino_real
+    arquivo: "models/fino_real.glb"
+    estrutura: "Fímbria do hipocampo e plexos corioides dos ventrículos laterais, do III e do IV ventrículo"
+    fonte: mimir
+    fonte_adicional: [allen_hra3d]
+    processamento: "Modelados pelo Mímir por campos de distância; trajetos tirados do volume de rótulos do prosencéfalo (Allen HRA 3D 2020) e do IV ventrículo do atlas. Script: scripts/process/fino_real.py."
+    data_download: "2026-12-12"
   - id: fase5_curvas
     arquivo: "models/fase5_curvas.json"
-    estrutura: "Linhas de eixo do plexo corioide, da estria terminal e dos braços dos colículos"
+    estrutura: "Linhas de eixo do plexo corioide (entrada de fino_real.py), da estria terminal e dos braços dos colículos"
     fonte: mimir
     fonte_adicional: [allen_hra3d]
     processamento: "Trajetos calculados pelo Mímir sobre o volume de rótulos de fase5_nucleos (fissura corióidea; sulco entre o caudado e o tálamo; superfície entre o colículo e o corpo geniculado). Script: scripts/process/prosencefalo_real.py."

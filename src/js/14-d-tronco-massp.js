@@ -13,16 +13,17 @@ M('massp_rafe_m', 'Núcleo mediano da rafe', 'stem', '#f0a0d8', 'Núcleo seroton
 M('nuolivam', 'Núcleo olivar acessório medial', 'stem', '#b98f3e', 'Lâmina de substância cinzenta medial ao núcleo olivar inferior, junto ao lemnisco medial. Faz parte do complexo olivar inferior, que envia fibras olivocerebelares ao cerebelo.', '', '');
 M('nuolivad', 'Núcleo olivar acessório dorsal', 'stem', '#dbb765', 'Lâmina de substância cinzenta dorsal ao núcleo olivar inferior. Faz parte do complexo olivar inferior, que envia fibras olivocerebelares ao cerebelo.', '', '');
 M('nucunac', 'Núcleo cuneiforme acessório', 'stem', '#79a3e2', 'Pequeno núcleo lateral ao núcleo cuneiforme. Dele partem fibras cuneocerebelares, que levam ao cerebelo a propriocepção inconsciente do membro superior e do pescoço.', '', '');
-REF(['nuolivam', 'nuolivad', 'nucunac'], 'Machado, Neuroanatomia Funcional, 4ª ed., cap. 16 (estrutura do bulbo); página a confirmar.');
-CONF(['nuolivam', 'nuolivad', 'nucunac'], 'Página do Machado a confirmar.');
-['nuolivam', 'nuolivad', 'nucunac'].forEach(id => NOTA(id, 'Só no modelo realista. Forma modelada pelo Mímir; posição pela oliva e pelos tubérculos reais da superfície do bulbo.'));
+M('nuolivas', 'Complexo olivar superior', 'stem', '#c58bd9', 'Grupo de núcleos no tegmento da ponte inferior, dorsal ao corpo trapezoide. Recebe fibras dos núcleos cocleares dos dois lados e participa da localização do som; dele partem fibras para o lemnisco lateral.', '', '');
+REF(['nuolivam', 'nuolivad', 'nucunac', 'nuolivas'], 'Machado, Neuroanatomia Funcional, 4ª ed., cap. 16 (estrutura do bulbo); página a confirmar.');
+CONF(['nuolivam', 'nuolivad', 'nucunac', 'nuolivas'], 'Página do Machado a confirmar.');
+['nuolivam', 'nuolivad', 'nucunac', 'nuolivas'].forEach(id => NOTA(id, 'Só no modelo realista. Forma modelada pelo Mímir; posição pelas regiões reais da superfície do tronco.'));
 const MASSP_IDS = ['snegra', 'rubro', 'subtal', 'colinf', 'colsup', 'cgl', 'cgm', 'massp_atv', 'massp_scp', 'massp_ppn', 'massp_rafe_d', 'massp_rafe_m'];
 REF(MASSP_IDS.filter(id => /^massp_/.test(id)), 'Forma e posição: MASSP 2.0, Bazin PL et al., 2024, doi:10.21942/uva.27291579.v2 (CC BY 4.0). Texto: a confirmar no Machado (REVISAR.md).');
 MASSP_IDS.filter(id => /^massp_/.test(id)).forEach(id => NOTA(id, 'Só no modo MASSP dos núcleos do tronco (média de 97 pessoas, posição levada ao atlas por uma afim com erro de 3 a 5 mm no tronco).'));
 const escolhido = id => state.sel === id || !!(state.licao && state.licao.set && state.licao.set[id]) || !!(state.quiz && state.quiz.target === id);   // peça pedida pelo estudante, pela lição ou pelo teste
 const MSP_SO_SEL = new Set(['massp_ppn', 'massp_atv', 'massp_rafe_d', 'massp_rafe_m']);   // núcleos do tegmento: aparecem quando escolhidos
 const _selMsp = select; select = function (id, opt) { _selMsp(id, opt); if (MSP.modo === 'massp') { applyVisibility(); return; }
-  if (id && /^(massp_|nuoliva[md]$|nucunac$)/.test(id)) msCarregar().then(() => { if (state.sel !== id) return; _selMsp(id, opt); applyVisibility(); applyAppearance(); }); else if (MSP.ids.size) applyVisibility(); };
+  if (id && /^(massp_|nuoliva[mds]$|nucunac$)/.test(id)) msCarregar().then(() => { if (state.sel !== id) return; _selMsp(id, opt); applyVisibility(); applyAppearance(); }); else if (MSP.ids.size) applyVisibility(); };
 const MSP = { modo: 'esquema', carga: null, ids: new Set() };
 function msCarregar() {
   if (MSP.carga) return MSP.carga;
@@ -34,8 +35,8 @@ function msCarregar() {
       const nome = o.name.includes('__') ? o.name : (o.parent && o.parent.name) || '', id = nome.split('__')[0], lado = nome.split('__')[1];
       if (!META[id]) return;
       const geo = cbsGeo(o); MSP.ids.add(id);
-      (lado === 'e' ? [1, -1] : [0]).forEach(sx => { const m = new THREE.Mesh(geo, stdMat(META[id].color, { roughness: 0.55 })); if (sx < 0) m.scale.x = -1; m.userData.massp = true; m.userData.semBolacha = true; if (id === 'nupont') m.userData.op0 = 0.7; register(id, m, sx); });
-      if (/^nu(oliva|grac|cun|pont)$/.test(id)) META[id].nota = 'Forma modelada pelo Mímir pela descrição dos livros; posição tirada das regiões reais da superfície do tronco (oliva, tubérculos, base da ponte).';
+      (lado === 'e' ? [1, -1] : [0]).forEach(sx => { const m = new THREE.Mesh(geo, stdMat(META[id].color, { roughness: 0.55 })); if (sx < 0) m.scale.x = -1; m.userData.massp = true; m.userData.semBolacha = true; if (id === 'freticular') m.userData.op0 = 0.45; register(id, m, sx); });
+      if (/^(nu(oliva|grac|cun|pont)|freticular|ctrap)$/.test(id)) META[id].nota = 'Forma modelada pelo Mímir pela descrição dos livros; posição tirada das regiões reais da superfície do tronco (oliva, tubérculos, base da ponte).' + (id === 'freticular' ? ' A malha aberta representa a rede de neurônios e fibras; não é um contorno real.' : '');
     });
   };
   const glb = url => new Promise((ok, falha) => cbsLoader.load(url, g => { monta(g); ok(); }, undefined, falha));
