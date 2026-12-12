@@ -714,3 +714,12 @@ body.com-inicio .navbar button[data-nav="inicio"] { color: var(--accent); }
 .sem-corpo .mpares { display: none; }
 @media (max-width: 899px) { .medgente { grid-template-columns: 1fr; } .medgente .gm { display: none; } .medgente p { min-height: 0; } .medgente .mcorpo svg { max-height: 52vh; } #med .seg button { padding: 5px 9px; } }
 .medgente .mcorpo text:not(.dn) { font-size: 11px; fill: #9fb4bb; } .medgente p { color: var(--hud-ink); }
+/* lições guiadas de medula */
+.lic-lista button small { display: block; font-size: 12.5px; color: var(--muted); } .lic-lista .feita { float: right; font-size: 12px; color: var(--accent); }
+.mlicbox { margin: 10px 0; } .mlicbox summary { cursor: pointer; font-weight: 700; padding: 6px 0; } .ligacao { font: inherit; color: var(--accent); background: none; border: 0; padding: 0; text-align: left; cursor: pointer; text-decoration: underline; }
+.mlprog { display: flex; gap: 4px; margin: 6px 0 12px; } .mlprog i { flex: 1; height: 5px; background: var(--line); } .mlprog i.per { border-radius: 3px; height: 9px; margin-top: -2px; } .mlprog i.foi { background: color-mix(in srgb, var(--accent) 55%, transparent); } .mlprog i.aqui { background: var(--accent); }
+.mltx { font-size: 16.5px; line-height: 1.5; } .mlnav .btn { min-width: 110px; }
+#med.cega .medcab .seg, #med.cega .medtit, #med.cega .medregua, #medbar.cega .mednome { visibility: hidden; } #medbar.cega [data-mp], #medbar.cega input[type=range] { visibility: hidden; } #med.cega .med3o { visibility: hidden; }
+#medbar.em-licao .medvia { visibility: hidden; }
+/* o corpo cabe no palco, mesmo com a folha aberta */
+.medgente { container-type: size; } .medgente .mcorpo svg { max-height: min(560px, calc(100cqh - 64px)); } @media (max-width: 899px) { .medgente .mcorpo svg { max-height: calc(100cqh - 44px); } }

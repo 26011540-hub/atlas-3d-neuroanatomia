@@ -228,3 +228,6 @@ Relatório: `docs/medula_etapa2_lesoes.md`. `14-hz5-medula5-lesoes.js`: `MED_LES
 
 ## Medula espinal, etapa 3: segmentos no corpo (11/12/2026)
 Relatório: `docs/medula_etapa3_segmentos.md`. `14-hz5-medula6-segmentos.js`: vista "Corpo" (`medGente`), bloco "No corpo" do painel (`medSegBloco`), dados `MED_MUS`, `MED_IND`, `MED_REF`, teste em `MED.qseg`. Falta na medula: lições.
+
+## Medula espinal, etapa 4: lições guiadas (11/12/2026)
+Relatório: `docs/medula_etapa4_licoes.md`. `14-hz5-medula7-licoes.js`: `MED_LIC` (6 lições, 47 passos), estado em `MED.lic`, destaque em `MED.foco`, palco cego em `medLicCega`. A lista entra na aba Lições e no painel do segmento. Com isso, o modo Medula está completo no que foi planejado.

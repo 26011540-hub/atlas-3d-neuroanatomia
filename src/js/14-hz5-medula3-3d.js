@@ -71,7 +71,7 @@ function medMontarTodo() {
 }
 // cor da superfície: bege, com a região escolhida acesa e o segmento em uso marcado
 function medTinta() {
-  const G = MED3.todo; if (!G) return; const c = G.userData.casca, a = c.geometry.attributes.color.array, n = G.userData.n, ss = G.userData.ss, q = MED_INFO[state.sel], reg = q && q[2] === 'reg' && state.sel !== 'me_filum' && state.sel !== 'me_cauda' ? q : null, tS = Math.round(MED.t);
+  const G = MED3.todo; if (!G) return; const c = G.userData.casca, a = c.geometry.attributes.color.array, n = G.userData.n, ss = G.userData.ss, sl = state.sel || (MED.lic && MED.foco && MED.foco[0]), q = MED_INFO[sl], reg = q && q[2] === 'reg' && sl !== 'me_filum' && sl !== 'me_cauda' ? q : null, tS = Math.round(MED.t);
   const base = new THREE.Color('#cdbb98'), alt = new THREE.Color('#bfab86'), on = new THREE.Color('#ffcf4a'), seg = new THREE.Color('#37c3cf'), k = new THREE.Color();
   ss.forEach((s, i) => { const t = medT(Math.max(0, Math.min(MED_FIM, s))), j = Math.round(t); k.copy(j % 2 ? alt : base); if (reg && j >= reg[0] && j <= reg[1]) k.copy(on); if (MED.les && !(MED.qles && !MED.qles.resp)) { const f = medLesFaixa(MED.les, tS); if (j >= f[0] && j <= f[1] && s >= 0) { k.set('#c3271c'); } } else if (j === tS && s >= 0 && s <= MED_FIM) k.lerp(seg, 0.75); for (let m = 0; m < n; m++) { const o = (i * n + m) * 3; a[o] = k.r; a[o + 1] = k.g; a[o + 2] = k.b; } });
   c.geometry.attributes.color.needsUpdate = true; marca();
@@ -139,14 +139,14 @@ function medVia3D() {
 
 /* ---- aparência: o que acende e o que esmaece ---- */
 function medPinta3D() {
-  if (!MED.on) return; const sel = state.sel, via = MED.via ? MED_VIAS[MED.via] : null, acesos = new Set(via ? via.ids : sel && MED_INFO[sel] ? [sel] : []), tem = acesos.size > 0;
+  if (!MED.on) return; const sel = state.sel, via = MED.via ? MED_VIAS[MED.via] : null, acesos = new Set(via ? via.ids : sel && MED_INFO[sel] ? [sel] : MED.lic && MED.foco || []), tem = acesos.size > 0;
   if (MED.vista === 'inteira') {
     const G = medMontarTodo(); Object.values(G.userData.faixas).forEach(m => { m.visible = false; }); let dentro = false;
     acesos.forEach(id => { const c = (MED_INFO[id] || [])[2]; if (['sup', 'cinz', 'nuc', 'asc', 'desc', 'prop', 'fun'].indexOf(c) >= 0) { const m = medFaixa(id); if (m) { m.visible = true; if (c !== 'sup') dentro = true; } } });
     G.children.forEach(m => { const id = m.userData.id, M2 = m.material; if (m.userData.faixa) return;
       if (id === 'me_casca') { M2.opacity = dentro ? 0.24 : 1; M2.transparent = dentro; M2.depthWrite = !dentro; M2.needsUpdate = true; m.renderOrder = dentro ? 4 : 0; return; }
       if (id === 'me_dura') { m.visible = MED.cam.dura || sel === 'me_dura'; M2.opacity = sel === 'me_dura' ? 0.4 : 0.2; return; } if (id === 'me_vert') { m.visible = MED.cam.vert; return; }
-      m.visible = id === 'me_filum' || id === 'me_cauda' || MED.cam.raizes; const on = acesos.has(id); M2.color.set(m.userData.cor); M2.emissive.set(on ? m.userData.cor : '#000000'); M2.emissiveIntensity = on ? 0.45 : 0; M2.opacity = tem && !on && sel !== 'me_intc' && sel !== 'me_intl' ? 0.35 : 1; }); medTinta();
+      m.visible = id === 'me_filum' || id === 'me_cauda' || MED.cam.raizes; const on = acesos.has(id); M2.color.set(m.userData.cor); M2.emissive.set(on ? m.userData.cor : '#000000'); M2.emissiveIntensity = on ? 0.45 : 0; M2.opacity = tem && !on && !acesos.has('me_intc') && !acesos.has('me_intl') && !acesos.has('me_cone') ? 0.35 : 1; }); medTinta();
   } else if (MED.vista === 'bloco') {
     const G = medMontarBloco(); G.children.forEach(m => { const id = m.userData.id, M2 = m.material, c = (MED_INFO[id] || [])[2], on = acesos.has(id) || (id === 'me_cinz' && ['me_cant', 'me_cpost', 'me_clat', 'me_zint'].indexOf(sel) >= 0);
       if (m.userData.casca) { m.visible = true; M2.opacity = tem ? 0.1 : 0.16; return; }
