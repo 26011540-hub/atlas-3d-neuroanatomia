@@ -42,7 +42,7 @@ M('gpara','Lóbulo paracentral','cortex','#6f7fd8','Continuação dos giros pré
 M('gprec','Pré-cúneo','cortex','#f0b84a','Lóbulo parietal da face medial, entre o lóbulo paracentral e o sulco parietoccipital. Associação visuoespacial.','ACA na parte anterior; ACP (artéria parietoccipital) na posterior.','');
 M('gcun','Cúneo','cortex','#e0709a','Entre o sulco parietoccipital e o sulco calcarino. O lábio superior do calcarino é a área visual primária (17) e recebe o campo visual inferior.','ACP (artérias calcarina e parietoccipital).','Lesão: quadrantopsia inferior contralateral. Lesão calcarina total: hemianopsia homônima com preservação macular.');
 M('gling','Giro lingual (occipitotemporal medial)','cortex','#c9456f','Abaixo do sulco calcarino; recebe o campo visual superior.','ACP.','Lesão: quadrantopsia superior contralateral.');
-M('gparahip','Giro para-hipocampal','cortex','#9b7fd1','Entre o sulco do hipocampo e o sulco colateral. Sua parte anterior é o córtex entorrinal (área 28), porta de entrada do hipocampo. Anteriormente curva-se no unco.','ACP; unco também por ramos da coroídea anterior.','');
+M('gparahip','Giro para-hipocampal','cortex','#9b7fd1','Entre o sulco do hipocampo e o sulco colateral. Sua parte anterior é o córtex entorrinal (área 28), porta de entrada do hipocampo. Anteriormente curva-se no unco.','ACP; unco também por ramos da corióidea anterior.','');
 M('greto','Giro reto e giros orbitais mediais','cortex','#7dbcf0','Face medial e orbital do lobo frontal, sobre o sulco olfatório, onde repousam o bulbo e o trato olfatórios.','ACA (artéria frontobasilar medial).','');
 M('gsubc','Área subcalosa e área septal','cortex','#b79be0','Sob o rostro do corpo caloso, à frente da lâmina terminal. A área septal pertence ao sistema límbico.','ACA.','');
 M('cc_cut','Corpo caloso (corte sagital)','cortex','#e9d7b4','');
@@ -59,40 +59,40 @@ const REGION_ALIAS = { cc_cut: 'cc' };
 M('caudado','Núcleo caudado','deep','#e8a93f','Cabeça, corpo e cauda. Forma a parede lateral do ventrículo lateral. Com o putame forma o neoestriado, que recebe aferências do córtex e da substância negra.','Cabeça: artéria recorrente de Heubner (ACA) e lenticuloestriadas (ACM).','Doença de Huntington: atrofia do caudado e coreia.');
 M('putame','Putame','deep','#d98b2b','Parte lateral do núcleo lentiforme. Neoestriado: principal porta de entrada das aferências corticais nos núcleos da base.','Artérias lenticuloestriadas (ACM).','Hemorragia das lenticuloestriadas: hemiplegia contralateral.');
 M('gpe','Globo pálido, segmento externo','deep','#f2c45b','Relé da via indireta: recebe do estriado e projeta ao núcleo subtalâmico.','Lenticuloestriadas (ACM).','');
-M('gpi','Globo pálido, segmento interno','deep','#f7d889','Principal via de saída dos núcleos da base. Projeta ao tálamo (VL e VA). A via direta o inibe e libera o tálamo; a indireta o ativa.','Lenticuloestriadas (ACM) e coroídea anterior.','');
+M('gpi','Globo pálido, segmento interno','deep','#f7d889','Principal via de saída dos núcleos da base. Projeta ao tálamo (VL e VA). A via direta o inibe e libera o tálamo; a indireta o ativa.','Lenticuloestriadas (ACM) e corióidea anterior.','');
 M('accumbens','Núcleo accumbens','deep','#c06a2c','Principal componente do estriado ventral. Circuito de recompensa e motivação, ligando sistema límbico e motor.','Recorrente de Heubner (ACA) e lenticuloestriadas.','');
 M('claustro','Claustro','deep','#b9a07a','Fina lâmina de substância cinzenta entre as cápsulas externa e extrema, lateral ao putame. Conexões com o córtex.','ACM.','');
-M('capsint','Cápsula interna','deep','#f5e6a8','Lâmina de substância branca em V entre o tálamo e o caudado (medialmente) e o núcleo lentiforme (lateralmente). Perna anterior (caudado e lentiforme), joelho e perna posterior (tálamo e lentiforme). Passam quase todas as fibras de projeção do córtex.','Lenticuloestriadas (ACM), Heubner (ACA) e coroídea anterior (perna posterior).','Lesão: hemiplegia contralateral.');
+M('capsint','Cápsula interna','deep','#f5e6a8','Lâmina de substância branca em V entre o tálamo e o caudado (medialmente) e o núcleo lentiforme (lateralmente). Perna anterior (caudado e lentiforme), joelho e perna posterior (tálamo e lentiforme). Passam quase todas as fibras de projeção do córtex.','Lenticuloestriadas (ACM), Heubner (ACA) e corióidea anterior (perna posterior).','Lesão: hemiplegia contralateral.');
 M('cc','Corpo caloso','deep','#efe3c8','Maior comissura inter-hemisférica. Rostro, joelho, tronco e esplênio. Forma o teto dos ventrículos laterais.','ACA (4/5 anteriores, pericalosa) e ACP (esplênio, artéria dorsal do corpo caloso).','Secção: síndrome de desconexão calosa.');
-M('comant','Comissura anterior','deep','#f1d98e','Une os bulbos e tratos olfatórios e os lobos temporais. Situa-se à frente das colunas do fórnix, na lâmina terminal.','ACA.','');
+M('comant','Comissura anterior','deep','#f1d98e','Une os bulbos e tratos olfatórios e os lobos temporais. Situa-se à frente das colunas do fórnice, na lâmina terminal.','ACA.','');
 M('compost','Comissura posterior','deep','#e6c978','Cruza abaixo da pineal, no limite entre diencéfalo e mesencéfalo, ligando as áreas pré-tetais (reflexo fotomotor consensual).','ACP.','');
 M('laminaterm','Lâmina terminal','deep','#e9ddc3','Fina lâmina que forma a parede anterior do III ventrículo, entre a comissura anterior e o quiasma óptico. Contém o órgão vascular da lâmina terminal.','','');
 
 /* ---- sistema límbico ---- */
-M('amigdala','Corpo amigdaloide','limbic','#b0467a','Complexo de 13 núcleos no polo temporal, à frente do corno inferior. Grupos corticomedial (olfação), basolateral (recebe aferências) e central (origina eferências). Processa o medo; via direta rápida e via indireta que passa pelo córtex pré-frontal.','Coroídea anterior e ramos da ACM e ACP.','');
-M('hipocampo','Hipocampo','limbic','#7a5cc2','Formação hipocampal no assoalho do corno inferior. Memória declarativa. Eferências pelo fórnix.','ACP (ramos hipocampais) e coroídea anterior.','Lesão bilateral: amnésia anterógrada. Atrofia precoce na doença de Alzheimer.');
-M('fornice','Fórnix','limbic','#b7a3ec','Principal eferência do hipocampo: fímbria, pilares (pernas), corpo e colunas até os corpos mamilares (circuito de Papez). A comissura do fórnix liga os dois hipocampos.','ACA e ACP; coroídeas.','');
-M('mamilar','Corpos mamilares','limbic','#d46f9b','Porção posterior do hipotálamo. Recebem o fórnix e projetam ao núcleo anterior do tálamo pelo trato mamilotalâmico.','Ramos centrais do polígono de Willis.','Lesão: síndrome de Wernicke-Korsakoff.');
+M('amigdala','Corpo amigdaloide','limbic','#b0467a','Complexo de 13 núcleos no polo temporal, à frente do corno inferior. Grupos corticomedial (olfação), basolateral (recebe aferências) e central (origina eferências). Processa o medo; via direta rápida e via indireta que passa pelo córtex pré-frontal.','Corióidea anterior e ramos da ACM e ACP.','');
+M('hipocampo','Hipocampo','limbic','#7a5cc2','Formação hipocampal no assoalho do corno inferior. Memória declarativa. Eferências pelo fórnice.','ACP (ramos hipocampais) e corióidea anterior.','Lesão bilateral: amnésia anterógrada. Atrofia precoce na doença de Alzheimer.');
+M('fornice','Fórnice','limbic','#b7a3ec','Principal eferência do hipocampo: fímbria, pilares (pernas), corpo e colunas até os corpos mamilares (circuito de Papez). A comissura do fórnice liga os dois hipocampos.','ACA e ACP; corióideas.','');
+M('mamilar','Corpos mamilares','limbic','#d46f9b','Porção posterior do hipotálamo. Recebem o fórnice e projetam ao núcleo anterior do tálamo pelo trato mamilotalâmico.','Ramos centrais do polígono de Willis.','Lesão: síndrome de Wernicke-Korsakoff.');
 M('bulbolf','Bulbo e trato olfatórios','limbic','#e6b87d','Primeiro par craniano. Repousa na lâmina cribriforme. O trato divide-se em estrias olfatórias medial e lateral, delimitando o trígono olfatório e a substância perfurada anterior.','ACA.','');
 
 /* ---- diencéfalo ---- */
-M('talamo','Tálamo','dien','#e0707a','Maior parte do diencéfalo; parede lateral do III ventrículo. Relé sensorial (núcleos ventrais posteriores, geniculados), motor (VL e VA) e de associação (pulvinar, dorsomedial). Inclui o pulvinar.','ACP (talamoperfurantes e coroídea posterior); ventrolateral pela coroídea anterior.','AVE talâmico: dor persistente e demência talâmica.');
-M('cgl','Corpo geniculado lateral','dien','#c9546e','Relé visual: recebe o trato óptico e projeta pela radiação óptica à área 17.','Coroídeas anterior e posterior.','');
-M('cgm','Corpo geniculado medial','dien','#b04668','Relé auditivo: recebe do braço do colículo inferior e projeta ao giro temporal transverso (áreas 41 e 42).','Coroídea posterior.','');
+M('talamo','Tálamo','dien','#e0707a','Maior parte do diencéfalo; parede lateral do III ventrículo. Relé sensorial (núcleos ventrais posteriores, geniculados), motor (VL e VA) e de associação (pulvinar, dorsomedial). Inclui o pulvinar.','ACP (talamoperfurantes e corióidea posterior); ventrolateral pela corióidea anterior.','AVE talâmico: dor persistente e demência talâmica.');
+M('cgl','Corpo geniculado lateral','dien','#c9546e','Relé visual: recebe o trato óptico e projeta pela radiação óptica à área 17.','Corióideas anterior e posterior.','');
+M('cgm','Corpo geniculado medial','dien','#b04668','Relé auditivo: recebe do braço do colículo inferior e projeta ao giro temporal transverso (áreas 41 e 42).','Corióidea posterior.','');
 M('hipotal','Hipotálamo','dien','#f08f76','Abaixo do sulco hipotalâmico. Controle do SNA (anterior: parassimpático; posterior: simpático), endócrino, temperatura, fome e sede. Núcleos supraóptico e paraventricular produzem vasopressina e ocitocina.','Ramos centrais do polígono de Willis.','');
-M('subtal','Núcleo subtalâmico','dien','#d9a0a8','Abaixo do tálamo. Recebe do globo pálido externo e projeta ao interno (via indireta, excitatório).','Coroídea posterior e ramos centrais.','Lesão: hemibalismo contralateral.');
-M('pineal','Glândula pineal','dien','#9a6b4e','Epitálamo; secreta melatonina (ritmos circadianos). Calcifica com a idade, sendo marco radiológico.','Coroídea posterior medial.','');
+M('subtal','Núcleo subtalâmico','dien','#d9a0a8','Abaixo do tálamo. Recebe do globo pálido externo e projeta ao interno (via indireta, excitatório).','Corióidea posterior e ramos centrais.','Lesão: hemibalismo contralateral.');
+M('pineal','Glândula pineal','dien','#9a6b4e','Epitálamo; secreta melatonina (ritmos circadianos). Calcifica com a idade, sendo marco radiológico.','Corióidea posterior medial.','');
 M('hipofise','Hipófise','dien','#e8a05a','Na sela turca. Adeno-hipófise (GH, TSH, ACTH, FSH, LH, prolactina) e neuro-hipófise, que libera vasopressina e ocitocina produzidas no hipotálamo.','Artérias hipofisárias superiores e inferiores.','Adenoma comprime o quiasma: hemianopsia bitemporal.');
-M('quiasma','Quiasma e vias ópticas','dien','#f2d36b','Fibras nasais da retina cruzam no quiasma. O trato óptico segue ao corpo geniculado lateral. O quiasma faz parte do assoalho do III ventrículo.','Ramos do polígono de Willis; coroídea anterior (trato).','Lesão do quiasma: hemianopsia bitemporal.');
+M('quiasma','Quiasma e vias ópticas','dien','#f2d36b','Fibras nasais da retina cruzam no quiasma. O trato óptico segue ao corpo geniculado lateral. O quiasma faz parte do assoalho do III ventrículo.','Ramos do polígono de Willis; corióidea anterior (trato).','Lesão do quiasma: hemianopsia bitemporal.');
 
 /* ---- tronco e cerebelo ---- */
 M('mesenc','Mesencéfalo','stem','#c98a52','Tecto (colículos), tegmento e pedúnculos cerebrais. Contém núcleos dos pares III e IV, substância negra e núcleo rubro. Atravessado pelo aqueduto.','ACP, cerebelar superior e ramos paramedianos da basilar.','');
 M('ponte','Ponte','stem','#b9763f','Base com núcleos pontinos e fibras corticopontinas. Tegmento com núcleos dos pares V a VIII. Liga-se ao cerebelo pelo pedúnculo cerebelar médio.','Basilar (ramos pontinos) e AICA.','');
 M('bulbo','Bulbo','stem','#a8683a','Continua-se com a medula. Pirâmides, olivas e núcleos dos pares IX a XII. Centros respiratório e cardiovascular.','Vertebrais, espinal anterior e PICA.','Síndrome de Wallenberg (PICA).');
-M('pedunc','Pedúnculos cerebrais','stem','#d49b65','Base do pedúnculo: fibras corticospinais e corticopontinas. Entre eles, a fossa interpeduncular e a substância perfurada posterior.','ACP e coroídea anterior.','');
+M('pedunc','Pedúnculos cerebrais','stem','#d49b65','Base do pedúnculo: fibras corticospinais e corticopontinas. Entre eles, a fossa interpeduncular e a substância perfurada posterior.','ACP e corióidea anterior.','');
 M('colsup','Colículos superiores','stem','#e0b184','Via visual: reflexos oculomotores e orientação visual. Associam-se às áreas pré-tetais.','ACP e cerebelar superior.','');
 M('colinf','Colículos inferiores','stem','#cf9a6b','Via auditiva: relé para o corpo geniculado medial.','Cerebelar superior.','');
-M('snegra','Substância negra','stem','#4b3a35','Parte compacta dopaminérgica que projeta ao estriado; parte reticulada.','ACP e coroídea posterior.','Degeneração: doença de Parkinson.');
+M('snegra','Substância negra','stem','#4b3a35','Parte compacta dopaminérgica que projeta ao estriado; parte reticulada.','ACP e corióidea posterior.','Degeneração: doença de Parkinson.');
 M('rubro','Núcleo rubro','stem','#c0392b','No tegmento do mesencéfalo. Recebe do cerebelo e do córtex motor e origina o trato rubroespinal.','ACP e cerebelar superior.','');
 M('cerebelo','Hemisférios cerebelares','stem','#d9b38c','Zona lateral (cerebrocerebelo): planejamento e coordenação do movimento voluntário fino, do mesmo lado.','Cerebelares superior, inferior anterior e inferior posterior.','Lesão: ataxia e dismetria ipsilaterais.');
 M('vermis','Vérmis do cerebelo','stem','#c79c72','Zona medial: controla a musculatura axial, a postura e o equilíbrio.','Cerebelares superior e PICA.','');
@@ -308,13 +308,13 @@ M('veusup', 'Véu medular superior', 'stem', '#f1e4d4', 'Fina lâmina de substâ
 REF(TE_ITENS.map(q => q[0]).concat(['bracsup', 'bracinf', 'veusup']), 'Machado, Neuroanatomia Funcional, 4ª ed., cap. 5 (Tronco Encefálico e Cerebelo), p. 43-46, figuras 5.1 e 5.2.');
 
 /* ---- ventrículos ---- */
-M('vlat','Ventrículo lateral','vent','#6cc3d6','Corno frontal, corpo, átrio e cornos occipital e temporal. Teto: corpo caloso. Contém plexo coroide. Comunica-se com o III ventrículo pelo forame interventricular.','Coroídeas anterior e posterior (plexo).','');
+M('vlat','Ventrículo lateral','vent','#6cc3d6','Corno frontal, corpo, átrio e cornos occipital e temporal. Teto: corpo caloso. Contém plexo corioide. Comunica-se com o III ventrículo pelo forame interventricular.','Corióideas anterior e posterior (plexo).','');
 M('v3','III ventrículo','vent','#52b0c8','Fenda mediana entre os tálamos. Parede anterior: lâmina terminal. Assoalho: quiasma, infundíbulo, túber cinéreo e corpos mamilares (hipotalâmicos).','','');
 M('aqueduto','Aqueduto cerebral','vent','#7fd0e0','Canal no mesencéfalo, entre tecto e tegmento, ligando o III ao IV ventrículo.','','Obstrução (estenose do aqueduto): hidrocefalia não comunicante, com dilatação do III ventrículo e dos ventrículos laterais; o IV ventrículo permanece com dimensões normais.');
-M('v4','IV ventrículo','vent','#4fa6bd','Entre ponte e bulbo (ventralmente) e cerebelo (dorsalmente). Comunica-se com o espaço subaracnóideo pelas aberturas mediana e laterais.','PICA (plexo coroide).','');
+M('v4','IV ventrículo','vent','#4fa6bd','Entre ponte e bulbo (ventralmente) e cerebelo (dorsalmente). Comunica-se com o espaço subaracnóideo pelas aberturas mediana e laterais.','PICA (plexo corioide).','');
 
 /* ---- artérias ---- */
-M('aci','Artéria carótida interna','art','#d8322d','Atravessa o canal carótico e o seio cavernoso (sifão carotídeo) e divide-se em ACM e ACA. Dá a oftálmica, a comunicante posterior e a coroídea anterior.','','');
+M('aci','Artéria carótida interna','art','#d8322d','Atravessa o canal carótico e o seio cavernoso (sifão carotídeo) e divide-se em ACM e ACA. Dá a oftálmica, a comunicante posterior e a corióidea anterior.','','');
 M('acm','Artéria cerebral média (ACM)','art','#e0492f','Maior ramo da carótida interna. Percorre o sulco lateral e irriga a maior parte da face lateral do hemisfério: áreas motora, somestésica e de linguagem, ínsula e parte do temporal.','','Obstrução: hemiplegia (exceto membro inferior), hipoestesia e hemianopsia homônima contralaterais; afasia se à esquerda.');
 M('lenticulo','Artérias lenticuloestriadas','art','#ff6a3d','Ramos centrais da ACM que perfuram a substância perfurada anterior e irrigam a maior parte do corpo estriado e da cápsula interna.','','Hemorragia hipertensiva: AVE grave com hemiplegia contralateral.');
 M('a_fbl','Artéria frontobasilar lateral','art','#e8654a','Ramo da ACM para a face orbital lateral do lobo frontal. A frontobasilar medial é ramo da ACA.','','');
@@ -329,7 +329,7 @@ M('calmarg','Artéria calosomarginal','art','#d94a3a','Ramo da ACA que segue no 
 M('heubner','Artéria recorrente de Heubner','art','#ff8a4c','Ramo proximal da ACA. Irriga a parte anterior do caudado, o terço anterior do putame, parte do globo pálido externo e a perna anterior da cápsula interna.','','Obstrução: paresia da face e do membro superior.');
 M('a_fbm','Artérias frontopolar e frontobasilar medial','art','#e05d4a','Ramos da ACA para o polo frontal e a face orbital medial.','','');
 M('pcom','Artéria comunicante posterior','art','#e63c35','Liga a carótida interna à cerebral posterior; anastomose entre os sistemas carotídeo e vertebrobasilar.','','');
-M('coroant','Artéria coroídea anterior','art','#ff5a4a','Origina-se na carótida interna, acompanha o trato óptico e entra no corno inferior. Irriga a perna posterior da cápsula interna, o globo pálido interno, o trato e a radiação ópticos e o plexo coroide.','','');
+M('coroant','Artéria corióidea anterior','art','#ff5a4a','Origina-se na carótida interna, acompanha o trato óptico e entra no corno inferior. Irriga a perna posterior da cápsula interna, o globo pálido interno, o trato e a radiação ópticos e o plexo corioide.','','');
 M('vertebral','Artérias vertebrais','art','#a8201d','Entram pelo forame magno e se fundem na basilar. Dão as espinais anterior e posterior e a PICA.','','');
 M('basilar','Artéria basilar','art','#b82722','No sulco basilar da ponte. Ramos: cerebelar superior, AICA, labiríntica e ramos pontinos. Termina nas cerebrais posteriores.','','');
 M('pica','Cerebelar inferior posterior (PICA)','art','#9c1e1b','Ramo da vertebral; irriga as porções inferior e posterior do cerebelo.','','Síndrome bulbar lateral (Wallenberg).');
@@ -341,7 +341,7 @@ M('a_parocc','Artéria parietoccipital','art','#dc5a52','Ramo da ACP que segue o
 M('a_dorsalcc','Artéria dorsal do corpo caloso','art','#e26a60','Ramo da ACP que contorna o esplênio e irriga a região posterior do corpo caloso e o istmo do cíngulo.','','');
 M('a_tempinf','Ramos temporais inferiores da ACP','art','#b8403c','Irrigam a face inferior do lobo temporal, inclusive o giro occipitotemporal lateral.','','');
 M('talamoperf','Artérias talamoperfurantes','art','#ff7a6a','Ramos centrais da ACP que irrigam o tálamo e o hipotálamo.','','Infarto talâmico.');
-M('coropost','Artérias coroídeas posteriores','art','#ee5a52','Ramos da ACP (medial e lateral) que irrigam o tálamo, o corpo geniculado, a pineal e o plexo coroide do III e dos ventrículos laterais.','','');
+M('coropost','Artérias corióideas posteriores','art','#ee5a52','Ramos da ACP (medial e lateral) que irrigam o tálamo, o corpo geniculado, a pineal e o plexo corioide do III e dos ventrículos laterais.','','');
 
 /* ---- veias e seios ---- */
 M('sss','Seio sagital superior','ven','#2f5fb8','Na margem superior da foice do cérebro. Recebe as veias cerebrais superiores e as granulações aracnóideas (reabsorção do líquor). Desemboca na confluência dos seios.','','');
@@ -593,21 +593,6 @@ REF(['galeno','vint','silv','vsup'], 'Machado, Neuroanatomia Funcional, 4ª ed.,
 NOTA('socc','Trajeto esquemático, na linha média abaixo da confluência dos seios.');
 NOTA('sinterc','Trajeto esquemático, à frente e atrás da hipófise.');
 
-/* ---- itens que não foram conferidos no Machado ---- */
-function CONF(ids, t) { ids.forEach(id => { META[id].conf = t; }); }
-CONF(['a_fbl','a_fbm','a_cent','a_par','a_ang','a_temp','calmarg','a_calc','a_parocc','a_dorsalcc','a_tempinf'], 'Nome e território deste ramo cortical: conferir se aparecem assim no livro. O trajeto no modelo é esquemático, apoiado sobre a malha.');
-CONF(['heubner','talamoperf','coropost','coroant','lenticulo'], 'Território descrito de forma resumida; conferir no livro. Trajeto esquemático.');
-CONF(['trolard','labbe','basal','spsup','spinf','vsup','silv'], 'Trajeto esquemático; a anatomia venosa varia muito entre indivíduos. Conferir a descrição no livro.');
-CONF(['ginsula','gpolof','gbsts'], 'Texto curto escrito para a região nova da malha, sem conferência no livro.');
-CONF(['gtt','gcalc'], 'Texto escrito para a região nova da malha a partir dos itens vizinhos; conferir no livro.');
-CONF(['abmed','ablat'], 'Os epônimos (Magendie, Luschka) e a posição exata no teto e nos recessos laterais não estão nas páginas conferidas (cap. 8); ver cap. 5.');
-CONF(['a_fbl','a_fbm','a_cent','a_par','a_ang','a_temp','calmarg','a_calc','a_parocc','a_dorsalcc','a_tempinf'], 'O cap. 18 do Machado (p. 164-166) descreve os territórios corticais das três artérias cerebrais, mas não nomeia este ramo. Nome, trajeto e território aqui são esquemáticos.');
-CONF(['heubner','talamoperf','coropost','coroant','lenticulo','gor'], '');   // conferidos no cap. 18
-CONF(['spsup','spinf','vsup','silv'], '');   // conferidos (cap. 8 e cap. 18)
-CONF(['trolard','labbe'], 'O Machado (cap. 18, p. 168) descreve as veias cerebrais superficiais superiores e inferiores, mas não nomeia esta veia anastomótica nas páginas lidas. Nome e trajeto são esquemáticos.');
-CONF(['basal'], 'A veia basal aparece só na figura 8.3 do Machado (p. 72), sem descrição no texto lido. Trajeto esquemático.');
-CONF(['socc','sinterc'], 'Trajeto esquemático. O texto vem do livro; a posição no modelo, não.');
-CONF(['acm2','acp1','a_oft','a_labir','a_pont','a_espant'], 'Trajeto esquemático. O texto vem do livro; a posição no modelo, não.');
 
 
 /* Tudo o que depende da malha roda depois que o GLB embutido é lido. */
@@ -615,21 +600,12 @@ function iniciar(gltf) {
 /* ---- grandes vias: notas e avisos ---- */
 ['v_cs', 'v_cn', 'v_lm', 'v_st', 'v_opt', 'v_aud', 'v_vest', 'v_cereb', 'v_nb', 'v_hip'].forEach(k => NOTA(k, 'Trajeto esquemático, desenhado só a partir do hemisfério esquerdo (o da vista lateral); a via do outro lado é simétrica. O modelo não tem medula espinal: a via termina num coto logo abaixo do bulbo. As setas brancas mostram o sentido da condução.'));
 NOTA('v_papez', 'Trajeto esquemático, nos dois hemisférios. As setas brancas mostram o sentido do circuito.');
-CONF(['v_hip'], 'O cap. 21 diz que o hipotálamo anterior controla o parassimpático e o posterior o simpático, mas não descreve o trajeto das fibras descendentes até o tronco e a medula. Por isso esse trajeto não foi desenhado. A figura 21.2 (trato hipotálamo-hipofisário) não foi conferida.');
-CONF(['v_vest'], 'A via vestibular consciente não foi desenhada: o livro diz que o trajeto é controverso (p. 278).');
-CONF(['v_papez'], 'O texto vem da p. 249. As consequências clínicas da lesão do circuito (memória) estão no cap. 28, ainda não lido; por isso não há pontos de lesão nesta via.');
 
 /* ---- ramos dos nervos: notas e avisos ---- */
 RAMOS.forEach(q => NOTA(q[0], 'Trajeto esquemático. O modelo não tem crânio nem face: a posição dos forames, da órbita, da cavidade timpânica e da face é só indicativa.'));
-CONF(['n_v1ramos', 'n_infraorb', 'n_alvinf', 'n7_ramos'], 'O Machado não nomeia estes ramos nas páginas lidas. Nomes pela Terminologia Anatômica; trajeto esquemático. Conferir em outro atlas (Netter).');
-CONF(['n_oft', 'n_max', 'n_mand'], 'Os forames constam da tabela da p. 95 do cap. 10, que saiu em branco na digitalização (o do V1 é confirmado pelo cap. 8, p. 73).');
-CONF(['g_x'], 'Os nomes jugular e nodoso estão no cap. 10; a posição exata em relação ao forame jugular é aproximada.');
 
 /* ---- prosencéfalo e envoltórios: notas e avisos ---- */
 SULCOS.forEach(q => NOTA(q[0], 'Mostrado na própria malha: as paredes e o fundo do sulco, calculados pela profundidade do córtex junto à borda entre as regiões que ele separa (parcelação Desikan-Killiany). As pontas são aproximadas.'));
-CONF(['s_olfat'], 'Traçado pela borda entre as regiões orbitofrontais medial e lateral da parcelação, que só aproxima o sulco olfatório.');
-CONF(['aderencia'], 'Aparece só como rótulo na figura 7.1; o texto lido não a descreve. Inconstante.');
-CONF(['fimbria', 'giroden'], 'Aparecem como rótulos na figura 7.3; o texto lido só cita a fímbria pela ligação do fórnice ao hipocampo. Forma esquemática sobre a malha real do hipocampo.');
 NOTA('unco', 'Forma esquemática na parte anterior e medial do giro para-hipocampal.');
 ['vlat_ant', 'vlat_cent', 'vlat_post', 'vlat_inf'].forEach(k => NOTA(k, 'Parte da malha real do ventrículo lateral, separada por limites aproximados (forame interventricular, átrio).'));
 NOTA('vlat', 'Malha real. Cada parte (cornos anterior, posterior e inferior, parte central) pode ser selecionada sozinha.');
@@ -639,20 +615,11 @@ NOTA('cc', 'Cada parte (rostro, joelho, tronco, esplênio) pode ser selecionada 
 
 /* ---- vascularização ampliada: notas e avisos ---- */
 NOVOS_VASOS.forEach(q => NOTA(q[0], 'Trajeto esquemático, apoiado na superfície das malhas reais. As veias variam muito entre indivíduos.'));
-CONF(['a_hipof'], 'Aparece só como rótulo na figura 18.3; não há descrição no texto lido. Trajeto esquemático.');
-CONF(['centrais_am', 'centrais_pl'], 'O Machado descreve os ramos centrais em conjunto. A divisão em grupos (anteromediais, posterolaterais) e o território de cada um não estão nas páginas lidas.');
-CONF(['a_polfront', 'a_frontmed', 'a_prefront', 'a_tempant', 'a_tempmed', 'a_temppost'], 'O cap. 18 descreve os territórios das artérias cerebrais, mas não nomeia estes ramos corticais. Nome pela Terminologia Anatômica; conferir em outro atlas (Netter, Rhoton).');
-CONF(['v_talest'], 'Aparece só como rótulo na figura 5.2 ("estria terminal e veia tálamo-estriada"). O trajeto e a formação da veia cerebral interna não estão nas páginas lidas.');
-CONF(['v_coroid', 'v_septo', 'v_profmed', 'v_cerant', 'v_comunpost', 'v_pontomes', 'v_amponte', 'v_alponte', 'v_ambulbo', 'v_recesso', 'v_vermsup', 'v_verminf', 'v_cerebsup', 'v_cerebinf'], 'Esta veia não é descrita no Machado (cap. 8 e 18). Nome pela Terminologia Anatômica, trajeto esquemático; conferir em outro atlas (Netter, Rhoton).');
 
 /* ---- tronco: notas ---- */
 TE_ITENS.forEach(q => NOTA(q[0], 'A malha real do tronco é lisa. Este acidente foi esculpido sobre ela (sulco cavado ou relevo elevado) na posição das figuras 5.1 e 5.2, medida em relação ao perfil ventral do tronco e ao assoalho do IV ventrículo da malha. Posição aproximada.'));
-CONF(['fossarom'], 'O nome "fossa romboide" não aparece nas páginas lidas: o Machado fala em assoalho do IV ventrículo de forma losângica.');
-CONF(['obex'], 'O óbex aparece só como rótulo na figura 5.2; a descrição é a do canal da porção fechada do bulbo (p. 44).');
-CONF(['bracsup'], 'Aparece só como rótulo na figura 5.2 (face dorsal); a ligação ao corpo geniculado lateral não foi conferida no texto. Trajeto esquemático.');
 NOTA('bracinf', 'Trajeto esquemático, do colículo inferior ao corpo geniculado medial.');
 NOTA('veusup', 'Lâmina esquemática no teto do IV ventrículo, entre os pedúnculos cerebelares superiores.');
-CONF(['sullatmes'], 'Posição na face lateral do mesencéfalo aproximada: a figura 5.3 (secção do mesencéfalo) não foi conferida.');
 
 NOTA('pedunc', 'Faixa achatada esquemática sobre a face ventral do mesencéfalo, abrindo-se para o diencéfalo.');
 /* ---- substância branca do corpo estriado e hipófise (Prometheus, p. 208 e 222; Machado, cap. 21) ---- */
@@ -679,8 +646,6 @@ CBF.map(q => q[0]).forEach(k => NOTA(k, 'Traçado aproximado sobre a malha lisa,
 NOTA('arbvida', 'Aparece na vista medial (hemisfério direito oculto). O contorno vem da malha; as lâminas do corpo medular são desenhadas.');
 NOTA('cerebelo', 'Cada lóbulo e cada fissura do hemisfério pode ser selecionado sozinho; este item acende o hemisfério inteiro.');
 NOTA('vermis', 'Cada lóbulo do verme pode ser selecionado sozinho; este item acende o verme inteiro. Na vista medial aparece a secção sagital.');
-CONF(['arbvida'], 'O nome "árvore da vida" (arbor vitae) não aparece nas páginas lidas do Machado; o desenho das lâminas é esquemático.');
-CONF(['cb_lingula', 'cb_central', 'cb_culmen', 'cb_declive', 'cb_folium', 'cb_tuber', 'cb_piramide', 'cb_uvula', 'cb_asa', 'cb_quadant', 'cb_quadpost', 'cb_semisup', 'cb_semiinf', 'cb_biventre'], 'A correspondência entre lóbulos do verme e do hemisfério foi lida nas figuras 5.4 e 5.6 (posição lado a lado); a figura 5.1, com o esquema completo, não foi conferida.');
 
 /* ---- nervos cranianos e núcleos: fonte, notas e avisos ---- */
 (function () {
@@ -695,10 +660,6 @@ NOTA('nc2', 'Desenhado do quiasma até o canal óptico. O quiasma e o trato ópt
 NOTA('nc3', 'O tubo fino dentro do mesencéfalo representa as fibras que vão do núcleo até a emergência (figura 17.1). Trajeto esquemático; sem os ossos, a posição da fissura orbital superior é só indicativa.');
 NOTA('nc6', 'O tubo fino dentro da ponte representa as fibras que vão do núcleo até a emergência (figura 17.1). Trajeto esquemático.');
 NOTA('nc7', 'O tubo fino dentro da ponte representa as fibras que contornam o núcleo do abducente (joelho interno, figura 17.3). O tubo mais delgado ao lado do nervo é o nervo intermédio. Trajeto esquemático.');
-CONF(['nc5'], 'Os forames dos três ramos (fissura orbital superior, forame redondo, forame oval) constam da tabela da p. 95 do cap. 10, que saiu em branco na digitalização. Conferir no livro impresso.');
-CONF(['nc4'], 'As fibras entre o núcleo e a emergência dorsal não foram desenhadas: o trajeto dentro do mesencéfalo está no cap. 16, ainda não lido.');
-CONF(['nc1', 'nc2'], 'A p. 95 do cap. 10 (introdução e tabela dos nervos) saiu em branco na digitalização; o texto vem do item 3 do capítulo (p. 97).');
-CONF(['abmed','ablat'], '');   // conferidos no cap. 5, p. 46 (forame de Magendie e forames de Luschka)
 
 /* ---- etapa E: vasos (Prometheus, Cabeça e Neuroanatomia, p. 246-261) ---- */
 M('aci_cerv', 'Carótida interna: parte cervical', 'art', '#d8322d', 'Sobe no espaço lateral da faringe, medial à veia jugular interna, sem dar ramos, até o canal carótico.', '', '');
@@ -712,10 +673,7 @@ M('v_oftsup', 'Veia oftálmica superior', 'ven', '#5a86d6', 'Drena a órbita par
 M('v_occint', 'Veia occipital interna', 'ven', '#5584d8', 'Drena a face medial do lobo occipital, junto ao sulco calcarino, em direção à veia cerebral magna.', '', '');
 REF(['smarg', 'v_emiss', 'v_oftsup'], 'Prometheus, Cabeça e Neuroanatomia, p. 254-257.');
 REF(['v_occint'], 'Prometheus, Cabeça e Neuroanatomia, p. 258 (figura da face medial).');
-CONF(['v_occint'], 'Desembocadura exata (veia cerebral magna ou veia basal) não descrita no texto; trajeto esquemático.');
-CONF(['vertebral'], 'Alça sobre o arco posterior do atlas: trajeto aproximado (nem o Machado nem o Prometheus a descrevem em detalhe).');
-['trolard', 'labbe', 'basal', 'spsup', 'spinf', 'vsup', 'silv'].forEach(id => { META[id].conf = ''; META[id].ref = (META[id].ref ? META[id].ref + ' ' : '') + 'Confirmado no Prometheus, Cabeça e Neuroanatomia, p. 254-259 (o trajeto das veias varia entre indivíduos).'; });
-CONF(['a_fbl','a_fbm','a_cent','a_par','a_ang','a_temp','calmarg','a_calc','a_parocc','a_dorsalcc','a_tempinf','pericalosa','a_frontmed','a_prefront'], 'Os ramos terminais finos são ilustrativos: mostram que a artéria se divide até a periferia do território, não o número real de ramos.');
+['trolard', 'labbe', 'basal', 'spsup', 'spinf', 'vsup', 'silv'].forEach(id => { META[id].ref = (META[id].ref ? META[id].ref + ' ' : '') + 'Confirmado no Prometheus, Cabeça e Neuroanatomia, p. 254-259 (o trajeto das veias varia entre indivíduos).'; });
 
 /* ---- remodelagem 3, fase 2: lobos, giros e sistema límbico (gabarito Unicamp; texto Machado) ---- */
 M('lobo_front', 'Lobo frontal', 'cortex', '#4f8fe0', 'À frente do sulco central e acima do sulco lateral. Na face lateral: giros pré-central, frontal superior, médio e inferior; na face inferior, giro reto e giros orbitários.', 'ACA (face medial) e ACM (face lateral).', 'Lesão do giro pré-central: paresia do lado oposto. Lesão do giro frontal inferior do hemisfério dominante: afasia de expressão (Broca).');
@@ -726,8 +684,8 @@ M('lobo_limb', 'Lobo límbico', 'cortex', '#9a6fd0', 'Anel de córtex na face me
 M('gistmo', 'Istmo do giro do cíngulo', 'cortex', '#d9a3d3', 'Parte estreita do giro do cíngulo, atrás e abaixo do esplênio do corpo caloso; por ela o giro do cíngulo continua-se com o giro para-hipocampal.', 'ACP.', '');
 M('fis_long', 'Fissura longitudinal do cérebro', 'cortex', '#3a2a24', 'Fenda mediana profunda que separa os dois hemisférios. Nela fica a foice do cérebro; no fundo dela está o corpo caloso.', '', '');
 M('gsubcal', 'Giro subcaloso (área septal)', 'limbic', '#b48ad8', 'Pequena área de córtex na face medial, abaixo do rostro do corpo caloso e à frente da lâmina terminal. Pertence à área septal, ligada ao sistema límbico.', 'ACA.', '');
-M('pehipo', 'Pé do hipocampo (cabeça)', 'limbic', '#c99be6', 'Extremidade anterior, alargada, do hipocampo, no assoalho do corno inferior do ventrículo lateral, junto do corpo amigdaloide. As saliências da superfície lembram os dedos de uma pata.', 'Coroídea anterior e ACP.', '');
-M('hipo_corpo', 'Hipocampo: corpo e cauda', 'limbic', '#b07fdb', 'Eminência alongada no assoalho do corno inferior do ventrículo lateral. Atrás, a fímbria continua-se com o pilar do fórnice.', 'ACP e coroídea anterior.', 'Lesão bilateral: perda da capacidade de formar memórias novas.');
+M('pehipo', 'Pé do hipocampo (cabeça)', 'limbic', '#c99be6', 'Extremidade anterior, alargada, do hipocampo, no assoalho do corno inferior do ventrículo lateral, junto do corpo amigdaloide. As saliências da superfície lembram os dedos de uma pata.', 'Corióidea anterior e ACP.', '');
+M('hipo_corpo', 'Hipocampo: corpo e cauda', 'limbic', '#b07fdb', 'Eminência alongada no assoalho do corno inferior do ventrículo lateral. Atrás, a fímbria continua-se com o pilar do fórnice.', 'ACP e corióidea anterior.', 'Lesão bilateral: perda da capacidade de formar memórias novas.');
 M('alveo', 'Álveo', 'limbic', '#efe6f7', 'Fina camada de substância branca que cobre a face ventricular do hipocampo. Suas fibras convergem para a fímbria e daí para o fórnice.', '', '');
 M('subiculo', 'Subículo', 'limbic', '#8f63c4', 'Zona de transição entre o hipocampo e o giro para-hipocampal. Forma a formação hipocampal junto com o hipocampo e o giro denteado.', 'ACP.', '');
 M('f_cingulo', 'Fascículo do cíngulo', 'limbic', '#e9d8f5', 'Feixe de fibras de associação dentro do giro do cíngulo, em arco sobre o corpo caloso; liga o giro do cíngulo ao giro para-hipocampal.', '', '');
@@ -735,14 +693,12 @@ M('f_mamtal', 'Fascículo mamilotalâmico', 'limbic', '#f2e4ff', 'Liga o corpo m
 M('estria_t', 'Estria terminal', 'limbic', '#e6d2fa', 'Feixe fino que sai do corpo amigdaloide, acompanha a cauda do núcleo caudado e corre no sulco entre o caudado e o tálamo, junto da veia talamoestriada, até a região da comissura anterior e do hipotálamo. É uma das vias eferentes da amígdala.', '', '');
 M('subst_inom', 'Substância inominada', 'deep', '#d7c08a', 'Região abaixo do globo pálido e acima da substância perfurada anterior, no nível da comissura anterior. Contém o núcleo basal de Meynert.', 'Lenticuloestriadas e ramos centrais da ACA.', '');
 M('meynert', 'Núcleo basal de Meynert', 'deep', '#a8873e', 'Grupo de neurônios grandes, colinérgicos, dentro da substância inominada. Projeta-se para todo o córtex cerebral.', '', 'Degenera na doença de Alzheimer.');
-M('trighab', 'Trígono das habênulas', 'dien', '#e5a3b3', 'Pequena área triangular na parte dorsal e posterior do tálamo, à frente da glândula pineal. Contém os núcleos habenulares (epitálamo).', 'Coroídeas posteriores.', '');
+M('trighab', 'Trígono das habênulas', 'dien', '#e5a3b3', 'Pequena área triangular na parte dorsal e posterior do tálamo, à frente da glândula pineal. Contém os núcleos habenulares (epitálamo).', 'Corióideas posteriores.', '');
 M('comhab', 'Comissura das habênulas', 'dien', '#f0c7d1', 'Une os núcleos habenulares dos dois lados, logo acima da raiz da glândula pineal.', '', '');
 REF(['lobo_front', 'lobo_par', 'lobo_temp', 'lobo_occ', 'gistmo', 'fis_long'], 'Machado, Neuroanatomia Funcional, 4ª ed., cap. 7 (Telencéfalo), p. 55-62. Gabarito: Unicamp, cortes coronais.');
 REF(['lobo_limb', 'gsubcal', 'pehipo', 'hipo_corpo', 'alveo', 'subiculo', 'f_cingulo', 'f_mamtal', 'estria_t'], 'Machado, Neuroanatomia Funcional, 4ª ed., cap. 27 (Sistema Límbico). Gabarito: Unicamp, cortes coronais 2 a 9.');
 REF(['subst_inom', 'meynert'], 'Gabarito: Unicamp, corte coronal 4 (detalhe 4a1).');
 REF(['trighab', 'comhab'], 'Machado, Neuroanatomia Funcional, 4ª ed., cap. 6 (Diencéfalo). Gabarito: Unicamp, corte coronal 7 (detalhe 7b1).');
-CONF(['lobo_limb', 'gsubcal', 'pehipo', 'hipo_corpo', 'alveo', 'subiculo', 'f_cingulo', 'f_mamtal', 'estria_t', 'trighab', 'comhab'], 'Página do Machado a confirmar.');
-CONF(['subst_inom', 'meynert'], 'Não conferido no Machado; posição pela Unicamp (corte 4). Página a confirmar.');
 NOTA('lobo_limb', 'O lóbulo paracentral (parte frontal e parte parietal) não entra em nenhum lobo aqui; a ínsula é o próprio lobo insular (item Ínsula).');
 ['gsubcal', 'alveo', 'subiculo', 'f_cingulo', 'f_mamtal', 'estria_t', 'subst_inom', 'meynert', 'trighab', 'comhab'].forEach(id => NOTA(id, 'Forma esquemática, desenhada sobre as malhas reais na posição indicada pela peça da Unicamp; tamanho aproximado.'));
 ['pehipo', 'hipo_corpo'].forEach(id => NOTA(id, 'Malha real do hipocampo dividida num plano coronal aproximado entre a cabeça e o corpo.'));
@@ -755,5 +711,4 @@ M('freticular', 'Formação reticular', 'stem', '#9c8f86', 'Rede de neurônios e
 M('ctrap', 'Corpo trapezoide', 'stem', '#d9b0e8', 'Fibras transversais da via auditiva na parte ventral do tegmento da ponte, vindas dos núcleos cocleares; muitas cruzam para formar o lemnisco lateral.', 'Ramos da basilar.', '');
 M('flm', 'Fascículo longitudinal medial', 'stem', '#e8e0cf', 'Feixe paramediano, logo abaixo do assoalho do IV ventrículo e do aqueduto. Liga os núcleos vestibulares aos núcleos dos nervos III, IV e VI (movimentos conjugados dos olhos).', '', 'Lesão: oftalmoplegia internuclear.');
 REF(['nuoliva', 'nugrac', 'nucun', 'nupont', 'freticular', 'ctrap', 'flm'], 'Machado, Neuroanatomia Funcional, 4ª ed., cap. 16 e 17 (estrutura do tronco encefálico). Gabarito: Unicamp, série axial de cerebelo e tronco.');
-CONF(['nuoliva', 'nugrac', 'nucun', 'nupont', 'freticular', 'ctrap', 'flm'], 'Página do Machado a confirmar.');
 ['nuoliva', 'nugrac', 'nucun', 'nupont', 'freticular', 'ctrap', 'flm'].forEach(id => NOTA(id, 'Forma esquemática; posição tirada das regiões reais da superfície do tronco (oliva, tubérculos, assoalho do IV ventrículo).'));

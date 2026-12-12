@@ -8,9 +8,9 @@
      vizinhas são preparadas quando o navegador está ocioso; a face em resolução cheia só é calculada quando o corte
      para. A RM usa uma pilha de cortes a cada 0,25 unidade do eixo (scripts/process/bolachas_tronco_pilha.py),
      carregando os vizinhos antes. */
-// ---- duas paradas novas (posições no modelo a conferir: REVISAR.md)
-TC_NIVEIS.splice(TC_NIVEIS.findIndex(q => q.k === 'ps'), 0, { k: 'is', nome: 'Istmo do encéfalo (transição mesencéfalo–ponte)', f: 4.0, fonte: 'Machado; posição no modelo a conferir', gab: ['pcs', 'veusup', 'nc4', 'colinf', 'locus', 'aqueduto', 'v4', 'v_lm', 'flm', 'pedunc', 'mesenc', 'ponte', 'freticular'].filter(id => META[id]) });
-TC_NIVEIS.splice(TC_NIVEIS.findIndex(q => q.k === 'bf'), 0, { k: 'bm', nome: 'Bulbo médio', f: 26.5, fonte: 'Machado; posição no modelo a conferir', gab: ['nuoliva', 'oliva', 'piramide', 'nu12', 'nc12', 'nudx', 'nusol', 'nuamb', 'nuesp5', 'v_lm', 'flm', 'pci', 'v4', 'bulbo', 'freticular'].filter(id => META[id]) });
+// ---- duas paradas novas (posições aproximadas no modelo)
+TC_NIVEIS.splice(TC_NIVEIS.findIndex(q => q.k === 'ps'), 0, { k: 'is', nome: 'Istmo do encéfalo (transição mesencéfalo–ponte)', f: 4.0, fonte: 'Machado; posição no modelo aproximada', gab: ['pcs', 'veusup', 'nc4', 'colinf', 'locus', 'aqueduto', 'v4', 'v_lm', 'flm', 'pedunc', 'mesenc', 'ponte', 'freticular'].filter(id => META[id]) });
+TC_NIVEIS.splice(TC_NIVEIS.findIndex(q => q.k === 'bf'), 0, { k: 'bm', nome: 'Bulbo médio', f: 26.5, fonte: 'Machado; posição no modelo aproximada', gab: ['nuoliva', 'oliva', 'piramide', 'nu12', 'nc12', 'nudx', 'nusol', 'nuamb', 'nuesp5', 'v_lm', 'flm', 'pci', 'v4', 'bulbo', 'freticular'].filter(id => META[id]) });
 const TC_PARADAS = [['cs', 'Colículo superior'], ['ci', 'Colículo inferior'], ['is', 'Istmo'], ['ps', 'Ponte alta'], ['pm', 'Ponte média'], ['pi', 'Ponte baixa (VI–VII)'], ['ba', 'Bulbo alto (oliva)'], ['bm', 'Bulbo médio'], ['bf', 'Decussação dos lemniscos'], ['dp', 'Decussação das pirâmides']]
   .map(([k, curto]) => ({ k, curto, f: TC_NIVEIS.find(q => q.k === k).f }));
 const TC_F0 = -1.5, TC_F1 = 31.5;   // do diencéfalo (acima do colículo superior) ao fim da decussação das pirâmides

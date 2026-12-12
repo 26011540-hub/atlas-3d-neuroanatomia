@@ -39,7 +39,7 @@ function renderInfo() {
   if (!m.f && !m.i && !m.c) h += '<p class="muted">Região de corte do plano sagital mediano.</p>';
   const nota = META[sel].nota || m.nota;
   if (nota) h += '<h3>Sobre a malha</h3><p>' + esc(nota) + '</p>';
-  if (m.conf) h += '<p class="conf"><b>A confirmar no Machado.</b> ' + esc(m.conf) + '</p>';
+  if (m.lim) h += '<p class="conf"><b>Limite do modelo.</b> ' + esc(m.lim) + '</p>';
   if (m.les) {
     h += '<h3>Lesões' + (state.lesao ? '' : ' (ligue o modo Lesão para ver os pontos no modelo)') + '</h3><div class="lesoes">' + m.les.map((q, k) => '<button type="button" class="chipbtn" data-les="' + k + '" aria-pressed="' + (state.les && state.les.via === m.id && state.les.k === k ? 'true' : 'false') + '">' + esc(q.nome) + '</button>').join('') + '</div>';
     if (state.les && state.les.via === m.id) { const q = m.les[state.les.k]; h += '<div class="lesbox"><p class="eyebrow">Lesão em</p><h3 style="margin-top:0">' + esc(q.nome) + '</h3>' + (q.campo ? campoSVG(q.campo) : '') + '<p>' + esc(q.txt) + '</p></div>'; }

@@ -14,11 +14,8 @@ M('nuolivam', 'Núcleo olivar acessório medial', 'stem', '#b98f3e', 'Lâmina de
 M('nuolivad', 'Núcleo olivar acessório dorsal', 'stem', '#dbb765', 'Lâmina de substância cinzenta dorsal ao núcleo olivar inferior. Faz parte do complexo olivar inferior, que envia fibras olivocerebelares ao cerebelo.', '', '');
 M('nucunac', 'Núcleo cuneiforme acessório', 'stem', '#79a3e2', 'Pequeno núcleo lateral ao núcleo cuneiforme. Dele partem fibras cuneocerebelares, que levam ao cerebelo a propriocepção inconsciente do membro superior e do pescoço.', '', '');
 M('nuolivas', 'Complexo olivar superior', 'stem', '#c58bd9', 'Grupo de núcleos no tegmento da ponte inferior, dorsal ao corpo trapezoide. Recebe fibras dos núcleos cocleares dos dois lados e participa da localização do som; dele partem fibras para o lemnisco lateral.', '', '');
-REF(['nuolivam', 'nuolivad', 'nucunac', 'nuolivas'], 'Machado, Neuroanatomia Funcional, 4ª ed., cap. 16 (estrutura do bulbo); página a confirmar.');
-CONF(['nuolivam', 'nuolivad', 'nucunac', 'nuolivas'], 'Página do Machado a confirmar.');
 ['nuolivam', 'nuolivad', 'nucunac', 'nuolivas'].forEach(id => NOTA(id, 'Só no modelo realista. Forma modelada pelo Mímir; posição pelas regiões reais da superfície do tronco.'));
 const MASSP_IDS = ['snegra', 'rubro', 'subtal', 'colinf', 'colsup', 'cgl', 'cgm', 'massp_atv', 'massp_scp', 'massp_ppn', 'massp_rafe_d', 'massp_rafe_m'];
-REF(MASSP_IDS.filter(id => /^massp_/.test(id)), 'Forma e posição: MASSP 2.0, Bazin PL et al., 2024, doi:10.21942/uva.27291579.v2 (CC BY 4.0). Texto: a confirmar no Machado (REVISAR.md).');
 MASSP_IDS.filter(id => /^massp_/.test(id)).forEach(id => NOTA(id, 'Só no modo MASSP dos núcleos do tronco (média de 97 pessoas, posição levada ao atlas por uma afim com erro de 3 a 5 mm no tronco).'));
 const escolhido = id => state.sel === id || !!(state.licao && state.licao.set && state.licao.set[id]) || !!(state.quiz && state.quiz.target === id);   // peça pedida pelo estudante, pela lição ou pelo teste
 const MSP_SO_SEL = new Set(['massp_ppn', 'massp_atv', 'massp_rafe_d', 'massp_rafe_m']);   // núcleos do tegmento: aparecem quando escolhidos

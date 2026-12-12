@@ -46,7 +46,6 @@ const ME_IDS = [
 ];
 ME_IDS.forEach(q => { M(q[0], q[1], 'stem', q[2], q[3], 'Artérias espinais anterior e posteriores.', ''); });
 REF(ME_IDS.map(q => q[0]), 'Machado, Neuroanatomia Funcional, 4ª ed., cap. 4 (medula, anatomia) e cap. 13 (estrutura da medula); Notas do Gustavo, p. 18.');
-CONF(ME_IDS.map(q => q[0]), 'Esquema idealizado: forma e tamanho aproximados de cada segmento. Páginas do Machado a confirmar.');
 function tcMedula(seg) {
   const RES = 0.004, X0 = -1.2, X1 = 1.2, Y0 = -1.0, Y1 = 1.0, NX = Math.round((X1 - X0) / RES), NY = Math.round((Y1 - Y0) / RES);
   const id = new Uint16Array(NX * NY), tipo = new Uint8Array(NX * NY);

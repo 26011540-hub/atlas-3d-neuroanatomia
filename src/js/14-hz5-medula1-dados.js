@@ -57,11 +57,9 @@ const MED_LCOR = ['#f6d3b8', '#ee9f86', '#f2d48f', '#d9c06a', '#b8cf8a', '#8fc4a
 const MED_INFO = {};   // id -> [primeiro segmento, último segmento, categoria]
 MED_DEF.forEach(q => { M(q[0], q[1], 'stem', q[2], q[3], q[5], q[4]); META[q[0]].ref = q[6] + '.'; MED_INFO[q[0]] = [MEDT(q[7]), MEDT(q[8]), q[9]]; });
 MED_LAM.forEach((q, i) => { const id = 'me_l' + (i + 1); M(id, 'Lâmina ' + q[0] + ' de Rexed', 'stem', MED_LCOR[i], q[1], '', ''); META[id].ref = MR13 + '; ' + PRO(271) + '.'; MED_INFO[id] = [0, 30, 'lam']; });
-CONF(['me_rub'], 'O livro diz só que o trato é muito reduzido no homem; o limite inferior mostrado aqui (T6) é aproximado.');
-CONF(['me_ste', 'me_sol'], 'A posição é a do Duus (fig. 2.20); o Machado não descreve estes dois feixes. O limite inferior é aproximado.');
 // as que já existiam: níveis, fonte conferida e textos completados
 const MED_VELHAS = { me_fma: [0, 30, 'sup'], me_canal: [0, 30, 'cinz'], me_cant: [0, 30, 'cinz'], me_cpost: [0, 30, 'cinz'], me_clat: [8, 21, 'cinz'], me_zint: [0, 30, 'cinz'], me_fant: [0, 30, 'fun'], me_flat: [0, 30, 'fun'], me_fpost: [0, 30, 'fun'], me_fgr: [0, 30, 'asc'], me_fcu: [0, 13, 'asc'], me_csl: [0, 28, 'desc'], me_csa: [0, 13, 'desc'], me_stl: [0, 29, 'asc'], me_sta: [0, 29, 'asc'], me_ecp: [0, 21, 'asc'], me_eca: [0, 29, 'asc'], me_comb: [0, 30, 'fun'] };
-Object.keys(MED_VELHAS).forEach(id => { MED_INFO[id] = MED_VELHAS[id]; META[id].conf = ''; });
+Object.keys(MED_VELHAS).forEach(id => { MED_INFO[id] = MED_VELHAS[id]; });
 REF(['me_fma', 'me_canal', 'me_cant', 'me_cpost', 'me_clat', 'me_zint', 'me_fant', 'me_flat', 'me_fpost', 'me_comb'], MR4 + '; cap. 13, p. 124-127; ' + PRO('268-269') + '.');
 REF(['me_fgr', 'me_fcu', 'me_csl', 'me_csa', 'me_stl', 'me_sta', 'me_ecp', 'me_eca'], MR13 + '; ' + DU2 + '; ' + PRO('274-285') + '.');
 Object.keys(MED_INFO).forEach(id => NOTA(id, 'Desenho didático próprio, feito por fórmula a partir das proporções de cada região nos livros consultados. Tamanho e limites são aproximados: na medula real não há septos separando os tratos.'));

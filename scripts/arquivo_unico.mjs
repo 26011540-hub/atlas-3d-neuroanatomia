@@ -13,9 +13,9 @@ let html = ler('atlas-3d-neuroanatomia.html').toString('utf8');
 
 // 1. bibliotecas: troca as tags de CDN pelo código local
 const LIBS = [
-  ['https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js', 'vendor/three.min.js'],
-  ['https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js', 'vendor/GLTFLoader.js'],
-  ['https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/libs/meshopt_decoder.js', 'vendor/meshopt_decoder.js']
+  ['vendor/three.min.js', 'vendor/three.min.js'],
+  ['vendor/GLTFLoader.js', 'vendor/GLTFLoader.js'],
+  ['vendor/meshopt_decoder.js', 'vendor/meshopt_decoder.js']
 ];
 for (const [url, arq] of LIBS) {
   const tag = '<script src="' + url + '"></script>';

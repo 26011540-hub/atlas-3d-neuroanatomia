@@ -1,7 +1,7 @@
 # vendor/
 
-Cópias locais das bibliotecas usadas pelo Mímir, para o arquivo único (`scripts/arquivo_unico.mjs`) abrir sem internet.
-O site publicado continua carregando as mesmas versões do CDN.
+Cópias locais das bibliotecas usadas pelo Mímir, no site e no arquivo único (`scripts/arquivo_unico.mjs`).
+Desde 12/12/2026 o site não carrega programa de servidor externo: estas cópias são idênticas às do CDN (SHA-384 comparado).
 
 | Arquivo | Origem | Licença |
 | --- | --- | --- |

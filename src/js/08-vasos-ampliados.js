@@ -1,4 +1,4 @@
-/* ===== VASCULARIZAÇÃO AMPLIADA (Machado, cap. 8 e 18; o que ele não descreve está marcado "a confirmar") ===== */
+/* ===== VASCULARIZAÇÃO AMPLIADA (Machado, cap. 8 e 18; fontes em 14-i95-referencias.js) ===== */
 // superfície do cerebelo (malha nova): ponto mais alto e mais baixo perto de (x, z)
 const CBG = (function () { const P = CB.HP, g = new Map(); for (let i = 0; i < P.length; i += 3) { const k = Math.round(P[i] / 0.3) + ',' + Math.round(P[i + 2] / 0.3); const c = g.get(k); if (!c) g.set(k, [P[i + 1], P[i + 1]]); else { c[0] = Math.max(c[0], P[i + 1]); c[1] = Math.min(c[1], P[i + 1]); } } return g; })();
 const cbY = (x, z, cima) => { const c = CBG.get(Math.round(Math.abs(x) / 0.3) + ',' + Math.round(z / 0.3)); return c ? (cima ? c[0] + 0.08 : c[1] - 0.08) : -3; };

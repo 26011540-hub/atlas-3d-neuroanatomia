@@ -755,3 +755,11 @@ body.imersivo .side, body.imersivo .navbar, body.imersivo .views, body.imersivo 
   .tipainel button, .cbpainel button, .bolpainel button { min-height: 38px; }
 }
 @media (max-width: 899px) and (max-height: 480px) { .flut-b { width: 42px; height: 42px; } .flut-b span { display: none; } }
+
+/* autoria: rodapé do início, citação e assinatura na borda do modelo */
+.ini-pe { align-items: baseline; column-gap: 20px; }
+.ini-autor { margin-right: auto; } .ini-autor b { color: var(--ink); font-weight: 600; }
+.ini-cita { flex-basis: 100%; }
+.cita p, .ini-cita p { margin: 4px 0 8px; font-size: 13.5px; line-height: 1.5; max-width: 78ch; overflow-wrap: anywhere; user-select: text; -webkit-user-select: text; }
+.assina { position: absolute; left: 2px; top: 50%; transform: translateY(-50%) rotate(180deg); writing-mode: vertical-rl; font: 500 10px/1 var(--f-body); color: var(--muted); opacity: .75; pointer-events: none; white-space: nowrap; z-index: 2; }
+#credP { overflow-wrap: anywhere; }

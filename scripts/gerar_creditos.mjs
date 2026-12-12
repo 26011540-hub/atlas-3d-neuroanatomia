@@ -63,7 +63,7 @@ let html = '<!--CREDITOS:INICIO (gerado por scripts/gerar_creditos.mjs a partir 
 html += '        <h3>Dados 3D</h3>\n        <ul>\n';
 emUso.forEach(f => { html += `          <li><b>${esc(f.nome)}</b>${selos(f).map(s => ` <span class="selo selo-${s.toLowerCase()}" title="${s === 'NC' ? 'Uso não comercial' : 'Derivados sob a mesma licença'}">${s}</span>`).join('')}. ${esc(f.credito_exato)} ${link(f)}</li>\n`; });
 html += '        </ul>\n        <h3>Autoria própria</h3>\n        <ul>\n';
-html += `          <li>${esc(fontes.mimir.credito_exato)} Formas aproximadas e itens "a confirmar" ficam listados em REVISAR.md.</li>\n`;
+html += `          <li>${esc(fontes.mimir.credito_exato)} Cada ficha cita a fonte com a página; a revisão está em docs/revisao_referencias.md.</li>\n`;
 html += '        </ul>\n        <h3>Texto e gabarito</h3>\n        <ul>\n';
 refs.forEach(f => { html += `          <li><b>${esc(f.nome)}</b>. ${esc(f.credito_exato)}${f.url_original ? ' ' + link(f) : ''}</li>\n`; });
 html += '        </ul>\n        <!--CREDITOS:FIM-->';

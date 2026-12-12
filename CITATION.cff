@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Se usar o Mímir em aula, trabalho ou pesquisa, cite-o assim."
+title: "Mímir: Atlas 3D de Neuroanatomia"
+type: software
+authors:
+  - family-names: "Moreira"
+    given-names: "Gustavo de Castro"
+date-released: "2026-12-12"
+url: "https://26011540-hub.github.io/atlas-3d-neuroanatomia/"
+repository-code: "https://github.com/26011540-hub/atlas-3d-neuroanatomia"
+abstract: "Atlas 3D interativo de neuroanatomia em português, com lições, testes e cortes. Roda no navegador e funciona sem internet."
+keywords: [neuroanatomia, atlas 3D, ensino médico, anatomia, WebGL]

@@ -234,7 +234,7 @@ function cbtFicha(id) {
     lin('Sinônimos:', (r.sinonimos || m.sin || []).join('; ')) + lin('Larsell:', r.larsell) + lin('Lobo:', r.lobo) + lin('Zona:', r.zona) +
     lin('Divisão funcional:', div) + lin('Função:', fun) + lin('Aferências:', r.aferencias) + lin('Eferências:', r.eferencias) + lin('Sai pelo:', r.pedunculo) + lin(r.hemisferio ? 'No hemisfério:' : (r.verme ? 'No verme:' : ''), par) +
     (r.separa ? lin('Separa:', r.separa.map(q => META[q] ? META[q].name : q).join(' e ')) : '') + (m.f ? '<div class="lin desc">' + esc(m.f) + '</div>' : '') +
-    (/a confirmar/i.test(r.nota || '') ? lin('Nota:', r.nota) : '');
+    lin('Nota:', r.nota);
   el.hidden = false; el.querySelector('.x').addEventListener('click', () => { el.hidden = true; });
 }
 canvas.addEventListener('dblclick', e => { if (state.quiz && !state.quiz.revealed) return; const id = cbtIdDoPonto(rayAt(e)); if (id && META[id]) { if (state.sel !== id) select(id, { focus: false }); cbtFicha(id); } });

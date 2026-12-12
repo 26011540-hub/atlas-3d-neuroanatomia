@@ -35,7 +35,7 @@ do Google são usadas se houver internet, senão as do sistema. O arquivo não v
 
 Fontes: Ângelo Machado, *Neuroanatomia Funcional*, 4ª ed. (texto) e Prometheus, *Cabeça e Neuroanatomia* (conferência e referência visual; nenhuma figura dos livros está no atlas).
 
-Itens que não puderam ser conferidos no livro estão marcados "a confirmar" no painel e listados em [REVISAR.md](REVISAR.md). Modelo idealizado e simétrico: serve para posição e relações, não para medidas.
+Todas as fichas citam a fonte com a página; a conferência está em [docs/revisao_referencias.md](docs/revisao_referencias.md). O que é esquemático no desenho aparece na ficha como "Limite do modelo". Modelo idealizado e simétrico: serve para posição e relações, não para medidas.
 
 ## Como editar
 A fonte fica em `src/` (HTML, CSS e o JavaScript dividido em partes numeradas); o arquivo final é gerado com:
@@ -55,4 +55,4 @@ Detalhes da conversão das malhas em [scripts/LEIAME.md](scripts/LEIAME.md); est
 Licenças (detalhes em [LICENSE](LICENSE)): **código sob MIT** ([LICENSE-CODE](LICENSE-CODE)); **textos, rótulos e esquemas de autoria própria sob [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt_BR)**; cada modelo de terceiros segue a licença da sua fonte ([CREDITS.md](CREDITS.md) e [docs/fontes_e_licencas.md](docs/fontes_e_licencas.md)). Como há fontes de uso não comercial, o atlas completo só pode ser usado e redistribuído para fins não comerciais. Quem reutilizar deve citar o autor (Gustavo de Castro Moreira, com o link deste repositório) e cada fonte. O código foi escrito com o auxílio de inteligência artificial (Claude, da Anthropic), sob a direção do autor.
 
 ## Como citar
-MOREIRA, Gustavo de Castro. *Mímir: Atlas 3D de Neuroanatomia*. 2026. Disponível em: https://github.com/26011540-hub/atlas-3d-neuroanatomia.
+MOREIRA, Gustavo de Castro. *Mímir*: atlas 3D de neuroanatomia. [S. l.], 2026. Aplicativo web. Disponível em: https://26011540-hub.github.io/atlas-3d-neuroanatomia/. Acesso em: dia mês ano.

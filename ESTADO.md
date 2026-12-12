@@ -16,7 +16,7 @@ Atlas 3D em arquivo único (`atlas-3d-neuroanatomia.html`, three.js r128 + GLTFL
 ## Convenções do código
 - Eixos (cm): X = esquerda (+), Y = superior, Z = anterior. Plano mediano em x = 0.
 - **Modelo simétrico:** só o lado esquerdo é convertido; o direito é espelho (`ESPELHO` em `addCortex`). `side = +1` é esquerdo, `-1` direito, `0` mediano.
-- `META[id]` guarda `name, grp, color, f, i, c, nota, conf, ref`. Auxiliares, nesta ordem no arquivo: `M()` cria, `NOTA()` nota sobre a malha, `REF()` fonte conferida, `TXT()` reescreve campos, `CONF()` marca "a confirmar" (texto vazio remove a marca).
+- `META[id]` guarda `name, grp, color, f, i, c, nota, lim, ref`. Auxiliares, nesta ordem no arquivo: `M()` cria, `NOTA()` nota sobre a malha, `REF()` fonte conferida, `TXT()` reescreve campos, `CONF()` marca "a confirmar" (texto vazio remove a marca).
 - Geometria esquemática: `ell()` e `tube()`; `tube` aceita lista (espelhada) ou função `sx => pontos`.
 - Apoio na malha real: `ENV[sx]` (`radial`, `med`, `inf`, `topo`), `surf`, `medP`, `infP`, `CONT.pt(grau, folga)` (contorno sagital), `S(sx, u)` (sulco lateral), `cen`/`bd` (centroides e bordas da parcelação, de `marcos.json`), `MARCOS.tronco` (perfil ventral do tronco).
 - Nervos e núcleos (grupo `nc`): `NC()` cria nervo (campos extras `nuc`, `orig`, `forame`), `NU()` cria núcleo (campo `col`, cor pela coluna em `COLF`). Geometria no referencial do tronco: `B(i, lat, prof)` (índice no perfil ventral, afastamento lateral, profundidade ventral para dorsal), `F(i)` (profundidade do assoalho do aqueduto e do IV ventrículo, da malha), `latT(i, prof)` (superfície lateral), `colN()` (coluna de núcleo). Com a camada ligada, tronco e cerebelo ficam translúcidos (`TRANSL`).
@@ -87,14 +87,14 @@ Prometheus: `Atlas de Anatomia  PrometheusPDF_261114_205537.pdf`, 352 p., texto 
 - No Machado extraído, a imagem da página N varia: p. 43 = m050, p. 96 = m100, p. 151 = m153, p. 177 = m179. Páginas em branco: m051, m099.
 
 ## Bibliografia na pasta
-- `Neuro _261112_230548.pdf`: Machado, 4ª ed., volume único, **escaneado, sem texto pesquisável** e grande demais para o leitor de PDF. Para ler: `node scripts/extrair_paginas_pdf.cjs "<pdf>" "<pasta de saída>" m` extrai as 345 páginas como JPEG, e cada uma é lida como imagem. A página impressa N fica perto da imagem N+2 (ex.: p. 75 = m080, p. 162 = m164, p. 168 = m170); confirmar sempre pelo número no rodapé. Sumário em m010.
+- `Neuro _261112_230548.pdf`: Machado, 4ª ed., volume único, **escaneado**; o texto reconhecido (OCR do Windows) está em `docs/referencias/machado_texto_ocr.txt` (local, nunca publicar; `@@@ mNNN` marca a imagem). O PDF é grande demais para o leitor de PDF. Para ler: `node scripts/extrair_paginas_pdf.cjs "<pdf>" "<pasta de saída>" m` extrai as 345 páginas como JPEG, e cada uma é lida como imagem. A página impressa N fica perto da imagem N+2 (ex.: p. 75 = m080, p. 162 = m164, p. 168 = m170); confirmar sempre pelo número no rodapé. Sumário em m010.
 - `Diagnóstico_Topográfico_de_NeurologiaDUUS_5ªEd...pdf`: Duus (o "Das" do prompt). Escaneado; ainda não foi aberto (o extrator acima não achou imagens JPEG nele e falta `pdftoppm`).
 - `Neuroanatomia Funcional II  Guia de Estudo...pdf`: tem texto pesquisável (`pdftotext` funciona); cobre caps. 17 a 20 e 24 a 30.
 - Netter, Rhoton e Dângelo não estão na pasta.
 
 ## Preferências do usuário
 - Idioma: português. Quer o modelo o mais realista possível, mas idealizado e simétrico.
-- Não inventar anatomia: o que não estiver no Machado vai como "a confirmar" e para o `REVISAR.md`. Citar capítulo e página.
+- Não inventar anatomia: o que não estiver no Machado vai para outra fonte citada (Prometheus ou artigo aberto), nunca sem fonte. Citar capítulo e página.
 - Trabalhar uma fase por vez, testar no navegador com capturas e mostrar antes de seguir. Capturas ficam em `capturas/faseN-.../`.
 - Crédito obrigatório: Brain for Blender, Anderson M. Winkler (brainder.org), CC BY-SA 3.0.
 
@@ -243,3 +243,8 @@ Etapa 4: `fino_real.py` -> `models/fino_real.glb` (fímbria e plexos); corpo tra
 
 ## Desempenho, movimento livre, veias e nervos (12/12/2026)
 Relatório: `docs/desempenho_veias_nervos.md`. Cortes com faces prontas (`models/cortes_coronais.*`: **regravar se mudar malha que aparece nos cortes**), `orbitar`/`cam.rol` (giro livre), `14-hz6-tela.js` (tela cheia e botões flutuantes), Tronco sempre esquemático, `01-veias-dados.js` e `01-nervos-dados.js` (+ `10-u-nervos-mimir.js`).
+
+## Referências, autoria e bibliotecas (12/12/2026)
+- Fontes e limites das fichas: `src/js/14-i95-referencias.js` (`FONTE`, `LIMITE`), o último a falar; `CONF` e o aviso "A confirmar" não existem mais.
+- Autoria: `AUTOR`, `citacaoMimir()` e `.assina` em `14-hz-casca.js`; `CITATION.cff` na raiz.
+- Bibliotecas servidas de `vendor/`, sem CDN.

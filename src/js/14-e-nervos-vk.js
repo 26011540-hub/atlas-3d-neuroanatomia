@@ -3,7 +3,7 @@
    comercial). Nervos, gânglios, núcleos de III, IV e VI, orelha interna e ossos da base do crânio de uma cabeça real,
    levados ao espaço do atlas por scripts/process/vk_nervos.py (afim pelas estruturas do encéfalo, erro médio 3 mm).
    Modos: "Esquema" (os nervos desenhados do Mímir), "Só nervos" e "Nervo + núcleo + forame" (Visible Korean).
-   Forames: contato do nervo com o osso, calculado pelo Mímir; nomes pelo Machado (a conferir). */
+   Forames: contato do nervo com o osso, calculado pelo Mímir; nomes pelo Machado (fig. 8.2) e pelo Prometheus. */
 M('vk_coclea', 'Cóclea', 'nc', '#f3d27a', 'Parte do labirinto da orelha interna em forma de caracol, com o órgão espiral (de Corti), receptor da audição. Suas fibras formam a parte coclear do nervo vestibulococlear (VIII).', '', '');
 M('vk_labirinto', 'Labirinto vestibular (ductos semicirculares, sáculo e utrículo)', 'nc', '#9ad6c8', 'Receptores do equilíbrio: os três ductos semicirculares (anterior, posterior e lateral) e o sáculo e o utrículo. Suas fibras formam a parte vestibular do nervo vestibulococlear (VIII).', '', '');
 M('vk_meato_int', 'Meato acústico interno', 'nc', '#c9b48f', 'Canal no osso temporal (parte petrosa) por onde passam o nervo facial (VII), o vestibulococlear (VIII) e a artéria do labirinto.', '', '');
@@ -41,7 +41,7 @@ function vkCarregar() {
     const anel = new THREE.TorusGeometry(0.14, 0.035, 10, 28);
     fj.forames.forEach(f => {
       const id = 'forame_' + f.forame.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z]+/g, '_');
-      if (!META[id]) { M(id, f.forame, 'nc', '#ffd23f', 'Abertura da base do crânio por onde passam: ' + f.nervos.map(n => META[n] ? META[n].name : n).join('; ') + '. Posição: primeiro contato do nervo de referência com o osso no Visible Korean (calculado pelo Mímir).', '', ''); REF([id], 'Posição: Visible Korean (CC BY-NC 4.0) e cálculo do Mímir; nome e nervos: Machado (a conferir, REVISAR.md).'); }
+      if (!META[id]) { M(id, f.forame, 'nc', '#ffd23f', 'Abertura da base do crânio por onde passam: ' + f.nervos.map(n => META[n] ? META[n].name : n).join('; ') + '. Posição: primeiro contato do nervo de referência com o osso no Visible Korean (calculado pelo Mímir).', '', ''); REF([id], 'Posição: Visible Korean (CC BY-NC 4.0) e cálculo do Mímir; nome e nervos: Machado, 4ª ed., cap. 8, fig. 8.2, p. 71, e Prometheus, p. 13 e 90-91.'); }
       const m = new THREE.Mesh(anel, stdMat('#ffd23f', { roughness: 0.35, emissive: '#5a4300' }));
       m.position.set(f.posicao[0], f.posicao[1], f.posicao[2]); m.lookAt(0, -2.5, 0); m.userData.vk = 'forame';
       register(id, m, f.lado === 'd' ? -1 : 1); m.userData.base = '#ffd23f'; VK.ids.add(id); VK.forames.push(id);

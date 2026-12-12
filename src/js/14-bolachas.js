@@ -26,7 +26,7 @@ const BOL_VIAS_OK = new Set(['v_cs', 'v_opt']);   // as vias são tubos esquemá
 M('cbm', 'Centro branco medular do cérebro', 'cortex', '#efe7da', 'Substância branca dos hemisférios, sob o córtex: fibras de projeção (coroa radiada), de associação e comissurais. Também chamado centro semioval.', 'Ramos corticais (fibras longas) e centrais.', '');
 M('cb_cbm', 'Corpo medular do cerebelo', 'stem', '#efe4d2', 'Substância branca do cerebelo, sob o córtex cerebelar; no verme, em corte sagital, forma a árvore da vida. Contém os núcleos centrais.', 'Artérias cerebelares.', '');
 M('cx_cinza', 'Córtex cerebral (substância cinzenta)', 'cortex', '#a08f86', 'Camada de substância cinzenta, de 2 a 4 mm, que reveste os giros e acompanha o fundo dos sulcos. No corte, é a faixa mais escura por fora da substância branca.', 'Ramos corticais das artérias cerebrais.', '');
-REF(['cbm', 'cb_cbm', 'cx_cinza'], 'Machado, Neuroanatomia Funcional, 4ª ed., cap. 7 e cap. 5. Gabarito: Unicamp, cortes coronais.');
+REF(['cbm', 'cb_cbm', 'cx_cinza'], 'Machado, Neuroanatomia Funcional, 4ª ed., cap. 7, p. 66-67; cap. 25, p. 229-232; cerebelo: cap. 5, p. 47. Gabarito: Unicamp, cortes coronais.');
 const BOL_BRANCAS = /^(cc|cc_|capsint|capsext|capsextr|fornice|fimbria|alveo|comant|compost|f_|estria_t|cbm|cb_cbm|quiasma|nc\d|v_|pedunc|pcs|pcm|pci|veusup|piramide|laminaterm)/;
 const bolNome = id => (META[id] ? META[id].name : id);
 // um id e os seus "pais" (lobo, item que reúne partes): o lobo frontal está presente se um giro frontal estiver

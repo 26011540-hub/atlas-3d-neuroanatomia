@@ -33,7 +33,6 @@ const HCP_ITENS = {
   hcp_alcas_nb: ['Alça e fascículo lenticular, alça e fascículo subtalâmico', '#3d63c9', 'Fibras do globo pálido para o tálamo (alça e fascículo lenticular) e entre o pálido e o núcleo subtalâmico.'],
 };
 Object.entries(HCP_ITENS).forEach(([id, [nome, cor, f]]) => M(id, nome, 'vias', cor, f, '', ''));
-REF(Object.keys(HCP_ITENS), 'Feixe: atlas HCP1065, Yeh FC, Nat Commun 2022 (CC BY-SA 4.0), dados do Human Connectome Project. Texto: a conferir no Machado (REVISAR.md).');
 // cor dos feixes reais das vias que já existem no atlas: descendentes quentes, ascendentes frias
 const HCP_COR = { v_cs: '#d23c3c', v_cn: '#f08a6a', v_lm: '#3f8fe0', v_opt: '#7fb6ef', v_aud: '#22a6b8' };
 const HCP_ESQ = Object.keys(HCP_COR);

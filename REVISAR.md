@@ -1,4 +1,10 @@
-# REVISAR: o que ainda não foi conferido no livro
+# REVISAR: histórico da conferência no livro
+
+**Situação em 12/12/2026: nenhuma ficha pendente.** As 522 estruturas citam a fonte com a página. Método, correções e o que
+continua esquemático: [docs/revisao_referencias.md](docs/revisao_referencias.md). O que segue abaixo é o registro das etapas
+anteriores; onde diz "a confirmar" sobre texto ou página, já foi resolvido. Continuam valendo as observações sobre forma e posição.
+
+## Registro das etapas
 
 Base: Ângelo Machado, Neuroanatomia Funcional, 4ª ed. (Atheneu). No atlas, estes itens aparecem com o aviso "A confirmar no Machado".
 

@@ -42,12 +42,8 @@ const F5_NOVOS = {
   prosenc_colinergico: ['Núcleos colinérgicos do prosencéfalo basal', 'deep', '#7f8fd6', 'Neurônios colinérgicos do prosencéfalo basal (área septal, banda diagonal, núcleo basal de Meynert), que projetam ao córtex e ao hipocampo.'],
 };
 Object.entries(F5_NOVOS).forEach(([id, [nome, grp, cor, f]]) => M(id, nome, grp, cor, f, '', ''));
-REF(Object.keys(F5_NOVOS).filter(id => /^tal_|^zona/.test(id)), 'Forma: Allen Human Reference Atlas 3D 2020 (CC BY 4.0). Texto: a conferir no Machado (cap. 25, tálamo).');
-REF(Object.keys(F5_NOVOS).filter(id => /^hip_(pre|para|sup|ant|peri|ven|dor|arq|lat|tub|pos)|nleito/.test(id)), 'Forma: Neudorfer C et al., Sci Data 2020 (CC BY 4.0). Texto: a conferir no Machado (cap. 26, hipotálamo).');
-REF(['hip_ca1', 'hip_ca23', 'presubiculo', 'prosenc_colinergico'], 'Forma: MASSP 2.0, Bazin PL et al. 2024 (CC BY 4.0). Texto: a conferir no Machado (cap. 27).');
 M('trato_optico', 'Trato óptico', 'dien', '#f0d264', 'Vai do quiasma ao corpo geniculado lateral, contornando o pedúnculo cerebral. Leva as fibras da metade temporal da retina do mesmo lado e da metade nasal da retina do lado oposto.', '', 'Lesão: hemianopsia homônima do lado oposto.');
 M('nucleos_septais', 'Núcleos septais', 'limbic', '#c08fe0', 'Grupos de neurônios abaixo do rostro do corpo caloso e adiante da comissura anterior, na área septal. Ligam-se ao hipocampo pelo fórnice e ao hipotálamo.', '', '');
-REF(['trato_optico', 'nucleos_septais'], 'Forma: Allen Human Reference Atlas 3D 2020 (CC BY 4.0). Texto: a conferir no Machado (cap. 27 e 29).');
 // peças vistas só quando escolhidas: partes que ficariam dentro (ou por cima) da peça inteira
 const F5_SO_SEL = new Set(['capsext', 'capsextr', 'hip_ca1', 'hip_ca23', 'giroden', 'presubiculo', 'subiculo', 'prosenc_colinergico']);
 // esquemas sem peça real correspondente que atravessariam as peças reais: saem, mas voltam quando escolhidos

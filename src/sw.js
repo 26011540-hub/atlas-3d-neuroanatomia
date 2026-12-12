@@ -9,21 +9,13 @@ const NUCLEO = 'mimir-nucleo-' + VERSAO, MODELOS = 'mimir-modelos', EXTERNOS = '
 const LISTA_NUCLEO = [
   './', './atlas-3d-neuroanatomia.html', './index.html', './manifest.webmanifest',
   './icones/mimir.svg', './icones/mimir-180.png', './icones/mimir-192.png', './icones/mimir-512.png',
-  './dados_brainder/cortex.glb',
+  './dados_brainder/cortex.glb', './vendor/three.min.js', './vendor/GLTFLoader.js', './vendor/meshopt_decoder.js',
   './models/cerebelo_suit_nucleos.glb', './models/cerebelo_sereno_medio.glb', './models/cerebelo_sereno_toque.glb', './models/cortes_coronais.bin', './models/cortes_coronais.json', './models/cerebelo_sereno_estudo.glb',
   './models/topbrain_vasos.glb', './models/topbrain_vasos.json',
   './models/bolachas_tronco/bolachas_tronco.json', './models/bolachas_tronco/pilha/pilha.json'
 ];
-const LISTA_EXTERNOS = [
-  'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js',
-  'https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js',
-  'https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/libs/meshopt_decoder.js'
-];
 self.addEventListener('install', ev => {
-  ev.waitUntil(Promise.all([
-    caches.open(NUCLEO).then(c => c.addAll(LISTA_NUCLEO)),
-    caches.open(EXTERNOS).then(c => Promise.all(LISTA_EXTERNOS.map(u => fetch(u, { mode: 'no-cors' }).then(r => c.put(u, r)).catch(() => {}))))
-  ]).then(() => self.skipWaiting()));
+  ev.waitUntil(caches.open(NUCLEO).then(c => c.addAll(LISTA_NUCLEO)).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', ev => {
   ev.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('mimir-nucleo-') && k !== NUCLEO).map(k => caches.delete(k)))).then(() => self.clients.claim()));

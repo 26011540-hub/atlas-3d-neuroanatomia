@@ -153,12 +153,12 @@ fontes:
   - id: diedrichsen2009
     nome: "Atlas probabilístico dos lóbulos e núcleos do cerebelo (Diedrichsen et al. 2009; SUIT)"
     url_original: "https://github.com/DiedrichsenLab/cerebellar_atlases/tree/master/Diedrichsen_2009"
-    doi: "10.1016/j.neuroimage.2009.01.045"   # DOI escrito de memória; as referências abaixo vêm do atlas_description.json
+    doi: "10.1016/j.neuroimage.2009.01.045"
     licenca: "CC BY (Atribuição), conforme o README da coleção cerebellar_atlases (sem versão indicada)"
     comercial_permitido: true
     share_alike: false
-    credito_exato: "Lóbulos e núcleos do cerebelo: Diedrichsen J, Balsters JH, Flavell J, Cussans E, Ramnani N. A probabilistic atlas of the human cerebellum. NeuroImage 2009; e Diedrichsen J, Maderwald S, Küper M, et al. Imaging the deep cerebellar nuclei: a probabilistic atlas and normalization procedure. NeuroImage 2011. Coleção cerebellar_atlases do Diedrichsen Lab (CC BY)."
-    credito_conferido: true    # referências conferidas em atlas_description.json e licença no README do repositório (18/11/2026)
+    credito_exato: "Lóbulos e núcleos do cerebelo: Diedrichsen J, Balsters JH, Flavell J, Cussans E, Ramnani N. A probabilistic MR atlas of the human cerebellum. NeuroImage 2009;46:39-46, doi:10.1016/j.neuroimage.2009.01.045; e Diedrichsen J, Maderwald S, Küper M, et al. Imaging the deep cerebellar nuclei: a probabilistic atlas and normalization procedure. NeuroImage 2011;54:1786-1794, doi:10.1016/j.neuroimage.2010.10.035. Coleção cerebellar_atlases do Diedrichsen Lab (CC BY)."
+    credito_conferido: true    # conferido em 12/12/2026: PubMed, PMID 19457380 e 20965257
     espaco: "MNI152NLin2009cSymC (MNISym), o MNI ICBM152 2009c simétrico"
     downloads:
       - arquivo: "atl-Anatom_space-MNISym_dseg.nii"
@@ -173,12 +173,12 @@ fontes:
   - id: mni_icbm152_2009b
     nome: "Molde MNI ICBM152 2009b não linear assimétrico (TemplateFlow, MNI152NLin2009bAsym)"
     url_original: "https://github.com/templateflow/tpl-MNI152NLin2009bAsym"
-    doi: "10.1016/j.neuroimage.2010.07.033"   # Fonov et al. 2011; DOI escrito de memória
+    doi: "10.1016/j.neuroimage.2010.07.033"
     licenca: "Licença do MNI/McGill: uso, cópia, modificação e distribuição livres, com o aviso de copyright em todas as cópias"
     comercial_permitido: true
     share_alike: false
-    credito_exato: "Molde MNI ICBM152 2009b: Fonov V, Evans AC, Botteron K, Almli CR, McKinstry RC, Collins DL. Unbiased average age-appropriate atlases for pediatric studies. NeuroImage 2011. Copyright (C) 1993-2004 Louis Collins, McConnell Brain Imaging Centre, Montreal Neurological Institute, McGill University. Distribuído pelo TemplateFlow."
-    credito_conferido: false   # aviso de copyright conferido no LICENSE do repositório (18/11/2026); referência e DOI escritos de memória
+    credito_exato: "Molde MNI ICBM152 2009b: Fonov V, Evans AC, Botteron K, Almli CR, McKinstry RC, Collins DL. Unbiased average age-appropriate atlases for pediatric studies. NeuroImage 2011;54:313-327. Copyright (C) 1993-2004 Louis Collins, McConnell Brain Imaging Centre, Montreal Neurological Institute, McGill University. Distribuído pelo TemplateFlow."
+    credito_conferido: true    # conferido em 12/12/2026: PubMed, PMID 20656036; copyright no LICENSE do repositório
     uso: "só no processamento (registro do T1 do Lüsebrink ao espaço do MASSP); nenhum dado do molde vai para o atlas"
     downloads:
       - arquivo: "tpl-MNI152NLin2009bAsym_res-1_T1w.nii.gz"
@@ -191,8 +191,8 @@ fontes:
     licenca: "CC0"
     comercial_permitido: true
     share_alike: false
-    credito_exato: "T1 de 250 µm: Lüsebrink F, Mattern H, Yakupov R, Acosta-Cabronero J, Ashtarayeh M, Oeltze-Jafra S, Speck O. Comprehensive ultrahigh resolution whole brain in vivo MRI dataset as a human phantom. Sci Data 2021. OpenNeuro ds003563 v1.1.0, doi:10.18112/openneuro.ds003563.v1.1.0 (CC0)."
-    credito_conferido: true    # autores, licença e DOI conferidos em dataset_description.json pela API do OpenNeuro (18/11/2026); o DOI do artigo não foi conferido
+    credito_exato: "T1 de 250 µm: Lüsebrink F, Mattern H, Yakupov R, Acosta-Cabronero J, Ashtarayeh M, Oeltze-Jafra S, Speck O. Comprehensive ultrahigh resolution whole brain in vivo MRI dataset as a human phantom. Sci Data 2021;8:138, doi:10.1038/s41597-021-00923-w. OpenNeuro ds003563 v1.1.0, doi:10.18112/openneuro.ds003563.v1.1.0 (CC0)."
+    credito_conferido: true    # conferido em 12/12/2026: PubMed, PMID 34035308, e API do OpenNeuro
     downloads:
       - arquivo: "sub-yv98_ses-4496_run-01+02+03+04_offline_reconstruction_denoised-BM4D-manual_T1w_biasCorrected.nii.gz"
         url: "https://openneuro.org/crn/datasets/ds003563/snapshots/1.1.0/files/derivatives:sub-yv98:250um:averages:sub-yv98_ses-4496_run-01+02+03+04_offline_reconstruction_denoised-BM4D-manual_T1w_biasCorrected.nii.gz"
@@ -260,8 +260,8 @@ fontes:
     licenca: "CC BY 4.0"
     comercial_permitido: true
     share_alike: false
-    credito_exato: "Hipotálamo: Neudorfer C, Germann J, Elias GJB, Gramer R, Boutet A, et al. A high-resolution in vivo magnetic resonance imaging atlas of the human hypothalamic region. Sci Data 2020. Zenodo, doi:10.5281/zenodo.3942115 (CC BY 4.0)."
-    credito_conferido: true    # autores, licença e registro conferidos na API do Zenodo (19/11/2026); o título do artigo foi escrito de memória
+    credito_exato: "Hipotálamo: Neudorfer C, Germann J, Elias GJB, Gramer R, Boutet A, Lozano AM. A high-resolution in vivo magnetic resonance imaging atlas of the human hypothalamic region. Sci Data 2020;7:305, doi:10.1038/s41597-020-00644-6. Zenodo, doi:10.5281/zenodo.3942115 (CC BY 4.0)."
+    credito_conferido: true    # conferido em 12/12/2026: PubMed, PMID 32934244, e API do Zenodo
     espaco: "MNI152 2009b"
     downloads:
       - arquivo: "MNI152b_atlas_labels_0.25mm.nii.gz"
@@ -281,8 +281,8 @@ fontes:
     licenca: "CC BY 4.0"
     comercial_permitido: true
     share_alike: false
-    credito_exato: "Núcleos do tálamo: Allen Human Reference Atlas – 3D, 2020 (RRID:SCR_017764), version 1.0.0, Allen Institute for Brain Science, CC BY 4.0."
-    credito_conferido: false   # conferir no README.pdf baixado (espaço, versão e texto de citação pedido)
+    credito_exato: "Ding SL, Royall JJ, Sunkin SM, Facer BAC, Lesnar P, Bernard A, Ng L, Lein ES (2020). Allen Human Reference Atlas – 3D, 2020, RRID:SCR_017764, version 1.0.0. © 2019 Allen Institute for Brain Science, CC BY 4.0. Núcleos do tálamo, núcleos da base, límbico e mesencéfalo."
+    credito_conferido: true    # conferido em 12/12/2026: README.pdf oficial e página da comunidade Allen
     downloads:
       - arquivo: "annotation_full.nii.gz"
         url: "https://download.alleninstitute.org/informatics-archive/allen_human_reference_atlas_3d_2020/version_1/annotation_full.nii.gz"
@@ -387,11 +387,11 @@ fontes:
     nome: "Territórios arteriais JHU (Liu et al. 2023)"
     url_original: "https://www.nitrc.org/projects/arterialatlas/"
     doi: "10.1038/s41597-022-01923-0"
-    licenca: "CC BY-SA 4.0"
+    licenca: "CC BY (Atribuição), conforme a página do projeto no NITRC, sem versão indicada"
     comercial_permitido: true
-    share_alike: true
+    share_alike: false
     credito_exato: "Territórios arteriais: Liu CF, Hsu J, Xu X, et al. Digital 3D Brain MRI Arterial Territories Atlas. Sci Data 2023;10:74. doi:10.1038/s41597-022-01923-0. Arquivos do NITRC (nitrc.org/projects/arterialatlas), cópia no OSF (osf.io/e3r7b)."
-    credito_conferido: false   # licença CC BY-SA 4.0 escrita de memória; conferir no arquivo baixado e no NITRC (fora do ar em 19/11/2026)
+    credito_conferido: true    # conferido em 12/12/2026: PubMed, PMID 36739282; licença "Attribution" na página do projeto no NITRC
     downloads:
       - arquivo: "Arterial.zip"
         url: "https://osf.io/download/e3r7b/"
@@ -426,7 +426,7 @@ fontes:
     licenca: "CC BY 4.0"
     comercial_permitido: true
     share_alike: false
-    credito_exato: "Sieber D, Erfurt P, John S, et al. The OpenEar library of 3D models of the human temporal bone based on computed tomography and micro-slicing. Sci Data 2019;6:180297. Zenodo 1473724, CC BY 4.0."
+    credito_exato: "Sieber D, Erfurt P, John S, et al. The OpenEar library of 3D models of the human temporal bone based on computed tomography and micro-slicing. Sci Data 2019;6:180297, doi:10.1038/sdata.2018.297. Zenodo 1473724, CC BY 4.0."
     credito_conferido: false   # texto e DOI escritos de memória; conferir na página da fonte ao baixar
     verificacao_link_2026_11_17: "ok"
   - id: fipat_ta2017
@@ -732,7 +732,7 @@ assets:
     processamento: >-
       ARTERIAL1_2mm.nii.gz (MNI do FSL) gravado como uint8 cru; classes do app (ACA, ACM, ACP, corióidea anterior,
       vertebrobasilar) atribuídas pelo Mímir; no app, cada vértice do córtex é levado ao MNI pela inversa da afim de
-      mni_para_mimir.py. Script: scripts/process/jhu_territorios.py. Derivado de obra CC BY-SA (a conferir).
+      mni_para_mimir.py. Script: scripts/process/jhu_territorios.py. Derivado de obra com licença de atribuição (CC BY).
     data_download: "2026-11-19"
   - id: jhu_territorios_json
     arquivo: "models/jhu_territorios.json"
