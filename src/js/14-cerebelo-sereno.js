@@ -55,7 +55,7 @@ const CBS = { modo: 'atlas', colorir: 'lobulos', ladoFunc: -1, malhas: {}, carre
 const CBS_ARQ = { folhas: 'models/cerebelo_sereno_folhas.glb', leve: 'models/cerebelo_sereno_leve.glb', estudo: 'models/cerebelo_sereno_estudo.glb' };
 // níveis de detalhe das folhas: 'leve' (250 mil triângulos) de longe e em telas de toque; 'folhas' (700 mil) de perto
 const CBS_TOQUE = !!(window.matchMedia && matchMedia('(pointer: coarse)').matches), CBS_PERTO = 24;
-if (CBS_TOQUE) CBS_ARQ.leve = 'models/cerebelo_sereno_toque.glb';   // celular: 98 mil triângulos em vez de 250 mil
+CBS_ARQ.leve = CBS_TOQUE ? 'models/cerebelo_sereno_toque.glb' : 'models/cerebelo_sereno_medio.glb';   // 98 mil triângulos no celular e 140 mil no computador, em vez de 250 mil (de perto entra o completo)
 const CBS_LOBO_COR = { cb_ant: '#f0a33c', cb_post: '#d65f7a', cb_fn: '#5cb85c' };   // três tons bem distintos: os lobos se leem de longe; os lóbulos variam em volta deles
 let cbsLoader = null;
 // Folhas e Lobos usam a malha com as folhas (no nível de detalhe da distância); Estudo, a envoltória lisa

@@ -1791,7 +1791,7 @@ const canvas = document.getElementById('gl');
 const stageEl = document.getElementById('stage');
 const loadEl = document.getElementById('load');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, window.matchMedia && matchMedia('(pointer: coarse)').matches ? 1.5 : 2));
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2.5));   // parado desenha um quadro só: pode usar toda a nitidez da tela
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(35, 1, 0.5, 300);
 scene.add(camera);
@@ -1799,7 +1799,22 @@ scene.add(camera);
 // a hemisférica e o preenchimento só evitam sombra chapada.
 const luzAmb = new THREE.HemisphereLight(0xffffff, 0x6f7a84, 0.5); scene.add(luzAmb);
 const luzPrin = new THREE.DirectionalLight(0xffffff, 0.85); luzPrin.position.set(-0.75, 0.95, 0.7); camera.add(luzPrin);
-const luzPre = new THREE.DirectionalLight(0xdfe8ff, 0.2); luzPre.position.set(0.9, -0.5, 0.5); camera.add(luzPre);
+const luzPre = new THREE.DirectionalLight(0xdfe8ff, 0.2); luzPre.position.set(0.9, 0.55, -0.8); camera.add(luzPre);   // contraluz: desenha a borda das peças
+// acabamento dos tecidos, dentro do próprio material padrão: o reflexo suave de um painel de luz (cima, à esquerda), conforme a
+// umidade da peça, e o contorno um pouco mais escuro, que separa giros e vasos vizinhos. Um mapa de ambiente daria o mesmo
+// efeito, mas mais que dobrava o tempo de cada quadro (medido: 22 -> 51 ms)
+THREE.ShaderChunk.lights_fragment_end += `
+#ifdef STANDARD
+{
+  vec3 vN = normalize( normal ), vV = normalize( vViewPosition ); float nv = saturate( dot( vN, vV ) );
+  float contorno = 0.72 + 0.28 * smoothstep( 0.0, 0.55, nv );
+  reflectedLight.directDiffuse *= contorno; reflectedLight.indirectDiffuse *= contorno;
+  vec3 rf = reflect( - vV, vN ); float umido = 1.0 - roughnessFactor;
+  float painel = smoothstep( 0.55, 0.97, dot( rf, vec3( -0.4558, 0.7794, 0.4295 ) ) );
+  reflectedLight.indirectSpecular += vec3( 0.93, 0.97, 1.0 ) * painel * umido * umido * 0.3;
+}
+#endif
+`;
 var sujo = 3;                         // quantos quadros ainda precisam ser desenhados
 function marca() { sujo = 3; }
 function aplicarTema() {
@@ -1809,8 +1824,8 @@ function aplicarTema() {
   const lum = ((n >> 16 & 255) * 0.299 + (n >> 8 & 255) * 0.587 + (n & 255) * 0.114) / 255;
   const escuro = true || lum < 0.4;   // o palco agora é sempre escuro, nos dois temas
   // no tema escuro o fundo não rebate luz: menos ambiente, mais luz principal, para o sulco continuar escuro
-  luzAmb.intensity = escuro ? 0.4 : 0.52; luzAmb.groundColor.setHex(escuro ? 0x3a4650 : 0x7a858f);
-  luzPrin.intensity = escuro ? 0.98 : 0.82; luzPre.intensity = escuro ? 0.16 : 0.22;
+  luzAmb.intensity = escuro ? 0.38 : 0.46; luzAmb.groundColor.setHex(escuro ? 0x3a4650 : 0x7a858f);
+  luzPrin.intensity = escuro ? 0.9 : 0.82; luzPre.intensity = escuro ? 0.24 : 0.24;
 }
 aplicarTema();
 if (window.matchMedia) { const mq = window.matchMedia('(prefers-color-scheme: dark)'); (mq.addEventListener ? mq.addEventListener('change', aplicarTema) : mq.addListener(aplicarTema)); }
@@ -1824,8 +1839,8 @@ function itemOf(id) { return ITEMS[id] || (ITEMS[id] = { meta: META[id], meshes:
 function register(id, mesh, side, grp) {
   const it = itemOf(id), g0 = grp || META[id].grp, mt = mesh.material;
   if (mt && mt.isMeshStandardMaterial && !mesh.userData.cortex) {   // acabamento por tecido: vasos úmidos, nervos acetinados, branca fosca
-    if (g0 === 'art' || g0 === 'ven') { mt.roughness = 0.3; mt.metalness = 0.05; }
-    else if (g0 === 'nc') { mt.roughness = 0.42; }
+    if (g0 === 'art' || g0 === 'ven') { mt.roughness = 0.28; mt.metalness = 0; }
+    else if (g0 === 'nc') { mt.roughness = 0.4; }
     else if (g0 === 'vias') { mt.roughness = 0.5; }
   }
   mesh.userData = Object.assign(mesh.userData || {}, { id, side, base: META[id].color });
@@ -2020,7 +2035,7 @@ const cortexMeshes = [];
     }
     const p0 = g.attributes.position.array.slice(), n0 = g.attributes.normal.array.slice();
     [1, -1].forEach(sx => {   // a mesma geometria serve aos dois lados; o direito é o esquerdo espelhado
-      const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: META[id].color, vertexColors: true, roughness: 0.82, metalness: 0, side: THREE.DoubleSide }));
+      const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: META[id].color, vertexColors: true, roughness: 0.58, metalness: 0, side: THREE.DoubleSide }));
       m.matrixAutoUpdate = false; m.matrix.copy(sx > 0 ? o.matrixWorld : ESPELHO.clone().multiply(o.matrixWorld));
       m.renderOrder = 2; m.frustumCulled = false;
       m.userData = { cortex: true, dk, dono: sx > 0, p0, n0, p1: g.attributes._inflated.array, n1: g.attributes._inflated_n.array };
@@ -2384,7 +2399,7 @@ marcaT('envelopes');
   const PARTES = ['mesenc', 'ponte', 'bulbo'], Q = [], T = [], TAG = [], solda = new Map();
   // tudo abaixo (solda, refinamento, suavização, acidentes, divisão em peças: ~1 s) fica guardado no aparelho (IndexedDB,
   // 15-carga.js) depois da primeira abertura. Aumentar _v se mudar qualquer passo do cálculo.
-  const chaveGeo = 'tronco' + PARTES.map(id => ITEMS[id].meshes[0].geometry.attributes.position.count).join('-') + (window.matchMedia && matchMedia('(pointer: coarse)').matches ? 't' : 'm') + '_v1';
+  const chaveGeo = 'tronco' + PARTES.map(id => ITEMS[id].meshes[0].geometry.attributes.position.count).join('-') + (window.matchMedia && matchMedia('(pointer: coarse)').matches ? 't' : 'm') + '_v2';
   const guardado = window.MIMIR_GEO && window.MIMIR_GEO[chaveGeo], temCache = !!(guardado && guardado.P && guardado.N && guardado.C && guardado.G);
   if (!temCache) {
     PARTES.forEach((id, pi) => {
@@ -2401,7 +2416,7 @@ marcaT('envelopes');
   } else {
     // 2. refina (arestas longas divididas, sem rachaduras), levando junto a parte de cada triângulo
     let tri = T, tag = TAG;
-    const L = window.matchMedia && matchMedia('(pointer: coarse)').matches ? 0.055 : 0.035;
+    const L = window.matchMedia && matchMedia('(pointer: coarse)').matches ? 0.055 : 0.044;
     for (let it = 0; it < 7; it++) {
       const mid = new Map(), out = [], otag = []; let any = false;
       const md = (a, b) => { const key = a < b ? a * K + b : b * K + a; let r = mid.get(key); if (r === undefined) { const d = Math.hypot(Q[a * 3] - Q[b * 3], Q[a * 3 + 1] - Q[b * 3 + 1], Q[a * 3 + 2] - Q[b * 3 + 2]); if (d <= L) r = -1; else { r = Q.length / 3; Q.push((Q[a * 3] + Q[b * 3]) / 2, (Q[a * 3 + 1] + Q[b * 3 + 1]) / 2, (Q[a * 3 + 2] + Q[b * 3 + 2]) / 2); any = true; } mid.set(key, r); } return r; };
@@ -3804,6 +3819,29 @@ function legenda() {
   legEl.hidden = !L.length; if (legEl.dataset.h !== html) { legEl.innerHTML = html; legEl.dataset.h = html; }
 }
 
+/* ===== O QUE PRECISA SER DESENHADO =====
+   Antes de cada quadro que muda: (1) peça opaca sai da fila das transparentes (que o navegador ordena e mistura uma a uma);
+   (2) núcleos e feixes dentro de um tronco opaco não aparecem: ficam fora do desenho e do clique (camada 0 desligada);
+   (3) peça fechada e opaca é pintada só por fora (o lado de dentro custava 30% do quadro), menos quando algo a abre:
+   bisturi, cortes ou transparência; (4) as peças da frente são pintadas antes, e o que está atrás delas nem chega a ser. */
+const _pfD = new THREE.Vector3(), _pfC = new THREE.Vector3();
+function profundidades() {
+  camera.getWorldDirection(_pfD);
+  for (const m of ALLMESH) { if (!m.visible || !m.parent || !m.parent.visible) continue; const g = m.geometry; if (!g.boundingSphere) g.computeBoundingSphere(); m._z = _pfC.copy(g.boundingSphere.center).applyMatrix4(m.matrixWorld).sub(camera.position).dot(_pfD) - g.boundingSphere.radius * 0.5; }
+}
+renderer.setOpaqueSort((a, b) => a.groupOrder - b.groupOrder || a.renderOrder - b.renderOrder || (a.object._z || 0) - (b.object._z || 0) || a.id - b.id);
+const DENTRO_TRONCO = /^(nu(oliva[mds]?|grac|cun(ac)?|pont)|freticular|ctrap|flm|snegra|rubro|massp_.*)$/;
+function prepararDesenho() {
+  const t = ITEMS.ponte && ITEMS.ponte.meshes[0], fechado = !!t && t.visible && !!grpObj.stem.visible && t.material.opacity > 0.95 && !state.hideL && !state.hideR && !state.removidos.size && !(state.bol && state.bol.on) && !state.troncoIso && !state.separado && !t.material.clippingPlanes;
+  const aberto = state.removidos.size > 0 || (state.bol && state.bol.on) || state.troncoIso || state.separado || state.inflada || (typeof CBT !== 'undefined' && CBT.painel) || (typeof MED !== 'undefined' && MED.on);
+  for (const m of ALLMESH) {
+    const mt = m.material, u = m.userData;
+    if (u._fech === undefined) u._fech = !!(u.cortex || u.mimir || u.f5 || u.massp || u.id === 'cb_sereno') && !u.sulcoSup && mt.isMeshStandardMaterial === true;
+    if (u._fech) { const lado = !aberto && mt.opacity > 0.995 && !mt.clippingPlanes ? THREE.FrontSide : THREE.DoubleSide; if (mt.side !== lado) { mt.side = lado; mt.needsUpdate = true; } } if (!mt.map && !mt.alphaTest && mt.isMeshStandardMaterial && !m.userData.sulcoSup && !m.userData.sulco && !m.userData.cortex) { const tr = mt.opacity < 0.995; if (mt.transparent !== tr) mt.transparent = tr; }
+    if (m.userData._dt === undefined) m.userData._dt = DENTRO_TRONCO.test(m.userData.id);
+    if (m.userData._dt && (m.layers.mask === 0) !== fechado) { if (fechado) m.layers.disable(0); else m.layers.enable(0); }
+  }
+}
 /* ===== LOOP ===== */
 function resize() {
   marca();
@@ -3815,11 +3853,12 @@ new ResizeObserver(resize).observe(stageEl); resize();
 let tPrev = performance.now();
 // Desenha só quando algo muda: câmera em movimento, animação (girar, inflar, líquor, setas) ou interação.
 let camAnt = '';
-// resolução que se adapta: em movimento, se o aparelho não acompanha, desenha com menos pontos; ao parar, volta à nitidez cheia
-const PR0 = renderer.getPixelRatio(); let qEsc = 1, qAgora = 1, qMed = 16, qMov = 0, qAnt = false;
+// resolução em movimento: parado usa toda a nitidez da tela; girando, se o aparelho não acompanha, baixa aos poucos, mas nunca
+// abaixo de 1,25 ponto por ponto de tela (1 em tela comum). Medido: abaixo disso a imagem piora muito e quase não fica mais rápida
+const PR0 = renderer.getPixelRatio(), PRM = Math.min(PR0, 1.25); let qEsc = Math.min(1, 1.75 / PR0), qAgora = 1, qMed = 16, qMov = 0, qAnt = false;
 function qualidade(t, mexendo, real) {
   if (mexendo) {
-    if (qAnt && real < 400) { qMed += (real - qMed) * 0.2; if (qMed > 34 && qEsc > 0.45) { qEsc = Math.max(0.45, qEsc * 0.8); qMed = 24; } }
+    if (qAnt && real < 400) { qMed += (real - qMed) * 0.2; if (qMed > 36 && PR0 * qEsc > PRM) { qEsc = Math.max(PRM / PR0, qEsc * 0.85); qMed = 24; } }
     qMov = t; if (qAgora !== qEsc) { qAgora = qEsc; renderer.setPixelRatio(PR0 * qAgora); }
   } else if (qAgora !== 1 && t - qMov > 180) { qAgora = 1; renderer.setPixelRatio(PR0); marca(); }
   qAnt = mexendo;
@@ -3831,12 +3870,13 @@ function frame(t) {
   const ch = cam.theta.toFixed(4) + ',' + cam.phi.toFixed(4) + ',' + cam.dist.toFixed(3) + ',' + cam.target.x.toFixed(3) + ',' + cam.target.y.toFixed(3) + ',' + cam.target.z.toFixed(3) + ',' + cam.rol.toFixed(4);
   const mexeu = ch !== camAnt; camAnt = ch; qualidade(t, mexeu, real);
   const anima = auto || inflT !== (state.inflada ? 1 : 0) || fluxoGrp.visible || setaGrp.visible || (typeof animando === 'function' && animando()) || bolAnimando();
-  if (mexeu || anima || sujo > 0) { placeCamera(); renderer.render(scene, camera); stepRotulos(); legenda(); if (sujo > 0) sujo--; }
+  if (sujo > 0) prepararDesenho();
+  if (mexeu || anima || sujo > 0) { placeCamera(); profundidades(); renderer.render(scene, camera); stepRotulos(); legenda(); if (sujo > 0) sujo--; }
   requestAnimationFrame(frame);
 }
 ['click', 'input', 'change', 'wheel', 'keydown', 'pointerup'].forEach(ev => document.addEventListener(ev, marca, true));
 applyVisibility(); applyAppearance(); placeCamera();
-if (/debug/.test(location.hash)) window.atlasDebug = { TEMPOS: () => TEMPOS, META, THREE, scene, camera, cam, camGoal, state, ITEMS, ALLMESH, ENV, CONT, SYLV, MARCOS, cortexMeshes, select, setView, setInflada, applyVisibility, applyAppearance, syncLayerUI: () => syncLayerUI() };
+if (/debug/.test(location.hash)) window.atlasDebug = { TEMPOS: () => TEMPOS, META, THREE, renderer, scene, camera, cam, camGoal, state, ITEMS, ALLMESH, ENV, CONT, SYLV, MARCOS, cortexMeshes, select, setView, setInflada, applyVisibility, applyAppearance, syncLayerUI: () => syncLayerUI() };
 
 /* ===== PROGRESSO DO ESTUDO (interface, etapa 2) =====
    Fica só no aparelho (localStorage 'mimir-progresso'): nada sai do navegador. Guarda as lições abertas, os acertos e
@@ -4914,7 +4954,7 @@ const CBS = { modo: 'atlas', colorir: 'lobulos', ladoFunc: -1, malhas: {}, carre
 const CBS_ARQ = { folhas: 'models/cerebelo_sereno_folhas.glb', leve: 'models/cerebelo_sereno_leve.glb', estudo: 'models/cerebelo_sereno_estudo.glb' };
 // níveis de detalhe das folhas: 'leve' (250 mil triângulos) de longe e em telas de toque; 'folhas' (700 mil) de perto
 const CBS_TOQUE = !!(window.matchMedia && matchMedia('(pointer: coarse)').matches), CBS_PERTO = 24;
-if (CBS_TOQUE) CBS_ARQ.leve = 'models/cerebelo_sereno_toque.glb';   // celular: 98 mil triângulos em vez de 250 mil
+CBS_ARQ.leve = CBS_TOQUE ? 'models/cerebelo_sereno_toque.glb' : 'models/cerebelo_sereno_medio.glb';   // 98 mil triângulos no celular e 140 mil no computador, em vez de 250 mil (de perto entra o completo)
 const CBS_LOBO_COR = { cb_ant: '#f0a33c', cb_post: '#d65f7a', cb_fn: '#5cb85c' };   // três tons bem distintos: os lobos se leem de longe; os lóbulos variam em volta deles
 let cbsLoader = null;
 // Folhas e Lobos usam a malha com as folhas (no nível de detalhe da distância); Estudo, a envoltória lisa

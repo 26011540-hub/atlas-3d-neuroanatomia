@@ -187,6 +187,29 @@ function legenda() {
   legEl.hidden = !L.length; if (legEl.dataset.h !== html) { legEl.innerHTML = html; legEl.dataset.h = html; }
 }
 
+/* ===== O QUE PRECISA SER DESENHADO =====
+   Antes de cada quadro que muda: (1) peça opaca sai da fila das transparentes (que o navegador ordena e mistura uma a uma);
+   (2) núcleos e feixes dentro de um tronco opaco não aparecem: ficam fora do desenho e do clique (camada 0 desligada);
+   (3) peça fechada e opaca é pintada só por fora (o lado de dentro custava 30% do quadro), menos quando algo a abre:
+   bisturi, cortes ou transparência; (4) as peças da frente são pintadas antes, e o que está atrás delas nem chega a ser. */
+const _pfD = new THREE.Vector3(), _pfC = new THREE.Vector3();
+function profundidades() {
+  camera.getWorldDirection(_pfD);
+  for (const m of ALLMESH) { if (!m.visible || !m.parent || !m.parent.visible) continue; const g = m.geometry; if (!g.boundingSphere) g.computeBoundingSphere(); m._z = _pfC.copy(g.boundingSphere.center).applyMatrix4(m.matrixWorld).sub(camera.position).dot(_pfD) - g.boundingSphere.radius * 0.5; }
+}
+renderer.setOpaqueSort((a, b) => a.groupOrder - b.groupOrder || a.renderOrder - b.renderOrder || (a.object._z || 0) - (b.object._z || 0) || a.id - b.id);
+const DENTRO_TRONCO = /^(nu(oliva[mds]?|grac|cun(ac)?|pont)|freticular|ctrap|flm|snegra|rubro|massp_.*)$/;
+function prepararDesenho() {
+  const t = ITEMS.ponte && ITEMS.ponte.meshes[0], fechado = !!t && t.visible && !!grpObj.stem.visible && t.material.opacity > 0.95 && !state.hideL && !state.hideR && !state.removidos.size && !(state.bol && state.bol.on) && !state.troncoIso && !state.separado && !t.material.clippingPlanes;
+  const aberto = state.removidos.size > 0 || (state.bol && state.bol.on) || state.troncoIso || state.separado || state.inflada || (typeof CBT !== 'undefined' && CBT.painel) || (typeof MED !== 'undefined' && MED.on);
+  for (const m of ALLMESH) {
+    const mt = m.material, u = m.userData;
+    if (u._fech === undefined) u._fech = !!(u.cortex || u.mimir || u.f5 || u.massp || u.id === 'cb_sereno') && !u.sulcoSup && mt.isMeshStandardMaterial === true;
+    if (u._fech) { const lado = !aberto && mt.opacity > 0.995 && !mt.clippingPlanes ? THREE.FrontSide : THREE.DoubleSide; if (mt.side !== lado) { mt.side = lado; mt.needsUpdate = true; } } if (!mt.map && !mt.alphaTest && mt.isMeshStandardMaterial && !m.userData.sulcoSup && !m.userData.sulco && !m.userData.cortex) { const tr = mt.opacity < 0.995; if (mt.transparent !== tr) mt.transparent = tr; }
+    if (m.userData._dt === undefined) m.userData._dt = DENTRO_TRONCO.test(m.userData.id);
+    if (m.userData._dt && (m.layers.mask === 0) !== fechado) { if (fechado) m.layers.disable(0); else m.layers.enable(0); }
+  }
+}
 /* ===== LOOP ===== */
 function resize() {
   marca();
@@ -198,11 +221,12 @@ new ResizeObserver(resize).observe(stageEl); resize();
 let tPrev = performance.now();
 // Desenha só quando algo muda: câmera em movimento, animação (girar, inflar, líquor, setas) ou interação.
 let camAnt = '';
-// resolução que se adapta: em movimento, se o aparelho não acompanha, desenha com menos pontos; ao parar, volta à nitidez cheia
-const PR0 = renderer.getPixelRatio(); let qEsc = 1, qAgora = 1, qMed = 16, qMov = 0, qAnt = false;
+// resolução em movimento: parado usa toda a nitidez da tela; girando, se o aparelho não acompanha, baixa aos poucos, mas nunca
+// abaixo de 1,25 ponto por ponto de tela (1 em tela comum). Medido: abaixo disso a imagem piora muito e quase não fica mais rápida
+const PR0 = renderer.getPixelRatio(), PRM = Math.min(PR0, 1.25); let qEsc = Math.min(1, 1.75 / PR0), qAgora = 1, qMed = 16, qMov = 0, qAnt = false;
 function qualidade(t, mexendo, real) {
   if (mexendo) {
-    if (qAnt && real < 400) { qMed += (real - qMed) * 0.2; if (qMed > 34 && qEsc > 0.45) { qEsc = Math.max(0.45, qEsc * 0.8); qMed = 24; } }
+    if (qAnt && real < 400) { qMed += (real - qMed) * 0.2; if (qMed > 36 && PR0 * qEsc > PRM) { qEsc = Math.max(PRM / PR0, qEsc * 0.85); qMed = 24; } }
     qMov = t; if (qAgora !== qEsc) { qAgora = qEsc; renderer.setPixelRatio(PR0 * qAgora); }
   } else if (qAgora !== 1 && t - qMov > 180) { qAgora = 1; renderer.setPixelRatio(PR0); marca(); }
   qAnt = mexendo;
@@ -214,10 +238,11 @@ function frame(t) {
   const ch = cam.theta.toFixed(4) + ',' + cam.phi.toFixed(4) + ',' + cam.dist.toFixed(3) + ',' + cam.target.x.toFixed(3) + ',' + cam.target.y.toFixed(3) + ',' + cam.target.z.toFixed(3) + ',' + cam.rol.toFixed(4);
   const mexeu = ch !== camAnt; camAnt = ch; qualidade(t, mexeu, real);
   const anima = auto || inflT !== (state.inflada ? 1 : 0) || fluxoGrp.visible || setaGrp.visible || (typeof animando === 'function' && animando()) || bolAnimando();
-  if (mexeu || anima || sujo > 0) { placeCamera(); renderer.render(scene, camera); stepRotulos(); legenda(); if (sujo > 0) sujo--; }
+  if (sujo > 0) prepararDesenho();
+  if (mexeu || anima || sujo > 0) { placeCamera(); profundidades(); renderer.render(scene, camera); stepRotulos(); legenda(); if (sujo > 0) sujo--; }
   requestAnimationFrame(frame);
 }
 ['click', 'input', 'change', 'wheel', 'keydown', 'pointerup'].forEach(ev => document.addEventListener(ev, marca, true));
 applyVisibility(); applyAppearance(); placeCamera();
-if (/debug/.test(location.hash)) window.atlasDebug = { TEMPOS: () => TEMPOS, META, THREE, scene, camera, cam, camGoal, state, ITEMS, ALLMESH, ENV, CONT, SYLV, MARCOS, cortexMeshes, select, setView, setInflada, applyVisibility, applyAppearance, syncLayerUI: () => syncLayerUI() };
+if (/debug/.test(location.hash)) window.atlasDebug = { TEMPOS: () => TEMPOS, META, THREE, renderer, scene, camera, cam, camGoal, state, ITEMS, ALLMESH, ENV, CONT, SYLV, MARCOS, cortexMeshes, select, setView, setInflada, applyVisibility, applyAppearance, syncLayerUI: () => syncLayerUI() };
 

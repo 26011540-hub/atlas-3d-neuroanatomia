@@ -23,7 +23,7 @@ const cortexMeshes = [];
     }
     const p0 = g.attributes.position.array.slice(), n0 = g.attributes.normal.array.slice();
     [1, -1].forEach(sx => {   // a mesma geometria serve aos dois lados; o direito é o esquerdo espelhado
-      const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: META[id].color, vertexColors: true, roughness: 0.82, metalness: 0, side: THREE.DoubleSide }));
+      const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: META[id].color, vertexColors: true, roughness: 0.58, metalness: 0, side: THREE.DoubleSide }));
       m.matrixAutoUpdate = false; m.matrix.copy(sx > 0 ? o.matrixWorld : ESPELHO.clone().multiply(o.matrixWorld));
       m.renderOrder = 2; m.frustumCulled = false;
       m.userData = { cortex: true, dk, dono: sx > 0, p0, n0, p1: g.attributes._inflated.array, n1: g.attributes._inflated_n.array };

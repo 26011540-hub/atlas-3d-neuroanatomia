@@ -11,7 +11,7 @@ const canvas = document.getElementById('gl');
 const stageEl = document.getElementById('stage');
 const loadEl = document.getElementById('load');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, window.matchMedia && matchMedia('(pointer: coarse)').matches ? 1.5 : 2));
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2.5));   // parado desenha um quadro só: pode usar toda a nitidez da tela
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(35, 1, 0.5, 300);
 scene.add(camera);
@@ -19,7 +19,22 @@ scene.add(camera);
 // a hemisférica e o preenchimento só evitam sombra chapada.
 const luzAmb = new THREE.HemisphereLight(0xffffff, 0x6f7a84, 0.5); scene.add(luzAmb);
 const luzPrin = new THREE.DirectionalLight(0xffffff, 0.85); luzPrin.position.set(-0.75, 0.95, 0.7); camera.add(luzPrin);
-const luzPre = new THREE.DirectionalLight(0xdfe8ff, 0.2); luzPre.position.set(0.9, -0.5, 0.5); camera.add(luzPre);
+const luzPre = new THREE.DirectionalLight(0xdfe8ff, 0.2); luzPre.position.set(0.9, 0.55, -0.8); camera.add(luzPre);   // contraluz: desenha a borda das peças
+// acabamento dos tecidos, dentro do próprio material padrão: o reflexo suave de um painel de luz (cima, à esquerda), conforme a
+// umidade da peça, e o contorno um pouco mais escuro, que separa giros e vasos vizinhos. Um mapa de ambiente daria o mesmo
+// efeito, mas mais que dobrava o tempo de cada quadro (medido: 22 -> 51 ms)
+THREE.ShaderChunk.lights_fragment_end += `
+#ifdef STANDARD
+{
+  vec3 vN = normalize( normal ), vV = normalize( vViewPosition ); float nv = saturate( dot( vN, vV ) );
+  float contorno = 0.72 + 0.28 * smoothstep( 0.0, 0.55, nv );
+  reflectedLight.directDiffuse *= contorno; reflectedLight.indirectDiffuse *= contorno;
+  vec3 rf = reflect( - vV, vN ); float umido = 1.0 - roughnessFactor;
+  float painel = smoothstep( 0.55, 0.97, dot( rf, vec3( -0.4558, 0.7794, 0.4295 ) ) );
+  reflectedLight.indirectSpecular += vec3( 0.93, 0.97, 1.0 ) * painel * umido * umido * 0.3;
+}
+#endif
+`;
 var sujo = 3;                         // quantos quadros ainda precisam ser desenhados
 function marca() { sujo = 3; }
 function aplicarTema() {
@@ -29,8 +44,8 @@ function aplicarTema() {
   const lum = ((n >> 16 & 255) * 0.299 + (n >> 8 & 255) * 0.587 + (n & 255) * 0.114) / 255;
   const escuro = true || lum < 0.4;   // o palco agora é sempre escuro, nos dois temas
   // no tema escuro o fundo não rebate luz: menos ambiente, mais luz principal, para o sulco continuar escuro
-  luzAmb.intensity = escuro ? 0.4 : 0.52; luzAmb.groundColor.setHex(escuro ? 0x3a4650 : 0x7a858f);
-  luzPrin.intensity = escuro ? 0.98 : 0.82; luzPre.intensity = escuro ? 0.16 : 0.22;
+  luzAmb.intensity = escuro ? 0.38 : 0.46; luzAmb.groundColor.setHex(escuro ? 0x3a4650 : 0x7a858f);
+  luzPrin.intensity = escuro ? 0.9 : 0.82; luzPre.intensity = escuro ? 0.24 : 0.24;
 }
 aplicarTema();
 if (window.matchMedia) { const mq = window.matchMedia('(prefers-color-scheme: dark)'); (mq.addEventListener ? mq.addEventListener('change', aplicarTema) : mq.addListener(aplicarTema)); }
@@ -44,8 +59,8 @@ function itemOf(id) { return ITEMS[id] || (ITEMS[id] = { meta: META[id], meshes:
 function register(id, mesh, side, grp) {
   const it = itemOf(id), g0 = grp || META[id].grp, mt = mesh.material;
   if (mt && mt.isMeshStandardMaterial && !mesh.userData.cortex) {   // acabamento por tecido: vasos úmidos, nervos acetinados, branca fosca
-    if (g0 === 'art' || g0 === 'ven') { mt.roughness = 0.3; mt.metalness = 0.05; }
-    else if (g0 === 'nc') { mt.roughness = 0.42; }
+    if (g0 === 'art' || g0 === 'ven') { mt.roughness = 0.28; mt.metalness = 0; }
+    else if (g0 === 'nc') { mt.roughness = 0.4; }
     else if (g0 === 'vias') { mt.roughness = 0.5; }
   }
   mesh.userData = Object.assign(mesh.userData || {}, { id, side, base: META[id].color });

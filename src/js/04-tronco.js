@@ -10,7 +10,7 @@
   const PARTES = ['mesenc', 'ponte', 'bulbo'], Q = [], T = [], TAG = [], solda = new Map();
   // tudo abaixo (solda, refinamento, suavização, acidentes, divisão em peças: ~1 s) fica guardado no aparelho (IndexedDB,
   // 15-carga.js) depois da primeira abertura. Aumentar _v se mudar qualquer passo do cálculo.
-  const chaveGeo = 'tronco' + PARTES.map(id => ITEMS[id].meshes[0].geometry.attributes.position.count).join('-') + (window.matchMedia && matchMedia('(pointer: coarse)').matches ? 't' : 'm') + '_v1';
+  const chaveGeo = 'tronco' + PARTES.map(id => ITEMS[id].meshes[0].geometry.attributes.position.count).join('-') + (window.matchMedia && matchMedia('(pointer: coarse)').matches ? 't' : 'm') + '_v2';
   const guardado = window.MIMIR_GEO && window.MIMIR_GEO[chaveGeo], temCache = !!(guardado && guardado.P && guardado.N && guardado.C && guardado.G);
   if (!temCache) {
     PARTES.forEach((id, pi) => {
@@ -27,7 +27,7 @@
   } else {
     // 2. refina (arestas longas divididas, sem rachaduras), levando junto a parte de cada triângulo
     let tri = T, tag = TAG;
-    const L = window.matchMedia && matchMedia('(pointer: coarse)').matches ? 0.055 : 0.035;
+    const L = window.matchMedia && matchMedia('(pointer: coarse)').matches ? 0.055 : 0.044;
     for (let it = 0; it < 7; it++) {
       const mid = new Map(), out = [], otag = []; let any = false;
       const md = (a, b) => { const key = a < b ? a * K + b : b * K + a; let r = mid.get(key); if (r === undefined) { const d = Math.hypot(Q[a * 3] - Q[b * 3], Q[a * 3 + 1] - Q[b * 3 + 1], Q[a * 3 + 2] - Q[b * 3 + 2]); if (d <= L) r = -1; else { r = Q.length / 3; Q.push((Q[a * 3] + Q[b * 3]) / 2, (Q[a * 3 + 1] + Q[b * 3 + 1]) / 2, (Q[a * 3 + 2] + Q[b * 3 + 2]) / 2); any = true; } mid.set(key, r); } return r; };
