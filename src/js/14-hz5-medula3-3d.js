@@ -73,7 +73,7 @@ function medMontarTodo() {
 function medTinta() {
   const G = MED3.todo; if (!G) return; const c = G.userData.casca, a = c.geometry.attributes.color.array, n = G.userData.n, ss = G.userData.ss, q = MED_INFO[state.sel], reg = q && q[2] === 'reg' && state.sel !== 'me_filum' && state.sel !== 'me_cauda' ? q : null, tS = Math.round(MED.t);
   const base = new THREE.Color('#cdbb98'), alt = new THREE.Color('#bfab86'), on = new THREE.Color('#ffcf4a'), seg = new THREE.Color('#37c3cf'), k = new THREE.Color();
-  ss.forEach((s, i) => { const t = medT(Math.max(0, Math.min(MED_FIM, s))), j = Math.round(t); k.copy(j % 2 ? alt : base); if (reg && j >= reg[0] && j <= reg[1]) k.copy(on); if (j === tS && s >= 0 && s <= MED_FIM) k.lerp(seg, 0.75); for (let m = 0; m < n; m++) { const o = (i * n + m) * 3; a[o] = k.r; a[o + 1] = k.g; a[o + 2] = k.b; } });
+  ss.forEach((s, i) => { const t = medT(Math.max(0, Math.min(MED_FIM, s))), j = Math.round(t); k.copy(j % 2 ? alt : base); if (reg && j >= reg[0] && j <= reg[1]) k.copy(on); if (MED.les && !(MED.qles && !MED.qles.resp)) { const f = medLesFaixa(MED.les, tS); if (j >= f[0] && j <= f[1] && s >= 0) { k.set('#c3271c'); } } else if (j === tS && s >= 0 && s <= MED_FIM) k.lerp(seg, 0.75); for (let m = 0; m < n; m++) { const o = (i * n + m) * 3; a[o] = k.r; a[o + 1] = k.g; a[o + 2] = k.b; } });
   c.geometry.attributes.color.needsUpdate = true; marca();
 }
 // coluna de uma estrutura ao longo da medula (vista inteira) ou linha de um sulco

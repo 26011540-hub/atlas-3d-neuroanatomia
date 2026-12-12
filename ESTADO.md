@@ -222,3 +222,6 @@ Relatório: `docs/arterias_sulcos.md`. Artérias e veias superficiais: `ART_MIMI
 
 ## Medula espinal, etapa 1 (11/12/2026)
 Relatório: `docs/medula_etapa1.md`. Modo próprio (`MED`, botão `#medBtn`), em quatro arquivos `14-hz5-medula*.js`: dados, forma (`medForma(t)`, 0 = C1 a 30 = coccígeo), 3D e tela. As malhas da medula ficam em `medGrp`, fora de `ALLMESH`; `rayAt`, `pick`, `hover`, `select`, `applyVisibility` e `stepRotulos` têm um desvio quando `MED.on`. Próximas etapas: lesões com mapa do corpo, dermátomos e reflexos, lições.
+
+## Medula espinal, etapa 2: lesões (11/12/2026)
+Relatório: `docs/medula_etapa2_lesoes.md`. `14-hz5-medula5-lesoes.js`: `MED_LES` (síndromes), `medDeficit` (cálculo por segmento e lado), `medCorpo` (corpo e dermátomos, `MED_DERM`), `medLesPainel`, teste em `MED.qles`. Próximo: dermátomos e reflexos por segmento, lições de medula.
