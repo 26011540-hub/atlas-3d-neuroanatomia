@@ -219,3 +219,6 @@ Layout em `src/js/14-hz4-tronco.js`; detalhes em `docs/tronco_visual.md`. Os lim
 
 ## Artérias, veias superficiais e sulcos redesenhados (11/12/2026)
 Relatório: `docs/arterias_sulcos.md`. Artérias e veias superficiais: `ART_MIMIR` (01-arterias-dados.js), montadas por `artGeo` em 06-arterias-veias.js (`userData.mimir`, cor por calibre nos vértices). O TopBrain só aparece no botão "Angio-RM". Sulcos: `SUL_V` (01-sulcos-dados.js), pedaços da malha do córtex com atributo `peso` (sombreador em `sulSombra`, 10-ramos-prosencefalo.js; `userData.sulcoSup`). Em `applyVisibility` o resultado agora é sempre booleano.
+
+## Medula espinal, etapa 1 (11/12/2026)
+Relatório: `docs/medula_etapa1.md`. Modo próprio (`MED`, botão `#medBtn`), em quatro arquivos `14-hz5-medula*.js`: dados, forma (`medForma(t)`, 0 = C1 a 30 = coccígeo), 3D e tela. As malhas da medula ficam em `medGrp`, fora de `ALLMESH`; `rayAt`, `pick`, `hover`, `select`, `applyVisibility` e `stepRotulos` têm um desvio quando `MED.on`. Próximas etapas: lesões com mapa do corpo, dermátomos e reflexos, lições.

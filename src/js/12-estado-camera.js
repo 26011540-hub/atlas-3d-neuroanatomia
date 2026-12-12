@@ -151,6 +151,7 @@ function setInflada(on) {
 document.getElementById('btnInfl').addEventListener('click', () => setInflada(!state.inflada));
 
 /* ===== CÂMERA (órbita própria) ===== */
+const zoomMax = () => MED.on && MED.vista === 'inteira' ? 170 : 90;   // a medula inteira tem 70 cm
 const ALVO0 = [0, 0.6, -0.4];
 const cam = { theta: Math.PI / 2, phi: Math.PI / 2 - 0.08, dist: 40, target: new THREE.Vector3(ALVO0[0], ALVO0[1], ALVO0[2]) };
 const camGoal = { theta: cam.theta, phi: cam.phi, dist: cam.dist, target: cam.target.clone() };
@@ -209,7 +210,7 @@ canvas.addEventListener('pointermove', e => {
     p.x = e.clientX; p.y = e.clientY;
     const a2 = pointers.get(ids[0]), b2 = pointers.get(ids[1]);
     const d1 = Math.hypot(a2.x - b2.x, a2.y - b2.y);
-    if (d0 > 0) { camGoal.dist = Math.max(8, Math.min(90, camGoal.dist * d0 / d1)); cam.dist = camGoal.dist; }
+    if (d0 > 0) { camGoal.dist = Math.max(8, Math.min(zoomMax(), camGoal.dist * d0 / d1)); cam.dist = camGoal.dist; }
     moved = 99; return;
   }
   const dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY;
@@ -231,5 +232,5 @@ function endPtr(e) {
 canvas.addEventListener('pointerup', endPtr);
 canvas.addEventListener('pointercancel', endPtr);
 canvas.addEventListener('contextmenu', e => e.preventDefault());
-canvas.addEventListener('wheel', e => { e.preventDefault(); camGoal.dist = Math.max(8, Math.min(90, camGoal.dist * Math.exp(e.deltaY * 0.0011))); }, { passive: false });
+canvas.addEventListener('wheel', e => { e.preventDefault(); camGoal.dist = Math.max(8, Math.min(zoomMax(), camGoal.dist * Math.exp(e.deltaY * 0.0011))); }, { passive: false });
 

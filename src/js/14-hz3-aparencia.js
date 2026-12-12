@@ -5,7 +5,7 @@
    - Tema automático, claro ou escuro (guardado no aparelho; aplicado já no <head> para não piscar).
    - Transições suaves ao trocar de modo e ao abrir painéis (desligadas com "reduzir movimento"). */
 const PAINEIS_MODO = [
-  { id: 'tipainel', titulo: 'Tronco e medula', icone: 'tronco', sair: 'tiSair' },
+  { id: 'tipainel', titulo: 'Tronco encefálico', icone: 'tronco', sair: 'tiSair' },
   { id: 'cbpainel', titulo: 'Cerebelo', icone: 'cerebelo', sair: 'cbSair', opcoes: 'cbMais' },
   { id: 'bolpainel', titulo: 'Cortes coronais', icone: 'cortes', sair: 'bolSair', opcoes: 'bolMais' }
 ];
@@ -33,7 +33,7 @@ function aparPaineis() {
 // ícones nos botões de modo; "Bolachas" vira "Cortes" (o título explica que são as bolachas coronais)
 function aparModos() {
   const cb = document.getElementById('cbpainel'), mais = document.getElementById('cbMais'); if (cb && mais && !cb.classList.contains('min')) mais.click();   // o painel do cerebelo abre recolhido: aberto, tampava o modelo
-  [['modoExplorar', 'explorar', 'Explorar'], ['bolBtn', 'cortes', 'Cortes'], ['tiBtn', 'tronco', 'Tronco e medula'], ['cbBtn', 'cerebelo', 'Cerebelo']].forEach(([id, ic, txt]) => {
+  [['modoExplorar', 'explorar', 'Explorar'], ['bolBtn', 'cortes', 'Cortes'], ['tiBtn', 'tronco', 'Tronco'], ['cbBtn', 'cerebelo', 'Cerebelo']].forEach(([id, ic, txt]) => {
     const b = document.getElementById(id); if (!b || b.querySelector('svg')) return;
     b.innerHTML = cascaIcone(ic) + '<span>' + txt + '</span>'; b.classList.add('com-ic');
   });

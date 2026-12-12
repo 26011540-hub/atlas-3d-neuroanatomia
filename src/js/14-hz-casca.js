@@ -14,6 +14,7 @@ const CASCA_ICONES = {
   explorar: '<path d="M11 4.5H7.5L4 8v8l3.5 3.5H11zM13 4.5h3.5L20 8v8l-3.5 3.5H13zM8 8.5v3.5h2M16 8.5v3.5h-2M7.5 15.5H10M16.5 15.5H14"/>',
   cortes: '<path d="M4 7.5 7.5 4H20l-3.5 3.5zM4 13.5 7.5 10H20l-3.5 3.5zM4 19.5 7.5 16H20l-3.5 3.5z"/>',
   tronco: '<path d="M9.5 3h5v3l2 2v4l-2 2v7h-5v-7l-2-2V8l2-2zM7.5 8h9M7.5 12h9"/>',
+  medula: '<path d="M12 2.5 18 4.5 21 10l-2.5 7L12 20.5 5.5 17 3 10l3-5.5zM12 2.5v4M8 7.500l2.5 4h3l2.5-4M8.5 16l2-4.5M15.5 16l-2-4.5M12 20.5v-4"/>',
   cerebelo: '<path d="M3 10l3-4h12l3 4v3l-4 5h-3l-2-2-2 2H7l-4-5zM12 6v10M5 10h4.5M14.5 10H19M6 13.5h3.5M14.5 13.5H18"/>',
   estudar: '<path d="M3 5h7l2 2 2-2h7v14h-7l-2 2-2-2H3zM12 7v14"/>',
   teste: '<path d="M12 3l8 3v7l-8 8-8-8V6zM8.5 12l2.5 2.5 4.5-5"/>',
@@ -27,15 +28,16 @@ const CASCA_PORTAS = [
   { k: 'explorar', t: 'Explorar o encéfalo', d: 'Gire, aproxime e toque em giros, núcleos, vasos e nervos.' },
   { k: 'cortes', t: 'Cortes coronais', d: 'As 12 bolachas do gabarito da Unicamp, com uma cor para cada sistema.' },
   { k: 'cerebelo', t: 'Cerebelo', d: 'Lóbulos, fissuras, núcleos, vias e síndromes.' },
-  { k: 'tronco', t: 'Tronco e medula', d: 'Cortes do mesencéfalo ao bulbo, com núcleos, vias e síndromes.' },
+  { k: 'tronco', t: 'Tronco encefálico', d: 'Cortes do mesencéfalo ao bulbo, com núcleos, vias e síndromes.' },
+  { k: 'medula', t: 'Medula espinal', d: 'Corte em cada segmento, tratos, núcleos, raízes e vias.' },
   { k: 'estudar', t: 'Lições', d: 'Roteiros curtos, um tema por vez' },
   { k: 'teste', t: 'Teste rápido', d: 'Toque na estrutura pedida' }
 ];
 // a tela de início é uma prancha anatômica: a marca no centro e as portas como nomes, com linha de chamada até a parte que
 // representam (giros, linha de serra, fio da medula; o cerebelo, tracejado, porque fica atrás). Coordenadas em 980 x 452.
-const PRANCHA = { explorar: 'M312 120H408', cortes: 'M668 145H585', cerebelo: 'M312 240H346', tronco: 'M668 394H490' };
-const PRANCHA_PONTO = { explorar: [408, 120], cortes: [585, 145], cerebelo: [346, 240], tronco: [490, 394] };
-const CASCA_MODO = { explorar: 'modoExplorar', cortes: 'bolBtn', tronco: 'tiBtn', cerebelo: 'cbBtn' };
+const PRANCHA = { explorar: 'M312 120H408', cortes: 'M668 145H585', cerebelo: 'M312 240H346', tronco: 'M312 360H484', medula: 'M668 394H490' };
+const PRANCHA_PONTO = { explorar: [408, 120], cortes: [585, 145], cerebelo: [346, 240], tronco: [484, 360], medula: [490, 394] };
+const CASCA_MODO = { explorar: 'modoExplorar', cortes: 'bolBtn', tronco: 'tiBtn', medula: 'medBtn', cerebelo: 'cbBtn' };
 
 // ---- ir para uma porta
 function cascaIr(k) {
@@ -56,8 +58,8 @@ function cascaMontarInicio() {
     '<header class="ini-topo"><div><h1>Mímir</h1><p>Atlas 3D de neuroanatomia</p></div><svg class="ini-marca" viewBox="88 62 336 440" aria-hidden="true">' + MARCA_PARTES + '</svg></header>' +
     '<div class="prancha"><svg class="prancha-fig" viewBox="0 0 980 452" aria-hidden="true"><g class="mk" transform="translate(246.8 -53) scale(.95)">' + MARCA_PARTES + '</g>' +
     Object.keys(PRANCHA).map(k => '<g class="ch ch-' + k + '"><path class="sob" d="' + PRANCHA[k] + '"/><path class="li" d="' + PRANCHA[k] + '"/><circle cx="' + PRANCHA_PONTO[k][0] + '" cy="' + PRANCHA_PONTO[k][1] + '" r="5"/></g>').join('') + '</svg>' +
-    ['explorar', 'cortes', 'cerebelo', 'tronco'].map(porta).join('') + '</div>' +
-    '<div class="ini-acoes">' + (ult && CASCA_MODO[ult] ? '<button type="button" class="ini-continuar" data-porta="' + ult + '">' + cascaIcone(ult) + '<span><b>Continuar em ' + { explorar: 'Explorar', cortes: 'Cortes', tronco: 'Tronco', cerebelo: 'Cerebelo' }[ult] + '</b>' + (p && p.testes ? '<small>' + p.testes + (p.testes > 1 ? ' respostas' : ' resposta') + ' no teste até agora</small>' : '') + '</span></button>' : '') + porta('estudar') + porta('teste') + '</div>' +
+    ['explorar', 'cortes', 'cerebelo', 'tronco', 'medula'].map(porta).join('') + '</div>' +
+    '<div class="ini-acoes">' + (ult && CASCA_MODO[ult] ? '<button type="button" class="ini-continuar" data-porta="' + ult + '">' + cascaIcone(ult) + '<span><b>Continuar em ' + { explorar: 'Explorar', cortes: 'Cortes', tronco: 'Tronco', medula: 'Medula', cerebelo: 'Cerebelo' }[ult] + '</b>' + (p && p.testes ? '<small>' + p.testes + (p.testes > 1 ? ' respostas' : ' resposta') + ' no teste até agora</small>' : '') + '</span></button>' : '') + porta('estudar') + porta('teste') + '</div>' +
     (nErr ? '<p class="ini-rev">Você tem ' + nErr + ' estrutura' + (nErr > 1 ? 's' : '') + ' para revisar no teste.</p>' : '') +
     '<div class="ini-app" id="iniApp"></div>' +
     '<footer class="ini-pe"><label><input type="checkbox" id="iniSempre"> Abrir sempre por esta tela</label><button type="button" class="ini-link" id="iniCred">Créditos e fontes</button></footer></div>';
@@ -113,7 +115,7 @@ function cascaMontarFolha() {
   alca.addEventListener('pointerup', e => { if (y0 === null) return; const dy = e.clientY - y0; y0 = null; if (Math.abs(dy) < 25) return; const ordem = ['baixa', 'meia', 'cheia'], i = ordem.indexOf(CASCA.folha); cascaFolha(ordem[Math.max(0, Math.min(2, i + (dy < 0 ? 1 : -1)))]); e.preventDefault(); });
   cascaFolha('baixa');
 }
-function cascaFolha(f) { CASCA.folha = f; const side = document.querySelector('.side'); if (side) { side.dataset.folha = f; if (f === 'baixa') side.scrollTop = 0; } if (state.bol && state.bol.on && state.bol.foco && cascaCel()) bolCamera(); if (state.troncoIso && state.tc.nivel && typeof tclLayout === 'function') tclLayout(); marca(); }
+function cascaFolha(f) { if (MED.on) requestAnimationFrame(() => { medLayout(); medDesenha(); }); CASCA.folha = f; const side = document.querySelector('.side'); if (side) { side.dataset.folha = f; if (f === 'baixa') side.scrollTop = 0; } if (state.bol && state.bol.on && state.bol.foco && cascaCel()) bolCamera(); if (state.troncoIso && state.tc.nivel && typeof tclLayout === 'function') tclLayout(); marca(); }
 // escolher uma estrutura no celular abre a ficha pela metade
 const _selCasca = select;
 select = function (id, opt) { _selCasca(id, opt); if (id && cascaCel() && CASCA.folha === 'baixa' && document.querySelector('.side')) cascaFolha('meia'); };
@@ -123,7 +125,7 @@ const cascaNorm = t => String(t || '').toLowerCase().normalize('NFD').replace(/[
 // siglas e nomes antigos que ainda aparecem em aula e prova: só ajudam a achar, não mudam o nome da ficha
 const BUSCA_SIN = { aca1: 'ACA', acp: 'ACP', sca: 'ACS SCA', aica: 'AICA', pica: 'PICA', aqueduto: 'Sylvius', s_lateral: 'fissura de Sylvius', s_central: 'Rolando', fmonro: 'Monro', abmed: 'Magendie', ablat: 'Luschka',
   galeno: 'veia de Galeno', basal: 'veia de Rosenthal', torcula: 'Herófilo', heubner: 'Heubner', lenticulo: 'lentículo-estriadas', meynert: 'Meynert', gfi_op: 'área de Broca', gfi_tr: 'área de Broca', subtal: 'corpo de Luys', nuew: 'Edinger-Westphal',
-  pineal: 'epífise', hipofise: 'pituitária', amigdala: 'tonsila', putame: 'putâmen', cc: 'CC', v_cs: 'trato piramidal', nc1: 'I par', nc2: 'II par', nc3: 'III par', nc4: 'IV par', nc5: 'V par', nc6: 'VI par', nc7: 'VII par', nc8: 'VIII par', nc9: 'IX par', nc10: 'X par vago', nc11: 'XI par', nc12: 'XII par' };
+  me_ntor: 'coluna de Clarke', me_fgr: 'Goll', me_fcu: 'Burdach', me_csl: 'trato piramidal lateral', me_csa: 'trato piramidal direto', me_gang: 'gânglio da raiz dorsal', me_cant: 'corno anterior', me_cpost: 'corno posterior', me_clat: 'corno lateral', me_nlat: 'neurônio motor inferior motoneurônio', pineal: 'epífise', hipofise: 'pituitária', amigdala: 'tonsila', putame: 'putâmen', cc: 'CC', v_cs: 'trato piramidal', nc1: 'I par', nc2: 'II par', nc3: 'III par', nc4: 'IV par', nc5: 'V par', nc6: 'VI par', nc7: 'VII par', nc8: 'VIII par', nc9: 'IX par', nc10: 'X par vago', nc11: 'XI par', nc12: 'XII par' };
 function cascaMontarBusca() {
   const el = document.createElement('div'); el.id = 'busca'; el.className = 'busca'; el.hidden = true; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Buscar estrutura');
   el.innerHTML = '<div class="busca-caixa"><div class="busca-topo">' + cascaIcone('buscar') + '<input type="search" id="buscaTxt" placeholder="Buscar: putame, ACM, nervo facial, pons…" autocomplete="off" aria-label="Nome da estrutura"><button type="button" class="busca-fechar" aria-label="Fechar">✕</button></div><ol class="busca-res" id="buscaRes"></ol><p class="busca-dica">Português, latim ou inglês. Enter abre o primeiro resultado.</p></div>';
@@ -133,7 +135,7 @@ function cascaMontarBusca() {
     q = cascaNorm(q).trim(); if (q.length < 2) return [];
     const out = [];
     Object.keys(META).forEach(id => {
-      if (!ITEMS[id] || !ITEMS[id].meshes.length) return;
+      if (!MED_INFO[id] && (!ITEMS[id] || !ITEMS[id].meshes.length)) return;   // a medula é desenhada no seu próprio modo
       const n = typeof NOMES !== 'undefined' && NOMES[id] ? NOMES[id] : null, alvos = [META[id].name, n && n[0], n && n[1], BUSCA_SIN[id]].filter(Boolean).map(cascaNorm);
       let s = -1; alvos.forEach(a => { const i = a.indexOf(q); if (i >= 0) { const v = (i === 0 ? 3 : (a[i - 1] === ' ' ? 2 : 1)) - a.length / 200; if (v > s) s = v; } });
       if (s < 0 && q.indexOf(' ') > 0) { const pal = q.split(/\s+/), junto = ' ' + alvos.join(' '); if (pal.every(w => junto.indexOf(' ' + w) >= 0)) s = 0.5 - alvos[0].length / 200; }   // todas as palavras, em qualquer ordem
@@ -141,7 +143,7 @@ function cascaMontarBusca() {
     });
     return out.sort((a, b) => b[0] - a[0]).slice(0, 30).map(x => x[1]);
   };
-  const mostra = () => { const L = achar(txt.value); res.innerHTML = L.map(id => { const g = GROUPS[META[id].grp]; return '<li><button type="button" data-id="' + id + '"><i style="background:' + (META[id].color || '#999') + '"></i><b>' + esc(META[id].name) + '</b><small>' + esc(g ? g.name : '') + '</small></button></li>'; }).join('') || (txt.value.trim().length >= 2 ? '<li class="vazio">Nada encontrado.</li>' : ''); };
+  const mostra = () => { const L = achar(txt.value); res.innerHTML = L.map(id => { const g = GROUPS[META[id].grp]; return '<li><button type="button" data-id="' + id + '"><i style="background:' + (META[id].color || '#999') + '"></i><b>' + esc(META[id].name) + '</b><small>' + esc(MED_INFO[id] ? 'Medula espinal' : g ? g.name : '') + '</small></button></li>'; }).join('') || (txt.value.trim().length >= 2 ? '<li class="vazio">Nada encontrado.</li>' : ''); };
   txt.addEventListener('input', mostra);
   txt.addEventListener('keydown', e => { if (e.key === 'Enter') { const b = res.querySelector('button[data-id]'); if (b) b.click(); } if (e.key === 'Escape') cascaBusca(false); });
   res.addEventListener('click', e => { const b = e.target.closest('button[data-id]'); if (b) cascaAbrirEstrutura(b.dataset.id); });
@@ -169,7 +171,7 @@ function cascaCamadas() {
   [L.querySelector('.layer-groups'), pega('#allOn')].forEach(n => n && ver.appendChild(n));
   // 2. atalhos: cada um monta uma vista pronta
   const at = secao('Atalhos', 'Vistas prontas para temas que caem muito.'), grade = document.createElement('div'); grade.className = 'cam-atalhos'; at.appendChild(grade);
-  [['#willis', 'Polígono de Willis'], ['#nervos', 'Tronco, nervos e núcleos'], ['#tiBtn2', 'Tronco e medula'], ['#cavernoso', 'Seio cavernoso'], ['#verVias', 'Grandes vias'], ['#sepBtn', 'Separar o cerebelo']].forEach(([s, t]) => { const b = L.querySelector(s); if (b) { b.classList.add('atalho'); b.textContent = t; grade.appendChild(b); } });
+  [['#willis', 'Polígono de Willis'], ['#nervos', 'Tronco, nervos e núcleos'], ['#tiBtn2', 'Tronco encefálico'], ['#cavernoso', 'Seio cavernoso'], ['#verVias', 'Grandes vias'], ['#sepBtn', 'Separar o cerebelo']].forEach(([s, t]) => { const b = L.querySelector(s); if (b) { b.classList.add('atalho'); b.textContent = t; grade.appendChild(b); } });
   const liq = pega('#fluxo'); if (liq) at.appendChild(liq); const passos = L.querySelector('#passos'); if (passos) at.appendChild(passos);
   // 3. para estudar
   const est = secao('Para estudar');
