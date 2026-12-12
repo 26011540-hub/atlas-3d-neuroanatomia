@@ -9,7 +9,7 @@ não entram umas nas outras. Posição pelo registro não linear de prosencefalo
 - HCP1065 (CC BY-SA 4.0): o feixe do cíngulo, em superfície.
 - Derivadas pelo Mímir: cápsulas interna, externa e extrema (substância branca entre os núcleos) e septo pelúcido (lâmina
   entre o corpo caloso e o fórnice).
-Grava data/processed/fase5_nucleos.glb e massp_nucleos.glb (só o lado esquerdo e a linha média: o app espelha).
+Grava data/processed/prosencefalo_real.glb e mesencefalo_real.glb (só o lado esquerdo e a linha média: o app espelha).
 Depois: node scripts/process/comprimir.mjs <glb> 1
 """
 import json, sys
@@ -176,7 +176,7 @@ def main():
         for t in np.linspace(0.12, 0.95, 9): w = p + (q - p) * t + np.array([0.1, 0.05, -0.35]) * np.sin(np.pi * t); linha.append(P[np.argmin(((P - w) ** 2).sum(1))])
         curvas[nome] = np.round(nd.gaussian_filter1d(np.array(linha), 1.2, axis=0, mode="nearest"), 3).tolist()
     (RAIZ / "models" / "fase5_curvas.json").write_text(json.dumps(curvas)); print({k: len(v) for k, v in curvas.items()}, curvas)
-    gravar_glb(PROCESSADO / "fase5_nucleos.glb", f5); gravar_glb(PROCESSADO / "massp_nucleos.glb", ms)
+    gravar_glb(PROCESSADO / "prosencefalo_real.glb", f5); gravar_glb(PROCESSADO / "mesencefalo_real.glb", ms)
     print(sum(len(q[2]) for q in f5), "triângulos no prosencéfalo;", sum(len(q[2]) for q in ms), "no mesencéfalo")
 
 

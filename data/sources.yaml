@@ -546,7 +546,7 @@ assets:
       erro_p95_mm: 7.45
     data_download: "2026-11-18"
   - id: massp_nucleos
-    arquivo: "models/massp_nucleos.glb"
+    arquivo: "models/mesencefalo_real.glb"
     estrutura: "Mesencéfalo: substância negra, núcleo rubro, colículos e base do pedúnculo cerebral (Allen); área tegmentar ventral, substância cinzenta periaquedutal, pedunculopontino, rafe dorsal e mediano (MASSP)"
     fonte: allen_hra3d
     fonte_adicional: [massp2, mimir]
@@ -660,7 +660,7 @@ assets:
       compressão meshopt (gltfpack). scripts/process/sereno_corpo_medular.py (reforma do cerebelo, Fase 2).
     data_download: "2026-11-18"
   - id: fase5_nucleos
-    arquivo: "models/fase5_nucleos.glb"
+    arquivo: "models/prosencefalo_real.glb"
     estrutura: "Corpo caloso por partes, septo pelúcido, fórnice, comissura anterior, trato óptico, núcleos da base, claustro, cápsulas, amígdala, hipocampo e seus campos, núcleos septais, tálamo e seus núcleos, hipotálamo e seus núcleos, corpos mamilares, trato mamilotalâmico, corpos geniculados, habênulas, subtálamo, ventrículos e feixe do cíngulo"
     fonte: allen_hra3d
     fonte_adicional: [massp2, neudorfer2020, hcp1065, mimir]

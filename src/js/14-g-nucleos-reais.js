@@ -56,7 +56,7 @@ const F5 = { modo: 'esquema', carga: null, ids: new Set() };
 function f5Carregar() {
   if (F5.carga) return F5.carga;
   if (!cbsLoader) { cbsLoader = new THREE.GLTFLoader(); if (window.MeshoptDecoder) cbsLoader.setMeshoptDecoder(window.MeshoptDecoder); }
-  F5.carga = new Promise((ok, falha) => cbsLoader.load('models/fase5_nucleos.glb', g => {
+  F5.carga = new Promise((ok, falha) => cbsLoader.load('models/prosencefalo_real.glb', g => {
     g.scene.updateMatrixWorld(true);
     g.scene.traverse(o => {
       if (!o.isMesh) return;
@@ -91,7 +91,7 @@ document.querySelectorAll('[data-f5]').forEach(b => b.setAttribute('aria-pressed
   if (modo === 'esquema') { if (st) st.textContent = ''; applyVisibility(); applyAppearance(); return; }
   if (st) st.textContent = 'Carregando os núcleos reais…';
   f5Carregar().then(() => { if (st) st.textContent = ''; if (!semLigar) { ['deep', 'limbic', 'dien'].forEach(k => state.groupOn[k] = true); syncLayerUI(); } applyVisibility(); applyAppearance(); })
-    .catch(e => { if (st) st.textContent = 'Não foi possível carregar models/fase5_nucleos.glb.'; console.warn(e); setNucleosReais('esquema'); });
+    .catch(e => { if (st) st.textContent = 'Não foi possível carregar models/prosencefalo_real.glb.'; console.warn(e); setNucleosReais('esquema'); });
 }
 const _visF5 = applyVisibility;
 applyVisibility = function () {

@@ -4,7 +4,7 @@
    - Núcleo (córtex, bibliotecas, ícones, modelos da abertura): guardado na instalação; o app abre sem internet.
    - Demais modelos (models/, dados_brainder/): guardados na primeira vez que são usados e atualizados em segundo plano.
    - three.js e fontes (CDN): guardados na primeira visita, cópia local daí em diante. */
-const VERSAO = '0ca0b0fbe5e2';
+const VERSAO = '81d327be117c';
 const NUCLEO = 'mimir-nucleo-' + VERSAO, MODELOS = 'mimir-modelos', EXTERNOS = 'mimir-externos';
 const LISTA_NUCLEO = [
   './', './atlas-3d-neuroanatomia.html', './index.html', './manifest.webmanifest',
@@ -29,7 +29,7 @@ self.addEventListener('activate', ev => {
   ev.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('mimir-nucleo-') && k !== NUCLEO).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 // guarda a resposta (só as boas ou as opacas de outro site) e devolve
-const guarda = (cache, req, r) => { if (r && (r.ok || r.type === 'opaque')) caches.open(cache).then(c => c.put(req, r.clone())); return r; };
+const guarda = (cache, req, r) => { if (r && (r.ok || r.type === 'opaque')) { const copia = r.clone(); caches.open(cache).then(c => c.put(req, copia)).catch(() => {}); } return r; };
 self.addEventListener('fetch', ev => {
   const req = ev.request; if (req.method !== 'GET') return;
   const url = new URL(req.url);

@@ -29,7 +29,7 @@ self.addEventListener('activate', ev => {
   ev.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('mimir-nucleo-') && k !== NUCLEO).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 // guarda a resposta (só as boas ou as opacas de outro site) e devolve
-const guarda = (cache, req, r) => { if (r && (r.ok || r.type === 'opaque')) caches.open(cache).then(c => c.put(req, r.clone())); return r; };
+const guarda = (cache, req, r) => { if (r && (r.ok || r.type === 'opaque')) { const copia = r.clone(); caches.open(cache).then(c => c.put(req, copia)).catch(() => {}); } return r; };
 self.addEventListener('fetch', ev => {
   const req = ev.request; if (req.method !== 'GET') return;
   const url = new URL(req.url);

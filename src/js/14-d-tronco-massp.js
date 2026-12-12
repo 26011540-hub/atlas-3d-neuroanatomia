@@ -20,7 +20,7 @@ const MSP = { modo: 'esquema', carga: null, ids: new Set() };
 function msCarregar() {
   if (MSP.carga) return MSP.carga;
   if (!cbsLoader) { cbsLoader = new THREE.GLTFLoader(); if (window.MeshoptDecoder) cbsLoader.setMeshoptDecoder(window.MeshoptDecoder); }
-  MSP.carga = new Promise((ok, falha) => cbsLoader.load('models/massp_nucleos.glb', g => {
+  MSP.carga = new Promise((ok, falha) => cbsLoader.load('models/mesencefalo_real.glb', g => {
     g.scene.updateMatrixWorld(true);
     g.scene.traverse(o => {
       if (!o.isMesh) return;
@@ -43,7 +43,7 @@ function setTroncoNucleos(modo) {
   if (modo === 'esquema') { if (st) st.textContent = ''; applyVisibility(); applyAppearance(); return; }
   if (st) st.textContent = 'Carregando os núcleos do MASSP…';
   msCarregar().then(() => { if (st) st.textContent = ''; if (!semLigar && !state.groupOn.stem) { state.groupOn.stem = true; syncLayerUI(); } applyVisibility(); applyAppearance(); })
-    .catch(e => { if (st) st.textContent = 'Não foi possível carregar models/massp_nucleos.glb.'; console.warn(e); setTroncoNucleos('esquema'); });
+    .catch(e => { if (st) st.textContent = 'Não foi possível carregar models/mesencefalo_real.glb.'; console.warn(e); setTroncoNucleos('esquema'); });
 }
 const _visMsp = applyVisibility;
 applyVisibility = function () {
