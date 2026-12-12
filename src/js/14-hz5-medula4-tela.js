@@ -212,7 +212,7 @@ function medFoco() { if (MED.vista !== 'inteira') return; const p = medP3(0, 0, 
 /* ---- montagem do painel e da barra ---- */
 (function () {
   const el = document.createElement('div'); el.id = 'med'; el.hidden = true; el.setAttribute('aria-label', 'Medula espinal');
-  el.innerHTML = '<div class="medcab"><b class="medtit"></b><div class="seg" role="group" aria-label="Vista"><button type="button" data-mvis="corte">Corte</button><button type="button" data-mvis="bloco">Bloco em 3D</button><button type="button" data-mvis="inteira">Medula inteira</button></div></div><div class="medcorpo"><div class="medregua"></div><div class="medimg"><svg class="medsvg"></svg></div></div><svg class="medrot" aria-hidden="true"></svg>';
+  el.innerHTML = '<div class="medcab"><b class="medtit"></b><div class="seg" role="group" aria-label="Vista"><button type="button" data-mvis="corte">Corte</button><button type="button" data-mvis="bloco">Bloco 3D</button><button type="button" data-mvis="inteira">Inteira</button></div></div><div class="medcorpo"><div class="medregua"></div><div class="medimg"><svg class="medsvg"></svg></div></div><svg class="medrot" aria-hidden="true"></svg>';
   stageEl.appendChild(el);
   const b = document.createElement('div'); b.id = 'medbar'; b.hidden = true; b.className = 'tipainel';
   const C = [['tratos', 'Tratos'], ['soma', 'Somatotopia'], ['nucleos', 'Núcleos'], ['laminas', 'Lâminas de Rexed'], ['raizes', 'Raízes'], ['env', 'Envoltórios e vasos'], ['nomes', 'Todos os nomes'], ['dura', 'Saco dural'], ['vert', 'Vértebras']];
@@ -241,17 +241,17 @@ function medFoco() { if (MED.vista !== 'inteira') return; const p = medP3(0, 0, 
 // fim da barra de cima, que pode quebrar em duas linhas
 function medTopo() { let b = 0; const t = stageEl.getBoundingClientRect().top; stageEl.querySelectorAll('.views .grupo').forEach(g => { const q = g.getBoundingClientRect(); if (q.width && q.height) b = Math.max(b, q.bottom - t); }); return Math.min(140, b + 8); }
 function medLayout() {
-  const el = document.getElementById('med'), b = document.getElementById('medbar'); el.hidden = b.hidden = !MED.on; stageEl.classList.toggle('em-med', MED.on); stageEl.classList.toggle('med-corte', MED.on && MED.vista === 'corte'); if (!MED.on) return;
+  const el = document.getElementById('med'), b = document.getElementById('medbar'); el.hidden = b.hidden = !MED.on; stageEl.classList.toggle('em-med', MED.on); stageEl.classList.toggle('med-corte', MED.on && (MED.vista === 'corte' || MED.vista === 'corpo')); if (!MED.on) return;
   el.dataset.vista = MED.vista; el.querySelectorAll('[data-mvis]').forEach(x => x.setAttribute('aria-pressed', x.dataset.mvis === MED.vista ? 'true' : 'false'));
-  const so = { corte: ['tratos', 'soma', 'nucleos', 'laminas', 'raizes', 'env', 'nomes'], bloco: ['tratos', 'nucleos', 'raizes', 'nomes'], inteira: ['raizes', 'dura', 'vert'] }[MED.vista]; b.querySelectorAll('[data-mc]').forEach(l => { l.hidden = so.indexOf(l.dataset.mc) < 0; l.querySelector('input').checked = MED.cam[l.dataset.mc]; });
-  b.querySelector('.medgav').hidden = !MED.aberto; const op = b.querySelector('.medop'); op.textContent = MED.aberto ? 'Camadas ▾' : 'Camadas ▸'; op.setAttribute('aria-expanded', MED.aberto ? 'true' : 'false'); b.querySelector('.medfoco').hidden = b.querySelector('.medtodo').hidden = MED.vista !== 'inteira';
+  const so = { corte: ['tratos', 'soma', 'nucleos', 'laminas', 'raizes', 'env', 'nomes'], bloco: ['tratos', 'nucleos', 'raizes', 'nomes'], inteira: ['raizes', 'dura', 'vert'], corpo: [] }[MED.vista]; b.querySelector('.medop').hidden = MED.vista === 'corpo'; b.querySelectorAll('[data-mc]').forEach(l => { l.hidden = so.indexOf(l.dataset.mc) < 0; l.querySelector('input').checked = MED.cam[l.dataset.mc]; });
+  b.querySelector('.medgav').hidden = !MED.aberto || MED.vista === 'corpo'; const op = b.querySelector('.medop'); op.textContent = MED.aberto ? 'Camadas ▾' : 'Camadas ▸'; op.setAttribute('aria-expanded', MED.aberto ? 'true' : 'false'); b.querySelector('.medfoco').hidden = b.querySelector('.medtodo').hidden = MED.vista !== 'inteira';
   const rs = stageEl.getBoundingClientRect(), rp = b.getBoundingClientRect(), sd = document.querySelector('.side'); let base = rs.bottom - rp.top + 8; if (sd && sd.dataset.folha === 'meia' && window.innerWidth < 900) base = rs.bottom - (window.innerHeight * 0.48 - 60);
   el.style.top = (window.innerWidth < 900 ? 8 : medTopo()) + 'px'; el.style.bottom = Math.max(8, base) + 'px';
 }
 function medDesenha() {
   if (!MED.on) return; const t = Math.round(MED.t), b = document.getElementById('medbar'); MED.desenhado = true;
   document.querySelector('#med .medtit').textContent = 'Medula ' + medRegiao(t) + ' · ' + medN(t); b.querySelector('.mednome').textContent = medN(t); b.querySelector('input[type=range]').value = t; b.querySelector('[data-mp="-1"]').disabled = t === 0; b.querySelector('[data-mp="1"]').disabled = t === 30;
-  medRegua(); applyVisibility(); if (MED.vista === 'corte') medCorte(); else medPinta3D(); marca();
+  medRegua(); applyVisibility(); if (MED.vista === 'corte') medCorte(); else if (MED.vista !== 'corpo') medPinta3D(); marca();
 }
 
 /* ---- entrar e sair ---- */
@@ -271,11 +271,11 @@ applyVisibility = function () {
   if (MED3.todo) MED3.todo.visible = int; if (MED3.bloco) MED3.bloco.visible = MED.vista === 'bloco'; if (medViaGrp) medViaGrp.visible = MED.vista === 'bloco';
 };
 const _apMed = applyAppearance;
-applyAppearance = function () { if (MED.on) { const s = state.sel; state.sel = null; _apMed(); state.sel = s; if (MED.vista === 'corte') medCorte(); else medPinta3D(); return; } _apMed(); };
+applyAppearance = function () { if (MED.on) { const s = state.sel; state.sel = null; _apMed(); state.sel = s; if (MED.vista === 'corte') medCorte(); else if (MED.vista !== 'corpo') medPinta3D(); return; } _apMed(); };
 // toque e nome no 3D: só as malhas da medula
 const _rayMed = rayAt;
 rayAt = function (e) {
-  if (!MED.on) return _rayMed(e); if (MED.vista === 'corte') return null; const r = canvas.getBoundingClientRect(); ndc.set((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1); ray.setFromCamera(ndc, camera);
+  if (!MED.on) return _rayMed(e); if (MED.vista === 'corte' || MED.vista === 'corpo') return null; const r = canvas.getBoundingClientRect(); ndc.set((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1); ray.setFromCamera(ndc, camera);
   const L = []; medGrp.traverse(o => { if (o.isMesh && o.visible && o.userData.id && !o.userData.semClique && !o.userData.casca && o.material.opacity > 0.25) { let p = o.parent, v = true; while (p && p !== scene) { v = v && p.visible; p = p.parent; } if (v) L.push(o); } });
   const h = ray.intersectObjects(L, false); if (!h.length) return null; let id = h[0].object.userData.id;
   if (id === 'me_cinz') { const y = -h[0].point.z / MED_K, F = medF(Math.round(MED.t)); id = y > F.cz[2][1] * 0.7 ? 'me_cpost' : y < F.cz[18][1] * 0.85 ? 'me_cant' : 'me_zint'; }
@@ -284,7 +284,7 @@ rayAt = function (e) {
   return { id, mesh: h[0].object, point: h[0].point };
 };
 const _hoverMed = hover;
-hover = function (e) { if (!MED.on) return _hoverMed(e); if (MED.vista === 'corte') return; const now = performance.now(); if (now - lastHover < 70) return; lastHover = now; const h = rayAt(e); if (!h) { tip.hidden = true; canvas.style.cursor = 'grab'; return; } tip.textContent = h.id === 'me_casca' ? 'Segmento ' + MED_SEG[h.t] : nomeL(h.id); tip.hidden = false; canvas.style.cursor = 'pointer'; const r = stageEl.getBoundingClientRect(); tip.style.left = (e.clientX - r.left + 14) + 'px'; tip.style.top = (e.clientY - r.top + 14) + 'px'; };
+hover = function (e) { if (!MED.on) return _hoverMed(e); if (MED.vista === 'corte' || MED.vista === 'corpo') return; const now = performance.now(); if (now - lastHover < 70) return; lastHover = now; const h = rayAt(e); if (!h) { tip.hidden = true; canvas.style.cursor = 'grab'; return; } tip.textContent = h.id === 'me_casca' ? 'Segmento ' + MED_SEG[h.t] : nomeL(h.id); tip.hidden = false; canvas.style.cursor = 'pointer'; const r = stageEl.getBoundingClientRect(); tip.style.left = (e.clientX - r.left + 14) + 'px'; tip.style.top = (e.clientY - r.top + 14) + 'px'; };
 const _pickMed = pick;
 pick = function (e) { if (!MED.on) return _pickMed(e); const h = rayAt(e); if (!h) { medClique(null); return; } if (h.id === 'me_casca') { state.sel = null; medIr(h.t); return; } medClique(h.id); };
 // escolher uma estrutura da medula em qualquer lugar do atlas (busca, lista, lição) abre o modo
@@ -303,7 +303,7 @@ TCL_SEQ.splice(TCL_SEQ.indexOf('mc'), 3);
 // nomes sobre o 3D
 const _rotMed = stepRotulos;
 stepRotulos = function () {
-  if (!MED.on) return _rotMed(); rotEl.hidden = true; pinSvg.style.display = 'none'; const sv = document.querySelector('#med .medrot'); if (MED.vista === 'corte') { if (sv.innerHTML) sv.innerHTML = ''; return; }
+  if (!MED.on) return _rotMed(); rotEl.hidden = true; pinSvg.style.display = 'none'; const sv = document.querySelector('#med .medrot'); if (MED.vista === 'corte' || MED.vista === 'corpo') { if (sv.innerHTML) sv.innerHTML = ''; return; }
   const W = canvas.clientWidth, H = canvas.clientHeight, r = document.getElementById('med').getBoundingClientRect(), s = stageEl.getBoundingClientRect(), dy = r.top - s.top, dx = r.left - s.left, L = [], v = new THREE.Vector3(), P = (p, id, txt) => { v.set(p[0], p[1], p[2]).project(camera); if (v.z > 1 || Math.abs(v.x) > 1) return; const y = (1 - v.y) / 2 * H - dy; if (y < 6 || y > r.height - 4) return; L.push({ id, txt, x: (v.x + 1) / 2 * W - dx, y }); };
   const t = Math.round(MED.t), hT = r.height, wT = r.width;
   if (MED.vista === 'inteira') { [['me_intc', 5], ['me_intl', 23], ['me_cone', 29.4]].forEach(q => P(medP3(0.5, 0.2, medS(q[1])), q[0])); P(medP3(0, 0, MED_FIM + 9), 'me_filum'); P(medP3(0.7, 0, MED_FIM + 5), 'me_cauda'); if (MED.cam.raizes) { P(medP3(-1.4, 0, medForame(10)), 'me_gang'); P(medP3(-0.75, 0.1, medS(6)), 'me_rpost'); } if (MED.cam.vert) MED_VERT.forEach((q, i) => { if (i % 3 === 0 || i === 24) P(medP3(1.3, -1.4, (q[1] + q[2]) / 2), null, 'Vértebra ' + q[0]); }); P(medP3(-0.7, 0, medS(t)), null, 'Segmento ' + medN(t)); }

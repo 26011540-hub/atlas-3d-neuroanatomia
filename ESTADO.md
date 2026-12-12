@@ -225,3 +225,6 @@ Relatório: `docs/medula_etapa1.md`. Modo próprio (`MED`, botão `#medBtn`), em
 
 ## Medula espinal, etapa 2: lesões (11/12/2026)
 Relatório: `docs/medula_etapa2_lesoes.md`. `14-hz5-medula5-lesoes.js`: `MED_LES` (síndromes), `medDeficit` (cálculo por segmento e lado), `medCorpo` (corpo e dermátomos, `MED_DERM`), `medLesPainel`, teste em `MED.qles`. Próximo: dermátomos e reflexos por segmento, lições de medula.
+
+## Medula espinal, etapa 3: segmentos no corpo (11/12/2026)
+Relatório: `docs/medula_etapa3_segmentos.md`. `14-hz5-medula6-segmentos.js`: vista "Corpo" (`medGente`), bloco "No corpo" do painel (`medSegBloco`), dados `MED_MUS`, `MED_IND`, `MED_REF`, teste em `MED.qseg`. Falta na medula: lições.

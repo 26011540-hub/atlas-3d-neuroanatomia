@@ -651,7 +651,7 @@ body.com-inicio .navbar button[data-nav="inicio"] { color: var(--accent); }
 .stage.med-corte #gl { visibility: hidden; }
 #med { position: absolute; left: 10px; right: 10px; z-index: 4; display: flex; flex-direction: column; gap: 6px; color: var(--hud-ink); pointer-events: none; }
 #med[hidden], #medbar[hidden] { display: none; }
-#med[data-vista="corte"] { background: #0c1519; border: 1px solid var(--hud-line); border-radius: var(--hud-raio); padding: 10px; pointer-events: auto; }
+#med:is([data-vista="corte"], [data-vista="corpo"]) { background: #0c1519; border: 1px solid var(--hud-line); border-radius: var(--hud-raio); padding: 10px; pointer-events: auto; }
 .medcab { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 14px; position: relative; z-index: 2; }
 .medcab > * { pointer-events: auto; } .medtit { font: 700 15px/1.3 var(--f-display); text-shadow: 0 1px 4px #0c1519; }
 #med .seg button { padding: 5px 11px; font-size: 13px; } #med .seg button[aria-pressed="true"] { background: var(--hud-on); border-color: var(--hud-on); color: #04191c; }
@@ -661,8 +661,8 @@ body.com-inicio .navbar button[data-nav="inicio"] { color: var(--accent); }
 .medregua .sil { fill: #e2d3b4; opacity: .85; } .medregua .atual { fill: #37c3cf; fill-opacity: .55; stroke: #37c3cf; stroke-width: 1.5; }
 .medregua text { font: 600 11px var(--f-body); fill: #9fb4bb; } .medregua text.tor { fill: #c3d3d8; } .medregua text.on { fill: #37c3cf; font-size: 13px; font-weight: 700; }
 .medimg { flex: 1; min-width: 0; position: relative; overflow: hidden; } .medimg .medsvg { position: absolute; inset: 0; }
-#med:not([data-vista="corte"]) .medimg { visibility: hidden; }
-.medrot { position: absolute; inset: 0; pointer-events: none; z-index: 1; } #med[data-vista="corte"] .medrot { display: none; } .medrot [data-id] { pointer-events: auto; cursor: pointer; }
+#med:not([data-vista="corte"], [data-vista="corpo"]) .medimg { visibility: hidden; }
+.medrot { position: absolute; inset: 0; pointer-events: none; z-index: 1; } #med:is([data-vista="corte"], [data-vista="corpo"]) .medrot { display: none; } .medrot [data-id] { pointer-events: auto; cursor: pointer; }
 .medsvg .branca { fill: #f4ecdc; stroke: #8f7a5f; stroke-width: 1.1; } .medsvg .cinza { fill: #cfa48f; } .medsvg .cinzab { fill: none; stroke: #7d5a4a; stroke-width: .9; pointer-events: none; }
 .medsvg .me { cursor: pointer; transition: opacity .15s; } .medsvg .me:hover { filter: brightness(1.12); }
 .medsvg .fun { fill: #f4ecdc; } .medsvg .fun:hover { fill: #fffaf0; } .medsvg .fun.on { fill: #ffe9a6; } .medsvg .col { fill: transparent; } .medsvg .col:hover { fill: rgba(255,255,255,.14); } .medsvg .col.on { fill: rgba(255,210,63,.5); }
@@ -681,7 +681,7 @@ body.com-inicio .navbar button[data-nav="inicio"] { color: var(--accent); }
 .medpassos { list-style: none; margin: 10px 0; padding: 0; } .medpassos li { position: relative; padding: 0 0 14px 26px; } .medpassos li::before { content: ''; position: absolute; left: 5px; top: 5px; width: 9px; height: 9px; border-radius: 50%; background: #4f9bd9; } .medpassos li.l1::before { background: #e8893b; } .medpassos li.l2::before { background: linear-gradient(90deg, #4f9bd9 50%, #e8893b 50%); }
 .medpassos li:not(:last-child)::after { content: ''; position: absolute; left: 9px; top: 17px; bottom: -3px; width: 2px; background: var(--line); } .medpassos b, .medpassos span { display: block; } .medpassos em { font-style: normal; font-size: 12.5px; color: var(--muted); }
 @media (max-width: 899px) {
-  .stage.em-med .views .grupo { display: none; } #med { left: 6px; right: 6px; } #med[data-vista="corte"] { padding: 8px; } .medtit { display: none; } .medcab { justify-content: center; } .medregua { display: none; }
+  .stage.em-med .views .grupo { display: none; } #med { left: 6px; right: 6px; } #med:is([data-vista="corte"], [data-vista="corpo"]) { padding: 8px; } .medtit { display: none; } .medcab { justify-content: center; } .medregua { display: none; }
   #medbar { left: 6px; right: 6px; gap: 6px; padding: 7px 8px; } #medbar .lin { flex: 1 1 100%; } #medbar .lin:last-child { justify-content: space-between; } #medbar button { padding: 6px 9px; font-size: 12.5px; min-height: 32px; } #medbar input[type=range] { flex: 1; width: auto; min-width: 60px; } #medbar .medvia { display: inline-block; }
 }
 @media (prefers-reduced-motion: reduce) { .medsvg .anda { animation: none; } }
@@ -699,3 +699,18 @@ body.com-inicio .navbar button[data-nav="inicio"] { color: var(--accent); }
 .mrefl { width: 100%; border-collapse: collapse; font-size: 14px; margin: 10px 0; } .mrefl th, .mrefl td { text-align: left; padding: 5px 6px; border-bottom: 1px solid var(--line); } .mrefl small { color: var(--muted); } .mrefl .abolido { color: #e0574a; font-weight: 600; } .mrefl .vivo { color: #d98324; font-weight: 600; }
 .mporque { list-style: none; margin: 6px 0; padding: 0; } .mporque li { padding: 7px 0; border-bottom: 1px solid var(--line); } .mporque button { font: inherit; font-weight: 700; color: var(--ink); background: none; border: 0; padding: 0; cursor: pointer; text-align: left; } .mporque button:hover { color: var(--accent); } .mporque i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 7px; } .mporque span { display: block; font-size: 14px; }
 .mopc { display: grid; gap: 6px; margin: 10px 0; } .mopc .btn { text-align: left; } .mopc .certa { border-color: #2fa37a; box-shadow: inset 0 0 0 1px #2fa37a; } .mopc .errada { border-color: #e0574a; box-shadow: inset 0 0 0 1px #e0574a; }
+/* o segmento no corpo */
+.msegs h3 { margin-bottom: 4px; } .mpares { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .mpares p { margin: 4px 0 0; font-size: 12.5px; text-align: center; color: var(--muted); } .mpares p b { color: var(--ink); }
+.mduo { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; } .mduo .mcorpo svg { max-height: 300px; } .mduo.grande { max-width: 330px; margin: 8px auto; } .mduo.grande .mcorpo svg { max-height: 400px; }
+.mcorpo .dz { fill: var(--c); fill-opacity: .2; cursor: pointer; } .mcorpo .dz:hover { fill-opacity: .55; } .mcorpo .dz.on { fill-opacity: 1; stroke: var(--ink); stroke-width: 1.6; }
+.semnome .dz { pointer-events: none; } .mcorpo .mz { fill: #d2382b; fill-opacity: .38; } .mcorpo .mz.forte { fill-opacity: .95; } .mcorpo .rz circle:first-child { fill: none; stroke: #f2b705; stroke-width: 2.6; } .mcorpo .rz circle:last-child { fill: #f2b705; }
+.mdados { margin: 12px 0; } .mdados div { padding: 6px 0; border-bottom: 1px solid var(--line); } .mdados dt { font-size: 13px; color: var(--muted); } .mdados dd { margin: 1px 0 0; } .mdados small { color: var(--muted); }
+.mmus summary { cursor: pointer; font-weight: 700; padding: 6px 0; } .mmus ul { list-style: none; margin: 0; padding: 0; } .mmus li { padding: 5px 0; border-bottom: 1px solid var(--line); font-size: 14.5px; } .mmus li span { color: var(--muted); font-size: 13px; } .mmus li em { display: block; font-style: normal; font-size: 13.5px; color: var(--muted); } .mmus li.chave b { color: #d2382b; } [data-theme="dark"] .mmus li.chave b { color: #ff8a78; }
+.medgente { position: absolute; inset: 0; display: grid; grid-template-columns: 1.55fr 1fr; gap: 14px; align-items: center; } .medgente[hidden] { display: none; }
+.medgente .gp, .medgente .gm { display: flex; flex-direction: column; min-height: 0; height: 100%; justify-content: center; } .medgente .gp > div, .medgente .gm > div { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; min-height: 0; flex: 0 1 auto; }
+.medgente p { margin: 6px 0 0; font-size: 13.5px; text-align: center; min-height: 2.6em; } .medgente .mcorpo svg { max-height: min(62vh, 560px); }
+.medgente .pele { fill: #22313a; } .medgente .cont { stroke: #a9bcc4; } .medgente .dz { fill-opacity: .38; } .medgente .dz:hover { fill-opacity: .7; } .medgente .dz.on { stroke: #fff; stroke-width: 1.4; }
+.mcorpo text.dn { font: 600 7px var(--f-body); fill: #e9f1f3; text-anchor: middle; pointer-events: none; } .mcorpo text.dn.on { font-size: 9px; fill: #fff; paint-order: stroke; stroke: #10181b; stroke-width: 2.4; }
+.sem-corpo .mpares { display: none; }
+@media (max-width: 899px) { .medgente { grid-template-columns: 1fr; } .medgente .gm { display: none; } .medgente p { min-height: 0; } .medgente .mcorpo svg { max-height: 52vh; } #med .seg button { padding: 5px 9px; } }
+.medgente .mcorpo text:not(.dn) { font-size: 11px; fill: #9fb4bb; } .medgente p { color: var(--hud-ink); }

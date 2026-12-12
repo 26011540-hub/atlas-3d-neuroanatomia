@@ -29,7 +29,7 @@ Os livros foram só consultados. Nenhuma figura foi copiada nem decalcada: os co
 ## Aproximado ou a confirmar
 - Comprimento de cada segmento, altura das vértebras e tamanho e limites dos tratos: aproximados.
 - Limite inferior do rubrospinal (T6), do espinotectal e do espino-olivar (L5): aproximados e marcados no atlas.
-- Segmentos do núcleo do frênico (C3 a C5): nível clássico; os livros consultados não dão os segmentos.
+- Segmentos do núcleo do frênico (C3 a C5): confirmados na etapa 3 (Duus, tabela 3.1, p. 79).
 - Início do fascículo cuneiforme: desenhado até T6; o Machado diz "torácica alta".
 - Nomes em latim das estruturas novas: escritos pela terminologia usual, ainda não conferidos um a um na Terminologia Anatômica.
 

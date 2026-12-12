@@ -35,7 +35,7 @@ const MED_DEF = [
   ['me_psac', 'Núcleo parassimpático sacral', '#b98ae6', 'Neurônios pré-ganglionares parassimpáticos, de S2 a S4, na substância cinzenta intermédia lateral. Comandam bexiga, reto e ereção.', 'Lesão do cone: perda do controle da bexiga e do reto e da ereção, com anestesia em sela.', IRA, MR13 + '; Duus, 5ª ed., p. 62', 'S2', 'S4', 'nuc'],
   ['me_nmed', 'Núcleos motores do grupo medial', '#c8564a', 'Neurônios motores da musculatura axial (tronco e pescoço). Existem em toda a medula.', '', IRA, MR13, 'C1', 'Co', 'nuc'],
   ['me_nlat', 'Núcleos motores do grupo lateral', '#a93328', 'Neurônios motores dos membros; por isso só aparecem nas intumescências. Os mais mediais comandam a musculatura proximal, e os mais laterais, a distal (mão e pé).', 'Poliomielite, atrofia muscular espinal e esclerose lateral amiotrófica destroem estes neurônios: paralisia flácida e atrofia.', IRA, MR13 + '; cap. 19, p. 174', 'C5', 'S3', 'nuc'],
-  ['me_nfre', 'Núcleo do nervo frênico', '#e07b4f', 'Neurônios motores do diafragma, na coluna anterior da medula cervical.', 'Uma transecção acima dele paralisa o diafragma e impede a respiração espontânea.', IRA, PRO(271), 'C3', 'C5', 'nuc'],
+  ['me_nfre', 'Núcleo do nervo frênico', '#e07b4f', 'Neurônios motores do diafragma, na coluna anterior da medula cervical.', 'Uma transecção acima dele paralisa o diafragma e impede a respiração espontânea.', IRA, PRO(271) + '; segmentos C3 a C5: Duus, 5ª ed., tabela 3.1, p. 79', 'C3', 'C5', 'nuc'],
   ['me_nace', 'Núcleo do nervo acessório', '#d2684f', 'Neurônios da raiz espinal do XI par, na coluna anterior dos primeiros segmentos cervicais. Inerva o esternocleidomastóideo e o trapézio.', '', IRA, 'Machado, 4ª ed., cap. 10; ' + PRO(271), 'C1', 'C5', 'nuc'],
   ['me_fret', 'Formação reticular espinal', '#b99a80', 'Rede de fibras e neurônios no ângulo lateral da coluna posterior, mais clara na medula cervical.', '', '', PRO(269) + '; ' + DU2, 'C1', 'C8', 'nuc'],
   // ---- tratos que faltavam
@@ -59,7 +59,6 @@ MED_DEF.forEach(q => { M(q[0], q[1], 'stem', q[2], q[3], q[5], q[4]); META[q[0]]
 MED_LAM.forEach((q, i) => { const id = 'me_l' + (i + 1); M(id, 'Lâmina ' + q[0] + ' de Rexed', 'stem', MED_LCOR[i], q[1], '', ''); META[id].ref = MR13 + '; ' + PRO(271) + '.'; MED_INFO[id] = [0, 30, 'lam']; });
 CONF(['me_rub'], 'O livro diz só que o trato é muito reduzido no homem; o limite inferior mostrado aqui (T6) é aproximado.');
 CONF(['me_ste', 'me_sol'], 'A posição é a do Duus (fig. 2.20); o Machado não descreve estes dois feixes. O limite inferior é aproximado.');
-CONF(['me_nfre'], 'O Prometheus situa o núcleo na medula cervical, sem dar os segmentos. C3 a C5 é o nível clássico do nervo frênico.');
 // as que já existiam: níveis, fonte conferida e textos completados
 const MED_VELHAS = { me_fma: [0, 30, 'sup'], me_canal: [0, 30, 'cinz'], me_cant: [0, 30, 'cinz'], me_cpost: [0, 30, 'cinz'], me_clat: [8, 21, 'cinz'], me_zint: [0, 30, 'cinz'], me_fant: [0, 30, 'fun'], me_flat: [0, 30, 'fun'], me_fpost: [0, 30, 'fun'], me_fgr: [0, 30, 'asc'], me_fcu: [0, 13, 'asc'], me_csl: [0, 28, 'desc'], me_csa: [0, 13, 'desc'], me_stl: [0, 29, 'asc'], me_sta: [0, 29, 'asc'], me_ecp: [0, 21, 'asc'], me_eca: [0, 29, 'asc'], me_comb: [0, 30, 'fun'] };
 Object.keys(MED_VELHAS).forEach(id => { MED_INFO[id] = MED_VELHAS[id]; META[id].conf = ''; });
