@@ -33,6 +33,6 @@ ITEMS.freticular.meshes.forEach(m => { m.userData.op0 = 0.2; m.material.depthWri
 (function () { const e = eixoTronco(MARCOS.tronco.iInf - 3), p = 0.62; const y = e.V[1] + e.dor[1] * p, z = e.V[2] + e.dor[2] * p;
   fita('ctrap', [[-0.85, y, z], [-0.3, y - 0.02, z], [0.3, y - 0.02, z], [0.85, y, z]], 0.13, 0.045, { mid: true, up: e.cr }); })();
 // fascículo longitudinal medial: paramediano, logo abaixo do assoalho, do mesencéfalo ao bulbo
-fita('flm', [[0.1, -0.7, -1.98], [0.11, -1.9, -2.8], [0.12, -3.19, -3.12], [0.11, -4.3, -3.28], [0.1, -5.3, -3.42]], 0.055, 0.035, { seg: 70, rad: 12, up: eixoTronco(14).dor });
+fita('flm', [[0.1, -0.7, -1.98], [0.11, -1.9, -2.8], [0.12, -3.19, -3.12], [0.11, -4.3, -3.26], [0.1, -4.85, -3.27], [0.1, -5.35, -3.12]], 0.055, 0.035, { seg: 70, rad: 12, up: eixoTronco(14).dor });
 
 if (/debug/.test(location.hash)) window.tcDbg = { eixoTronco };

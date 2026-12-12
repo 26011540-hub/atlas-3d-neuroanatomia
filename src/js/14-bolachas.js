@@ -55,6 +55,10 @@ function bolChave(m) {
   if (u.pai && ITEMS[u.pai] && !ITEMS[u.pai].meshes.some(q => q.userData.id === u.pai)) return 'U' + u.pai + s;
   return 'M' + m.id;
 }
+// cortes do tronco no modelo realista: a oliva pregueada, o grácil, o cuneiforme e os pontinos novos no lugar dos esquemas.
+// true = entra, false = sai, null = a regra comum decide
+const TC_REAL = /^nu(oliva[md]?|grac|cun(ac)?|pont)$/;
+function tcReal(m) { const u = m.userData; return TC_REAL.test(u.id) && MSP.modo === 'massp' && MSP.ids.has(u.id) ? !!u.massp : null; }
 function bolEntra(m) {
   const u = m.userData, id = u.id;
   if (!META[id] || BOL_FORA[id] || u.les !== undefined || u.corte || u.cortePed || u.semBolacha) return false;   // semBolacha: linhas e malhas carregadas à parte (sem triângulos para cortar)
@@ -75,7 +79,7 @@ function bolSecao(z, G) {
   const O = G.O, N = G.n, U = G.u, V = G.v, Ox = O[0], Oy = O[1], Oz = O[2], nx = N[0], ny = N[1], nz = N[2];
   const grupos = new Map(), laminas = [], real = G.filtro ? null : bolCbReal();
   ALLMESH.forEach(m => {
-    if (!bolEntra(m) || (G.filtro && !G.filtro(m))) return; if (real && (m.userData.pai === 'cerebelo' || m.userData.pai === 'vermis')) return;
+    if (G.filtro && tcReal(m) !== null ? !tcReal(m) : !bolEntra(m)) return; if (G.filtro && !G.filtro(m)) return; if (real && (m.userData.pai === 'cerebelo' || m.userData.pai === 'vermis')) return;
     if (!G.filtro && META[m.userData.id].grp === 'vias' && !BOL_VIAS_OK.has(m.userData.id)) return;
     const w = bolMundo(m); if (Math.abs((w.c[0] - Ox) * nx + (w.c[1] - Oy) * ny + (w.c[2] - Oz) * nz) > w.r) return;
     const P = w.P, I = m.geometry.index.array, own = bolCod(m.userData.id), seg = [];

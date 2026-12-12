@@ -35,17 +35,17 @@ const nv = (id, pts, r, o) => tube(id, pts, r, r, Object.assign({ seg: 40, rad: 
 colN('nu3', 3.0, 4.9, 0.12, i => F(i) - 0.28, 0.105, { e: 1.15 });                       // coluna em V, ventral ao aqueduto
 colN('nu4', 6.9, 7.9, 0.13, i => F(i) - 0.24, 0.085, { e: 1 });
 nucN('nu6', B(18, 0.2, F(18) - 0.22), [0.11, 0.14, 0.11], 3);
-colN('nu12', 22.9, 27.8, 0.1, i => F(i) - 0.14, 0.085, { e: 0.95 });
+colN('nu12', 22.9, 27.8, 0.1, i => F(i) - 0.14 - 0.07 * smooth(24.2, 26.6, i), 0.085, { e: 0.95 });   // no bulbo fechado, junto ao canal central
 // --- coluna eferente visceral geral
 colN('nuew', 3.0, 4.4, 0.05, i => F(i) - 0.1, 0.045, { e: 1.2 });
 nucN('nulacr', B(19.6, 0.5, F(19.6) - 0.5), [0.06, 0.08, 0.06], 5);
 nucN('nusals', B(20.4, 0.5, F(20.4) - 0.5), [0.07, 0.11, 0.07], 7);
 nucN('nusali', B(22.6, 0.5, F(22.6) - 0.45), [0.065, 0.1, 0.065], 9);
-colN('nudx', 23.2, 27.9, i => 0.31 - 0.035 * Math.max(0, i - 25), i => F(i) - 0.15, 0.085, { e: 0.7 });
+colN('nudx', 23.2, 27.9, i => 0.31 - 0.035 * Math.max(0, i - 25), i => F(i) - 0.15 - 0.13 * smooth(24.2, 26.6, i), 0.085, { e: 0.7 });
 // --- coluna eferente visceral especial (profunda)
 nucN('numot5', B(12, 0.72, F(12) * 0.72), [0.12, 0.2, 0.13], 11);
 nucN('nu7', B(19, 0.78, F(19) * 0.5), [0.13, 0.22, 0.14], 13);
-colN('nuamb', 22.6, 28.6, i => 0.6 - 0.02 * (i - 22.6), i => F(i) * 0.45, 0.055, { e: 1, perfil: u => FUSO(u) * (0.85 + 0.2 * Math.sin(u * 22)) });
+colN('nuamb', 22.6, 28.6, i => 0.6 - 0.02 * (i - 22.6), i => F(i) * 0.6, 0.055, { e: 1, perfil: u => FUSO(u) * (0.85 + 0.2 * Math.sin(u * 22)) });
 // --- coluna aferente somática geral (coluna do trigêmeo)
 colN('numes5', 2.6, 11.4, i => 0.34 + 0.03 * Math.max(0, i - 8), i => F(i) + 0.02, 0.05, { e: 0.6 });
 nucN('nusp5', B(12, 1.0, F(12) * 0.8), [0.13, 0.24, 0.17], 15);
@@ -55,7 +55,7 @@ colN('nuvest', 17.6, 25, i => 0.8 - 0.03 * Math.max(0, i - 20), i => F(i) - 0.14
 blob('nucocl', B(22.2, 1.02, F(22.2) + 0.02), [0.2, 0.1, 0.08], [0.42, 0, -0.35], { amp: 0.1, seed: 17 });      // dorsal: cavalga o pedúnculo cerebelar inferior
 blob('nucocl', B(21.8, 1.12, F(22.2) - 0.42), [0.09, 0.15, 0.13], [0.42, 0, 0], { amp: 0.1, seed: 19 });        // ventral
 // --- coluna aferente visceral: as duas colunas do trato solitário convergem embaixo, junto ao óbex
-colN('nusol', 22, 28.6, i => 0.5 - 0.34 * smooth(24.5, 28.6, i), i => F(i) - 0.34, 0.085, { e: 0.9, perfil: u => FUSO(u) * (1.1 - 0.3 * u) });
+colN('nusol', 22, 28.6, i => 0.5 - 0.34 * smooth(24.5, 28.6, i), i => F(i) - 0.34 - 0.08 * smooth(24.6, 27, i), 0.085, { e: 0.9, perfil: u => FUSO(u) * (1.1 - 0.3 * u) });
 
 // --- nervos
 const ORB = [1.7, -2.15, 3.3];        // fissura orbital superior (posição indicativa)

@@ -32,3 +32,14 @@ Coincidência (Dice) com as estruturas do cérebro do Mímir, antes e depois do 
 Script: `scripts/process/base_real.py` -> `comprimir.mjs data/processed/base_real.glb 1` -> `models/base_real.glb` (0,1 MB), carregado por `baseCarregar()` (14-g) quando aparece o diencéfalo ou a camada dos nervos.
 
 Ainda desenhados: maioria dos núcleos dos nervos, fímbria, plexo corioide, estria terminal. Proporções da hipófise e da pineal: a conferir no livro.
+
+# Etapa 3 (12/12/2026): núcleos próprios do bulbo e da ponte
+
+- **Oliva:** lâmina pregueada em bolsa, com o hilo para dentro, encaixada na oliva da superfície (antes era um caroço, deslocado para trás). Novos: núcleos olivares acessórios medial e dorsal.
+- **Grácil e cuneiforme:** colunas sob os tubérculos, com crista ventral. Novo: cuneiforme acessório.
+- **Núcleos pontinos:** ilhas e faixas transversais entre os feixes da base da ponte, no lugar das 34 bolinhas.
+- **Posições corrigidas nos dois modelos:** o núcleo ambíguo passava por dentro da oliva e foi para trás dela; no bulbo fechado, o dorsal do vago, o hipoglosso e o solitário descem junto ao canal central, deixando lugar ao grácil; o fascículo longitudinal medial acompanha.
+
+Tudo modelado pelo Mímir (`scripts/process/tronco_interno_real.py` -> `models/tronco_interno_real.glb`): nenhuma fonte aberta que usamos traz essas formas. O script confere que cada peça fica dentro do tronco e desconta os núcleos vizinhos, cujos eixos estão em `data/nucleos_eixos.json` (refazer se `07-nervos.js` mudar). Proporções e nomes dos acessórios: a conferir no Machado, cap. 16.
+
+**Cortes do tronco:** no modelo realista, os cortes usam a oliva pregueada, os acessórios, o grácil, o cuneiforme e os pontinos novos (`tcReal` em `14-bolachas.js`; `tcRefazFaces` em 14-d refaz as faces ao trocar de modelo). Os cortes coronais continuam com as formas do gabarito.

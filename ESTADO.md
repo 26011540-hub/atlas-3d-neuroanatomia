@@ -238,3 +238,4 @@ A pedido do autor, o rodapé ficou só com "Créditos e fontes". Saíram: guarda
 ## Modelo realista, etapa 1 (12/12/2026)
 Relatório: `docs/realista_etapa1.md`. Botão Realista/Esquemático (`14-h3-modelo.js`, `setModelo`, `mimir-modelo`). `models/prosencefalo_real.glb` e `mesencefalo_real.glb` (nomes novos: o cache do aplicativo guarda por nome; mudou o formato, mudar o nome) saem de `prosencefalo_registro.py` + `prosencefalo_real.py` (substituem `fase5_nucleos.py` e `massp_nucleos.py`), só com o lado esquerdo e a linha média. `escolhido(id)` (14-d) diz se a peça foi pedida pelo estudante, pela lição ou pelo teste.
 Etapa 2: `base_real.py` -> `models/base_real.glb` (hipófise, quiasma, nervos I e II, bulbo olfatório, pineal, comissuras, lâmina terminal), `baseCarregar()` em 14-g.
+Etapa 3: `tronco_interno_real.py` -> `models/tronco_interno_real.glb` (oliva, acessórios, grácil, cuneiforme, pontinos), carregado em `msCarregar()` (14-d).

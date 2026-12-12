@@ -19,11 +19,11 @@ const TCD4_COR = {
   // fascículo longitudinal medial: cor própria
   flm: '#9a4fc0',
   // outros núcleos
-  rubro: '#c8433a', snegra: '#3b302c', nuoliva: '#c9a04a', nupont: '#d9b9a0', nugrac: '#4d77c4', nucun: '#4d77c4', locus: '#3f5a8a',
+  rubro: '#c8433a', snegra: '#3b302c', nuoliva: '#c9a04a', nupont: '#d9b9a0', nugrac: '#4d77c4', nucun: '#4d77c4', nuolivam: '#b98f3e', nuolivad: '#d8b45f', nucunac: '#7d9fe0', locus: '#3f5a8a',
   // tecido: bege claro (sem cinzenta e branca no modelo)
   mesenc: TCD4_BEGE, ponte: TCD4_BEGE, bulbo: TCD4_BEGE, medula: TCD4_BEGE, baseponte: '#e6cdb2', colsup: '#efdcc6', colinf: '#efdcc6', oliva: '#e8d0b4', fossarom: '#e4cdb4', freticular: '#dcc6ad' };
 const TCD4_DESC = ['v_cs', 'v_cn', 'piramide', 'pedunc', 'decpir'], TCD4_ASC = ['v_lm', 'v_st', 'v_aud', 'fgrac', 'fcun', 'pcs', 'pcm', 'pci', 'v_vest'];
-const TCD4_OUTROS = new Set(['rubro', 'snegra', 'nuoliva', 'nupont', 'nugrac', 'nucun', 'locus', 'massp_scp', 'massp_atv', 'massp_ppn']);
+const TCD4_OUTROS = new Set(['rubro', 'snegra', 'nuoliva', 'nupont', 'nugrac', 'nucun', 'nuolivam', 'nuolivad', 'nucunac', 'locus', 'massp_scp', 'massp_atv', 'massp_ppn']);
 function tcd4Cat(nm) {
   if (!nm) return null; const g = META[nm] && META[nm].grp;
   if (/^nu/.test(nm) && g === 'nc') return 'nucNC';

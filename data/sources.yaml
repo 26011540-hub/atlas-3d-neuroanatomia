@@ -678,6 +678,12 @@ assets:
     fonte_adicional: [allen_hra3d, mimir]
     processamento: "Nervo óptico: STL do Visible Korean (lado esquerdo, espelhado no app), afinado e com deslocamento suave junto ao quiasma. Quiasma: união suave entre o trato óptico do Allen e o nervo óptico. Trato e bulbo olfatórios: trajeto do Allen, apoiado na face inferior do córtex do Mímir. Hipófise, filamentos olfatórios, pineal, comissuras e lâmina terminal: modeladas pelo Mímir por campos de distância. Script: scripts/process/base_real.py."
     data_download: "2026-12-12"
+  - id: tronco_interno_real
+    arquivo: "models/tronco_interno_real.glb"
+    estrutura: "Núcleo olivar inferior, olivares acessórios medial e dorsal, núcleos grácil, cuneiforme e cuneiforme acessório, núcleos pontinos"
+    fonte: mimir
+    processamento: "Modelados pelo Mímir por campos de distância: posição pelas regiões da superfície do tronco do atlas, forma pela descrição dos livros; cada peça fica dentro do tronco e desconta os núcleos dos nervos cranianos (data/nucleos_eixos.json). Script: scripts/process/tronco_interno_real.py."
+    data_download: "2026-12-12"
   - id: fase5_curvas
     arquivo: "models/fase5_curvas.json"
     estrutura: "Linhas de eixo do plexo corioide, da estria terminal e dos braços dos colículos"
