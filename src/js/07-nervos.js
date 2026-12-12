@@ -18,40 +18,44 @@ const ASSO = TR.perfil.map((q, i) => { let lo = null; fatia(V4P, i, (x, d) => { 
   for (let i = b + 1; i < ASSO.length; i++) ASSO[i] = ASSO[b] - 0.2 * (i - b);
 })();
 const F = i => { const n = ASSO.length - 1; i = Math.max(0, Math.min(n, i)); const a = Math.min(n - 1, Math.floor(i)); return ASSO[a] + (ASSO[a + 1] - ASSO[a]) * (i - a); };
-// coluna de substância cinzenta: tubo ao longo do tronco, fechado por esferas nas pontas
-function colN(id, i0, i1, lat, prof, r) {
-  const n = Math.max(2, Math.round((i1 - i0) * 2) + 1), p = [];
+// coluna de substância cinzenta: fuso achatado que acompanha o eixo do tronco, com as pontas afiladas e contorno irregular
+// (como nas reconstruções dos livros). r: meia-largura; o.e: espessura em relação à largura; o.perfil(u): largura ao longo da coluna
+const TR_DOR = [0, TRd[0], TRd[1]];
+const FUSO = u => Math.pow(Math.sin(Math.PI * Math.min(0.97, Math.max(0.03, u))), 0.55);
+function colN(id, i0, i1, lat, prof, r, o) {
+  o = o || {}; const n = Math.max(4, Math.round((i1 - i0) * 1.5) + 2), p = [], pf = o.perfil || FUSO, sd = id.length * 3.1 + i0;
   for (let k = 0; k < n; k++) { const i = i0 + (i1 - i0) * k / (n - 1); p.push(B(i, typeof lat === 'function' ? lat(i) : lat, prof(i))); }
-  tube(id, p, r, r, { seg: n * 6, rad: 8 });
-  ell(id, p[0], [r, r, r], null); ell(id, p[n - 1], [r, r, r], null);
+  const irr = (u, f) => 1 + 0.07 * Math.sin(u * 19 + sd) + 0.05 * Math.sin(u * f + sd * 2);
+  fita(id, p, u => r * pf(u) * irr(u, 31), u => r * (o.e || 0.8) * pf(u) * irr(u, 43), { up: TR_DOR, seg: Math.max(36, n * 8), rad: 16 });
 }
+const nucN = (id, c, r, seed) => blob(id, c, r, [0.42, 0, 0], { amp: 0.1, freq: 2.8, seed });   // núcleo compacto, alongado no eixo do tronco
 const nv = (id, pts, r, o) => tube(id, pts, r, r, Object.assign({ seg: 40, rad: 8 }, o || {}));
 
 // --- núcleos: coluna eferente somática (junto ao plano mediano)
-colN('nu3', 3.3, 4.6, 0.13, i => F(i) - 0.28, 0.1);
-colN('nu4', 7.1, 7.7, 0.13, i => F(i) - 0.24, 0.09);
-ell('nu6', B(18, 0.2, F(18) - 0.22), [0.12, 0.13, 0.12], null);
-colN('nu12', 23.3, 27.3, 0.11, i => F(i) - 0.15, 0.08);
+colN('nu3', 3.0, 4.9, 0.12, i => F(i) - 0.28, 0.105, { e: 1.15 });                       // coluna em V, ventral ao aqueduto
+colN('nu4', 6.9, 7.9, 0.13, i => F(i) - 0.24, 0.085, { e: 1 });
+nucN('nu6', B(18, 0.2, F(18) - 0.22), [0.11, 0.14, 0.11], 3);
+colN('nu12', 22.9, 27.8, 0.1, i => F(i) - 0.14, 0.085, { e: 0.95 });
 // --- coluna eferente visceral geral
-colN('nuew', 3.2, 4.2, 0.055, i => F(i) - 0.1, 0.05);
-ell('nulacr', B(19.6, 0.5, F(19.6) - 0.5), [0.07, 0.07, 0.07], null);
-ell('nusals', B(20.4, 0.5, F(20.4) - 0.5), [0.08, 0.09, 0.08], null);
-ell('nusali', B(22.6, 0.5, F(22.6) - 0.45), [0.08, 0.09, 0.08], null);
-colN('nudx', 23.5, 27.5, 0.3, i => F(i) - 0.16, 0.07);
+colN('nuew', 3.0, 4.4, 0.05, i => F(i) - 0.1, 0.045, { e: 1.2 });
+nucN('nulacr', B(19.6, 0.5, F(19.6) - 0.5), [0.06, 0.08, 0.06], 5);
+nucN('nusals', B(20.4, 0.5, F(20.4) - 0.5), [0.07, 0.11, 0.07], 7);
+nucN('nusali', B(22.6, 0.5, F(22.6) - 0.45), [0.065, 0.1, 0.065], 9);
+colN('nudx', 23.2, 27.9, i => 0.31 - 0.035 * Math.max(0, i - 25), i => F(i) - 0.15, 0.085, { e: 0.7 });
 // --- coluna eferente visceral especial (profunda)
-ell('numot5', B(12, 0.75, F(12) * 0.72), [0.13, 0.2, 0.14], null);
-ell('nu7', B(19, 0.8, F(19) * 0.5), [0.14, 0.2, 0.15], null);
-colN('nuamb', 23, 28.5, 0.6, i => F(i) * 0.45, 0.06);
+nucN('numot5', B(12, 0.72, F(12) * 0.72), [0.12, 0.2, 0.13], 11);
+nucN('nu7', B(19, 0.78, F(19) * 0.5), [0.13, 0.22, 0.14], 13);
+colN('nuamb', 22.6, 28.6, i => 0.6 - 0.02 * (i - 22.6), i => F(i) * 0.45, 0.055, { e: 1, perfil: u => FUSO(u) * (0.85 + 0.2 * Math.sin(u * 22)) });
 // --- coluna aferente somática geral (coluna do trigêmeo)
-colN('numes5', 3, 11, 0.32, i => F(i) + 0.02, 0.05);
-ell('nusp5', B(12, 1.03, F(12) * 0.8), [0.15, 0.22, 0.16], null);
-colN('nuesp5', 13.2, 29, i => i < 20 ? 0.95 : 0.95 - 0.04 * (i - 20), i => F(i) * 0.8, 0.085);
+colN('numes5', 2.6, 11.4, i => 0.34 + 0.03 * Math.max(0, i - 8), i => F(i) + 0.02, 0.05, { e: 0.6 });
+nucN('nusp5', B(12, 1.0, F(12) * 0.8), [0.13, 0.24, 0.17], 15);
+colN('nuesp5', 13, 29.5, i => i < 20 ? 0.95 : 0.95 - 0.04 * (i - 20), i => F(i) * 0.8, 0.125, { e: 0.75, perfil: u => FUSO(u) * (0.62 + 0.38 * u) });   // mais largo embaixo
 // --- coluna aferente somática especial
-colN('nuvest', 18.5, 24, 0.8, i => F(i) - 0.14, 0.17);
-ell('nucocl', B(22.2, 1.08, F(22.2) - 0.02), [0.1, 0.12, 0.1], null);
-ell('nucocl', B(22.2, 1.12, F(22.2) - 0.45), [0.1, 0.12, 0.1], null);
-// --- coluna aferente visceral
-colN('nusol', 22.3, 28, 0.5, i => F(i) - 0.34, 0.07);
+colN('nuvest', 17.6, 25, i => 0.8 - 0.03 * Math.max(0, i - 20), i => F(i) - 0.14, 0.27, { e: 0.42, perfil: u => FUSO(u) * (1.05 - 0.55 * smooth(0.35, 1, u)) });   // área larga sob o assoalho, afinando no núcleo inferior
+blob('nucocl', B(22.2, 1.02, F(22.2) + 0.02), [0.2, 0.1, 0.08], [0.42, 0, -0.35], { amp: 0.1, seed: 17 });      // dorsal: cavalga o pedúnculo cerebelar inferior
+blob('nucocl', B(21.8, 1.12, F(22.2) - 0.42), [0.09, 0.15, 0.13], [0.42, 0, 0], { amp: 0.1, seed: 19 });        // ventral
+// --- coluna aferente visceral: as duas colunas do trato solitário convergem embaixo, junto ao óbex
+colN('nusol', 22, 28.6, i => 0.5 - 0.34 * smooth(24.5, 28.6, i), i => F(i) - 0.34, 0.085, { e: 0.9, perfil: u => FUSO(u) * (1.1 - 0.3 * u) });
 
 // --- nervos
 const ORB = [1.7, -2.15, 3.3];        // fissura orbital superior (posição indicativa)

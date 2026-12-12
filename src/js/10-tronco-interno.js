@@ -27,12 +27,12 @@ blob('nucun', [0.5, -4.8, -3.52], [0.11, 0.27, 0.09], [ROT_TRONCO, 0, 0], { amp:
   }
 })();
 // formação reticular: coluna difusa no centro do tegmento, do mesencéfalo ao bulbo
-tube('freticular', sx => lin(1, 28, 14).map(f => { const e = eixoTronco(f), prof = f < MARCOS.tronco.iSup ? 0.95 : (f < MARCOS.tronco.iInf ? 1.05 : 0.7); return [sx * 0.3, e.V[1] + e.dor[1] * prof, e.V[2] + e.dor[2] * prof]; }), 0.2, 0.15, { seg: 60, rad: 10, reto: true });
-ITEMS.freticular.meshes.forEach(m => { m.userData.op0 = 0.45; });
+fita('freticular', sx => lin(1, 28, 14).map(f => { const e = eixoTronco(f), prof = f < MARCOS.tronco.iSup ? 0.95 : (f < MARCOS.tronco.iInf ? 1.05 : 0.7); return [sx * 0.34, e.V[1] + e.dor[1] * prof, e.V[2] + e.dor[2] * prof]; }), u => (0.3 - 0.12 * u) * Math.pow(Math.sin(Math.PI * Math.min(0.97, Math.max(0.03, u))), 0.4), u => (0.2 - 0.05 * u) * Math.pow(Math.sin(Math.PI * Math.min(0.97, Math.max(0.03, u))), 0.4), { seg: 70, rad: 18, up: eixoTronco(14).dor });
+ITEMS.freticular.meshes.forEach(m => { m.userData.op0 = 0.2; m.material.depthWrite = false; });
 // corpo trapezoide: fibras transversais da via auditiva, na parte ventral do tegmento da ponte inferior
 (function () { const e = eixoTronco(MARCOS.tronco.iInf - 3), p = 0.62; const y = e.V[1] + e.dor[1] * p, z = e.V[2] + e.dor[2] * p;
   fita('ctrap', [[-0.85, y, z], [-0.3, y - 0.02, z], [0.3, y - 0.02, z], [0.85, y, z]], 0.13, 0.045, { mid: true, up: e.cr }); })();
 // fascículo longitudinal medial: paramediano, logo abaixo do assoalho, do mesencéfalo ao bulbo
-tube('flm', [[0.1, -0.7, -1.98], [0.11, -1.9, -2.8], [0.12, -3.19, -3.12], [0.11, -4.3, -3.28], [0.1, -5.3, -3.42]], 0.05, 0.045, { seg: 60, rad: 8, reto: true });
+fita('flm', [[0.1, -0.7, -1.98], [0.11, -1.9, -2.8], [0.12, -3.19, -3.12], [0.11, -4.3, -3.28], [0.1, -5.3, -3.42]], 0.055, 0.035, { seg: 70, rad: 12, up: eixoTronco(14).dor });
 
 if (/debug/.test(location.hash)) window.tcDbg = { eixoTronco };

@@ -325,7 +325,7 @@ details.grp li button.on { background: var(--accent); color: var(--accent-ink); 
 /* ===== Casca do aplicativo (interface, etapa 3) ===== */
 .chipbtn svg, .navbar svg, .ini-ic svg, .ini-continuar svg, .busca-topo svg { width: 18px; height: 18px; flex: none; }
 .chipbtn.ic { padding: 5px 9px; display: inline-flex; align-items: center; }
-.views .casca-dir { margin-left: auto; }
+.views .casca-col { margin-left: auto; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
 .views .casca-dir .chipbtn { display: inline-flex; align-items: center; gap: 6px; }
 /* computador: painel recolhível */
 @media (min-width: 900px) {

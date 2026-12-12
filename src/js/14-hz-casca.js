@@ -91,7 +91,16 @@ function cascaMontarNav() {
   }
   const g = document.createElement('div'); g.className = 'grupo casca-dir'; g.setAttribute('role', 'group'); g.setAttribute('aria-label', 'Busca e painel');
   g.innerHTML = '<button type="button" class="chipbtn" id="cascaBuscar" title="Buscar estrutura (tecla /)">' + cascaIcone('buscar') + '<span>Buscar</span></button><button type="button" class="chipbtn" id="cascaPainel" aria-pressed="true" title="Mostrar ou recolher o painel">' + cascaIcone('painel') + '<span>Painel</span></button>';
-  views.appendChild(g);
+  // à direita: Buscar e Painel; embaixo, a forma do modelo (14-h3-modelo.js)
+  const col = document.createElement('div'); col.className = 'casca-col'; col.appendChild(g);
+  const mo = document.createElement('div'); mo.className = 'grupo casca-modelo'; mo.setAttribute('role', 'group'); mo.setAttribute('aria-label', 'Forma do modelo');
+  mo.innerHTML = '<button type="button" class="chipbtn" data-modelo="realista" title="Formas reais, de atlas abertos feitos com cérebros de verdade">Realista</button><button type="button" class="chipbtn" data-modelo="esquematico" title="Desenhos simplificados do Mímir">Esquemático</button>';
+  mo.addEventListener('click', e => { const b = e.target.closest('[data-modelo]'); if (b) setModelo(b.dataset.modelo); });
+  col.appendChild(mo); views.appendChild(col); modeloBotao();
+  // só em Explorar e Tronco: cortes e medula têm desenho próprio, e o cerebelo tem o seu tema
+  const verMo = () => { mo.hidden = ['bolBtn', 'medBtn', 'cbBtn'].some(id => { const b = document.getElementById(id); return b && b.getAttribute('aria-pressed') === 'true'; }); };
+  ['modoExplorar', 'bolBtn', 'tiBtn', 'medBtn', 'cbBtn'].forEach(id => { const b = document.getElementById(id); if (b) new MutationObserver(verMo).observe(b, { attributes: true, attributeFilter: ['aria-pressed'] }); }); verMo();
+  if (MODELO.modo === 'esquematico') setModelo('esquematico');
   g.querySelector('#cascaBuscar').addEventListener('click', () => cascaBusca(true));
   g.querySelector('#cascaPainel').addEventListener('click', e => { const app = document.querySelector('.app'), sem = !app.classList.toggle('sem-painel'); e.currentTarget.setAttribute('aria-pressed', sem ? 'true' : 'false'); setTimeout(marca, 50); });
   // o botão de navegação acompanha o modo ativo

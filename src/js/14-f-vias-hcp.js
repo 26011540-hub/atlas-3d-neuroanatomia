@@ -65,19 +65,21 @@ function hcpCarregar() {
   return HCP.carga;
 }
 function setViasModo(modo) {
-  HCP.modo = modo;
+  HCP.modo = modo; const semLigar = f5SemLigar;
   document.querySelectorAll('[data-hcp]').forEach(b => b.setAttribute('aria-pressed', b.dataset.hcp === modo ? 'true' : 'false'));
   const st = document.getElementById('hcpStatus');
   if (modo === 'esquema') { if (st) st.textContent = ''; applyVisibility(); applyAppearance(); return; }
   if (st) st.textContent = 'Carregando as vias do HCP1065…';
-  hcpCarregar().then(() => { if (st) st.textContent = ''; if (!state.groupOn.vias) { state.groupOn.vias = true; syncLayerUI(); } applyVisibility(); applyAppearance(); })
+  hcpCarregar().then(() => { if (st) st.textContent = ''; if (!semLigar && !state.groupOn.vias) { state.groupOn.vias = true; syncLayerUI(); } applyVisibility(); applyAppearance(); })
     .catch(e => { if (st) st.textContent = 'Não foi possível carregar models/hcp_vias.glb.'; console.warn(e); setViasModo('esquema'); });
 }
 const _visHcp = applyVisibility;
 applyVisibility = function () {
   _visHcp();
   const real = HCP.modo === 'hcp';
-  ALLMESH.forEach(m => { if (m.userData.hcp) m.visible = real && m.visible; });
+  // com as fibras reais, as vias desenhadas saem; voltam (translúcidas ou inteiras, com as setas) quando escolhidas ou numa lição
+  ALLMESH.forEach(m => { const u = m.userData; if (u.hcp) { m.visible = real && m.visible; return; }
+    if (real && m.visible && (/^v_/.test(u.id) || (/^cbv_/.test(u.id) && !CBLZ.viasOn)) && META[u.id].grp === 'vias' && u.les === undefined && !escolhido(u.id)) m.visible = false; });
 };
 const _apHcp = applyAppearance;
 applyAppearance = function () {
@@ -134,9 +136,12 @@ const HCP_RELES = {
   hcp_fornix: ['hipo_corpo', 'mamilar', 'septo'],
   hcp_cingulo: ['gcing'],
 };
+const _setasHcp = stepSetas;
+stepSetas = function (dt) { _setasHcp(dt); if (HCP.modo === 'hcp' && !(state.sel && META[state.sel] && META[state.sel].grp === 'vias')) setaGrp.visible = false; };
 const _selHcp = select;
 select = function (id, opt) {
   _selHcp(id, opt);
+  if (HCP.modo === 'hcp') applyVisibility();
   if (HCP.modo !== 'hcp') { if (HCP.isoAuto) { HCP.isoAuto = false; state.isolate = false; const c = document.getElementById('iso'); if (c) c.checked = false; applyAppearance(); } return; }
   const reles = HCP_RELES[id];
   if (reles) {

@@ -35,7 +35,6 @@ const F5_NOVOS = {
   hip_tuberomamilar: ['Núcleo tuberomamilar', 'dien', '#c7708a', 'Na região mamilar; neurônios histaminérgicos ligados à vigília.'],
   hip_posterior: ['Núcleo posterior do hipotálamo', 'dien', '#a8586f', 'Na região mamilar, acima dos corpos mamilares.'],
   nleito_estria: ['Núcleo do leito da estria terminal', 'limbic', '#b07ad6', 'Núcleo ao longo da estria terminal, junto à comissura anterior; ligado à amígdala.'],
-  banda_diagonal: ['Banda diagonal (de Broca)', 'limbic', '#c59ae2', 'Faixa de fibras e neurônios da área septal e do prosencéfalo basal.'],
   // núcleos da base e límbico
   hip_ca1: ['Hipocampo: CA1', 'limbic', '#8f63c4', 'Campo CA1 do corno de Ammon, o mais vulnerável à falta de oxigênio; projeta ao subículo.'],
   hip_ca23: ['Hipocampo: CA2 e CA3', 'limbic', '#a37ad0', 'Campos CA2 e CA3 do corno de Ammon; recebem as fibras musgosas do giro denteado.'],
@@ -44,8 +43,15 @@ const F5_NOVOS = {
 };
 Object.entries(F5_NOVOS).forEach(([id, [nome, grp, cor, f]]) => M(id, nome, grp, cor, f, '', ''));
 REF(Object.keys(F5_NOVOS).filter(id => /^tal_|^zona/.test(id)), 'Forma: Allen Human Reference Atlas 3D 2020 (CC BY 4.0). Texto: a conferir no Machado (cap. 25, tálamo).');
-REF(Object.keys(F5_NOVOS).filter(id => /^hip_(pre|para|sup|ant|peri|ven|dor|arq|lat|tub|pos)|nleito|banda/.test(id)), 'Forma: Neudorfer C et al., Sci Data 2020 (CC BY 4.0). Texto: a conferir no Machado (cap. 26, hipotálamo).');
+REF(Object.keys(F5_NOVOS).filter(id => /^hip_(pre|para|sup|ant|peri|ven|dor|arq|lat|tub|pos)|nleito/.test(id)), 'Forma: Neudorfer C et al., Sci Data 2020 (CC BY 4.0). Texto: a conferir no Machado (cap. 26, hipotálamo).');
 REF(['hip_ca1', 'hip_ca23', 'presubiculo', 'prosenc_colinergico'], 'Forma: MASSP 2.0, Bazin PL et al. 2024 (CC BY 4.0). Texto: a conferir no Machado (cap. 27).');
+M('trato_optico', 'Trato óptico', 'dien', '#f0d264', 'Vai do quiasma ao corpo geniculado lateral, contornando o pedúnculo cerebral. Leva as fibras da metade temporal da retina do mesmo lado e da metade nasal da retina do lado oposto.', '', 'Lesão: hemianopsia homônima do lado oposto.');
+M('nucleos_septais', 'Núcleos septais', 'limbic', '#c08fe0', 'Grupos de neurônios abaixo do rostro do corpo caloso e adiante da comissura anterior, na área septal. Ligam-se ao hipocampo pelo fórnice e ao hipotálamo.', '', '');
+REF(['trato_optico', 'nucleos_septais'], 'Forma: Allen Human Reference Atlas 3D 2020 (CC BY 4.0). Texto: a conferir no Machado (cap. 27 e 29).');
+// peças vistas só quando escolhidas: partes que ficariam dentro (ou por cima) da peça inteira
+const F5_SO_SEL = new Set(['capsext', 'capsextr', 'hip_ca1', 'hip_ca23', 'giroden', 'presubiculo', 'subiculo', 'prosenc_colinergico']);
+// esquemas sem peça real correspondente que atravessariam as peças reais: saem, mas voltam quando escolhidos
+const F5_ESCONDE = new Set(['alveo', 'subst_inom', 'meynert', 'aderencia', 'giroden', 'subiculo', 'unco', 'gsubcal']);
 const F5 = { modo: 'esquema', carga: null, ids: new Set() };
 function f5Carregar() {
   if (F5.carga) return F5.carga;
@@ -56,23 +62,35 @@ function f5Carregar() {
       if (!o.isMesh) return;
       const nome = o.name.includes('__') ? o.name : ((o.parent && o.parent.name) || ''), [id, lado] = nome.split('__');
       if (!META[id]) return;
-      const m = new THREE.Mesh(cbsGeo(o), stdMat(META[id].color, { roughness: 0.6 }));
-      m.userData.f5 = true; m.userData.semBolacha = true; register(id, m, lado === 'd' ? -1 : (lado === 'e' ? 1 : 0)); F5.ids.add(id);
+      const geo = cbsGeo(o);
+      (lado === 'e' ? [1, -1] : [0]).forEach(sx => {           // o arquivo traz o lado esquerdo e a linha média; o direito é o espelho
+        const m = new THREE.Mesh(geo, stdMat(META[id].color, { roughness: 0.6 })); if (sx < 0) m.scale.x = -1;
+        m.userData.f5 = true; m.userData.semBolacha = true;
+        const esq = ITEMS[id] && ITEMS[id].meshes.find(x => x.userData.pai); if (esq) { m.userData.pai = esq.userData.pai; itemOf(esq.userData.pai).meshes.push(m); }   // parte de um item maior (hipocampo, corpo caloso, ventrículo lateral)
+        register(id, m, sx);
+      });
+      if (!F5_NOVOS[id] && !F5.ids.has(id)) META[id].nota = (META[id].nota ? META[id].nota + ' ' : '') + 'No modelo realista, a forma vem de atlas abertos feitos com cérebros reais (ver Créditos), ajustada ao cérebro do Mímir.';
+      F5.ids.add(id);
     });
-    ok();
+    // trajetos finos que só existem como linha: plexo corioide e estria terminal, sobre as peças reais; e o trato óptico até o quiasma
+    const faz = f => { const n = ALLMESH.length; f(); for (let i = n; i < ALLMESH.length; i++) { ALLMESH[i].userData.f5 = true; ALLMESH[i].userData.semBolacha = true; F5.ids.add(ALLMESH[i].userData.id); } };
+    fetch('models/fase5_curvas.json').then(r => r.json()).then(C => {
+      faz(() => tube('plexo', C.plexo, plexoR, 0, { seg: 160, rad: 8 }));
+      faz(() => tube('estria_t', C.estria_t, 0.035, 0.03, { seg: 90, rad: 8 }));
+      faz(() => fita('trato_optico', [[0.34, -1.16, 0.95], [0.3, -1.24, 1.15], [0.12, -1.3, 1.4]], 0.15, 0.07, { ponta: false }));
+      applyVisibility(); applyAppearance();
+    }).catch(e => console.warn('curvas', e)).then(ok);
   }, undefined, falha));
   return F5.carga;
 }
+let f5SemLigar = false;   // o botão geral Realista não liga camadas
 function setNucleosReais(modo) {
-  F5.modo = modo;
-  // o tálamo inteiro fica transparente em volta dos núcleos (o Allen não rotula todo o tálamo)
-const _apF5 = applyAppearance;
-applyAppearance = function () { _apF5(); if (F5.modo !== 'real') return; ALLMESH.forEach(m => { if (m.userData.id === 'talamo' && !m.userData.f5 && state.sel !== 'talamo') { m.material.opacity = Math.min(m.material.opacity, 0.18); m.material.depthWrite = false; } }); };
+  F5.modo = modo; const semLigar = f5SemLigar;
 document.querySelectorAll('[data-f5]').forEach(b => b.setAttribute('aria-pressed', b.dataset.f5 === modo ? 'true' : 'false'));
   const st = document.getElementById('f5Status');
   if (modo === 'esquema') { if (st) st.textContent = ''; applyVisibility(); applyAppearance(); return; }
   if (st) st.textContent = 'Carregando os núcleos reais…';
-  f5Carregar().then(() => { if (st) st.textContent = ''; ['deep', 'limbic', 'dien'].forEach(k => state.groupOn[k] = true); syncLayerUI(); applyVisibility(); applyAppearance(); })
+  f5Carregar().then(() => { if (st) st.textContent = ''; if (!semLigar) { ['deep', 'limbic', 'dien'].forEach(k => state.groupOn[k] = true); syncLayerUI(); } applyVisibility(); applyAppearance(); })
     .catch(e => { if (st) st.textContent = 'Não foi possível carregar models/fase5_nucleos.glb.'; console.warn(e); setNucleosReais('esquema'); });
 }
 const _visF5 = applyVisibility;
@@ -81,8 +99,18 @@ applyVisibility = function () {
   const real = F5.modo === 'real';
   ALLMESH.forEach(m => {
     const u = m.userData;
-    if (u.f5) { m.visible = real && m.visible; return; }
-    if (real && F5.ids.has(u.id) && !u.massp && !u.hcp && !u.vk && !u.suit) m.visible = false;   // o esquema do mesmo item sai
+    if (u.f5) { m.visible = real && m.visible && (!F5_SO_SEL.has(u.id) || escolhido(u.id)) && !(F5_TAL.test(u.id) && !f5VeTalamo()) && !(F5_HIP.test(u.id) && !f5Ve(F5_HIP)); return; }
+    if (!real || u.massp || u.hcp || u.vk || u.suit || !F5.ids.size) return;
+    if (F5.ids.has(u.id) || (F5_ESCONDE.has(u.id) && !escolhido(u.id)) || u.tratoEsq) m.visible = false;   // o esquema do mesmo item sai
   });
 };
+// tálamo: inteiro ou, ao escolher um núcleo, transparente em volta dos núcleos
+const F5_TAL = /^tal_/, F5_HIP = /^hip_(preoptico|paraventricular|periventricular|lateral|ventromedial|arqueado|dorsomedial|supraoptico|supraquiasmatico|tuberomamilar|posterior|anterior)$/;
+const f5Ve = re => !!state.sel && (re.test(state.sel) || !!(state.realce && Object.keys(state.realce).some(k => re.test(k)))), f5VeTalamo = () => f5Ve(F5_TAL);
+const _apF5 = applyAppearance;
+applyAppearance = function () {
+  _apF5(); if (F5.modo !== 'real') return; const t = f5VeTalamo(), h = f5Ve(F5_HIP); if (!t && !h) return;
+  ALLMESH.forEach(m => { if ((t && m.userData.id === 'talamo') || (h && m.userData.id === 'hipotal')) { m.material.opacity = Math.min(m.material.opacity, 0.18); m.material.transparent = true; m.material.depthWrite = false; } });
+};
+const _selF5 = select; select = function (id, opt) { _selF5(id, opt); if (F5.modo === 'real') applyVisibility(); };
 document.querySelectorAll('[data-f5]').forEach(b => b.addEventListener('click', () => setNucleosReais(b.dataset.f5)));

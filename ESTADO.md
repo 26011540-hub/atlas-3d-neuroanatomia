@@ -234,3 +234,6 @@ Relatório: `docs/medula_etapa4_licoes.md`. `14-hz5-medula7-licoes.js`: `MED_LIC
 
 ## Tela inicial: rodapé enxuto (11/12/2026)
 A pedido do autor, o rodapé ficou só com "Créditos e fontes". Saíram: guardar tudo, "Abrir sempre por esta tela" (agora abre sempre), escolha de tema (segue sempre o sistema) e "Rever a volta guiada" (a volta ainda aparece na primeira visita). Sem internet, ficam disponíveis os modelos já abertos.
+
+## Modelo realista, etapa 1 (12/12/2026)
+Relatório: `docs/realista_etapa1.md`. Botão Realista/Esquemático (`14-h3-modelo.js`, `setModelo`, `mimir-modelo`). `models/fase5_nucleos.glb` e `massp_nucleos.glb` agora saem de `prosencefalo_registro.py` + `prosencefalo_real.py` (substituem `fase5_nucleos.py` e `massp_nucleos.py`), só com o lado esquerdo e a linha média. `escolhido(id)` (14-d) diz se a peça foi pedida pelo estudante, pela lição ou pelo teste.

@@ -547,18 +547,15 @@ assets:
     data_download: "2026-11-18"
   - id: massp_nucleos
     arquivo: "models/massp_nucleos.glb"
-    estrutura: "Núcleos do tronco e vizinhos: substância negra, núcleo rubro, subtalâmico, colículos, corpos geniculados, área tegmentar ventral, substância cinzenta periaquedutal, pedunculopontino, habenular lateral, rafe dorsal e mediano"
-    fonte: massp2
-    fonte_adicional: mimir
+    estrutura: "Mesencéfalo: substância negra, núcleo rubro, colículos e base do pedúnculo cerebral (Allen); área tegmentar ventral, substância cinzenta periaquedutal, pedunculopontino, rafe dorsal e mediano (MASSP)"
+    fonte: allen_hra3d
+    fonte_adicional: [massp2, mimir]
     processamento: >-
-      ahead-massp2_avg-maxlabel_decade-18to80.nii.gz (compartimento mais provável, 0,5 mm, MNI2009b); por rótulo: gaussiana de
-      0,8 voxel, marching cubes (scikit-image), Taubin 5 iterações; MNI -> Mímir pela afim abaixo; compressão meshopt
-      (gltfpack). Scripts: scripts/process/mni_para_mimir.py, scripts/process/massp_nucleos.py.
-    transformacao:
-      descricao: "MNI2009b (mm, RAS) -> Mímir (cm): afim por ICP das superfícies subcorticais do MASSP (caudado, putâmen, pálido, tálamo, amígdala, accumbens, ventrículos) contra as do atlas (Brain for Blender, lado esquerdo e espelho)"
-      matriz_4x4: [[-0.09605, -0.00026, 0.0004, -0.018583], [-0.000069, 0.006345, 0.07684, 0.31898], [-0.00267, 0.088509, 0.005612, 0.878074], [0, 0, 0, 1]]
-      erro_medio_mm: 2.22
-      erro_p95_mm: 5.94
+      Volume único de rótulos (0,4 mm, metade esquerda; o app espelha) no espaço do Mímir, em que cada voxel pertence a uma
+      só estrutura: as peças encostam sem se atravessar. MNI -> Mímir pela afim de mni_para_mimir.py mais um registro não
+      linear (demons multicanal sobre distâncias com sinal de 11 estruturas, scripts/process/prosencefalo_registro.py;
+      coincidência Dice de 0,70 a 0,94 depois do registro). Os núcleos do MASSP entram só onde o Allen dá tegmento.
+      Gaussiana, marching cubes (scikit-image), Taubin e compressão meshopt. Script: scripts/process/prosencefalo_real.py.
     data_download: "2026-11-18"
   - id: bolachas_tronco_rm
     pasta: "models/bolachas_tronco"
@@ -664,14 +661,23 @@ assets:
     data_download: "2026-11-18"
   - id: fase5_nucleos
     arquivo: "models/fase5_nucleos.glb"
-    estrutura: "Núcleos da base (caudado, putâmen, pálido externo e interno, accumbens), amígdala, claustro, hipocampo (CA1, CA2-3, giro denteado, subículo, pré-subículo), unco, fórnice, prosencéfalo basal colinérgico; núcleos do tálamo e zona incerta; núcleos do hipotálamo, corpos mamilares, trato mamilotalâmico, núcleo do leito da estria terminal, banda diagonal e núcleo basal de Meynert"
-    fonte: massp2
-    fonte_adicional: [allen_hra3d, neudorfer2020, mimir]
+    estrutura: "Corpo caloso por partes, septo pelúcido, fórnice, comissura anterior, trato óptico, núcleos da base, claustro, cápsulas, amígdala, hipocampo e seus campos, núcleos septais, tálamo e seus núcleos, hipotálamo e seus núcleos, corpos mamilares, trato mamilotalâmico, corpos geniculados, habênulas, subtálamo, ventrículos e feixe do cíngulo"
+    fonte: allen_hra3d
+    fonte_adicional: [massp2, neudorfer2020, hcp1065, mimir]
     processamento: >-
-      MASSP 2.0 (maxlabel, 0,5 mm), Allen HRA 3D 2020 (annotation_full, 0,5 mm) e Neudorfer 2020 (MNI152b, 0,25 mm), todos
-      em MNI 2009b; por rótulo e lado: recorte da caixa, gaussiana, marching cubes (scikit-image), Taubin 6; MNI -> Mímir
-      pela afim de mni_para_mimir.py; compressão meshopt. Script: scripts/process/fase5_nucleos.py.
+      Volume único de rótulos (0,4 mm, metade esquerda; o app espelha) no espaço do Mímir, em que cada voxel pertence a uma
+      só estrutura: as peças encostam sem se atravessar. MNI -> Mímir pela afim de mni_para_mimir.py mais um registro não
+      linear (demons multicanal sobre distâncias com sinal de 11 estruturas, scripts/process/prosencefalo_registro.py;
+      coincidência Dice de 0,70 a 0,94 depois do registro). Base no Allen HRA 3D 2020; o MASSP divide o hipocampo e o Neudorfer divide o hipotálamo; o cíngulo é a densidade das fibras do HCP1065 (CC BY-SA 4.0); as cápsulas e o septo pelúcido são derivados pelo Mímir (substância branca entre os núcleos; lâmina entre o corpo caloso e o fórnice).
+      Gaussiana, marching cubes (scikit-image), Taubin e compressão meshopt. Script: scripts/process/prosencefalo_real.py.
     data_download: "2026-11-19"
+  - id: fase5_curvas
+    arquivo: "models/fase5_curvas.json"
+    estrutura: "Linhas de eixo do plexo corioide, da estria terminal e dos braços dos colículos"
+    fonte: mimir
+    fonte_adicional: [allen_hra3d]
+    processamento: "Trajetos calculados pelo Mímir sobre o volume de rótulos de fase5_nucleos (fissura corióidea; sulco entre o caudado e o tálamo; superfície entre o colículo e o corpo geniculado). Script: scripts/process/prosencefalo_real.py."
+    data_download: "2026-12-12"
   - id: jhu_territorios_bin
     arquivo: "models/jhu_territorios.bin"
     estrutura: "Territórios arteriais (ACA, ACM e partes, lenticuloestriadas, ACP e partes, corióideas, basilar, cerebelares), mapa de rótulos a 2 mm"

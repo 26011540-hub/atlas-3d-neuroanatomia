@@ -46,33 +46,74 @@ function vkCarregar() {
       m.position.set(f.posicao[0], f.posicao[1], f.posicao[2]); m.lookAt(0, -2.5, 0); m.userData.vk = 'forame';
       register(id, m, f.lado === 'd' ? -1 : 1); m.userData.base = '#ffd23f'; VK.ids.add(id); VK.forames.push(id);
     });
+    vkGanglios();
   });
   return VK.carga;
 }
+// gânglios que o Visible Korean não traz: a forma do Mímir, apoiada no nervo real (o ponto do nervo mais perto do esquema)
+const VK_GANG = { g_ciliar: 'nc3', g_pterig: 'n_max', g_otico: 'n_mand', g_submand: 'n_lingual', g_ix: 'nc9', g_x: 'nc10' };
+const VK_SO_SEL = new Set(['n_auriculo', 'n_timp']);   // ramos só em esquema: não encostam nos nervos reais, aparecem quando escolhidos
+function vkGanglios() {
+  const v = new THREE.Vector3();
+  Object.entries(VK_GANG).forEach(([id, nervo]) => {
+    const alvo = ITEMS[nervo].meshes.filter(m => m.userData.vk), esq = ITEMS[id].meshes.slice(); if (!alvo.length) return;
+    esq.forEach(g => {
+      g.updateMatrixWorld(); const c = g.geometry.boundingSphere ? g.geometry : (g.geometry.computeBoundingSphere(), g.geometry), o = c.boundingSphere.center.clone().applyMatrix4(g.matrixWorld);
+      const P = []; let best = null, bd2 = 1e9;
+      alvo.forEach(m => { const p = m.geometry.attributes.position; for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i); if (v.x * o.x <= 0) continue; const q = v.clone(), d = q.distanceToSquared(o); P.push(q); if (d < bd2) { bd2 = d; best = q; } } });
+      if (!best) return;
+      const med = new THREE.Vector3(); let n = 0; P.forEach(q => { if (q.distanceTo(best) < 0.16) { med.add(q); n++; } }); med.divideScalar(n);   // centro do nervo naquele ponto
+      const m = new THREE.Mesh(g.geometry, stdMat(vkCor(nervo), { roughness: 0.45 })); m.rotation.copy(g.rotation); m.scale.copy(g.scale).multiplyScalar(0.85); m.position.copy(med);
+      m.userData.vk = 'nervo'; register(id, m, g.userData.side); m.userData.base = vkCor(nervo); VK_RAMO[id] = nervo; VK.ids.add(id);
+    });
+    META[id].nota = (META[id].nota ? META[id].nota + ' ' : '') + 'No modelo realista, o gânglio é um desenho do Mímir apoiado no nervo real; posição aproximada.';
+  });
+}
 function setNervosModo(modo) {
-  VK.modo = modo;
+  VK.modo = modo; const semLigar = f5SemLigar;
   document.querySelectorAll('[data-vkn]').forEach(b => b.setAttribute('aria-pressed', b.dataset.vkn === modo ? 'true' : 'false'));
   const st = document.getElementById('vkStatus');
   if (modo === 'esquema') { if (st) st.textContent = ''; applyVisibility(); applyAppearance(); return; }
   if (st) st.textContent = 'Carregando os nervos do Visible Korean…';
-  vkCarregar().then(() => { if (st) st.textContent = ''; if (!state.groupOn.nc) { state.groupOn.nc = true; syncLayerUI(); } applyVisibility(); applyAppearance(); })
+  vkCarregar().then(() => { if (st) st.textContent = ''; if (!semLigar && !state.groupOn.nc) { state.groupOn.nc = true; syncLayerUI(); } applyVisibility(); applyAppearance(); })
     .catch(e => { if (st) st.textContent = 'Não foi possível carregar os modelos do Visible Korean.'; console.warn(e); setNervosModo('esquema'); });
+}
+// "Origem (2 cm)" nos nervos reais: só os triângulos a menos de 2 cm da superfície do tronco encefálico
+const VK_FORA_CURTO = new Set(['vk_coclea', 'vk_labirinto', 'vk_ossiculos', 'vk_meato_int', 'nc1'].concat(Object.keys(VK_GANG)));
+function vkCortar(curto) {
+  const T = [], CEL = 0.5, passo = Math.max(1, Math.floor(TRONCO.length / 2500)); for (let i = 0; i < TRONCO.length; i += passo) T.push(TRONCO[i]);
+  ALLMESH.forEach(m => {
+    const u = m.userData; if (u.vk !== 'nervo' || VK_GANG[u.id]) return; const g = m.geometry; if (!g.index || u.vkCurto === curto) return; u.vkCurto = curto;
+    if (!u.ixTodo) { u.ixTodo = g.index; if (!curto) return; }
+    if (curto && !u.ixCurto) {
+      const p = g.attributes.position.array, n = p.length / 3, perto = new Uint8Array(n), memo = new Map(), ix = u.ixTodo.array, out = [];
+      for (let i = 0; i < n; i++) {                                                     // a conta é por célula de 0,5 mm: vértices vizinhos têm a mesma resposta
+        const x = Math.abs(p[i * 3]), y = p[i * 3 + 1], z = p[i * 3 + 2], k = Math.round(x * 20) + ',' + Math.round(y * 20) + ',' + Math.round(z * 20); let v = memo.get(k);
+        if (v === undefined) { v = 0; for (const q of T) { const dx = q[0] - x, dy = q[1] - y, dz = q[2] - z; if (dx * dx + dy * dy + dz * dz < 4) { v = 1; break; } } memo.set(k, v); }
+        perto[i] = v;
+      }
+      for (let t = 0; t < ix.length; t += 3) if (perto[ix[t]] && perto[ix[t + 1]] && perto[ix[t + 2]]) out.push(ix[t], ix[t + 1], ix[t + 2]);
+      u.ixCurto = new THREE.BufferAttribute(n > 65535 ? new Uint32Array(out) : new Uint16Array(out), 1);
+    }
+    g.setIndex(curto ? u.ixCurto : u.ixTodo);
+  });
 }
 const _visVk = applyVisibility;
 applyVisibility = function () {
   _visVk();
-  const real = VK.modo !== 'esquema', completo = VK.modo === 'completo';
+  const real = VK.modo !== 'esquema', completo = VK.modo === 'completo', curto = state.nervos === 'curto', sem = state.nervos === 'sem';
+  if (real && VK.ids.size) vkCortar(curto);
   ALLMESH.forEach(m => {
     const u = m.userData;
-    if (u.vk) { m.visible = real && m.visible && (u.vk === 'nervo' || completo); return; }
-    if (real && VK.ids.has(u.id) && !VK_NOVOS.includes(u.id)) m.visible = false;          // o esquema do mesmo nervo ou núcleo sai
+    if (u.vk) { m.visible = real && m.visible && !(sem && u.vk === 'nervo') && !(curto && VK_FORA_CURTO.has(u.id)) && (u.vk === 'nervo' || u.vk === 'nucleo' || completo); return; }
+    if (real && ((VK.ids.has(u.id) && !VK_NOVOS.includes(u.id)) || (VK_SO_SEL.has(u.id) && !escolhido(u.id)))) m.visible = false;          // o esquema do mesmo nervo ou núcleo sai
   });
 };
 // cor por par craniano: a aparência do atlas pinta pela cor do item (o amarelo dos nervos); aqui volta a cor do par
 const _apVk = applyAppearance;
 applyAppearance = function () {
   _apVk();
-  if (VK.modo === 'esquema' || state.territ) return;
+  if (VK.modo === 'esquema') return;
   ALLMESH.forEach(m => { const u = m.userData; if (u.vk === 'nervo' || u.vk === 'nucleo') m.material.color.set(vkCor(u.id)); });
 };
 BOL_FORA.vk_coclea = BOL_FORA.vk_labirinto = BOL_FORA.vk_meato_int = BOL_FORA.vk_ossiculos = 1;

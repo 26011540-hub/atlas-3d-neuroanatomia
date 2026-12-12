@@ -71,6 +71,7 @@ tube('hipofise', [[0, -1.2, 1.18], [0, -1.6, 1.2], [0, -2.0, 1.17]], u => 0.11 -
 blob('quiasma', [0, -1.3, 1.5], [0.6, 0.08, 0.27], null, { mid: true, amp: 0.04, seed: 45 });
 fita('nc2', sx => [[sx * 0.5, -1.3, 1.75], [sx * 1.0, Math.min(-1.45, ENV[sx].inf(1.0, 2.6) - 0.2), 2.6], [sx * 1.5, Math.min(-1.6, ENV[sx].inf(1.5, 3.6) - 0.25), 3.6]], 0.13, 0.11, { ponta: false });   // nervo óptico
 fita('quiasma', [[0.45, -1.3, 1.32], [1.3, -1.2, 0.6], [2.0, -0.9, -0.4], [2.45, -0.5, -1.45]], u => 0.17 - 0.03 * u, 0.065, { ponta: false });     // trato óptico, achatado
+ITEMS.quiasma.meshes.slice(-2).forEach(m => { m.userData.tratoEsq = true; });
 // tronco encefálico (eixo inclinado para trás, como na malha de referência)
 // pedúnculos cerebrais como faixas achatadas que se abrem para o diencéfalo; colículos como eminências do teto (não esferas)
 fita('pedunc', [[0.62, -1.45, -1.05], [1.0, -1.0, -0.8], [1.45, -0.55, -0.45], [1.95, -0.1, -0.1]], u => 0.36 + 0.14 * u, u => 0.24 + 0.04 * u, { up: [0, 0.6, 0.8], ponta: false });
