@@ -8,7 +8,7 @@ O Mímir é um atlas 3D interativo para estudo de neuroanatomia, criado por Gust
 
 **Abrir no navegador:** https://26011540-hub.github.io/atlas-3d-neuroanatomia/
 
-**Instalar como aplicativo:** no Android e no computador, abra o link no Chrome ou no Edge e toque em "Instalar o app" (na tela de início do Mímir) ou no ícone de instalar da barra de endereço. No iPhone e no iPad, abra no Safari, toque em Compartilhar e depois em "Adicionar à Tela de Início". Depois da primeira visita, o app abre sem internet; "Guardar tudo para usar sem internet" baixa de uma vez todos os modelos (19 MB).
+**Instalar como aplicativo:** no Android e no computador, abra o link no Chrome ou no Edge e toque em "Instalar o app" (na tela de início do Mímir) ou no ícone de instalar da barra de endereço. No iPhone e no iPad, abra no Safari, toque em Compartilhar e depois em "Adicionar à Tela de Início". Depois da primeira visita, o app abre sem internet, com os modelos que você já tiver aberto naquele aparelho.
 
 Para abrir o arquivo localmente, sirva a pasta com `node scripts/servidor.mjs` e abra http://localhost:8765/ (o córtex e os modelos são arquivos à parte; abrir o HTML com duplo clique não funciona mais).
 

@@ -215,7 +215,6 @@ setTimeout(() => {
   try {
     glosLista(); dicasSomem();
     const ini = document.getElementById('inicio');
-    const pe = ini && ini.querySelector('.ini-pe'); if (pe) { const b = document.createElement('button'); b.type = 'button'; b.className = 'ini-link'; b.textContent = 'Rever a volta guiada'; b.addEventListener('click', () => { cascaInicio(false); setTimeout(() => tourIniciar(true), 300); }); pe.appendChild(b); }
     const rev = ini && ini.querySelector('.ini-rev'); if (rev) { rev.classList.add('ini-rev-bt'); rev.setAttribute('role', 'button'); rev.tabIndex = 0; rev.textContent += ' Revisar agora ›'; rev.addEventListener('click', () => { cascaInicio(false); if (!revisaoIniciar()) return; if (cascaCel()) cascaFolha('cheia'); }); }
     if (ini && !ini.hidden) new MutationObserver((ms, ob) => { if (ini.hidden) { ob.disconnect(); setTimeout(() => tourIniciar(false), 400); } }).observe(ini, { attributes: true, attributeFilter: ['hidden'] });
     else setTimeout(() => tourIniciar(false), 800);

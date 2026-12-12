@@ -62,8 +62,8 @@ html = html.replace('<link rel="manifest" href="manifest.webmanifest">', '');
 const SW = "if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol))";
 if (!html.includes(SW)) throw new Error('registro do service worker não encontrado');
 html = html.replace(SW, 'if (false)');
-// sem os botões "Instalar o app" e "Guardar tudo": o arquivo único já é a cópia completa
-html = html.replace('</head>', '<style>#offlineBox,#instalarApp,#instalarDica{display:none!important}</style>\n</head>');
+// sem o botão "Instalar o app": o arquivo único já é a cópia completa
+html = html.replace('</head>', '<style>#instalarApp,#instalarDica{display:none!important}</style>\n</head>');
 
 fs.mkdirSync(path.join(RAIZ, 'dist'), { recursive: true });
 const saida = path.join(RAIZ, 'dist', 'mimir-arquivo-unico.html');

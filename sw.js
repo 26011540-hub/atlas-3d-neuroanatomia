@@ -4,7 +4,7 @@
    - Núcleo (córtex, bibliotecas, ícones, modelos da abertura): guardado na instalação; o app abre sem internet.
    - Demais modelos (models/, dados_brainder/): guardados na primeira vez que são usados e atualizados em segundo plano.
    - three.js e fontes (CDN): guardados na primeira visita, cópia local daí em diante. */
-const VERSAO = '402988b78ed8';
+const VERSAO = '6731d7d903ee';
 const NUCLEO = 'mimir-nucleo-' + VERSAO, MODELOS = 'mimir-modelos', EXTERNOS = 'mimir-externos';
 const LISTA_NUCLEO = [
   './', './atlas-3d-neuroanatomia.html', './index.html', './manifest.webmanifest',
@@ -46,9 +46,4 @@ self.addEventListener('fetch', ev => {
     const rede = fetch(req).then(r => guarda(/\/(models|dados_brainder)\//.test(url.pathname) ? MODELOS : NUCLEO, req, r)).catch(() => c);
     return c || rede;
   }));
-});
-// a página pode pedir para guardar tudo para estudar sem internet (etapa de interface)
-self.addEventListener('message', ev => {
-  if (!ev.data || ev.data.tipo !== 'guardar' || !Array.isArray(ev.data.urls)) return;
-  ev.waitUntil(caches.open(MODELOS).then(c => Promise.all(ev.data.urls.map(u => c.match(u).then(h => h || c.add(u).catch(() => {}))))).then(() => ev.source && ev.source.postMessage({ tipo: 'guardado', n: ev.data.urls.length })));
 });

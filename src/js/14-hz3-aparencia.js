@@ -42,24 +42,14 @@ function aparModos() {
     b.innerHTML = cascaIcone(ic) + '<span>' + txt + '</span>'; b.classList.add('com-ic');
   });
 }
-// tema: auto (segue o sistema), claro ou escuro
-function aparTema(t) {
-  const r = document.documentElement; if (t === 'claro') r.dataset.theme = 'light'; else if (t === 'escuro') r.dataset.theme = 'dark'; else delete r.dataset.theme;
-  try { localStorage.setItem('mimir-tema', t); } catch (e) {}
-  document.querySelectorAll('[data-tema-app]').forEach(b => b.setAttribute('aria-pressed', b.dataset.temaApp === t ? 'true' : 'false'));
-  const meta = document.querySelector('meta[name="theme-color"]'); if (meta) { const esc = r.dataset.theme ? r.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; meta.content = esc ? '#0d1518' : '#e9eef0'; }
-}
-function aparTemaControle() {
-  const pe = document.querySelector('#inicio .ini-pe'); if (!pe || pe.querySelector('.tema-app')) return;
-  let t = 'auto'; try { t = localStorage.getItem('mimir-tema') || 'auto'; } catch (e) {}
-  const s = document.createElement('span'); s.className = 'tema-app seg'; s.setAttribute('role', 'group'); s.setAttribute('aria-label', 'Tema');
-  s.innerHTML = [['auto', 'Automático'], ['claro', 'Claro'], ['escuro', 'Escuro']].map(([k, n]) => '<button type="button" data-tema-app="' + k + '">' + n + '</button>').join('');
-  s.addEventListener('click', e => { const b = e.target.closest('[data-tema-app]'); if (b) aparTema(b.dataset.temaApp); });
-  pe.insertBefore(s, pe.children[1] || null); aparTema(t);
+// o tema segue o sistema; aqui só a cor da barra do navegador acompanha
+function aparTema() {
+  const mq = matchMedia('(prefers-color-scheme: dark)'), meta = document.querySelector('meta[name="theme-color"]'); if (!meta) return;
+  const cor = () => { meta.content = mq.matches ? '#0d1518' : '#e9eef0'; }; cor(); if (mq.addEventListener) mq.addEventListener('change', cor); else mq.addListener(cor);
 }
 // transição ao trocar de modo: o 3D esmaece e volta
 function aparTransicoes() {
   const st = document.getElementById('stage');
   ['modoExplorar', 'bolBtn', 'tiBtn', 'cbBtn'].forEach(id => { const b = document.getElementById(id); if (b) b.addEventListener('click', () => { st.classList.remove('troca'); void st.offsetWidth; st.classList.add('troca'); }, true); });
 }
-setTimeout(() => { try { aparModos(); aparPaineis(); aparTemaControle(); aparTransicoes(); } catch (e) { console.error('aparência', e); } }, 0);
+setTimeout(() => { try { aparModos(); aparPaineis(); aparTema(); aparTransicoes(); } catch (e) { console.error('aparência', e); } }, 0);

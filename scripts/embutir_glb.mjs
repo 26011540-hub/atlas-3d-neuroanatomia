@@ -37,7 +37,7 @@ import('node:crypto').then(({ createHash }) => {
   const versao = h.digest('hex').slice(0, 12), sw = ler('sw.js');
   if (!sw.includes('/*@@VERSAO@@*/')) throw new Error('marcador ausente em src/sw.js');
   fs.writeFileSync(path.join(RAIZ, 'sw.js'), sw.replace('/*@@VERSAO@@*/', versao));
-  // lista de tudo o que o app pode usar, para o botão "Guardar tudo para usar sem internet"
+  // lista de tudo o que o app pode usar, usada pelo arquivo único (scripts/arquivo_unico.mjs)
   const todos = [], anda = d => fs.readdirSync(path.join(RAIZ, d), { withFileTypes: true }).forEach(e => { const r = d + '/' + e.name; if (e.isDirectory()) anda(r); else todos.push('./' + r); });
   anda('models'); todos.push('./dados_brainder/cortex.glb');
   const bytes = todos.reduce((s, f) => s + fs.statSync(path.join(RAIZ, f)).size, 0);

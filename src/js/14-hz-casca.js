@@ -62,19 +62,17 @@ function cascaMontarInicio() {
     '<div class="ini-acoes">' + (ult && CASCA_MODO[ult] ? '<button type="button" class="ini-continuar" data-porta="' + ult + '">' + cascaIcone(ult) + '<span><b>Continuar em ' + { explorar: 'Explorar', cortes: 'Cortes', tronco: 'Tronco', medula: 'Medula', cerebelo: 'Cerebelo' }[ult] + '</b>' + (p && p.testes ? '<small>' + p.testes + (p.testes > 1 ? ' respostas' : ' resposta') + ' no teste até agora</small>' : '') + '</span></button>' : '') + porta('estudar') + porta('teste') + '</div>' +
     (nErr ? '<p class="ini-rev">Você tem ' + nErr + ' estrutura' + (nErr > 1 ? 's' : '') + ' para revisar no teste.</p>' : '') +
     '<div class="ini-app" id="iniApp"></div>' +
-    '<footer class="ini-pe"><label><input type="checkbox" id="iniSempre"> Abrir sempre por esta tela</label><button type="button" class="ini-link" id="iniCred">Créditos e fontes</button></footer></div>';
+    '<footer class="ini-pe"><button type="button" class="ini-link" id="iniCred">Créditos e fontes</button></footer></div>';
   document.body.appendChild(el);
   el.addEventListener('click', ev => { const b = ev.target.closest('[data-porta]'); if (b) cascaIr(b.dataset.porta); });
   // passar o mouse ou focar uma porta acende a parte dela na figura, como no resto do app
   const pr = el.querySelector('.prancha'), acende = ev => { const b = ev.target.closest && ev.target.closest('.prancha .ini-porta'); if (b) pr.dataset.aceso = b.dataset.porta; else delete pr.dataset.aceso; };
   el.addEventListener('pointerover', acende); el.addEventListener('focusin', acende); pr.addEventListener('pointerleave', () => { delete pr.dataset.aceso; });
-  // instalar e guardar para usar sem internet passam a morar aqui
-  const app = el.querySelector('#iniApp'); ['instalarApp', 'instalarDica', 'offlineBox'].forEach(id => { const n = document.getElementById(id); if (n) app.appendChild(n); });
-  const sempre = el.querySelector('#iniSempre'); let abrir = true; try { abrir = localStorage.getItem('mimir-inicio') !== 'nao'; } catch (e) {}
-  sempre.checked = abrir; sempre.addEventListener('change', () => { try { localStorage.setItem('mimir-inicio', sempre.checked ? 'sim' : 'nao'); } catch (e) {} });
+  // o botão de instalar passa a morar aqui
+  const app = el.querySelector('#iniApp'); ['instalarApp', 'instalarDica'].forEach(id => { const n = document.getElementById(id); if (n) app.appendChild(n); });
   el.querySelector('#iniCred').addEventListener('click', () => { cascaInicio(false); const t = document.querySelector('[data-panel=credP]'); if (t) t.click(); if (cascaCel()) cascaFolha('cheia'); else document.querySelector('.app').classList.remove('sem-painel'); });
   addEventListener('keydown', ev => { if (ev.key === 'Escape' && !el.hidden) cascaInicio(false); });
-  cascaInicio(abrir);
+  cascaInicio(true);
 }
 function cascaInicio(on) { const el = document.getElementById('inicio'); if (!el) return; el.hidden = !on; document.body.classList.toggle('com-inicio', !!on); if (on) { const b = el.querySelector('.ini-continuar') || el.querySelector('.ini-porta'); if (b) b.focus({ preventScroll: true }); delete el.querySelector('.prancha').dataset.aceso; } marca(); }
 

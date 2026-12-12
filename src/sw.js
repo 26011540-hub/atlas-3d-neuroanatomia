@@ -47,8 +47,3 @@ self.addEventListener('fetch', ev => {
     return c || rede;
   }));
 });
-// a página pode pedir para guardar tudo para estudar sem internet (etapa de interface)
-self.addEventListener('message', ev => {
-  if (!ev.data || ev.data.tipo !== 'guardar' || !Array.isArray(ev.data.urls)) return;
-  ev.waitUntil(caches.open(MODELOS).then(c => Promise.all(ev.data.urls.map(u => c.match(u).then(h => h || c.add(u).catch(() => {}))))).then(() => ev.source && ev.source.postMessage({ tipo: 'guardado', n: ev.data.urls.length })));
-});

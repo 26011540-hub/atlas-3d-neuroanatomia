@@ -231,3 +231,6 @@ Relatório: `docs/medula_etapa3_segmentos.md`. `14-hz5-medula6-segmentos.js`: vi
 
 ## Medula espinal, etapa 4: lições guiadas (11/12/2026)
 Relatório: `docs/medula_etapa4_licoes.md`. `14-hz5-medula7-licoes.js`: `MED_LIC` (6 lições, 47 passos), estado em `MED.lic`, destaque em `MED.foco`, palco cego em `medLicCega`. A lista entra na aba Lições e no painel do segmento. Com isso, o modo Medula está completo no que foi planejado.
+
+## Tela inicial: rodapé enxuto (11/12/2026)
+A pedido do autor, o rodapé ficou só com "Créditos e fontes". Saíram: guardar tudo, "Abrir sempre por esta tela" (agora abre sempre), escolha de tema (segue sempre o sistema) e "Rever a volta guiada" (a volta ainda aparece na primeira visita). Sem internet, ficam disponíveis os modelos já abertos.

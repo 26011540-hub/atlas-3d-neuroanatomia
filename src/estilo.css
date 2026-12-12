@@ -51,9 +51,6 @@ body { background: var(--bg); color: var(--ink); font-family: var(--f-body); fon
 .marca-sub { font-size: 13px; font-weight: 600; color: var(--muted); }
 .marca .instalar { margin-left: auto; align-self: center; font: 700 12.5px var(--f-body); color: var(--accent-ink); background: var(--accent); border: 0; border-radius: 999px; padding: 5px 12px; cursor: pointer; }
 .marca .instalar:hover { filter: brightness(1.08); }
-.offline { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; margin: 6px 4px 0; font-size: 12.5px; color: var(--muted); }
-.offline button { font: 600 12.5px var(--f-body); color: var(--ink); background: var(--chip); border: 1px solid var(--line); border-radius: 999px; padding: 4px 11px; cursor: pointer; }
-.offline button:disabled { opacity: .6; cursor: default; }
 .instalar-dica { margin: 6px 4px 0; padding: 8px 10px; font-size: 13px; color: var(--ink); background: var(--chip); border-radius: 8px; }
 .eyebrow { margin: 0 0 4px; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 600; display: flex; align-items: center; gap: 7px; }
 .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex: none; }
@@ -342,8 +339,8 @@ details.grp li button.on { background: var(--accent); color: var(--accent-ink); 
 .ini-rev { margin: 0; font-weight: 600; color: var(--accent); }
 .ini-app { display: flex; flex-direction: column; gap: 6px; }
 .ini-app .instalar { align-self: flex-start; margin: 0; }
-.ini-pe { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; color: var(--muted); font-size: 13.5px; padding-top: 6px; border-top: 1px solid var(--line); }
-.ini-pe label { display: inline-flex; gap: 6px; align-items: center; }
+.ini-app:not(:has(> :not([hidden]))) { display: none; }
+.ini-pe { display: flex; flex-wrap: wrap; gap: 8px; color: var(--muted); font-size: 13.5px; padding-top: 6px; border-top: 1px solid var(--line); }
 .ini-link { background: none; border: 0; color: var(--accent); font: 600 13.5px var(--f-body); cursor: pointer; padding: 0; }
 body.com-inicio { overflow: hidden; }
 /* busca */
@@ -474,7 +471,6 @@ abbr.termo:hover::after, abbr.termo:focus::after { content: attr(data-def); posi
 .load-barra i { display: block; height: 100%; width: 4%; background: linear-gradient(90deg, #1fb3bf, #7fe3ea); border-radius: 3px; transition: width .2s ease; }
 .load-caixa span { font-size: 13px; font-weight: 600; color: #9cb3bd; }
 /* seletor de tema na tela de início */
-.ini-pe .tema-app button { font-size: 12.5px; padding: 4px 10px; }
 /* desempenho: nada de desfoque de fundo sobre o canvas 3D (era refeito a cada quadro ao girar) */
 .views .grupo, .chipbtn, .views .grupo .chipbtn { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
 .views .grupo { background: var(--glass); }

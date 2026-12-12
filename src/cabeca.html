@@ -19,8 +19,8 @@
 <meta name="apple-mobile-web-app-title" content="Mímir">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>
-// tema escolhido no app (claro ou escuro), aplicado antes de desenhar a página
-try { const t = localStorage.getItem('mimir-tema'); if (t === 'claro') document.documentElement.dataset.theme = 'light'; else if (t === 'escuro') document.documentElement.dataset.theme = 'dark'; } catch (e) {}
+// o tema segue sempre o sistema (as escolhas antigas, guardadas no aparelho, são apagadas)
+try { ['mimir-tema', 'mimir-inicio', 'mimir-offline'].forEach(k => localStorage.removeItem(k)); } catch (e) {}
 // service worker (funciona sem internet depois da primeira visita) e botão "Instalar o app"
 (function () {
   if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) addEventListener('load', () => { const reg = () => navigator.serviceWorker.register('sw.js').catch(e => console.warn('service worker', e)); /* depois que o modelo abriu: a instalação baixa ~6 MB e não deve disputar com a carga */ setTimeout(() => (window.requestIdleCallback ? requestIdleCallback(reg, { timeout: 8000 }) : reg()), 6000); });
@@ -30,19 +30,6 @@ try { const t = localStorage.getItem('mimir-tema'); if (t === 'claro') document.
   addEventListener('beforeinstallprompt', e => { e.preventDefault(); pedido = e; mostrar(); });
   addEventListener('appinstalled', () => { pedido = null; const b = document.getElementById('instalarApp'); if (b) b.hidden = true; });
   function mostrar() { const b = document.getElementById('instalarApp'); if (b && !instalado()) b.hidden = false; }
-  // "guardar tudo": o service worker baixa todos os modelos (cortes da RM, cerebelo com folhas, vias, territórios…)
-  addEventListener('DOMContentLoaded', () => {
-    const box = document.getElementById('offlineBox'), bt = document.getElementById('offlineBtn'), tx = document.getElementById('offlineTxt');
-    if (!box || !('serviceWorker' in navigator)) return;
-    navigator.serviceWorker.ready.then(reg => {
-      box.hidden = false;
-      fetch('offline.json').then(r => r.json()).then(L => { tx.textContent = (L.bytes / 1048576).toFixed(0) + ' MB, uma vez só'; bt.onclick = () => {
-        bt.disabled = true; tx.textContent = 'Guardando ' + L.arquivos.length + ' arquivos…';
-        navigator.serviceWorker.addEventListener('message', e => { if (e.data && e.data.tipo === 'guardado') { tx.textContent = 'Pronto: o Mímir inteiro funciona sem internet neste aparelho.'; try { localStorage.setItem('mimir-offline', L.versao); } catch (x) {} } });
-        (reg.active || navigator.serviceWorker.controller).postMessage({ tipo: 'guardar', urls: L.arquivos });
-      }; if (localStorage.getItem('mimir-offline')) tx.textContent = 'Já guardado neste aparelho (pode guardar de novo para atualizar).'; }).catch(() => { box.hidden = true; });
-    });
-  });
   addEventListener('DOMContentLoaded', () => {
     const b = document.getElementById('instalarApp'), dica = document.getElementById('instalarDica'); if (!b) return;
     if (ios && !instalado()) b.hidden = false;   // no iPhone e no iPad não há pedido automático: o botão explica o caminho
