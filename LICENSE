@@ -7,7 +7,12 @@ Repositório original: https://github.com/26011540-hub/atlas-3d-neuroanatomia
 O Mímir reúne partes com licenças diferentes. Cada parte segue a sua:
 
 1. CÓDIGO (scripts/, src/js/, os arquivos .mjs, .py e .html que montam o atlas)
-   Licença MIT: ver LICENSE-CODE.
+   Licença PolyForm Noncommercial 1.0.0: ver LICENSE-CODE (https://polyformproject.org/licenses/noncommercial/1.0.0).
+   Pode usar, estudar, modificar e redistribuir para fins não comerciais, mantendo o aviso de autoria
+   ("Required Notice") e os termos. Uso comercial só com autorização escrita do autor.
+   Vale desde 12/12/2026. As versões publicadas até o commit 52d725b saíram sob a licença MIT, e quem
+   as recebeu continua com os direitos daquela licença sobre aquelas versões.
+   As bibliotecas em vendor/ são de terceiros e continuam sob a licença MIT dos seus autores.
 
 2. CONTEÚDO DE AUTORIA PRÓPRIA (textos didáticos, rótulos em português, formas esquemáticas
    desenhadas no código, roteiros de estudo, escolhas de divisão, cor e classificação, alinhamentos
@@ -24,7 +29,7 @@ O Mímir reúne partes com licenças diferentes. Cada parte segue a sua:
    CREDITS.md e em docs/fontes_e_licencas.md. Entre elas há fontes de uso só não comercial
    (Sereno et al. 2020, com permissão do autor; Visible Korean, CC BY-NC 4.0; TopBrain, uso
    comercial só com permissão) e fontes que exigem compartilhar pela mesma licença (Brain for
-   Blender, CC BY-SA 3.0; HCP1065 e territórios arteriais do JHU, CC BY-SA 4.0).
+   Blender, CC BY-SA 3.0; HCP1065, CC BY-SA 4.0).
 
 Por causa dessas fontes, o atlas completo, como está publicado, só pode ser usado e redistribuído
 para fins não comerciais, com os créditos de todas as fontes.

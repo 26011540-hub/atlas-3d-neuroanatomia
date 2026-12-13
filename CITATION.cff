@@ -8,5 +8,6 @@ authors:
 date-released: "2026-12-12"
 url: "https://26011540-hub.github.io/atlas-3d-neuroanatomia/"
 repository-code: "https://github.com/26011540-hub/atlas-3d-neuroanatomia"
+license-url: "https://polyformproject.org/licenses/noncommercial/1.0.0"
 abstract: "Atlas 3D interativo de neuroanatomia em português, com lições, testes e cortes. Roda no navegador e funciona sem internet."
 keywords: [neuroanatomia, atlas 3D, ensino médico, anatomia, WebGL]
