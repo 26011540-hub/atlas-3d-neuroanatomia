@@ -76,7 +76,7 @@ function cascaMontarInicio() {
     '<div class="ini-acoes">' + (ult && CASCA_MODO[ult] ? '<button type="button" class="ini-continuar" data-porta="' + ult + '">' + cascaIcone(ult) + '<span><b>Continuar em ' + { explorar: 'Explorar', cortes: 'Cortes', tronco: 'Tronco', medula: 'Medula', cerebelo: 'Cerebelo' }[ult] + '</b>' + (p && p.testes ? '<small>' + p.testes + (p.testes > 1 ? ' respostas' : ' resposta') + ' no teste até agora</small>' : '') + '</span></button>' : '') + porta('estudar') + porta('teste') + '</div>' +
     (nErr ? '<p class="ini-rev">Você tem ' + nErr + ' estrutura' + (nErr > 1 ? 's' : '') + ' para revisar no teste.</p>' : '') +
     '<div class="ini-app" id="iniApp"></div>' +
-    '<footer class="ini-pe"><span class="ini-autor">Mímir © 2026 <b>' + AUTOR + '</b></span><button type="button" class="ini-link" id="iniCitar" aria-expanded="false" aria-controls="iniCita">Como citar</button><button type="button" class="ini-link" id="iniCred">Créditos e fontes</button><div class="ini-cita" id="iniCita" hidden></div></footer></div>';
+    '<footer class="ini-pe"><span class="ini-autor">Mímir © 2026 <b>' + AUTOR + '</b></span><button type="button" class="ini-link" id="iniIdioma" lang="' + (EN_LIGADO ? 'pt-BR">Português' : 'en">English') + '</button><button type="button" class="ini-link" id="iniCitar" aria-expanded="false" aria-controls="iniCita">Como citar</button><button type="button" class="ini-link" id="iniCred">Créditos e fontes</button><div class="ini-cita" id="iniCita" hidden></div></footer></div>';
   document.body.appendChild(el);
   el.addEventListener('click', ev => { const b = ev.target.closest('[data-porta]'); if (b) cascaIr(b.dataset.porta); });
   // passar o mouse ou focar uma porta acende a parte dela na figura, como no resto do app
@@ -84,6 +84,7 @@ function cascaMontarInicio() {
   el.addEventListener('pointerover', acende); el.addEventListener('focusin', acende); pr.addEventListener('pointerleave', () => { delete pr.dataset.aceso; });
   // o botão de instalar passa a morar aqui
   const app = el.querySelector('#iniApp'); ['instalarApp', 'instalarDica'].forEach(id => { const n = document.getElementById(id); if (n) app.appendChild(n); });
+  el.querySelector('#iniIdioma').addEventListener('click', () => idiomaTrocar(EN_LIGADO ? 'pt' : 'en'));
   el.querySelector('#iniCitar').addEventListener('click', ev => { const q = el.querySelector('#iniCita'), ab = q.hidden; if (ab) { citacaoMostrar(q); q.scrollIntoView({ block: 'nearest' }); } else q.hidden = true; ev.currentTarget.setAttribute('aria-expanded', ab); });
   el.querySelector('#iniCred').addEventListener('click', () => { cascaInicio(false); const t = document.querySelector('[data-panel=credP]'); if (t) t.click(); if (cascaCel()) cascaFolha('cheia'); else document.querySelector('.app').classList.remove('sem-painel'); });
   addEventListener('keydown', ev => { if (ev.key === 'Escape' && !el.hidden) cascaInicio(false); });

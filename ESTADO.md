@@ -248,3 +248,7 @@ Relatório: `docs/desempenho_veias_nervos.md`. Cortes com faces prontas (`models
 - Fontes e limites das fichas: `src/js/14-i95-referencias.js` (`FONTE`, `LIMITE`), o último a falar; `CONF` e o aviso "A confirmar" não existem mais.
 - Autoria: `AUTOR`, `citacaoMimir()` e `.assina` em `14-hz-casca.js`; `CITATION.cff` na raiz.
 - Bibliotecas servidas de `vendor/`, sem CDN.
+
+## Interface em inglês (17/12/2026)
+- `src/js/14-i96-ingles.js`: dicionário exato (`EN_TEXTO`), regras (`EN_REGRA`) e um observador que troca os textos na tela. Idioma: `?lang=pt|en`, depois a escolha guardada (`mimir-idioma`), depois o navegador (pt, gl e es em português; outros em inglês). Botão no rodapé do início.
+- Fichas e lições continuam em português. Texto novo de botão ou menu precisa entrar no dicionário.

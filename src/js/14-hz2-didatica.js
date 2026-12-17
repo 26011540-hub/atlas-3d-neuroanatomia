@@ -179,6 +179,7 @@ const TOUR_CELULAR = [
   ['.navbar [data-nav="buscar"]', 'Buscar', 'Procure qualquer estrutura pelo nome.']
 ];
 function tourIniciar(forcar) {
+  if (!forcar && EN_LIGADO) return;   // a volta guiada só existe em português
   let feito = false; try { feito = localStorage.getItem('mimir-tour') === 'feito'; } catch (e) {}
   if (feito && !forcar) return;
   const passos = (cascaCel() ? TOUR_CELULAR : TOUR_COMPUTADOR).filter(p => { const e = document.querySelector(p[0]); return e && e.getClientRects().length; });

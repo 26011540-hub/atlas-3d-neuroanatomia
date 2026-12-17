@@ -763,3 +763,8 @@ body.imersivo .side, body.imersivo .navbar, body.imersivo .views, body.imersivo 
 .cita p, .ini-cita p { margin: 4px 0 8px; font-size: 13.5px; line-height: 1.5; max-width: 78ch; overflow-wrap: anywhere; user-select: text; -webkit-user-select: text; }
 .assina { position: absolute; left: 2px; top: 50%; transform: translateY(-50%) rotate(180deg); writing-mode: vertical-rl; font: 500 10px/1 var(--f-body); color: var(--muted); opacity: .75; pointer-events: none; white-space: nowrap; z-index: 2; }
 #credP { overflow-wrap: anywhere; }
+
+/* aviso em inglês do link ?lang=en */
+.aviso-en { position: absolute; left: 50%; top: 120px; transform: translateX(-50%); z-index: 6; display: flex; gap: 12px; align-items: center; width: min(520px, calc(100% - 40px)); box-sizing: border-box; padding: 10px 14px; background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 12px; font-size: 14px; }
+.aviso-en[hidden] { display: none; }
+.aviso-en p { margin: 0; }
