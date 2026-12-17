@@ -7,7 +7,8 @@
   "language": "por",
   "creators": [
     {
-      "name": "Moreira, Gustavo de Castro"
+      "name": "Moreira, Gustavo de Castro",
+      "affiliation": "Universidade Estadual de Ponta Grossa"
     }
   ],
   "description": "<p>O Mímir é um atlas 3D interativo de neuroanatomia em português, para estudantes da área da saúde. Abre no navegador, no celular e no computador, é gratuito e funciona sem internet depois da primeira visita.</p>\n<p>Reúne 522 estruturas com ficha (função, irrigação e clínica), cada uma com a fonte citada; modos Explorar, Cortes coronais, Tronco encefálico, Medula e Cerebelo; 29 lições guiadas, testes de identificação, territórios arteriais, grandes vias e lesões.</p>\n<p><b>Cerebelo:</b> a superfície do cerebelo vem de Sereno MI, Diedrichsen J, Tachrount M, Testa-Silva G, d'Arceuil H, De Zeeuw C. The human cerebellum has almost 80% of the surface area of the neocortex. PNAS 2020;117:19538-19543, <a href=\"https://doi.org/10.1073/pnas.2002896117\">doi:10.1073/pnas.2002896117</a>. Dados originais (cerebmap20): <a href=\"https://mri.sdsu.edu/sereno/cereb/data\">mri.sdsu.edu/sereno/cereb/data</a>. Usada e arquivada aqui com permissão do autor.</p>\n<p>O modelo é idealizado e simétrico: serve para estudar posição e relações, não medidas, e não se destina a diagnóstico nem a planejamento de procedimentos. Ainda não houve revisão por especialista.</p>\n<p>Aplicativo: <a href=\"https://26011540-hub.github.io/atlas-3d-neuroanatomia/\">26011540-hub.github.io/atlas-3d-neuroanatomia</a></p>\n<p><b>English:</b> Mímir is a free, interactive 3D neuroanatomy atlas in Brazilian Portuguese for health sciences students. It runs in the browser and works offline.</p>",
