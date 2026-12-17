@@ -1,0 +1,4 @@
+# fora do pacote das versões (zip do GitHub e arquivo do Zenodo); no repositório continuam
+capturas export-ignore
+image-*.png export-ignore
+docs/prompt_*.md export-ignore

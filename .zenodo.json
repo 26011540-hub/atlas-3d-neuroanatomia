@@ -1,0 +1,106 @@
+{
+  "title": "Mímir: Atlas 3D de Neuroanatomia",
+  "version": "1.0.0",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "other-nc",
+  "language": "por",
+  "creators": [
+    {
+      "name": "Moreira, Gustavo de Castro"
+    }
+  ],
+  "description": "<p>O Mímir é um atlas 3D interativo de neuroanatomia em português, para estudantes da área da saúde. Abre no navegador, no celular e no computador, é gratuito e funciona sem internet depois da primeira visita.</p>\n<p>Reúne 522 estruturas com ficha (função, irrigação e clínica), cada uma com a fonte citada; modos Explorar, Cortes coronais, Tronco encefálico, Medula e Cerebelo; 29 lições guiadas, testes de identificação, territórios arteriais, grandes vias e lesões.</p>\n<p>O modelo é idealizado e simétrico: serve para estudar posição e relações, não medidas, e não se destina a diagnóstico nem a planejamento de procedimentos. Ainda não houve revisão por especialista.</p>\n<p>Aplicativo: <a href=\"https://26011540-hub.github.io/atlas-3d-neuroanatomia/\">26011540-hub.github.io/atlas-3d-neuroanatomia</a></p>\n<p><b>English:</b> Mímir is a free, interactive 3D neuroanatomy atlas in Brazilian Portuguese for health sciences students. It runs in the browser and works offline.</p>",
+  "notes": "<p>Licenças por parte, todas respeitando uso não comercial do conjunto. Código: PolyForm Noncommercial 1.0.0. Textos, rótulos e desenhos próprios: CC BY-NC-SA 4.0. Modelos e imagens de terceiros: a licença de cada fonte, listada em CREDITS.md, que também traz os créditos completos. A superfície do cerebelo (Sereno et al., 2020) é usada com permissão do autor. Código escrito com auxílio de inteligência artificial (Claude, da Anthropic), sob direção do autor.</p>",
+  "keywords": [
+    "neuroanatomia",
+    "neuroanatomy",
+    "atlas 3D",
+    "educação médica",
+    "medical education",
+    "anatomia",
+    "WebGL"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://26011540-hub.github.io/atlas-3d-neuroanatomia/",
+      "relation": "isIdenticalTo",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "10.5281/zenodo.22759852",
+      "relation": "isDerivedFrom",
+      "resource_type": "dataset"
+    },
+    {
+      "identifier": "10.5281/zenodo.21972006",
+      "relation": "isDerivedFrom",
+      "resource_type": "dataset"
+    },
+    {
+      "identifier": "10.21942/uva.27291579",
+      "relation": "isDerivedFrom",
+      "resource_type": "dataset"
+    },
+    {
+      "identifier": "10.5281/zenodo.3942115",
+      "relation": "isDerivedFrom",
+      "resource_type": "dataset"
+    },
+    {
+      "identifier": "10.18112/openneuro.ds003563.v1.1.0",
+      "relation": "isDerivedFrom",
+      "resource_type": "dataset"
+    },
+    {
+      "identifier": "10.5061/dryad.zw3r228d2",
+      "relation": "isDerivedFrom",
+      "resource_type": "dataset"
+    },
+    {
+      "identifier": "10.1073/pnas.2002896117",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1038/s41467-022-32595-4",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1038/s41597-022-01923-0",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1016/j.neuroimage.2009.01.045",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1016/j.neuroimage.2010.10.035",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1016/j.neuroimage.2010.07.033",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1126/science.1235381",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1038/s41597-020-00644-6",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1038/s41597-021-00923-w",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    }
+  ]
+}
