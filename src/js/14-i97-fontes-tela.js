@@ -17,7 +17,7 @@ const FONTES_3D = {
   bigbrain: { parte: 'histologia do tronco', curto: 'BigBrain (Amunts et al., Science 2013)', nome: 'Amunts K, Lepage C, Borgeat L, et al. BigBrain: an ultrahigh-resolution 3D human brain model. Science 2013;340:1472-1475. CC BY-NC-SA 4.0.', artigo: 'https://doi.org/10.1126/science.1235381', dados: 'https://bigbrainproject.org' },
   aan: { parte: 'rede do despertar', curto: 'Edlow e Kinney, 2023', nome: 'Edlow BL, Kinney HC. Harvard Ascending Arousal Network Atlas, version 2.0. Dryad, 2023. CC0.', dados: 'https://doi.org/10.5061/dryad.zw3r228d2' },
   unicamp: { parte: 'gabarito dos cortes', curto: 'Neupatimagem, FCM-Unicamp', nome: 'Neupatimagem, Departamento de Anatomia Patológica, FCM-Unicamp. Só os nomes das estruturas de cada corte.', dados: 'https://anatpat.unicamp.br/bineucerebrocoronalindice.html' },
-  mimir: { parte: 'desenho esquemático', curto: 'Mímir', nome: 'Moreira GC. Mímir: formas esquemáticas próprias, a partir de Machado, Neuroanatomia Funcional, 4ª ed., Prometheus e Duus.', dados: 'https://github.com/26011540-hub/atlas-3d-neuroanatomia' },
+  mimir: { parte: 'desenho esquemático', curto: 'Mímir', nome: 'Moreira GC. Mímir: formas esquemáticas próprias, a partir de Machado, Neuroanatomia Funcional, 4ª ed., Prometheus e Duus.', artigo: MIMIR_DOI, dados: 'https://github.com/26011540-hub/atlas-3d-neuroanatomia' },
 };
 const FONTE_BFB = /^(v3|v4|accumbens|amigdala|caudado|gpe|gpi|putame|talamo|hipocampo|mesenc|ponte|bulbo|vlat|vlat_.*|cb_(?!cbm|sereno).*|cerebelo|vermis)$/;
 // de onde veio a malha (o que foi marcado ao carregar cada arquivo; ver data/sources.yaml)

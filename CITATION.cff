@@ -3,6 +3,7 @@ message: "Se usar o Mímir em aula, trabalho ou pesquisa, cite-o assim."
 title: "Mímir: Atlas 3D de Neuroanatomia"
 type: software
 version: "1.0.0"
+doi: "10.5281/zenodo.25331068"
 authors:
   - family-names: "Moreira"
     given-names: "Gustavo de Castro"

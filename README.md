@@ -1,5 +1,7 @@
 # Mímir: Atlas 3D de Neuroanatomia
 
+**DOI:** [10.5281/zenodo.25331068](https://doi.org/10.5281/zenodo.25331068)
+
 **Autor: Gustavo de Castro Moreira** · © 2026 · código PolyForm Noncommercial 1.0.0, conteúdo próprio CC BY-NC-SA 4.0, uso não comercial (ver [LICENSE](LICENSE))
 
 O Mímir é um atlas 3D interativo para estudo de neuroanatomia, criado por Gustavo de Castro Moreira, estudante de Medicina, com base em Ângelo Machado, *Neuroanatomia Funcional*, 4ª ed. Roda no navegador e pode ser instalado como aplicativo no celular e no computador, funcionando também sem internet.
@@ -56,4 +58,4 @@ Detalhes da conversão das malhas em [scripts/LEIAME.md](scripts/LEIAME.md); est
 Licenças (detalhes em [LICENSE](LICENSE)): **código sob PolyForm Noncommercial 1.0.0** ([LICENSE-CODE](LICENSE-CODE)), desde 12/12/2026 (as versões anteriores saíram sob MIT); **textos, rótulos e esquemas de autoria própria sob [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt_BR)**; cada modelo de terceiros segue a licença da sua fonte ([CREDITS.md](CREDITS.md) e [docs/fontes_e_licencas.md](docs/fontes_e_licencas.md)). Como há fontes de uso não comercial, o atlas completo só pode ser usado e redistribuído para fins não comerciais. Quem reutilizar deve citar o autor (Gustavo de Castro Moreira, com o link deste repositório) e cada fonte. O código foi escrito com o auxílio de inteligência artificial (Claude, da Anthropic), sob a direção do autor.
 
 ## Como citar
-MOREIRA, Gustavo de Castro. *Mímir*: atlas 3D de neuroanatomia. [S. l.], 2026. Aplicativo web. Disponível em: https://26011540-hub.github.io/atlas-3d-neuroanatomia/. Acesso em: dia mês ano.
+MOREIRA, Gustavo de Castro. *Mímir*: atlas 3D de neuroanatomia. Versão 1.0.0. [S. l.]: Zenodo, 2026. Aplicativo web. DOI: https://doi.org/10.5281/zenodo.25331068. Disponível em: https://26011540-hub.github.io/atlas-3d-neuroanatomia/. Acesso em: dia mês ano.
