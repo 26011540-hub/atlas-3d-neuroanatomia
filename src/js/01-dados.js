@@ -640,7 +640,7 @@ REF(['denteado', 'emboliforme', 'globoso', 'fastigial'], 'Machado, Neuroanatomia
 NOTA('arbvida', 'No corte, cada lóbulo do verme tem a sua cor e o seu nome; a faixa da borda mostra o lobo (amarelo: anterior; rosa: posterior; verde: floculonodular). Clique num lóbulo do corte para abri-lo. As fissuras prima e posterolateral aparecem mais grossas.');
 
 /* ---- cerebelo: notas ---- */
-CBL.map(q => q[0]).concat(['cb_ant', 'cb_post', 'cb_fn']).forEach(k => NOTA(k, 'A malha real do cerebelo é lisa. Os limites dos lóbulos foram traçados pelo ângulo em torno do fastígio, como na secção sagital da figura 5.5, e ajustados às figuras 5.4 e 5.6; as folhas são um relevo desenhado sobre a malha. Posição aproximada.'));
+CBL.map(q => q[0]).concat(['cb_ant', 'cb_post', 'cb_fn']).forEach(k => NOTA(k, 'A superfície com as folhas é real: reconstrução de Sereno et al. (2020). Os limites dos lóbulos vêm do atlas de Diedrichsen et al. (2009, SUIT), levado a essa superfície; por isso são aproximados.'));
 CBF.map(q => q[0]).forEach(k => NOTA(k, 'Traçado aproximado sobre a malha lisa, a partir das figuras 5.4 a 5.6.'));
 ['pcs', 'pcm', 'pci'].forEach(k => NOTA(k, 'Forma esquemática, dentro do cerebelo: aparece com o cerebelo transparente ou ao selecionar.'));
 NOTA('arbvida', 'Aparece na vista medial (hemisfério direito oculto). O contorno vem da malha; as lâminas do corpo medular são desenhadas.');

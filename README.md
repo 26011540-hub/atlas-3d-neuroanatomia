@@ -49,6 +49,7 @@ Detalhes da conversão das malhas em [scripts/LEIAME.md](scripts/LEIAME.md); est
 
 ## Créditos e licença
 - Malhas 3D: **Brain for Blender**, de Anderson M. Winkler ([brainder.org](https://brainder.org/brain-for-blender/)), licença [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). As malhas foram decimadas, recoloridas e espelhadas para este atlas.
+- Cerebelo: superfície de **Sereno et al.**, PNAS 2020;117:19538-19543, [doi:10.1073/pnas.2002896117](https://doi.org/10.1073/pnas.2002896117); dados [cerebmap20](https://mri.sdsu.edu/sereno/cereb/data), com permissão do autor.
 - Textos: resumos a partir de Ângelo Machado, *Neuroanatomia Funcional*, 4ª ed. (Atheneu), com capítulo e página citados em cada item. O livro não está incluído neste repositório.
 - Programas: [three.js](https://threejs.org) r128 (MIT) e [meshoptimizer](https://github.com/zeux/meshoptimizer) (MIT).
 

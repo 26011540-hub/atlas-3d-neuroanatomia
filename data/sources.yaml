@@ -138,10 +138,10 @@ fontes:
     nome: "cerebmap20 (Sereno et al. 2020)"
     url_original: "https://mri.sdsu.edu/sereno/cereb/data"
     doi: "10.1073/pnas.2002896117"
-    licenca: "Permissão do autor por e-mail (17 nov. 2026), uso não comercial e educacional"
+    licenca: "Permissão do autor por e-mail (17 nov. 2026; arquivo no Zenodo, 17 dez. 2026, com citação do artigo e link dos dados), uso não comercial e educacional"
     comercial_permitido: false
     share_alike: false
-    credito_exato: "Superfícies do córtex cerebelar (pial) e da substância branca (corpo medular), com o vérmis: Sereno MI, Diedrichsen J, Tachrount M, Testa-Silva G, d'Arceuil H, De Zeeuw C. PNAS 2020;117:19538–19543 (cerebmap20, https://mri.sdsu.edu/sereno/cereb/data). Utilizado com permissão do autor (comunicação pessoal, 17 nov. 2026)."
+    credito_exato: "Superfícies do córtex cerebelar (pial) e da substância branca (corpo medular), com o vérmis: Sereno MI, Diedrichsen J, Tachrount M, Testa-Silva G, d'Arceuil H, De Zeeuw C. PNAS 2020;117:19538–19543 (cerebmap20, https://mri.sdsu.edu/sereno/cereb/data). Utilizado com permissão do autor (comunicações pessoais, 17 nov. e 17 dez. 2026)."
     credito_conferido: true
     downloads:
       - arquivo: "cerebmap20.tgz"

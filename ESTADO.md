@@ -252,3 +252,7 @@ Relatório: `docs/desempenho_veias_nervos.md`. Cortes com faces prontas (`models
 ## Interface em inglês (17/12/2026)
 - `src/js/14-i96-ingles.js`: dicionário exato (`EN_TEXTO`), regras (`EN_REGRA`) e um observador que troca os textos na tela. Idioma: `?lang=pt|en`, depois a escolha guardada (`mimir-idioma`), depois o navegador (pt, gl e es em português; outros em inglês). Botão no rodapé do início.
 - Fichas e lições continuam em português. Texto novo de botão ou menu precisa entrar no dicionário.
+
+## Fontes à vista (17/12/2026)
+- `src/js/14-i97-fontes-tela.js`: barra `.fontesbar` embaixo do modelo (muda com o que está visível, `fonteDaMalha`), lista `.fontespop` e linha "Modelo 3D" na ficha (`fonteDaFicha`). Modelo novo de terceiros: acrescentar em `FONTES_3D` e em `fonteDaMalha`.
+- Prof. Sereno autorizou o arquivo no Zenodo em 17/12/2026, com citação do artigo e link dos dados (PDF em `notas/`). Manter os dois visíveis no site e no registro.

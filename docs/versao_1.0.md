@@ -9,6 +9,9 @@ Primeira versão arquivada do Mímir, atlas 3D interativo de neuroanatomia em po
 - Modos Explorar, Cortes coronais, Tronco encefálico, Medula e Cerebelo; modelo realista ou esquemático.
 - 29 lições guiadas, testes de identificação, bisturi, territórios arteriais, grandes vias e lesões.
 
+## Cerebelo
+Superfície de Sereno MI, Diedrichsen J, Tachrount M, Testa-Silva G, d'Arceuil H, De Zeeuw C. The human cerebellum has almost 80% of the surface area of the neocortex. PNAS 2020;117:19538-19543, https://doi.org/10.1073/pnas.2002896117. Dados originais: https://mri.sdsu.edu/sereno/cereb/data. Com permissão do autor.
+
 ## Limites
 - Modelo idealizado e simétrico, para estudar posição e relações, não medidas. Não serve para diagnóstico nem para planejar procedimento.
 - O que é esquemático aparece na ficha como "Limite do modelo".

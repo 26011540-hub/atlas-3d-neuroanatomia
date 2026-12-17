@@ -768,3 +768,25 @@ body.imersivo .side, body.imersivo .navbar, body.imersivo .views, body.imersivo 
 .aviso-en { position: absolute; left: 50%; top: 120px; transform: translateX(-50%); z-index: 6; display: flex; gap: 12px; align-items: center; width: min(520px, calc(100% - 40px)); box-sizing: border-box; padding: 10px 14px; background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 12px; font-size: 14px; }
 .aviso-en[hidden] { display: none; }
 .aviso-en p { margin: 0; }
+
+/* fontes à vista: barra embaixo do modelo e lista completa */
+.fontesbar { line-height: 1; display: flex; align-items: center; gap: 12px; height: 26px; padding: 0 4px; font-size: 12.5px; color: var(--muted); white-space: nowrap; overflow: hidden; }
+.fontesbar .ft { font-weight: 600; color: var(--ink); }
+.fontesbar .fl { display: flex; gap: 16px; overflow: hidden; flex: 1; min-width: 0; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); }
+.fontesbar a, .fontespop a, .fonte a, .ini-fontes a { color: var(--accent); text-underline-offset: 2px; }
+.fontesbar .fb { flex: none; background: none; border: 0; padding: 4px 0; font: 600 12.5px var(--f-body); color: var(--ink); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.fontesbar .fb:focus-visible, .fontesbar a:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.fontespop { position: fixed; left: 24px; bottom: 50px; z-index: 60; width: min(560px, calc(100vw - 32px)); max-height: min(70vh, 640px); overflow: auto; box-sizing: border-box; padding: 14px 18px 18px; background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 14px 40px rgba(0, 0, 0, .4); font-size: 14px; line-height: 1.45; }
+.fontespop[hidden] { display: none; }
+.fontespop .fcab { display: flex; justify-content: space-between; align-items: center; } .fontespop h2 { margin: 0; font-size: 19px; } .fontespop h3 { margin: 14px 0 4px; font-size: 14px; }
+.fontespop ul { list-style: none; margin: 0; padding: 0; } .fontespop li { padding: 8px 0; border-top: 1px solid var(--line); } .fontespop li b, .fontespop li span { display: block; overflow-wrap: anywhere; } .fontespop li b::first-letter { text-transform: uppercase; } .fontespop .fk a { margin-right: 14px; font-weight: 600; }
+.ini-fontes { flex-basis: 100%; margin: 0; font-size: 13px; }
+@media (min-width: 900px) { .app { grid-template-rows: minmax(0, 1fr) auto; row-gap: 4px; } .app > .stage { grid-column: 1; grid-row: 1; } .app > .fontesbar { grid-column: 1; grid-row: 2; } .app > .side { grid-column: 2; grid-row: 1 / span 2; } }
+@media (max-width: 899px) {
+  body.casca .stage { bottom: calc(56px + 64px + 28px + env(safe-area-inset-bottom)); }
+  body.casca .fontesbar { position: fixed; left: 0; right: 0; bottom: calc(56px + 64px + env(safe-area-inset-bottom)); height: 28px; padding: 0 12px; background: var(--bg); z-index: 10; box-sizing: border-box; }
+  .fontesbar .fb { padding: 7px 0; }
+  .fontespop { left: 16px; bottom: calc(56px + 100px + env(safe-area-inset-bottom)); max-height: 62dvh; }
+}
+body.imersivo .stage { inset: 0 0 calc(28px + env(safe-area-inset-bottom)) 0 !important; }
+body.imersivo .fontesbar { position: fixed; left: 0; right: 0; bottom: 0; height: calc(28px + env(safe-area-inset-bottom)); padding: 0 14px env(safe-area-inset-bottom); background: var(--bg); z-index: 41; box-sizing: border-box; }

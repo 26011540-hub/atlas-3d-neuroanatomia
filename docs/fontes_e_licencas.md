@@ -1,6 +1,6 @@
 # Fontes, licenças e processamento do Mímir: Atlas 3D de Neuroanatomia
 
-Gerado por `scripts/relatorio_fontes.mjs` a partir de `data/sources.yaml` em 2026-12-12. Não editar à mão: editar o manifesto e gerar de novo.
+Gerado por `scripts/relatorio_fontes.mjs` a partir de `data/sources.yaml` em 2026-12-17. Não editar à mão: editar o manifesto e gerar de novo.
 
 Autor: Gustavo de Castro Moreira, Universidade Estadual de Ponta Grossa (UEPG), curso de Medicina.
 
@@ -19,7 +19,7 @@ O processamento (Python: nibabel, scikit-image, SciPy, trimesh, pymeshlab, Simpl
 |---|---|---|---|---|---|
 | Brain for Blender | CC BY-SA 3.0 | sim | sim | — | sim |
 | Neupatimagem, FCM-UNICAMP: atlas de cortes coronais e série axial de cerebelo e tronco | Direitos dos autores; vedado uso comercial e reprodução em bloco | não | não | — | sim |
-| cerebmap20 (Sereno et al. 2020) | Permissão do autor por e-mail (17 nov. 2026), uso não comercial e educacional | não | não | 10.1073/pnas.2002896117 | sim |
+| cerebmap20 (Sereno et al. 2020) | Permissão do autor por e-mail (17 nov. 2026; arquivo no Zenodo, 17 dez. 2026, com citação do artigo e link dos dados), uso não comercial e educacional | não | não | 10.1073/pnas.2002896117 | sim |
 | Atlas probabilístico dos lóbulos e núcleos do cerebelo (Diedrichsen et al. 2009; SUIT) | CC BY (Atribuição), conforme o README da coleção cerebellar_atlases (sem versão indicada) | sim | não | 10.1016/j.neuroimage.2009.01.045 | sim |
 | Lüsebrink et al. 2021, 7 T (OpenNeuro ds003563) | CC0 | sim | não | 10.18112/openneuro.ds003563.v1.1.0 | sim |
 | MASSP 2.0 Lifespan Probabilistic Atlas (Bazin et al. 2024, AHEAD) | CC BY 4.0 | sim | não | 10.21942/uva.27291579 | sim |
@@ -38,7 +38,7 @@ Usadas só no processamento (nenhum dado delas vai para o atlas): Molde MNI ICBM
 
 - **Brain for Blender.** Brain for Blender, Anderson M. Winkler (brainder.org), CC BY-SA 3.0.
 - **Neupatimagem, FCM-UNICAMP: atlas de cortes coronais e série axial de cerebelo e tronco.** Gabarito dos cortes: Neupatimagem, Departamento de Anatomia Patológica, FCM-UNICAMP (anatpat.unicamp.br). Só os nomes das estruturas por corte; nenhuma imagem copiada.
-- **cerebmap20 (Sereno et al. 2020).** Superfícies do córtex cerebelar (pial) e da substância branca (corpo medular), com o vérmis: Sereno MI, Diedrichsen J, Tachrount M, Testa-Silva G, d'Arceuil H, De Zeeuw C. PNAS 2020;117:19538–19543 (cerebmap20, https://mri.sdsu.edu/sereno/cereb/data). Utilizado com permissão do autor (comunicação pessoal, 17 nov. 2026).
+- **cerebmap20 (Sereno et al. 2020).** Superfícies do córtex cerebelar (pial) e da substância branca (corpo medular), com o vérmis: Sereno MI, Diedrichsen J, Tachrount M, Testa-Silva G, d'Arceuil H, De Zeeuw C. PNAS 2020;117:19538–19543 (cerebmap20, https://mri.sdsu.edu/sereno/cereb/data). Utilizado com permissão do autor (comunicações pessoais, 17 nov. e 17 dez. 2026).
 - **Atlas probabilístico dos lóbulos e núcleos do cerebelo (Diedrichsen et al. 2009; SUIT).** Lóbulos e núcleos do cerebelo: Diedrichsen J, Balsters JH, Flavell J, Cussans E, Ramnani N. A probabilistic MR atlas of the human cerebellum. NeuroImage 2009;46:39-46, doi:10.1016/j.neuroimage.2009.01.045; e Diedrichsen J, Maderwald S, Küper M, et al. Imaging the deep cerebellar nuclei: a probabilistic atlas and normalization procedure. NeuroImage 2011;54:1786-1794, doi:10.1016/j.neuroimage.2010.10.035. Coleção cerebellar_atlases do Diedrichsen Lab (CC BY).
 - **Lüsebrink et al. 2021, 7 T (OpenNeuro ds003563).** T1 de 250 µm: Lüsebrink F, Mattern H, Yakupov R, Acosta-Cabronero J, Ashtarayeh M, Oeltze-Jafra S, Speck O. Comprehensive ultrahigh resolution whole brain in vivo MRI dataset as a human phantom. Sci Data 2021;8:138, doi:10.1038/s41597-021-00923-w. OpenNeuro ds003563 v1.1.0, doi:10.18112/openneuro.ds003563.v1.1.0 (CC0).
 - **MASSP 2.0 Lifespan Probabilistic Atlas (Bazin et al. 2024, AHEAD).** Núcleos subcorticais e do tronco: Bazin PL, Forstmann BU, Alkemade A, Miletic S. MASSP 2.0 Lifespan Probabilistic Atlas. University of Amsterdam, 2024. doi:10.21942/uva.27291579.v2 (CC BY 4.0).

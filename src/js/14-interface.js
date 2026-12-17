@@ -46,7 +46,7 @@ function renderInfo() {
   }
   const ocl = oclusao();
   if (ocl) h += '<h3>Oclusão desta artéria (modo AVC)</h3><p>' + esc(ocl.txt) + '</p>';
-  if (m.ref) h += '<p class="fonte">Fonte: ' + esc(m.ref) + '</p>';
+  h += fonteDaFicha(selId(sel)); if (m.ref) h += '<p class="fonte">Fonte: ' + fonteLinks(esc(m.ref)) + '</p>';
   infoEl.innerHTML = h;
   infoEl.querySelectorAll('[data-les]').forEach(b => b.addEventListener('click', () => { state.les = { via: m.id, k: +b.dataset.les }; applyAppearance(); renderInfo(); }));
 }
