@@ -451,6 +451,7 @@ assets:
       Superfícies pial e inflada (Desikan-Killiany) e subcorticais do Brain for Blender; só o hemisfério esquerdo;
       decimação para 150 mil triângulos por hemisfério (meshoptimizer); mudança de eixos e escala para cm; giro de -10° em X;
       deslocamento; recoloração. O direito é o espelho do esquerdo no app. Script: scripts/converter_brainder.mjs.
+      Sombra dos sulcos (oclusão de ambiente) calculada no Blender e gravada só na cor dos vértices: scripts/process/oclusao_blender.py.
     data_download: null     # não registrado na época; preencher se houver o recibo
     estruturas_ids: [cc_cut, dien_wall, gang, gbsts, gcalc, gcing, gcun, gfi_op, gfi_or, gfi_tr, gfm, gfsm, gfs, gfus, ginsula, gling, gocc, gor, gparahip, gpara, gpolof, gpos, gprec, gpre, gps, gpt, greto, gsm, gti, gtm, gts, gtt, gistmo,
       v3, v4, mesenc, ponte, bulbo, accumbens, amigdala, caudado, gpe, gpi, putame, talamo, vlat_ant, vlat_cent, vlat_post, vlat_inf, hipo_corpo, pehipo]
@@ -640,6 +641,34 @@ assets:
     fonte_adicional: mimir
     processamento: "Gerado junto com hcp_fibras.bin por scripts/process/hcp_fibras.py."
     data_download: "2026-11-19"
+  - id: cerebelo_sereno_folhas_sombra
+    arquivo: "models/cerebelo_sereno_folhas.ao.bin"
+    estrutura: "Sombra de contato (oclusão de ambiente) da superfície do cerebelo, nível folhas: um byte por vértice"
+    fonte: sereno2020
+    fonte_adicional: mimir
+    processamento: "Calculada no Blender (Cycles) sobre a malha do mesmo nível ou do nível folhas; não altera a forma. Script: scripts/process/oclusao_blender.py."
+    data_download: "2026-12-24"
+  - id: cerebelo_sereno_medio_sombra
+    arquivo: "models/cerebelo_sereno_medio.ao.bin"
+    estrutura: "Sombra de contato (oclusão de ambiente) da superfície do cerebelo, nível medio: um byte por vértice"
+    fonte: sereno2020
+    fonte_adicional: mimir
+    processamento: "Calculada no Blender (Cycles) sobre a malha do mesmo nível ou do nível folhas; não altera a forma. Script: scripts/process/oclusao_blender.py."
+    data_download: "2026-12-24"
+  - id: cerebelo_sereno_toque_sombra
+    arquivo: "models/cerebelo_sereno_toque.ao.bin"
+    estrutura: "Sombra de contato (oclusão de ambiente) da superfície do cerebelo, nível toque: um byte por vértice"
+    fonte: sereno2020
+    fonte_adicional: mimir
+    processamento: "Calculada no Blender (Cycles) sobre a malha do mesmo nível ou do nível folhas; não altera a forma. Script: scripts/process/oclusao_blender.py."
+    data_download: "2026-12-24"
+  - id: cerebelo_sereno_estudo_sombra
+    arquivo: "models/cerebelo_sereno_estudo.ao.bin"
+    estrutura: "Sombra de contato (oclusão de ambiente) da superfície do cerebelo, nível estudo: um byte por vértice"
+    fonte: sereno2020
+    fonte_adicional: mimir
+    processamento: "Calculada no Blender (Cycles) sobre a malha do mesmo nível ou do nível folhas; não altera a forma. Script: scripts/process/oclusao_blender.py."
+    data_download: "2026-12-24"
   - id: cerebelo_sereno_leve
     arquivo: "models/cerebelo_sereno_leve.glb"
     estrutura: "Córtex cerebelar com as folhas, nível de detalhe leve (cerca de 250 mil triângulos), para vistas de longe e telas de toque"

@@ -83,7 +83,9 @@ function cbsCarregarNucleos() {
 function cbsCarregar(nivel) {
   if (CBS.malhas[nivel]) return Promise.resolve(CBS.malhas[nivel]);
   if (!cbsLoader) { cbsLoader = new THREE.GLTFLoader(); if (window.MeshoptDecoder) cbsLoader.setMeshoptDecoder(window.MeshoptDecoder); }
-  return new Promise((ok, falha) => cbsLoader.load(CBS_ARQ[nivel], g => {
+  // sombra calculada no Blender (scripts/process/oclusao_blender.py), um byte por vértice; sem o arquivo, segue sem sombra
+  const sombra = fetch(CBS_ARQ[nivel].replace('.glb', '.ao.bin')).then(r => r.ok ? r.arrayBuffer() : null).then(b => b && new Uint8Array(b)).catch(() => null);
+  return new Promise((ok, falha) => cbsLoader.load(CBS_ARQ[nivel], g => sombra.then(ao => {
     let malha = null; g.scene.traverse(o => { if (o.isMesh && !malha) malha = o; });
     if (!malha) return falha(new Error('GLB sem malha'));
     g.scene.updateMatrixWorld(true);
@@ -92,12 +94,12 @@ function cbsCarregar(nivel) {
     // índice do lóbulo SUIT no canal vermelho: em inteiros (uint8/uint16) o r128 devolve o valor cru; em float, de 0 a 1
     const ca = src.attributes.color, suit = new Uint8Array(pa.count), escala = ca && ca.array instanceof Float32Array ? 255 : (ca && ca.array instanceof Uint16Array ? 1 / 257 : 1);
     if (ca) for (let i = 0; i < pa.count; i++) suit[i] = Math.round(ca.getX(i) * escala);
-    geo.userData.suit = suit;
+    geo.userData.suit = suit; if (ao && ao.length === pa.count) geo.userData.ao = ao;
     cbsCores(geo);
     const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: '#ffffff', vertexColors: true, roughness: 0.82, metalness: 0 }));
     m.userData.cbsNivel = nivel; register('cb_sereno', m, 0); m.userData.base = META.cb_sereno.color;
     CBS.malhas[nivel] = m; applyVisibility(); marca(); ok(m);   // quem chega depois obedece ao modo em uso (no tronco isolado, a malha nova aparecia atrás)
-  }, undefined, falha));
+  }).catch(falha), undefined, falha));
 }
 // cores por vértice: dois jogos, guardados para trocar de modo sem recalcular (cor única com sombra das folhas; lobos e lóbulos com as fissuras)
 function cbsCores(geo) {
@@ -115,6 +117,13 @@ function cbsCores(geo) {
     c.set(CBS_LOBULO_COR[r.L] || CBS_LOBO_COR[r.lobo] || '#c9a26b').multiplyScalar(esc); lobulos[i * 3] = c.r; lobulos[i * 3 + 1] = c.g; lobulos[i * 3 + 2] = c.b;
     c.set(CBS_LOBO_COR[r.lobo] || '#c9a26b').multiplyScalar(esc); lobos[i * 3] = c.r; lobos[i * 3 + 1] = c.g; lobos[i * 3 + 2] = c.b;
     c.set(CBS_ZONA_COR[cbsZona(r.L, r.lobo, Math.abs(X[i]))]); funcional[i * 3] = c.r; funcional[i * 3 + 1] = c.g; funcional[i * 3 + 2] = c.b;
+  }
+  // sombra das folhas e fissuras: mais funda na cor única; leve nas cores didáticas, para a cor do lóbulo continuar legível
+  const ao = geo.userData.ao;
+  if (ao) for (let i = 0; i < n; i++) {
+    const t = smooth(0, 0.72, ao[i] / 255), a = 0.3 + 0.7 * t, b = 0.52 + 0.48 * t;
+    simples[i * 3] *= a; simples[i * 3 + 1] *= a * (0.9 + 0.1 * t); simples[i * 3 + 2] *= a * (0.82 + 0.18 * t);
+    for (let q = 0; q < 3; q++) { lobulos[i * 3 + q] *= b; lobos[i * 3 + q] *= b; funcional[i * 3 + q] *= b; }
   }
   // "dividir ao meio" (vista superior, Duus fig. 5.1): uma metade pela zona funcional, a outra pelos lóbulos
   const dividida = { get: lado => { const D = new Float32Array(n * 3); for (let i = 0; i < n; i++) { const F = X[i] * lado > 0 ? funcional : lobulos; D[i * 3] = F[i * 3]; D[i * 3 + 1] = F[i * 3 + 1]; D[i * 3 + 2] = F[i * 3 + 2]; } return D; } };

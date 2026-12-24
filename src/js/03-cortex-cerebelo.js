@@ -21,6 +21,8 @@ const cortexMeshes = [];
       });
       return;
     }
+    // COLOR_0: vermelho = sombra calculada no Blender (oclusao_blender.py); verde = tom por profundidade do sulco, usado na vista inflada
+    { const a = g.attributes.color.array, T = a.slice(0, a.length / 3); for (let i = 0; i < T.length; i++) { T[i] = a[i * 3 + 1]; a[i * 3 + 1] = a[i * 3 + 2] = a[i * 3]; } g.userData.tomSulco = T; }
     const p0 = g.attributes.position.array.slice(), n0 = g.attributes.normal.array.slice();
     [1, -1].forEach(sx => {   // a mesma geometria serve aos dois lados; o direito é o esquerdo espelhado
       const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: META[id].color, vertexColors: true, roughness: 0.58, metalness: 0, side: THREE.DoubleSide }));

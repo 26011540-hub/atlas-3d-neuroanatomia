@@ -257,3 +257,4 @@ Relatório: `docs/desempenho_veias_nervos.md`. Cortes com faces prontas (`models
 - `src/js/14-i97-fontes-tela.js`: barra `.fontesbar` embaixo do modelo (muda com o que está visível, `fonteDaMalha`), lista `.fontespop` e linha "Modelo 3D" na ficha (`fonteDaFicha`). Modelo novo de terceiros: acrescentar em `FONTES_3D` e em `fonteDaMalha`.
 - Prof. Sereno autorizou o arquivo no Zenodo em 17/12/2026, com citação do artigo e link dos dados (PDF em `notas/`). Manter os dois visíveis no site e no registro.
 - Versão 1.0.0 no Zenodo em 17/12/2026: DOI de todas as versões 10.5281/zenodo.25331068; desta versão 10.5281/zenodo.25331069. Cada release novo no GitHub gera versão nova e permanente: só com o sim do autor. Ao lançar, atualizar versão em `.zenodo.json`, `CITATION.cff` e `citacaoMimir`.
+- Sombra calculada no Blender (24/12/2026): `docs/sombra_blender.md`. Só muda cor de vértice; refazer se `cortex.glb` ou os GLB do cerebelo mudarem.

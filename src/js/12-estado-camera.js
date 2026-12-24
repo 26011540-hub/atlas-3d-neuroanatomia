@@ -102,13 +102,13 @@ const OCLUSAO = {
 function oclusao() { return state.avc && state.sel && OCLUSAO[ART_T[state.sel]] || null; }
 let pintado = '';
 function pintarCortex() {
-  const oc = oclusao(), modo = state.territ ? 'T' : (oc && oc.cortex ? 'O' + oc.cortex : '');
+  const oc = oclusao(), modo = (state.inflada ? 'I' : '') + (state.territ ? 'T' : (oc && oc.cortex ? 'O' + oc.cortex : ''));
   if (modo === pintado) return; pintado = modo;
   cortexMeshes.forEach(m => {
     if (!m.userData.dono) return;
-    const g = m.geometry, col = g.attributes.color, a = col.array, c0 = g.userData.c0, t = g.userData.terr;
+    const g = m.geometry, col = g.attributes.color, a = col.array, c0 = g.userData.c0, t = g.userData.terr, ts = state.inflada ? g.userData.tomSulco : null;
     for (let i = 0; i < t.length; i++) {
-      const cz = c0[i * 3];
+      const cz = ts ? ts[i] : c0[i * 3];
       if (state.territ) { const c = T_RGB[t[i]]; a[i * 3] = cz * c[0]; a[i * 3 + 1] = cz * c[1]; a[i * 3 + 2] = cz * c[2]; }
       else { const f = oc && oc.cortex === t[i] ? 0.25 : 1; a[i * 3] = a[i * 3 + 1] = a[i * 3 + 2] = cz * f; }   // território ocluído escurecido
     }

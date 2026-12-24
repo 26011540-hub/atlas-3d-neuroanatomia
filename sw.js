@@ -4,13 +4,13 @@
    - Núcleo (córtex, bibliotecas, ícones, modelos da abertura): guardado na instalação; o app abre sem internet.
    - Demais modelos (models/, dados_brainder/): guardados na primeira vez que são usados e atualizados em segundo plano.
    - three.js e fontes (CDN): guardados na primeira visita, cópia local daí em diante. */
-const VERSAO = '8dbe902cbca7';
+const VERSAO = '56a4255257de';
 const NUCLEO = 'mimir-nucleo-' + VERSAO, MODELOS = 'mimir-modelos', EXTERNOS = 'mimir-externos';
 const LISTA_NUCLEO = [
   './', './atlas-3d-neuroanatomia.html', './index.html', './manifest.webmanifest',
   './icones/mimir.svg', './icones/mimir-180.png', './icones/mimir-192.png', './icones/mimir-512.png',
   './dados_brainder/cortex.glb', './vendor/three.min.js', './vendor/GLTFLoader.js', './vendor/meshopt_decoder.js',
-  './models/cerebelo_suit_nucleos.glb', './models/cerebelo_sereno_medio.glb', './models/cerebelo_sereno_toque.glb', './models/cortes_coronais.bin', './models/cortes_coronais.json', './models/cerebelo_sereno_estudo.glb',
+  './models/cerebelo_suit_nucleos.glb', './models/cerebelo_sereno_medio.glb', './models/cerebelo_sereno_medio.ao.bin', './models/cerebelo_sereno_toque.ao.bin', './models/cerebelo_sereno_estudo.ao.bin', './models/cerebelo_sereno_toque.glb', './models/cortes_coronais.bin', './models/cortes_coronais.json', './models/cerebelo_sereno_estudo.glb',
   './models/topbrain_vasos.glb', './models/topbrain_vasos.json',
   './models/bolachas_tronco/bolachas_tronco.json', './models/bolachas_tronco/pilha/pilha.json'
 ];
