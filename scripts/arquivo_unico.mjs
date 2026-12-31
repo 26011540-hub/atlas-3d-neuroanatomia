@@ -31,7 +31,7 @@ for (const arq of ['bricolage-grotesque.woff2', 'source-sans-3.woff2', 'source-s
 }
 
 // 1b. ícones referidos direto no HTML (<img>, <link>): o navegador os busca antes do adaptador, então viram data URI
-for (const [arq, tipo] of [['icones/mimir.svg', 'image/svg+xml'], ['icones/mimir-192.png', 'image/png'], ['icones/mimir-180.png', 'image/png']]) {
+for (const [arq, tipo] of [...['destaque', 'explorar', 'cortes', 'tronco', 'medula', 'cerebelo'].map(n => ['icones/capa/' + n + '.webp', 'image/webp']), ['icones/mimir.svg', 'image/svg+xml'], ['icones/mimir-192.png', 'image/png'], ['icones/mimir-180.png', 'image/png']]) {
   html = html.split('"' + arq + '"').join('"data:' + tipo + ';base64,' + ler(arq).toString('base64') + '"');
 }
 

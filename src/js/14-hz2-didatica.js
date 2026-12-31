@@ -218,7 +218,9 @@ setTimeout(() => {
     glosLista(); dicasSomem();
     const ini = document.getElementById('inicio');
     const rev = ini && ini.querySelector('.ini-rev'); if (rev) { rev.classList.add('ini-rev-bt'); rev.setAttribute('role', 'button'); rev.tabIndex = 0; rev.textContent += ' Revisar agora ›'; rev.addEventListener('click', () => { cascaInicio(false); if (!revisaoIniciar()) return; if (cascaCel()) cascaFolha('cheia'); }); }
-    if (ini && !ini.hidden) new MutationObserver((ms, ob) => { if (ini.hidden) { ob.disconnect(); setTimeout(() => tourIniciar(false), 400); } }).observe(ini, { attributes: true, attributeFilter: ['hidden'] });
+    // se a capa fechou para abrir a busca, o tour espera a busca fechar (senão cobre os resultados)
+    const quandoLivre = f => { const b = document.getElementById('busca'); if (b && !b.hidden) new MutationObserver((m, o) => { if (b.hidden) { o.disconnect(); setTimeout(f, 400); } }).observe(b, { attributes: true, attributeFilter: ['hidden'] }); else f(); };
+    if (ini && !ini.hidden) new MutationObserver((ms, ob) => { if (ini.hidden) { ob.disconnect(); setTimeout(() => quandoLivre(() => tourIniciar(false)), 400); } }).observe(ini, { attributes: true, attributeFilter: ['hidden'] });
     else setTimeout(() => tourIniciar(false), 800);
   } catch (e) { console.error('didática', e); }
 }, 0);

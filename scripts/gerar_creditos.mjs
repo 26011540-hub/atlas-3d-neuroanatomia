@@ -53,7 +53,7 @@ emUso.forEach(f => { md += `- **${f.nome}**${selos(f).length ? ' [' + selos(f).j
 md += `\n## Referências de texto e gabarito (sem imagens copiadas)\n`;
 refs.forEach(f => { md += `- **${f.nome}**. ${f.credito_exato} ${f.url_original || ''}\n`; });
 md += `\n## O que vem de cada fonte\n\n| Asset | Estruturas | Fonte | Licença | Processamento |\n|---|---|---|---|---|\n`;
-man.assets.forEach(a => { const f = fontes[a.fonte] || {}; md += `| ${a.arquivo || a.pasta || a.id} | ${String(a.estrutura).replace(/\|/g, '/')} | ${f.nome || a.fonte}${[].concat(a.fonte_adicional || []).map(x => ' + ' + (fontes[x] || {}).nome).join('')} | ${a.licenca || f.licenca || ''}${selos(f).length ? ' [' + selos(f).join(', ') + ']' : ''} | ${String(a.processamento || '').replace(/\s+/g, ' ').replace(/\|/g, '/')} |\n`; });
+man.assets.forEach(a => { const f = fontes[a.fonte] || {}; md += `| ${a.arquivo || a.pasta || a.id} | ${String(a.estrutura).replace(/\|/g, '/')} | ${f.nome || a.fonte}${[].concat(a.fonte_adicional || []).map(x => ' + ' + (fontes[x] || {}).nome).join('')} | ${a.licenca || f.licenca || ''}${(s => s.length ? ' [' + s.join(', ') + ']' : '')([...new Set([f, ...[].concat(a.fonte_adicional || []).map(x => fontes[x] || {})].flatMap(selos))])} | ${String(a.processamento || '').replace(/\s+/g, ' ').replace(/\|/g, '/')} |\n`; });
 md += `\n## Fontes autorizadas para as próximas fases (ainda não usadas)\n`;
 planejadas.forEach(f => { md += `- **${f.nome}**${selos(f).length ? ' [' + selos(f).join(', ') + ']' : ''}: ${f.licenca}. ${f.url_original || ''}\n`; });
 fs.writeFileSync(path.join(RAIZ, 'CREDITS.md'), md);

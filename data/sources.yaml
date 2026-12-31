@@ -497,6 +497,53 @@ assets:
     fonte_adicional: mimir
     processamento: "Nomes transcritos das páginas da Unicamp e ligados aos ids do Mímir (gabarito/montar_gabarito.cjs)"
 
+  # ---------------- capa (30/12/2026): fotos do próprio atlas ----------------
+  - id: capa_destaque
+    arquivo: "icones/capa/destaque.webp"
+    estrutura: "Imagem da capa: vista lateral do encéfalo (modo Explorar)"
+    fonte: brain_for_blender
+    fonte_adicional: [sereno2020, allen_hra3d, mimir]
+    licenca: "Soma das licenças das fontes: CC BY-SA 3.0 (Brain for Blender), permissão de Sereno para uso não comercial e educacional, CC BY 4.0 (Allen) e conteúdo próprio do Mímir (CC BY-NC-SA 4.0)"
+    processamento: "Foto do próprio Mímir (quadro do 3D, sem interface) tirada por scripts/gerar_capa.mjs; convertida para WebP. Não acrescenta forma nem dado: mostra os modelos listados nas fontes."
+    data_download: "2026-12-30"
+  - id: capa_explorar
+    arquivo: "icones/capa/explorar.webp"
+    estrutura: "Miniatura da capa: modo Explorar, vista lateral"
+    fonte: brain_for_blender
+    fonte_adicional: [sereno2020, allen_hra3d, mimir]
+    licenca: "Soma das licenças das fontes: CC BY-SA 3.0 (Brain for Blender), permissão de Sereno para uso não comercial e educacional, CC BY 4.0 (Allen) e conteúdo próprio do Mímir (CC BY-NC-SA 4.0)"
+    processamento: "Foto do próprio Mímir (quadro do 3D, sem interface) tirada por scripts/gerar_capa.mjs; convertida para WebP. Não acrescenta forma nem dado: mostra os modelos listados nas fontes."
+    data_download: "2026-12-30"
+  - id: capa_cortes
+    arquivo: "icones/capa/cortes.webp"
+    estrutura: "Miniatura da capa: corte coronal 3 (modo Cortes)"
+    fonte: brain_for_blender
+    fonte_adicional: [sereno2020, allen_hra3d, neudorfer2020, massp2, mimir]
+    licenca: "Soma das licenças das fontes: CC BY-SA 3.0 (Brain for Blender), permissão de Sereno para uso não comercial e educacional, CC BY 4.0 (Allen, Neudorfer, MASSP) e conteúdo próprio do Mímir (CC BY-NC-SA 4.0)"
+    processamento: "Foto do próprio Mímir (quadro do 3D, sem interface) tirada por scripts/gerar_capa.mjs; convertida para WebP. Não acrescenta forma nem dado: mostra os modelos listados nas fontes."
+    data_download: "2026-12-30"
+  - id: capa_tronco
+    arquivo: "icones/capa/tronco.webp"
+    estrutura: "Miniatura da capa: tronco encefálico em vista ventral com os pares cranianos"
+    fonte: brain_for_blender
+    fonte_adicional: mimir
+    processamento: "Foto do próprio Mímir (quadro do 3D, sem interface) tirada por scripts/gerar_capa.mjs; convertida para WebP. Não acrescenta forma nem dado: mostra os modelos listados nas fontes."
+    data_download: "2026-12-30"
+  - id: capa_medula
+    arquivo: "icones/capa/medula.webp"
+    estrutura: "Miniatura da capa: corte esquemático da medula cervical, sem rótulos"
+    fonte: mimir
+    processamento: "Foto do próprio Mímir (quadro do 3D, sem interface) tirada por scripts/gerar_capa.mjs; convertida para WebP. Não acrescenta forma nem dado: mostra os modelos listados nas fontes."
+    data_download: "2026-12-30"
+  - id: capa_cerebelo
+    arquivo: "icones/capa/cerebelo.webp"
+    estrutura: "Miniatura da capa: face dorsal do cerebelo"
+    fonte: sereno2020
+    fonte_adicional: [brain_for_blender, allen_hra3d, mimir]
+    licenca: "Soma das licenças das fontes: CC BY-SA 3.0 (Brain for Blender), permissão de Sereno para uso não comercial e educacional, CC BY 4.0 (Allen) e conteúdo próprio do Mímir (CC BY-NC-SA 4.0)"
+    processamento: "Foto do próprio Mímir (quadro do 3D, sem interface) tirada por scripts/gerar_capa.mjs; convertida para WebP. Não acrescenta forma nem dado: mostra os modelos listados nas fontes."
+    data_download: "2026-12-30"
+
   # ---------------- reestruturação, Fase 1: cerebelo ----------------
   - id: cerebelo_sereno_folhas
     arquivo: "models/cerebelo_sereno_folhas.glb"
