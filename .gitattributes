@@ -3,3 +3,4 @@ capturas export-ignore
 image-*.png export-ignore
 docs/prompt_*.md export-ignore
 *.ao.bin binary
+vendor/maos/** binary
