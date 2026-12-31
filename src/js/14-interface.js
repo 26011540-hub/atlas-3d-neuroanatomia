@@ -27,26 +27,31 @@ function renderInfo() {
     $('#revelar').addEventListener('click', () => { REVELADO[sel] = true; renderInfo(); });
     return;
   }
-  let h = '<p class="eyebrow"><span class="dot" style="background:' + m.color + '"></span>' + esc(g.name) + '</p><h2>' + esc(m.name) + '</h2>';
+  // ficha de referência: tipo, nome, seções com título marcado, correlação clínica em destaque e referências no pé
+  let h = '<p class="eyebrow ficha-tipo"><span class="dot" style="background:' + m.color + '"></span>' + esc(g.name) + '</p><h2>' + esc(m.name) + '</h2>';
+  const sec = (t, x, cl) => '<section class="sec' + (cl ? ' ' + cl : '') + '"><h3>' + t + '</h3><p>' + esc(x) + '</p></section>';
   { const nn = NOMES[selId(sel)] || NOMES[sel]; if (nn) h += '<p class="muted nomes">' + (nn[0] ? 'Latim: <i>' + esc(nn[0]) + '</i> · ' : '') + 'Inglês: ' + esc(nn[1]) + '</p>'; }
   if (m.col) h += '<p class="muted" style="margin:0 0 6px">Coluna ' + esc(m.col) + '</p>';
-  if (m.f) h += '<h3>' + (m.orig ? 'Componentes e função' : 'Função e posição') + '</h3><p>' + esc(m.f) + '</p>';
-  if (m.nuc) h += '<h3>Núcleos</h3><p>' + esc(m.nuc) + '</p>';
-  if (m.orig) h += '<h3>Origem aparente no encéfalo</h3><p>' + esc(m.orig) + '</p>';
-  if (m.forame) h += '<h3>Passagem pelo crânio</h3><p>' + esc(m.forame) + '</p>';
-  if (m.i) h += '<h3>Irrigação</h3><p>' + esc(m.i) + '</p>';
-  if (m.c) h += '<h3>' + (m.grp === 'nc' ? 'Lesão' : 'Clínica') + '</h3><p>' + esc(m.c) + '</p>';
+  if (m.f) h += sec(m.orig ? 'Componentes e função' : 'Função e posição', m.f);
+  if (m.nuc) h += sec('Núcleos', m.nuc);
+  if (m.orig) h += sec('Origem aparente no encéfalo', m.orig);
+  if (m.forame) h += sec('Passagem pelo crânio', m.forame);
+  if (m.i) h += sec('Irrigação', m.i);
+  if (m.c) h += sec(m.grp === 'nc' ? 'Lesão' : 'Correlação clínica', m.c, 'clin');
   if (!m.f && !m.i && !m.c) h += '<p class="muted">Região de corte do plano sagital mediano.</p>';
   const nota = META[sel].nota || m.nota;
-  if (nota) h += '<h3>Sobre a malha</h3><p>' + esc(nota) + '</p>';
+  if (nota) h += sec('Sobre a malha', nota);
   if (m.lim) h += '<p class="conf"><b>Limite do modelo.</b> ' + esc(m.lim) + '</p>';
   if (m.les) {
-    h += '<h3>Lesões' + (state.lesao ? '' : ' (ligue o modo Lesão para ver os pontos no modelo)') + '</h3><div class="lesoes">' + m.les.map((q, k) => '<button type="button" class="chipbtn" data-les="' + k + '" aria-pressed="' + (state.les && state.les.via === m.id && state.les.k === k ? 'true' : 'false') + '">' + esc(q.nome) + '</button>').join('') + '</div>';
+    h += '<section class="sec"><h3>Lesões' + (state.lesao ? '' : ' (ligue o modo Lesão para ver os pontos no modelo)') + '</h3><div class="lesoes">' + m.les.map((q, k) => '<button type="button" class="chipbtn" data-les="' + k + '" aria-pressed="' + (state.les && state.les.via === m.id && state.les.k === k ? 'true' : 'false') + '">' + esc(q.nome) + '</button>').join('') + '</div>';
     if (state.les && state.les.via === m.id) { const q = m.les[state.les.k]; h += '<div class="lesbox"><p class="eyebrow">Lesão em</p><h3 style="margin-top:0">' + esc(q.nome) + '</h3>' + (q.campo ? campoSVG(q.campo) : '') + '<p>' + esc(q.txt) + '</p></div>'; }
   }
+  if (m.les) h += '</section>';
   const ocl = oclusao();
-  if (ocl) h += '<h3>Oclusão desta artéria (modo AVC)</h3><p>' + esc(ocl.txt) + '</p>';
-  h += fonteDaFicha(selId(sel)); if (m.ref) h += '<p class="fonte">Fonte: ' + fonteLinks(esc(m.ref)) + '</p>';
+  if (ocl) h += sec('Oclusão desta artéria (modo AVC)', ocl.txt);
+  // o pé leva também a classe "fonte": os envoltórios de renderInfo inserem o que acrescentam antes de '.fonte'
+  const mod = fonteDaFicha(selId(sel));
+  if (mod || m.ref) h += '<footer class="ficha-pe fonte"><b>Referências</b>' + (m.ref ? '<p>Fonte: ' + fonteLinks(esc(m.ref)) + '</p>' : '') + (mod ? '<p>' + mod + '</p>' : '') + '</footer>';
   infoEl.innerHTML = h;
   infoEl.querySelectorAll('[data-les]').forEach(b => b.addEventListener('click', () => { state.les = { via: m.id, k: +b.dataset.les }; applyAppearance(); renderInfo(); }));
 }
@@ -401,7 +406,8 @@ marcaT('fim');
 renderInfo(); markList(); setView('lateral');
 setTimeout(() => { loadEl.hidden = true; }, 4000);   // a tela de abertura sai quando o Início está pronto (14-hz-casca.js); isto é só garantia
 requestAnimationFrame(frame);
+// para os testes de interface (#debug): as versões envolvidas de renderInfo e select
+if (window.atlasDebug) Object.assign(window.atlasDebug, { renderInfo: () => renderInfo(), select: (id, o) => select(id, o) });
 
 
 }
-

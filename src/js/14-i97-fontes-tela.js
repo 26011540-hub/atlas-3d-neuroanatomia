@@ -51,7 +51,7 @@ function fonteDaFicha(id) {
   const it = ITEMS[id]; if (!it) return ''; const s = new Set(); it.meshes.forEach(m => { if (fonteMalhaVisivel(m)) s.add(fonteDaMalha(m)); });
   if (typeof REG_CB !== 'undefined' && REG_CB[id] && !/^(denteado|emboliforme|globoso|fastigial|interposito)$/.test(id) && ITEMS.cb_sereno && ITEMS.cb_sereno.meshes.some(fonteMalhaVisivel)) { s.delete('bfb'); s.add('sereno'); }
   s.delete('mimir'); if (!s.size) return '';
-  return '<p class="fonte">Modelo 3D: ' + [...s].map(k => { const f = FONTES_3D[k]; return fonteA(f.artigo || f.dados, f.curto) + (f.artigo ? ' (' + fonteA(f.dados, 'dados') + ')' : ''); }).join('; ') + '</p>';
+  return 'Modelo 3D: ' + [...s].map(k => { const f = FONTES_3D[k]; return fonteA(f.artigo || f.dados, f.curto) + (f.artigo ? ' (' + fonteA(f.dados, 'dados') + ')' : ''); }).join('; ');
 }
 const FTE = { el: null, lista: null, chave: '' };
 function fontesMontar() {

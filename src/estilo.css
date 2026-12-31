@@ -1,3 +1,7 @@
+/* Letras servidas pelo próprio site (vendor/fontes/, SIL OFL 1.1): funcionam offline e no arquivo único. */
+@font-face { font-family: "Bricolage Grotesque"; font-style: normal; font-weight: 200 800; font-display: swap; src: url("vendor/fontes/bricolage-grotesque.woff2") format("woff2"); }
+@font-face { font-family: "Source Sans 3"; font-style: normal; font-weight: 200 900; font-display: swap; src: url("vendor/fontes/source-sans-3.woff2") format("woff2"); }
+@font-face { font-family: "Source Sans 3"; font-style: italic; font-weight: 200 900; font-display: swap; src: url("vendor/fontes/source-sans-3-italico.woff2") format("woff2"); }
 /* Layout: palco 3D à esquerda, painel de estudo à direita; empilhado no celular.
    Cor: ardósia fria com acento azul-petróleo; vermelho e azul ficam reservados para artérias e veias. */
 :root {
@@ -6,18 +10,22 @@
   --chip: #e1ecf0; --glass: rgba(251,253,253,0.86); --ok: #1c7a3c; --no: #b3382c;
   --f-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
   --f-body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  /* ferrugem da marca = o que está escolhido (rótulo da peça, títulos da ficha); azul-petróleo = comandos */
+  --escolhido: #9c3b29; --escolhido-tinta: #ffffff; --escolhido-fundo: color-mix(in srgb, var(--escolhido) 9%, var(--panel));
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #090f13; --panel: #111c23; --ink: #e3eef2; --muted: #8ba3af; --line: #22343e;
     --accent: #52c6d6; --accent-ink: #06222a; --stage-a: #182a33; --stage-b: #080e12;
     --chip: #1a2b34; --glass: rgba(17,28,35,0.86); --ok: #5fd18a; --no: #ff8b7d; color-scheme: dark;
+    --escolhido: #e58a72; --escolhido-tinta: #1a0e09;
   }
 }
 :root[data-theme="dark"] {
   --bg: #090f13; --panel: #111c23; --ink: #e3eef2; --muted: #8ba3af; --line: #22343e;
   --accent: #52c6d6; --accent-ink: #06222a; --stage-a: #182a33; --stage-b: #080e12;
   --chip: #1a2b34; --glass: rgba(17,28,35,0.86); --ok: #5fd18a; --no: #ff8b7d; color-scheme: dark;
+  --escolhido: #e58a72; --escolhido-tinta: #1a0e09;
 }
 * { box-sizing: border-box; }
 html, body { height: 100%; }
@@ -55,7 +63,13 @@ body { background: var(--bg); color: var(--ink); font-family: var(--f-body); fon
 .eyebrow { margin: 0 0 4px; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 600; display: flex; align-items: center; gap: 7px; }
 .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex: none; }
 .info h2 { font: 700 21px/1.2 var(--f-display); margin: 0 0 8px; text-wrap: balance; }
-.info h3 { font: 600 12px var(--f-body); letter-spacing: 0.07em; text-transform: uppercase; color: var(--accent); margin: 12px 0 2px; }
+.info h3 { font: 600 14px/1.3 var(--f-display); color: var(--ink); margin: 14px 0 3px; padding-left: 9px; border-left: 3px solid var(--escolhido); }
+.ficha-tipo { color: var(--escolhido); }
+.info .clin { background: var(--escolhido-fundo); border-radius: 9px; padding: 8px 10px; margin-top: 12px; }
+.info .clin h3 { margin-top: 0; }
+.info .ficha-pe { margin-top: 14px !important; padding-top: 9px; border-top: 1px solid var(--line); }
+.info .ficha-pe b { display: block; font: 600 12.5px var(--f-body); color: var(--ink); margin-bottom: 2px; }
+.info .ficha-pe p { margin: 0 0 3px; font-size: 12.5px; color: var(--muted); }
 .info p { margin: 0; max-width: 62ch; }
 .muted { color: var(--muted); }
 .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; min-width: 0; }
@@ -384,7 +398,7 @@ body.com-inicio { overflow: hidden; }
   body.casca .side[data-folha="cheia"] { height: calc(100dvh - 56px - env(safe-area-inset-bottom) - 40px); }
   body.casca .side .marca { display: none; }
   body.casca .side .info { border: 0; padding: 4px 4px 8px; background: transparent; }
-  body.casca .side[data-folha="baixa"] .info p, body.casca .side[data-folha="baixa"] .info .eyebrow { display: none; }
+  body.casca .side[data-folha="baixa"] .info p, body.casca .side[data-folha="baixa"] .info .eyebrow, body.casca .side[data-folha="baixa"] .info .sec, body.casca .side[data-folha="baixa"] .info .ficha-pe { display: none; }
   body.casca .side[data-folha="baixa"] .info h2 { font-size: 17px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin: 0; }
   .alca { position: sticky; top: 0; z-index: 2; display: flex; justify-content: center; width: calc(100% + 24px); margin: 0 -12px; padding: 8px 0 6px; background: var(--bg); border: 0; cursor: grab; touch-action: none; }
   .alca span { width: 42px; height: 5px; border-radius: 3px; background: var(--muted); opacity: .6; }
@@ -583,7 +597,7 @@ body.com-inicio .navbar button[data-nav="inicio"] { color: var(--accent); }
 .stage .views .grupo .chipbtn[aria-pressed="true"] { background: var(--hud-on); border-color: var(--hud-on); color: #04191c; }
 .stage .views .grupo .vrot { color: var(--hud-muted); }
 .stage .rot:not(.on):not(.fis) { background: rgba(10, 18, 23, .86); color: var(--hud-ink); border-color: var(--hud-line); }
-.stage .rot.on, .rot.pin.on, .rot.pin.on b { background: var(--hud-on); color: #04191c; border-color: var(--hud-on); }
+.stage .rot.on, .rot.pin.on, .rot.pin.on b { background: var(--escolhido); color: var(--escolhido-tinta); border-color: var(--escolhido); }
 .stage .tc2d button[aria-pressed="true"], .stage .tc2d .tcopc button[aria-pressed="true"], .stage .tc2d .tcdid button[aria-pressed="true"] { background: var(--hud-on); border-color: var(--hud-on); color: #04191c; }
 .stage .seg { border-color: var(--hud-line); }
 .stage .seg button { background: var(--hud-btn); color: var(--hud-ink); }
@@ -790,3 +804,10 @@ body.imersivo .side, body.imersivo .navbar, body.imersivo .views, body.imersivo 
 }
 body.imersivo .stage { inset: 0 0 calc(28px + env(safe-area-inset-bottom)) 0 !important; }
 body.imersivo .fontesbar { position: fixed; left: 0; right: 0; bottom: 0; height: calc(28px + env(safe-area-inset-bottom)); padding: 0 14px env(safe-area-inset-bottom); background: var(--bg); z-index: 41; box-sizing: border-box; }
+
+/* "Você está em" (14-i98-onde.js): linha fina sob os modos, no palco escuro */
+.views .onde-estou { flex-basis: 100%; pointer-events: none; font: 12px/1.35 var(--f-body); color: var(--hud-muted); padding: 1px 8px; text-shadow: 0 1px 3px rgba(0, 0, 0, .7); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.views .onde-estou[hidden] { display: none; }
+.onde-estou b { color: var(--hud-ink); font-weight: 600; }
+.onde-estou .sep { white-space: pre; opacity: .7; }
+@media (max-width: 700px) { .onde-estou .p:not(:last-child), .onde-estou .sep { display: none; } }

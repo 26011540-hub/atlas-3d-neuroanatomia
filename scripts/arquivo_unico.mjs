@@ -23,6 +23,13 @@ for (const [url, arq] of LIBS) {
   html = html.replace(tag, () => '<script>/* ' + arq + ' (MIT) */\n' + ler(arq).toString('utf8').replace(/<\/script/gi, '<\\/script') + '\n</script>');
 }
 
+// 1a. letras (vendor/fontes/, OFL): o @font-face aponta para o arquivo; no arquivo único viram data URI
+for (const arq of ['bricolage-grotesque.woff2', 'source-sans-3.woff2', 'source-sans-3-italico.woff2']) {
+  const u = 'url("vendor/fontes/' + arq + '")';
+  if (!html.includes(u)) throw new Error('letra ausente: ' + arq);
+  html = html.split(u).join('url("data:font/woff2;base64,' + ler('vendor/fontes/' + arq).toString('base64') + '")');
+}
+
 // 1b. ícones referidos direto no HTML (<img>, <link>): o navegador os busca antes do adaptador, então viram data URI
 for (const [arq, tipo] of [['icones/mimir.svg', 'image/svg+xml'], ['icones/mimir-192.png', 'image/png'], ['icones/mimir-180.png', 'image/png']]) {
   html = html.split('"' + arq + '"').join('"data:' + tipo + ';base64,' + ler(arq).toString('base64') + '"');

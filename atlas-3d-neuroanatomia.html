@@ -40,10 +40,11 @@ try { ['mimir-tema', 'mimir-inicio', 'mimir-offline'].forEach(k => localStorage.
   });
 })();
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 <style>
+/* Letras servidas pelo próprio site (vendor/fontes/, SIL OFL 1.1): funcionam offline e no arquivo único. */
+@font-face { font-family: "Bricolage Grotesque"; font-style: normal; font-weight: 200 800; font-display: swap; src: url("vendor/fontes/bricolage-grotesque.woff2") format("woff2"); }
+@font-face { font-family: "Source Sans 3"; font-style: normal; font-weight: 200 900; font-display: swap; src: url("vendor/fontes/source-sans-3.woff2") format("woff2"); }
+@font-face { font-family: "Source Sans 3"; font-style: italic; font-weight: 200 900; font-display: swap; src: url("vendor/fontes/source-sans-3-italico.woff2") format("woff2"); }
 /* Layout: palco 3D à esquerda, painel de estudo à direita; empilhado no celular.
    Cor: ardósia fria com acento azul-petróleo; vermelho e azul ficam reservados para artérias e veias. */
 :root {
@@ -52,18 +53,22 @@ try { ['mimir-tema', 'mimir-inicio', 'mimir-offline'].forEach(k => localStorage.
   --chip: #e1ecf0; --glass: rgba(251,253,253,0.86); --ok: #1c7a3c; --no: #b3382c;
   --f-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
   --f-body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  /* ferrugem da marca = o que está escolhido (rótulo da peça, títulos da ficha); azul-petróleo = comandos */
+  --escolhido: #9c3b29; --escolhido-tinta: #ffffff; --escolhido-fundo: color-mix(in srgb, var(--escolhido) 9%, var(--panel));
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #090f13; --panel: #111c23; --ink: #e3eef2; --muted: #8ba3af; --line: #22343e;
     --accent: #52c6d6; --accent-ink: #06222a; --stage-a: #182a33; --stage-b: #080e12;
     --chip: #1a2b34; --glass: rgba(17,28,35,0.86); --ok: #5fd18a; --no: #ff8b7d; color-scheme: dark;
+    --escolhido: #e58a72; --escolhido-tinta: #1a0e09;
   }
 }
 :root[data-theme="dark"] {
   --bg: #090f13; --panel: #111c23; --ink: #e3eef2; --muted: #8ba3af; --line: #22343e;
   --accent: #52c6d6; --accent-ink: #06222a; --stage-a: #182a33; --stage-b: #080e12;
   --chip: #1a2b34; --glass: rgba(17,28,35,0.86); --ok: #5fd18a; --no: #ff8b7d; color-scheme: dark;
+  --escolhido: #e58a72; --escolhido-tinta: #1a0e09;
 }
 * { box-sizing: border-box; }
 html, body { height: 100%; }
@@ -101,7 +106,13 @@ body { background: var(--bg); color: var(--ink); font-family: var(--f-body); fon
 .eyebrow { margin: 0 0 4px; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 600; display: flex; align-items: center; gap: 7px; }
 .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex: none; }
 .info h2 { font: 700 21px/1.2 var(--f-display); margin: 0 0 8px; text-wrap: balance; }
-.info h3 { font: 600 12px var(--f-body); letter-spacing: 0.07em; text-transform: uppercase; color: var(--accent); margin: 12px 0 2px; }
+.info h3 { font: 600 14px/1.3 var(--f-display); color: var(--ink); margin: 14px 0 3px; padding-left: 9px; border-left: 3px solid var(--escolhido); }
+.ficha-tipo { color: var(--escolhido); }
+.info .clin { background: var(--escolhido-fundo); border-radius: 9px; padding: 8px 10px; margin-top: 12px; }
+.info .clin h3 { margin-top: 0; }
+.info .ficha-pe { margin-top: 14px !important; padding-top: 9px; border-top: 1px solid var(--line); }
+.info .ficha-pe b { display: block; font: 600 12.5px var(--f-body); color: var(--ink); margin-bottom: 2px; }
+.info .ficha-pe p { margin: 0 0 3px; font-size: 12.5px; color: var(--muted); }
 .info p { margin: 0; max-width: 62ch; }
 .muted { color: var(--muted); }
 .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; min-width: 0; }
@@ -430,7 +441,7 @@ body.com-inicio { overflow: hidden; }
   body.casca .side[data-folha="cheia"] { height: calc(100dvh - 56px - env(safe-area-inset-bottom) - 40px); }
   body.casca .side .marca { display: none; }
   body.casca .side .info { border: 0; padding: 4px 4px 8px; background: transparent; }
-  body.casca .side[data-folha="baixa"] .info p, body.casca .side[data-folha="baixa"] .info .eyebrow { display: none; }
+  body.casca .side[data-folha="baixa"] .info p, body.casca .side[data-folha="baixa"] .info .eyebrow, body.casca .side[data-folha="baixa"] .info .sec, body.casca .side[data-folha="baixa"] .info .ficha-pe { display: none; }
   body.casca .side[data-folha="baixa"] .info h2 { font-size: 17px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin: 0; }
   .alca { position: sticky; top: 0; z-index: 2; display: flex; justify-content: center; width: calc(100% + 24px); margin: 0 -12px; padding: 8px 0 6px; background: var(--bg); border: 0; cursor: grab; touch-action: none; }
   .alca span { width: 42px; height: 5px; border-radius: 3px; background: var(--muted); opacity: .6; }
@@ -629,7 +640,7 @@ body.com-inicio .navbar button[data-nav="inicio"] { color: var(--accent); }
 .stage .views .grupo .chipbtn[aria-pressed="true"] { background: var(--hud-on); border-color: var(--hud-on); color: #04191c; }
 .stage .views .grupo .vrot { color: var(--hud-muted); }
 .stage .rot:not(.on):not(.fis) { background: rgba(10, 18, 23, .86); color: var(--hud-ink); border-color: var(--hud-line); }
-.stage .rot.on, .rot.pin.on, .rot.pin.on b { background: var(--hud-on); color: #04191c; border-color: var(--hud-on); }
+.stage .rot.on, .rot.pin.on, .rot.pin.on b { background: var(--escolhido); color: var(--escolhido-tinta); border-color: var(--escolhido); }
 .stage .tc2d button[aria-pressed="true"], .stage .tc2d .tcopc button[aria-pressed="true"], .stage .tc2d .tcdid button[aria-pressed="true"] { background: var(--hud-on); border-color: var(--hud-on); color: #04191c; }
 .stage .seg { border-color: var(--hud-line); }
 .stage .seg button { background: var(--hud-btn); color: var(--hud-ink); }
@@ -836,6 +847,13 @@ body.imersivo .side, body.imersivo .navbar, body.imersivo .views, body.imersivo 
 }
 body.imersivo .stage { inset: 0 0 calc(28px + env(safe-area-inset-bottom)) 0 !important; }
 body.imersivo .fontesbar { position: fixed; left: 0; right: 0; bottom: 0; height: calc(28px + env(safe-area-inset-bottom)); padding: 0 14px env(safe-area-inset-bottom); background: var(--bg); z-index: 41; box-sizing: border-box; }
+
+/* "Você está em" (14-i98-onde.js): linha fina sob os modos, no palco escuro */
+.views .onde-estou { flex-basis: 100%; pointer-events: none; font: 12px/1.35 var(--f-body); color: var(--hud-muted); padding: 1px 8px; text-shadow: 0 1px 3px rgba(0, 0, 0, .7); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.views .onde-estou[hidden] { display: none; }
+.onde-estou b { color: var(--hud-ink); font-weight: 600; }
+.onde-estou .sep { white-space: pre; opacity: .7; }
+@media (max-width: 700px) { .onde-estou .p:not(:last-child), .onde-estou .sep { display: none; } }
 </style>
 
 <div class="app">
@@ -859,7 +877,7 @@ body.imersivo .fontesbar { position: fixed; left: 0; right: 0; bottom: 0; height
         <button class="chipbtn" type="button" data-view="base" aria-pressed="false" title="Vista de cima, sem os hemisférios: tronco, nervos cranianos, artérias da base e seios">Base do crânio</button>
       </div>
       <div class="grupo" role="group" aria-label="Ferramentas">
-        <button class="chipbtn" type="button" id="bisturiBtn" aria-pressed="false" title="Clique numa estrutura para removê-la e ver o que está por baixo">✂ Bisturi</button>
+        <button class="chipbtn" type="button" id="bisturiBtn" aria-pressed="false" title="Clique numa estrutura para removê-la e ver o que está por baixo">Bisturi</button>
         <button class="chipbtn" type="button" id="btnInfl" aria-pressed="false" title="Infla o córtex para mostrar os giros e os sulcos sem dobras">Vista inflada</button>
       </div>
     </div>
@@ -8622,6 +8640,7 @@ const GLOS_RE = GLOSSARIO.map(([t, d]) => {
 function glosMarcar(raiz) {
   const usados = new Set();
   raiz.querySelectorAll('p:not(.eyebrow):not(.fonte):not(.nomes)').forEach(p => {
+    if (p.closest('.fonte')) return;   // o pé de referências (footer.ficha-pe.fonte) não leva glossário
     const andar = no => {
       if (no.nodeType === 1) { if (!/^(ABBR|BUTTON|A)$/.test(no.tagName)) [...no.childNodes].forEach(andar); return; }
       if (no.nodeType !== 3) return;
@@ -10485,7 +10504,7 @@ Polo frontal até o joelho do corpo caloso|Frontal pole to genu of corpus callos
 Pineal, colículos, corpo geniculado lateral e aqueduto|Pineal gland, colliculi, lateral geniculate body and aqueduct;Esplênio do corpo caloso e átrio / núcleo denteado|Splenium and atrium / dentate nucleus;Corno posterior e calcar avis|Occipital horn and calcar avis;Polo occipital: cúneo, fissura calcarina e área 17|Occipital pole: cuneus, calcarine fissure and area 17
 Tálamo e diencéfalo|Thalamus and diencephalon;Mesencéfalo: rubro e negra|Midbrain: red nucleus and substantia nigra;Corpo caloso e comissuras|Corpus callosum and commissures;Cápsulas e fibras de projeção|Capsules and projection fibers;Vias ópticas|Visual pathways;Ventrículos|Ventricles;Nervos e seus núcleos|Nerves and their nuclei;Veias e seios|Veins and sinuses;Substância branca|White matter;Toque numa estrutura, na peça ou aqui: ela acende e o resto esmaece. Os números seguem o gabarito da Unicamp.|Tap a structure, on the slice or here: it lights up and the rest fades. Numbers follow the Unicamp answer key.;Toque numa estrutura, no corte ou aqui: ela acende e o resto esmaece.|Tap a structure, on the section or here: it lights up and the rest fades.;Instalar o app|Install the app;Compartilhar|Share;Como reconhecer:|How to recognize it:;No corpo|On the body;Sensibilidade|Sensation;Músculo-chave|Key muscle;Reflexo|Reflex;Hérnia típica|Typical disc herniation;Pele|Skin;Músculos|Muscles;N. motores do grupo lateral|Lateral motor nuclei
 Mesencéfalo: colículo superior|Midbrain: superior colliculus;Mesencéfalo: colículo inferior|Midbrain: inferior colliculus;Ponte: terço superior|Pons: upper third;Ponte: terço médio|Pons: middle third;Ponte: terço inferior (colículo facial)|Pons: lower third (facial colliculus);Bulbo aberto (nível da oliva)|Open medulla (level of the olive);Bulbo fechado (núcleos grácil e cuneiforme)|Closed medulla (gracile and cuneate nuclei);Istmo do encéfalo (transição mesencéfalo–ponte)|Isthmus (midbrain-pons transition);Bulbo médio|Middle medulla
-Clique em uma estrutura|Click a structure;Função e posição|Function and position;Componentes e função|Components and function;Irrigação|Blood supply;Clínica|Clinical notes;Sobre a malha|About the mesh;Onde mais aparece|Where else it appears;Origem aparente no encéfalo|Apparent origin;Passagem pelo crânio|Skull foramen;Cada giro, núcleo, artéria e veia abre aqui com função, irrigação e correlação clínica. Use a aba Camadas para ligar e desligar grupos.|Every gyrus, nucleus, artery and vein opens here. Use the Layers tab to turn groups on and off.`
+Clique em uma estrutura|Click a structure;Função e posição|Function and position;Componentes e função|Components and function;Irrigação|Blood supply;Clínica|Clinical notes;Correlação clínica|Clinical correlation;Referências|References;Sobre a malha|About the mesh;Onde mais aparece|Where else it appears;Origem aparente no encéfalo|Apparent origin;Passagem pelo crânio|Skull foramen;Cada giro, núcleo, artéria e veia abre aqui com função, irrigação e correlação clínica. Use a aba Camadas para ligar e desligar grupos.|Every gyrus, nucleus, artery and vein opens here. Use the Layers tab to turn groups on and off.`
   .split('\n').forEach(linha => linha.split(/;(?=[^;|]+\|)/).forEach(par => { const i = par.indexOf('|'); EN_TEXTO[par.slice(0, i).trim()] = par.slice(i + 1).trim(); }));
 EN_TEXTO['Passe o mouse para realçar; clique para isolar; duplo clique abre a ficha.'] = 'Hover to highlight, click to isolate, double-click to open the card.';
 Object.assign(EN_TEXTO, {"Fontes": "Sources", "Todas as fontes": "All sources", "dados": "data", "Dados": "Data", "Artigo": "Article", "Na tela agora": "On screen now", "Outras fontes do atlas": "Other sources in the atlas", "Textos": "Texts", "Créditos completos e licenças": "Full credits and licenses", "Modelo 3D:": "3D model:", "Modelos 3D de dados abertos. Cerebelo:": "3D models from open data. Cerebellum:", "). Córtex:": "). Cortex:", "Fonte:": "Source:", "cerebelo": "cerebellum", "cerebelo:": "cerebellum:", "córtex e tronco": "cortex and brainstem", "córtex e tronco:": "cortex and brainstem:", "núcleos e tratos profundos": "deep nuclei and tracts", "núcleos e tratos profundos:": "deep nuclei and tracts:", "hipotálamo": "hypothalamus", "hipotálamo:": "hypothalamus:", "núcleos do tronco e hipocampo": "brainstem nuclei and hippocampus", "núcleos do tronco e hipocampo:": "brainstem nuclei and hippocampus:", "núcleos do cerebelo": "cerebellar nuclei", "núcleos do cerebelo:": "cerebellar nuclei:", "nervos e crânio": "nerves and skull", "nervos e crânio:": "nerves and skull:", "artérias": "arteries", "artérias:": "arteries:", "grandes vias": "major pathways", "grandes vias:": "major pathways:", "territórios arteriais": "arterial territories", "territórios arteriais:": "arterial territories:", "ressonância do tronco": "brainstem MRI", "ressonância do tronco:": "brainstem MRI:", "histologia do tronco": "brainstem histology", "histologia do tronco:": "brainstem histology:", "rede do despertar": "arousal network", "rede do despertar:": "arousal network:", "gabarito dos cortes": "slice answer key", "gabarito dos cortes:": "slice answer key:", "desenho esquemático": "schematic drawing", "desenho esquemático:": "schematic drawing:"});   // fontes
@@ -10571,7 +10590,7 @@ function fonteDaFicha(id) {
   const it = ITEMS[id]; if (!it) return ''; const s = new Set(); it.meshes.forEach(m => { if (fonteMalhaVisivel(m)) s.add(fonteDaMalha(m)); });
   if (typeof REG_CB !== 'undefined' && REG_CB[id] && !/^(denteado|emboliforme|globoso|fastigial|interposito)$/.test(id) && ITEMS.cb_sereno && ITEMS.cb_sereno.meshes.some(fonteMalhaVisivel)) { s.delete('bfb'); s.add('sereno'); }
   s.delete('mimir'); if (!s.size) return '';
-  return '<p class="fonte">Modelo 3D: ' + [...s].map(k => { const f = FONTES_3D[k]; return fonteA(f.artigo || f.dados, f.curto) + (f.artigo ? ' (' + fonteA(f.dados, 'dados') + ')' : ''); }).join('; ') + '</p>';
+  return 'Modelo 3D: ' + [...s].map(k => { const f = FONTES_3D[k]; return fonteA(f.artigo || f.dados, f.curto) + (f.artigo ? ' (' + fonteA(f.dados, 'dados') + ')' : ''); }).join('; ');
 }
 const FTE = { el: null, lista: null, chave: '' };
 function fontesMontar() {
@@ -10599,6 +10618,46 @@ function fontesLista() {
 if (EN_LIGADO) { const tr = k => FONTES_3D[k].nome; EN_TEXTO[tr('sereno')] = tr('sereno').replace('Usado com permissão do autor.', 'Used with the author\'s permission.'); EN_TEXTO[tr('topbrain')] = tr('topbrain').replace('Uso não comercial, com citação.', 'Non-commercial use, with citation.');
   EN_TEXTO[tr('hcp')] = tr('hcp').replace('Dados do', 'Data from the'); EN_TEXTO[tr('mimir')] = 'Moreira GC. Mímir: original schematic shapes, based on Machado (Neuroanatomia Funcional, 4th ed.), Prometheus and Duus.'; EN_TEXTO[tr('unicamp')] = 'Neupatimagem, Department of Pathology, FCM-Unicamp. Only the names of the structures in each slice.'; }
 setTimeout(fontesMontar, 250);
+/* "Você está em": uma linha logo abaixo dos modos com modo › vista › estrutura escolhida.
+   Lida do que está na tela (botões ligados e state.sel), nunca guardada à parte. Só texto: não é clicável. */
+const ONDE_MODOS = ['modoExplorar', 'bolBtn', 'tiBtn', 'medBtn', 'cbBtn'];
+function ondeEn() { return typeof EN_LIGADO !== 'undefined' && !!EN_LIGADO; }
+function ondeTxt(el) { return el ? el.textContent.replace(/\s+/g, ' ').trim() : ''; }
+function ondePartes() {
+  const p = [], ligado = s => document.querySelector(s + '[aria-pressed="true"]');
+  const modo = ONDE_MODOS.map(id => document.getElementById(id)).find(b => b && b.getAttribute('aria-pressed') === 'true');
+  if (!modo) return p;
+  p.push(ondeTxt(modo));
+  let v = '';
+  if (modo.id === 'modoExplorar') { const b = ligado('[data-view]'); if (b) v = (ondeEn() ? 'view ' : 'vista ') + ondeTxt(b).toLowerCase(); }
+  else if (modo.id === 'tiBtn') v = ondeTxt(ligado('[data-tiv]')).toLowerCase();
+  else if (modo.id === 'cbBtn') v = ondeTxt(ligado('[data-cbv]')).toLowerCase();
+  else if (modo.id === 'bolBtn') v = ondeTxt(document.getElementById('bolN'));
+  if (v) p.push(v);
+  const sel = state.sel, id = sel && typeof selId === 'function' ? selId(sel) : sel;
+  const oculto = state.ocultar && !(typeof REVELADO !== 'undefined' && REVELADO[sel]);
+  if (id && META[id] && !oculto && !(state.quiz && !state.quiz.revealed)) p.push(META[id].name);
+  return p;
+}
+function ondeAtualizar() {
+  const el = document.getElementById('ondeEstou'); if (!el) return;
+  const ini = document.getElementById('inicio'), p = ondePartes();
+  el.hidden = !p.length || !!(ini && !ini.hidden);
+  if (el.hidden) return;
+  const h = (ondeEn() ? 'You are in ' : 'Você está em ') + p.map((x, i) => '<span class="p">' + (i === p.length - 1 ? '<b>' + esc(x) + '</b>' : esc(x)) + '</span>').join('<span class="sep" aria-hidden="true"> › </span>');
+  if (el.innerHTML !== h) el.innerHTML = h;
+}
+{
+  const v = document.querySelector('#stage .views'), el = document.createElement('div');
+  el.id = 'ondeEstou'; el.className = 'onde-estou'; el.hidden = true;
+  if (v) v.appendChild(el);
+  const _selOnde = select; select = function (id, opt) { _selOnde(id, opt); ondeAtualizar(); };
+  if (typeof cascaInicio === 'function') { const _iniOnde = cascaInicio; cascaInicio = function (on) { _iniOnde(on); ondeAtualizar(); }; }
+  // réguas, setas do teclado e arrastes também mudam corte, vista ou seleção: atualiza em qualquer um (uma vez por tarefa)
+  let ondePend = false; const ondeDepois = () => { if (ondePend) return; ondePend = true; setTimeout(() => { ondePend = false; ondeAtualizar(); }, 0); };
+  ['click', 'input', 'change', 'keyup', 'pointerup'].forEach(t => document.addEventListener(t, ondeDepois, true));
+  setTimeout(ondeAtualizar, 0);
+}
 /* ===== INTERFACE ===== */
 const $ = (s, r) => (r || document).querySelector(s);
 const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
@@ -10628,26 +10687,31 @@ function renderInfo() {
     $('#revelar').addEventListener('click', () => { REVELADO[sel] = true; renderInfo(); });
     return;
   }
-  let h = '<p class="eyebrow"><span class="dot" style="background:' + m.color + '"></span>' + esc(g.name) + '</p><h2>' + esc(m.name) + '</h2>';
+  // ficha de referência: tipo, nome, seções com título marcado, correlação clínica em destaque e referências no pé
+  let h = '<p class="eyebrow ficha-tipo"><span class="dot" style="background:' + m.color + '"></span>' + esc(g.name) + '</p><h2>' + esc(m.name) + '</h2>';
+  const sec = (t, x, cl) => '<section class="sec' + (cl ? ' ' + cl : '') + '"><h3>' + t + '</h3><p>' + esc(x) + '</p></section>';
   { const nn = NOMES[selId(sel)] || NOMES[sel]; if (nn) h += '<p class="muted nomes">' + (nn[0] ? 'Latim: <i>' + esc(nn[0]) + '</i> · ' : '') + 'Inglês: ' + esc(nn[1]) + '</p>'; }
   if (m.col) h += '<p class="muted" style="margin:0 0 6px">Coluna ' + esc(m.col) + '</p>';
-  if (m.f) h += '<h3>' + (m.orig ? 'Componentes e função' : 'Função e posição') + '</h3><p>' + esc(m.f) + '</p>';
-  if (m.nuc) h += '<h3>Núcleos</h3><p>' + esc(m.nuc) + '</p>';
-  if (m.orig) h += '<h3>Origem aparente no encéfalo</h3><p>' + esc(m.orig) + '</p>';
-  if (m.forame) h += '<h3>Passagem pelo crânio</h3><p>' + esc(m.forame) + '</p>';
-  if (m.i) h += '<h3>Irrigação</h3><p>' + esc(m.i) + '</p>';
-  if (m.c) h += '<h3>' + (m.grp === 'nc' ? 'Lesão' : 'Clínica') + '</h3><p>' + esc(m.c) + '</p>';
+  if (m.f) h += sec(m.orig ? 'Componentes e função' : 'Função e posição', m.f);
+  if (m.nuc) h += sec('Núcleos', m.nuc);
+  if (m.orig) h += sec('Origem aparente no encéfalo', m.orig);
+  if (m.forame) h += sec('Passagem pelo crânio', m.forame);
+  if (m.i) h += sec('Irrigação', m.i);
+  if (m.c) h += sec(m.grp === 'nc' ? 'Lesão' : 'Correlação clínica', m.c, 'clin');
   if (!m.f && !m.i && !m.c) h += '<p class="muted">Região de corte do plano sagital mediano.</p>';
   const nota = META[sel].nota || m.nota;
-  if (nota) h += '<h3>Sobre a malha</h3><p>' + esc(nota) + '</p>';
+  if (nota) h += sec('Sobre a malha', nota);
   if (m.lim) h += '<p class="conf"><b>Limite do modelo.</b> ' + esc(m.lim) + '</p>';
   if (m.les) {
-    h += '<h3>Lesões' + (state.lesao ? '' : ' (ligue o modo Lesão para ver os pontos no modelo)') + '</h3><div class="lesoes">' + m.les.map((q, k) => '<button type="button" class="chipbtn" data-les="' + k + '" aria-pressed="' + (state.les && state.les.via === m.id && state.les.k === k ? 'true' : 'false') + '">' + esc(q.nome) + '</button>').join('') + '</div>';
+    h += '<section class="sec"><h3>Lesões' + (state.lesao ? '' : ' (ligue o modo Lesão para ver os pontos no modelo)') + '</h3><div class="lesoes">' + m.les.map((q, k) => '<button type="button" class="chipbtn" data-les="' + k + '" aria-pressed="' + (state.les && state.les.via === m.id && state.les.k === k ? 'true' : 'false') + '">' + esc(q.nome) + '</button>').join('') + '</div>';
     if (state.les && state.les.via === m.id) { const q = m.les[state.les.k]; h += '<div class="lesbox"><p class="eyebrow">Lesão em</p><h3 style="margin-top:0">' + esc(q.nome) + '</h3>' + (q.campo ? campoSVG(q.campo) : '') + '<p>' + esc(q.txt) + '</p></div>'; }
   }
+  if (m.les) h += '</section>';
   const ocl = oclusao();
-  if (ocl) h += '<h3>Oclusão desta artéria (modo AVC)</h3><p>' + esc(ocl.txt) + '</p>';
-  h += fonteDaFicha(selId(sel)); if (m.ref) h += '<p class="fonte">Fonte: ' + fonteLinks(esc(m.ref)) + '</p>';
+  if (ocl) h += sec('Oclusão desta artéria (modo AVC)', ocl.txt);
+  // o pé leva também a classe "fonte": os envoltórios de renderInfo inserem o que acrescentam antes de '.fonte'
+  const mod = fonteDaFicha(selId(sel));
+  if (mod || m.ref) h += '<footer class="ficha-pe fonte"><b>Referências</b>' + (m.ref ? '<p>Fonte: ' + fonteLinks(esc(m.ref)) + '</p>' : '') + (mod ? '<p>' + mod + '</p>' : '') + '</footer>';
   infoEl.innerHTML = h;
   infoEl.querySelectorAll('[data-les]').forEach(b => b.addEventListener('click', () => { state.les = { via: m.id, k: +b.dataset.les }; applyAppearance(); renderInfo(); }));
 }
@@ -11002,10 +11066,11 @@ marcaT('fim');
 renderInfo(); markList(); setView('lateral');
 setTimeout(() => { loadEl.hidden = true; }, 4000);   // a tela de abertura sai quando o Início está pronto (14-hz-casca.js); isto é só garantia
 requestAnimationFrame(frame);
+// para os testes de interface (#debug): as versões envolvidas de renderInfo e select
+if (window.atlasDebug) Object.assign(window.atlasDebug, { renderInfo: () => renderInfo(), select: (id, o) => select(id, o) });
 
 
 }
-
 /* ===== CARREGAMENTO DO GLB EMBUTIDO ===== */
 function falha(e) {
   console.error(e);

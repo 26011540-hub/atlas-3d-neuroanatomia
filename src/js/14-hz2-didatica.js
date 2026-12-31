@@ -42,6 +42,7 @@ const GLOS_RE = GLOSSARIO.map(([t, d]) => {
 function glosMarcar(raiz) {
   const usados = new Set();
   raiz.querySelectorAll('p:not(.eyebrow):not(.fonte):not(.nomes)').forEach(p => {
+    if (p.closest('.fonte')) return;   // o pé de referências (footer.ficha-pe.fonte) não leva glossário
     const andar = no => {
       if (no.nodeType === 1) { if (!/^(ABBR|BUTTON|A)$/.test(no.tagName)) [...no.childNodes].forEach(andar); return; }
       if (no.nodeType !== 3) return;
