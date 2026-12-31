@@ -880,7 +880,7 @@ body.com-maos .stage #bolpainel:not([hidden]) { display: block !important; visib
 .maos:not(.viva) > :not(.maos-porta) { display: none !important; }
 .maos-topo { position: absolute; top: max(28px, 5%); left: 50%; transform: translateX(-50%); display: flex; align-items: stretch; gap: 8px; max-width: calc(100% - 24px); }
 .maos-sep { width: 20px; flex: none; }
-.maos-b { --f: 0; pointer-events: auto; position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; width: 104px; min-height: 76px; padding: 8px 6px; border-radius: 12px; border: 2px solid rgba(241, 233, 219, .28); background: rgba(13, 24, 29, .86); color: #f1e9db; font: 600 15px/1.1 var(--f-body); cursor: pointer; }
+.maos-b { --f: 0; pointer-events: auto; position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; width: 100px; min-height: 76px; padding: 8px 6px; border-radius: 12px; border: 2px solid rgba(241, 233, 219, .28); background: rgba(13, 24, 29, .86); color: #f1e9db; font: 600 15px/1.1 var(--f-body); cursor: pointer; }
 .maos-b svg { width: 26px; height: 26px; }
 .maos-b span, .maos-b svg { position: relative; z-index: 1; }
 .maos-b::before { content: ""; position: absolute; inset: 0; background: #1b7787; transform-origin: 0 50%; transform: scaleX(0); }
@@ -907,8 +907,8 @@ body.com-maos .stage #bolpainel:not([hidden]) { display: block !important; visib
 .maos-caixa { box-sizing: border-box; width: min(1080px, 100%); margin: auto; padding: 32px 28px; }
 .maos-caixa h2 { margin: 0; font: 700 clamp(32px, 4.6vw, 54px)/1.04 var(--f-display); letter-spacing: -.03em; }
 .maos-sub { margin: 14px 0 0; max-width: 60ch; font-size: 18px; line-height: 1.45; color: #c9d5d8; }
-.maos-gestos { list-style: none; margin: 30px 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
-.maos-gestos canvas { display: block; width: 100%; height: auto; margin-bottom: 10px; }
+.maos-gestos { list-style: none; margin: 30px 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; }
+.maos-gestos canvas { display: block; width: min(230px, 100%); height: auto; margin: 0 0 10px -18px; }
 .maos-gestos b { display: block; font: 600 19px/1.2 var(--f-display); } .maos-gestos small { display: block; margin-top: 3px; font-size: 15.5px; line-height: 1.35; color: #c9d5d8; }
 .maos-acoes { display: flex; flex-wrap: wrap; gap: 10px; }
 .maos-ligar, .maos-volta { min-height: 52px; padding: 12px 26px; border-radius: 11px; font: 700 18px var(--f-body); cursor: pointer; border: 2px solid #52c6d6; background: #52c6d6; color: #06222a; }
@@ -923,7 +923,7 @@ body.com-maos .stage #bolpainel:not([hidden]) { display: block !important; visib
   .maos-ficha { left: 12px; right: 12px; bottom: 64px; max-width: none; padding: 12px 16px; } .maos-ficha b { font-size: 23px; } .maos-ficha p { font-size: 15.5px; }
   .maos-dica { bottom: 64px; width: calc(100% - 24px); box-sizing: border-box; } .maos-dica p { font-size: 17px; } .maos-ficha:not([hidden]) ~ .maos-dica { top: 160px; }
   .maos-canto { left: 12px; right: 12px; bottom: 12px; max-width: none; } .maos-diag { display: none; } .maos-canto .maos-med { flex: 1; }
-  .maos-caixa { padding: 24px 18px; } .maos-gestos { grid-template-columns: 1fr 1fr; gap: 18px 16px; margin: 20px 0; } .maos-sub { font-size: 16px; }
+  .maos-caixa { padding: 24px 18px; } .maos-gestos { grid-template-columns: 1fr; gap: 14px; margin: 20px 0; } .maos-gestos li { display: grid; grid-template-columns: 110px 1fr; column-gap: 14px; align-content: center; } .maos-gestos canvas { grid-row: 1 / 3; margin: 0; } .maos-gestos b { align-self: end; } .maos-sub { font-size: 16px; }
 }
 </style>
 
@@ -8459,6 +8459,8 @@ const CASCA_ICONES = {
   centro: '<path d="M12 2v5M12 17v5M2 12h5M17 12h5M9 9h6v6H9z"/>',
   real: '<path d="M12 3l8 4.500v9L12 21l-8-4.500v-9zM4 7.500l8 4.500 8-4.500M12 12v9"/>',
   maos: '<path d="M7 13V6.500l2-1 1 1V4l2-1 2 1v2.500l1-1 2 1V14l1.500-2 1.500 1-3 6.500L15 21h-4l-3-2-4-5.500 1.500-1z"/>',
+  mais: '<path d="M12 5v14M5 12h14"/>',
+  menos: '<path d="M5 12h14"/>',
   bisturi: '<path d="M4 20 15 9l3 3L8 20zM15 9l4-4 1 1-2 6"/>',
   inflar: '<path d="M8.5 6.5h7l2 2v7l-2 2h-7l-2-2v-7zM3 3l3 3M21 3l-3 3M3 21l3-3M21 21l-3-3"/>'
 };
@@ -10378,7 +10380,7 @@ function maosMedidas(lm, wl) {   // o que se lê de uma mão num quadro só
 }
 function maosMotor() {
   const M = { maos: [], cal: { fecha: 0.33, abre: 0.47 }, seq: 0, t: 0, dt: 0.033 };
-  let anc = null, folga = 0, corte = null, dono = null;
+  let anc = null, soltou = -9, corte = null, dono = null;
   const nova = (d, t) => ({ id: ++M.seq, palma: d.m.palma, v: [0, 0], lado: 0, visto: t, n: 0, ativa: false, pose: 'nada', cand: 'nada', candT: t, candN: 0, desde: t, congela: false, salto: true, fp: maosFiltro(1.8, 14), fi: maosFiltro(1, 7), fl: Array.from({ length: 21 }, () => maosFiltro(2, 12)) });
   function poseCrua(h, m) {
     const [i, md, an, mi] = m.est, seg = h.pose === 'segura';
@@ -10417,48 +10419,50 @@ function maosMotor() {
     return intencao(t);
   };
   function intencao(t) {
-    const s = { giro: null, solta: null, zoom: 0, move: null, corte: 0, aponta: null, segurando: 0, trilho: null };
-    const V = M.maos.filter(h => h.ativa), vis = h => t - h.visto < 0.01, seg = V.filter(h => h.pose === 'segura');
-    s.segurando = seg.length;
-    const chave = seg.map(h => h.id).sort().join('+');
-    if (!anc || anc.chave !== chave) {
-      if (anc && anc.n === 2 && seg.length === 1) folga = t + 0.25;   // soltou uma das duas: um respiro antes de a outra girar o modelo
-      if (anc && anc.n === 1 && !seg.length && Math.hypot(...anc.v) > 0.5) s.solta = anc.v;
-      anc = { chave, n: seg.length, p: null, v: [0, 0], z: 0, mz: false, mv: [0, 0], mm: false };
-    }
-    if (seg.length && seg.every(vis) && !seg.some(h => h.congela) && t >= folga) {
-      const p = seg.map(h => h.p.slice()), pulo = seg.some(h => h.salto); seg.forEach(h => { h.salto = false; });
-      if (anc.p && !pulo) {
-        if (seg.length === 1) { const d = [p[0][0] - anc.p[0][0], p[0][1] - anc.p[0][1]], dt = Math.max(0.008, t - anc.t), vel = Math.hypot(...seg[0].v); const k = 1 - Math.exp(-dt / 0.08); anc.v = [0, 1].map(e => anc.v[e] + k * (d[e] / dt - anc.v[e]));
-          // mão parada segura o modelo parado de verdade: só começa a girar depois de 1% da altura, e volta a prender quando para
-          if (anc.livre) { s.giro = d; if (vel > 0.05) anc.lento = t; else if (t - anc.lento > 0.3) { anc.livre = false; anc.mv = [0, 0]; } }
-          else { anc.mv = [0, 1].map(e => anc.mv[e] + d[e]); if (Math.hypot(...anc.mv) > 0.01) { anc.livre = true; anc.lento = t; } else anc.v = [0, 0]; } }
-        else {
-          const dz = Math.log(Math.max(0.05, maosD2(p[0], p[1])) / Math.max(0.05, maosD2(anc.p[0], anc.p[1]))), dm = [0, 1].map(e => (p[0][e] + p[1][e] - anc.p[0][e] - anc.p[1][e]) / 2);
-          // aproximar e arrastar só começam depois de um pequeno curso: duas mãos paradas nunca estão de fato paradas
-          if (anc.mz) s.zoom = dz; else { anc.z += dz; if (Math.abs(anc.z) > 0.05) anc.mz = true; }
-          if (anc.mm) s.move = dm; else { anc.mv = [anc.mv[0] + dm[0], anc.mv[1] + dm[1]]; if (Math.hypot(...anc.mv) > 0.035) anc.mm = true; }
+    const s = { giro: null, eixo: null, solta: null, zoom: 0, corte: 0, aponta: null, segurando: 0, trilho: null };
+    // uma mão manda por vez: a que já estava segurando; se não, a que chegou primeiro
+    const V = M.maos.filter(h => h.ativa), vis = h => t - h.visto < 0.01, seg = V.filter(h => h.pose === 'segura'), a = seg.find(h => anc && h.id === anc.id) || seg[0];
+    s.segurando = a ? 1 : 0;
+    if (anc && (!a || a.id !== anc.id)) { if (!a && anc.eixo && Math.abs(anc.v) > 0.55) s.solta = anc.eixo === 'x' ? [anc.v, 0] : [0, anc.v]; anc = null; soltou = t; }
+    if (a && !anc) anc = { id: a.id, p: null, v: 0, mv: [0, 0], ac: [0, 0], eixo: null, ant: null, lento: t, t };
+    if (a) {
+      if (vis(a) && !a.congela) {
+        const p = a.p.slice(), pulo = a.salto; a.salto = false;
+        if (anc.p && !pulo) {
+          const d = [p[0] - anc.p[0], p[1] - anc.p[1]], dt = Math.max(0.008, t - anc.t), q = Math.exp(-dt / 0.28); anc.ac = [anc.ac[0] * q + d[0], anc.ac[1] * q + d[1]];
+          if (!anc.eixo) {   // parado: só anda depois de 1,4% da altura, e a direção desse começo escolhe o eixo (na dúvida, o horizontal ou o último usado)
+            anc.mv = [anc.mv[0] + d[0], anc.mv[1] + d[1]]; const px = Math.abs(anc.mv[0]) * (anc.ant === 'y' ? 0.8 : 1.35), py = Math.abs(anc.mv[1]) * (anc.ant === 'y' ? 1.35 : 1);
+            if (Math.hypot(...anc.mv) > 0.014) { anc.eixo = px >= py ? 'x' : 'y'; anc.lento = t; anc.v = 0; anc.ac = [0, 0]; }
+          } else {
+            const e = anc.eixo === 'x' ? 0 : 1, o = 1 - e;
+            if (Math.abs(anc.ac[o]) > 0.05 && Math.abs(anc.ac[o]) > 2.2 * Math.abs(anc.ac[e])) { anc.eixo = o ? 'y' : 'x'; anc.v = 0; anc.ac = [0, 0]; }   // forçou para o outro lado: troca de eixo
+            else { s.giro = [0, 0]; s.giro[e] = d[e]; anc.v += (1 - Math.exp(-dt / 0.08)) * (d[e] / dt - anc.v); }
+            if (Math.hypot(...a.v) > 0.05) anc.lento = t; else if (t - anc.lento > 0.3) { anc.ant = anc.eixo; anc.eixo = null; anc.mv = [0, 0]; anc.v = 0; s.giro = null; }   // mão parada segura o modelo parado de verdade
+          }
         }
-      }
-      anc.p = p; anc.t = t;
-    } else if (seg.length && anc.p) anc.p = null;
-    // mão aberta subindo ou descendo: percorre os cortes
-    const ab = seg.length ? [] : V.filter(h => h.pose === 'aberta' && vis(h)), a = ab.find(h => corte && h.id === corte.id) || ab[0];
-    if (!a || a.p[1] < 0.1 || a.p[1] > 0.93 || a.salto) { corte = null; if (a) a.salto = false; }
-    else if (!corte || corte.id !== a.id) corte = { id: a.id, y: a.p[1], pronta: false, desde: t, ult: 0 };
-    else if (!corte.pronta) { if (Math.hypot(...a.v) > 0.45) { corte.desde = t; } corte.y = a.p[1]; if (t - corte.desde > 0.3) corte.pronta = true; }   // só vale depois de a mão pousar no ar
+        anc.p = p; anc.t = t;
+      } else anc.p = null;
+      s.eixo = anc.eixo;
+    }
+    // mão aberta subindo ou descendo: um trilho. Vale depois de a mão pousar no ar e de um tempo sem segurar, para o gesto de voltar a mão não contar
+    const ab = a || t - soltou < 0.45 ? [] : V.filter(h => h.pose === 'aberta' && vis(h)), b = ab.find(h => corte && h.id === corte.id) || ab[0];
+    if (!b || b.p[1] < 0.1 || b.p[1] > 0.93 || b.salto) { corte = null; if (b) b.salto = false; }
+    else if (!corte || corte.id !== b.id) corte = { id: b.id, x: b.p[0], y: b.p[1], z: null, pronta: false, desde: t, ult: 0 };
+    else if (!corte.pronta) { if (Math.hypot(...b.v) > 0.3) corte.desde = t; corte.x = b.p[0]; corte.y = b.p[1]; if (t - corte.desde > 0.4) { corte.pronta = true; corte.y0 = b.p[1]; } }
+    else if (Math.abs(b.p[0] - corte.x) > 0.16) corte = null;   // foi para o lado: não era para subir nem descer
     else {
-      const PASSO = 0.075, d = a.p[1] - corte.y;
+      const PASSO = 0.075, d = b.p[1] - corte.y;
       if (Math.abs(d) > PASSO && t - corte.ult > 0.14) { s.corte = Math.sign(d); corte.y += s.corte * PASSO; corte.ult = t; }
-      if (Math.abs(a.p[1] - corte.y) > PASSO * 2.5) corte.y = a.p[1] - Math.sign(d) * PASSO * 2.5;   // gesto muito rápido não vira fila de cortes
-      s.trilho = Math.max(-1, Math.min(1, (a.p[1] - corte.y) / PASSO));
+      if (Math.abs(b.p[1] - corte.y) > PASSO * 2.5) corte.y = b.p[1] - Math.sign(d) * PASSO * 2.5;   // gesto muito rápido não vira fila de cortes
+      if (corte.z === null) { if (Math.abs(b.p[1] - corte.y0) > 0.03) corte.z = b.p[1]; } else { s.zoom = corte.z - b.p[1]; corte.z = b.p[1]; }
+      s.trilho = Math.max(-1, Math.min(1, (b.p[1] - corte.y0) / 0.3)); corte.x += (b.p[0] - corte.x) * 0.03;
     }
     // apontar: uma mão por vez, a que começou primeiro
-    const ap = seg.length ? [] : V.filter(h => h.pose === 'aponta' && h.cand === 'aponta' && vis(h)), q = ap.find(h => h.id === dono) || ap[0];
+    const ap = a ? [] : V.filter(h => h.pose === 'aponta' && h.cand === 'aponta' && vis(h)), q = ap.find(h => h.id === dono) || ap[0];
     dono = q ? q.id : null; if (q) s.aponta = { id: q.id, p: q.dedo, v: Math.hypot(...q.v) };
     return s;
   }
-  M.zera = () => { M.maos = []; anc = corte = dono = null; folga = 0; };
+  M.zera = () => { M.maos = []; anc = corte = dono = null; soltou = -9; };
   return M;
 }
 /* mão articulada em miniatura: desenha os gestos do treino e serve de mão simulada nos testes. dobra: 0 (esticado) a 1, por dedo */
@@ -10474,33 +10478,35 @@ function maosBoneco(pose, o) {
 }
 /* ===== MODO MÃOS, PARTE 2: CÂMERA, TELA E MODELO =====
    Tela cheia em que o atlas é navegado com as mãos, pela câmera. Os gestos vêm de 14-hz7-maos1-gestos.js:
-     segurar (pinça ou punho) e mover: gira · segurar com as duas: aproxima e arrasta
-     apontar por um instante: escolhe a estrutura ou aperta o botão · mão aberta para cima e para baixo: troca o corte
+     segurar (pinça ou punho) e mover: gira, num eixo por vez e sem nunca inclinar
+     mão aberta para cima e para baixo: aproxima e afasta; em Cortes, troca o corte
+     apontar por um instante: escolhe a estrutura ou aperta o botão
+   Tudo com uma mão: com duas, o autor achou caótico (dez/2026).
    A leitura das mãos roda em outro processo (maos-leitor.js) e só recebe um quadro quando terminou o anterior: o 3D não espera por ela.
    Mouse e toque continuam valendo o tempo todo. */
-const MAOS_TEM = !!window.Worker && (!window.MIMIR_ARQUIVO_UNICO || !!window.MIMIR_ARQ['maos-leitor.js']);   // o arquivo único só leva o rastreador (14 MB) quando gerado com --maos
+const MAOS_TEM = !!window.Worker && (!window.MIMIR_ARQUIVO_UNICO || !!window.MIMIR_ARQ['maos-leitor-4cdbec5f.js']);   // o arquivo único só leva o rastreador (14 MB) quando gerado com --maos
 const MAOS = { on: false, viva: false, vez: 0, motor: maosMotor(), fluxo: null, w: null, pronto: false, ocupado: 0, falta: false, asp: 16 / 9, ms: 0, qps: 0, tAnt: 0, pend: null, alvo: null, treino: -1, dentro: null, visto: 0, luz: 1, lista: [], f3d: 16 };
-const MAOS_GIRO = 3.7;          // radianos por altura de imagem percorrida
+const MAOS_GIRO = [1.5, 3.3];   // radianos por altura de imagem percorrida: devagar (ajuste fino) e depressa
 const MAOS_ESPERA = 0.95;       // segundos apontando para escolher
 let maosEl = null, maosVideo = null, maosTinta = null, maosG = null;
 const maosQ = s => maosEl.querySelector(s);
 const maosTxt = () => EN_LIGADO ? {
   tit: 'Navigate with your hands', sub: 'The camera reads your hands and the model follows. The image is processed on this device and is not recorded or sent.', ligar: 'Turn on camera', volta: 'Back',
-  g: [['Hold and move', 'Rotates the model'], ['Hold with both hands', 'Pull apart to zoom in, bring together to zoom out'], ['Point and wait', 'Picks a structure or presses a button'], ['Open hand, up or down', 'Changes the slice, in Slices']],
+  g: [['Hold and move', 'Turns the model, one axis at a time. To change axis, push the other way'], ['Open hand, up or down', 'Zooms in and out. In Slices, changes the slice'], ['Point and wait', 'Picks a structure or presses a button']],
   semPlaca: 'This browser is running without graphics acceleration, so everything will be slow. In Chrome, turn it on in chrome://settings/system and restart.',
   amb: 'Best with light on your face and hands about 50 to 80 cm from the camera.', pede: 'Allow the camera in the browser prompt.', baixa: p => 'Downloading the hand tracker: ' + p + '% of 14 MB. Only the first time.', prepara: 'Preparing the tracker. This can take a few seconds.',
-  mod: { explorar: 'Brain', cortes: 'Slices', tronco: 'Brainstem', cerebelo: 'Cerebellum' }, dentro: 'Inside', centro: 'Center', sair: 'Exit', treino: 'Practice', pular: 'Skip practice', maos: n => n + (n === 1 ? ' hand' : ' hands'), qps: ' reads/s', placa: 'graphics card', proc: 'processor', corte: n => 'Slice ' + n + ' of 12',
-  passos: ['Show one open hand to the camera', 'Pinch, thumb on index finger, and hold', 'Still pinching, move your hand: the brain turns', 'Pinch with both hands and pull them apart', 'Point at a structure and wait for the ring to close'], feito: 'Ready. The brain is in your hands.',
-  sem: 'Bring your hands into view', perto: 'Move your hands back a little', longe: 'Come a little closer', escuro: 'Too dark: turn on a light in front of you', lento: 'The tracker is slow here: move a bit more slowly', cortar: 'Open hand, up or down, to change the slice', abrindo: 'Opening',
+  mod: { explorar: 'Brain', cortes: 'Slices', tronco: 'Brainstem', cerebelo: 'Cerebellum' }, dentro: 'Inside', mais: 'Closer', menos: 'Farther', centro: 'Center', sair: 'Exit', treino: 'Practice', pular: 'Skip practice', maos: n => n + (n === 1 ? ' hand' : ' hands'), qps: ' reads/s', placa: 'graphics card', proc: 'processor', corte: n => 'Slice ' + n + ' of 12',
+  passos: ['Show one open hand to the camera', 'Pinch, thumb on index finger, and hold', 'Still pinching, move your hand sideways: the brain turns', 'Open your hand, hold still, then raise it: the brain comes closer', 'Point at a structure and wait for the ring to close'], feito: 'Ready. The brain is in your hands.',
+  sem: 'Bring your hands into view', perto: 'Move your hands back a little', longe: 'Come a little closer', escuro: 'Too dark: turn on a light in front of you', lento: 'The tracker is slow here: move a bit more slowly', camLenta: 'The camera is slow, usually for lack of light: light up the front', cortar: 'Open hand, up or down, to change the slice', abrindo: 'Opening',
   erro: { NotAllowedError: 'The camera was not allowed. Click the camera icon in the address bar, allow it and try again.', NotFoundError: 'No camera found on this device.', NotReadableError: 'The camera is in use by another program. Close it and try again.', inseguro: 'The camera only works on the published site (https), in Chrome, Edge, Firefox or Safari.', rastreador: 'The hand tracker did not load. Check your connection and try again.', caiu: 'The camera was disconnected.' }
 } : {
   tit: 'Navegue com as mãos', sub: 'A câmera lê suas mãos e o modelo acompanha. A imagem é processada neste aparelho e não é gravada nem enviada.', ligar: 'Ligar a câmera', volta: 'Voltar',
-  g: [['Segure e mova', 'Gira o modelo'], ['Segure com as duas', 'Afaste para aproximar, junte para distanciar'], ['Aponte e espere', 'Escolhe a estrutura ou aperta o botão'], ['Mão aberta, sobe e desce', 'Troca o corte, em Cortes']],
+  g: [['Segure e mova', 'Gira o modelo, um eixo por vez. Para trocar de eixo, force para o outro lado'], ['Mão aberta, sobe e desce', 'Aproxima e afasta. Em Cortes, troca o corte'], ['Aponte e espere', 'Escolhe a estrutura ou aperta o botão']],
   semPlaca: 'Este navegador está sem aceleração gráfica, e tudo vai ficar lento. No Chrome, ligue em chrome://settings/system e reinicie.',
   amb: 'Funciona melhor com luz de frente e as mãos a uns 50 a 80 cm da câmera.', pede: 'Permita a câmera no aviso do navegador.', baixa: p => 'Baixando o leitor de mãos: ' + p + '% de 14 MB. Só na primeira vez.', prepara: 'Preparando o leitor de mãos. Pode levar alguns segundos.',
-  mod: { explorar: 'Encéfalo', cortes: 'Cortes', tronco: 'Tronco', cerebelo: 'Cerebelo' }, dentro: 'Por dentro', centro: 'Centralizar', sair: 'Sair', treino: 'Treino', pular: 'Pular o treino', maos: n => n + (n === 1 ? ' mão' : ' mãos'), qps: ' leituras/s', placa: 'placa de vídeo', proc: 'processador', corte: n => 'Corte ' + n + ' de 12',
-  passos: ['Mostre uma mão aberta para a câmera', 'Faça uma pinça, polegar no indicador, e segure', 'Com a pinça fechada, mova a mão: o encéfalo gira', 'Faça pinça com as duas mãos e afaste uma da outra', 'Aponte para uma estrutura e espere o anel fechar'], feito: 'Pronto. O encéfalo está nas suas mãos.',
-  sem: 'Traga as mãos para a frente da câmera', perto: 'Afaste um pouco as mãos', longe: 'Chegue um pouco mais perto', escuro: 'Pouca luz: acenda uma luz de frente para você', lento: 'A leitura está lenta neste aparelho: mova as mãos mais devagar', cortar: 'Mão aberta, para cima ou para baixo, troca o corte', abrindo: 'Abrindo',
+  mod: { explorar: 'Encéfalo', cortes: 'Cortes', tronco: 'Tronco', cerebelo: 'Cerebelo' }, dentro: 'Por dentro', mais: 'Aproximar', menos: 'Afastar', centro: 'Centralizar', sair: 'Sair', treino: 'Treino', pular: 'Pular o treino', maos: n => n + (n === 1 ? ' mão' : ' mãos'), qps: ' leituras/s', placa: 'placa de vídeo', proc: 'processador', corte: n => 'Corte ' + n + ' de 12',
+  passos: ['Mostre uma mão aberta para a câmera', 'Faça uma pinça, polegar no indicador, e segure', 'Com a pinça fechada, mova a mão para o lado: o encéfalo gira', 'Abra a mão, pare um instante e suba: o encéfalo se aproxima', 'Aponte para uma estrutura e espere o anel fechar'], feito: 'Pronto. O encéfalo está nas suas mãos.',
+  sem: 'Traga as mãos para a frente da câmera', perto: 'Afaste um pouco as mãos', longe: 'Chegue um pouco mais perto', escuro: 'Pouca luz: acenda uma luz de frente para você', lento: 'A leitura está lenta neste aparelho: mova a mão mais devagar', camLenta: 'A câmera está lenta, em geral por falta de luz: ilumine de frente', cortar: 'Mão aberta, para cima ou para baixo, troca o corte', abrindo: 'Abrindo',
   erro: { NotAllowedError: 'A câmera não foi liberada. Clique no ícone de câmera na barra de endereço, permita e tente de novo.', NotFoundError: 'Nenhuma câmera encontrada neste aparelho.', NotReadableError: 'A câmera está em uso por outro programa. Feche-o e tente de novo.', inseguro: 'A câmera só funciona no site publicado (https), no Chrome, Edge, Firefox ou Safari.', rastreador: 'O leitor de mãos não carregou. Confira a internet e tente de novo.', caiu: 'A câmera foi desconectada.' }
 };
 function maosGuardado() { try { return JSON.parse(localStorage.getItem('mimir-maos')) || {}; } catch (e) { return {}; } }
@@ -10511,11 +10517,11 @@ function maosMontar() {
   if (maosEl) return; const T = maosTxt(), bt = (k, ic, t) => '<button type="button" class="maos-b" data-m="' + k + '">' + cascaIcone(ic) + '<span>' + t + '</span></button>';
   maosVideo = document.createElement('video'); maosVideo.className = 'maos-video'; maosVideo.muted = true; maosVideo.playsInline = true; maosVideo.setAttribute('aria-hidden', 'true'); stageEl.insertBefore(maosVideo, stageEl.firstChild);
   maosEl = document.createElement('div'); maosEl.id = 'maos'; maosEl.className = 'maos'; maosEl.setAttribute('translate', 'no');
-  maosEl.innerHTML = '<div class="maos-topo" role="toolbar" aria-label="' + T.tit + '">' + ['explorar', 'cortes', 'tronco', 'cerebelo'].map(k => bt(k, k, T.mod[k])).join('') + '<i class="maos-sep"></i>' + bt('dentro', 'real', T.dentro) + bt('centro', 'centro', T.centro) + bt('sair', 'sair', T.sair) + '</div>' +
+  maosEl.innerHTML = '<div class="maos-topo" role="toolbar" aria-label="' + T.tit + '">' + ['explorar', 'cortes', 'tronco', 'cerebelo'].map(k => bt(k, k, T.mod[k])).join('') + '<i class="maos-sep"></i>' + bt('mais', 'mais', T.mais) + bt('menos', 'menos', T.menos) + bt('dentro', 'real', T.dentro) + bt('centro', 'centro', T.centro) + bt('sair', 'sair', T.sair) + '</div>' +
     '<canvas class="maos-tinta" aria-hidden="true"></canvas><div class="maos-alvo" hidden></div><div class="maos-ficha" hidden><b></b><p></p></div>' +
     '<div class="maos-dica" role="status" aria-live="polite" hidden><ol class="maos-pontos" aria-hidden="true"></ol><p></p><button type="button" data-p="pular">' + T.pular + '</button></div>' +
     '<div class="maos-canto"><span class="maos-med"></span><span class="maos-diag"></span><button type="button" data-p="treino">' + T.treino + '</button></div>' +
-    '<div class="maos-porta"><div class="maos-caixa"><h2>' + T.tit + '</h2><p class="maos-sub">' + T.sub + '</p><ul class="maos-gestos">' + T.g.map((g, i) => '<li><canvas width="440" height="300" data-g="' + i + '" aria-hidden="true"></canvas><b>' + g[0] + '</b><small>' + g[1] + '</small></li>').join('') + '</ul>' +
+    '<div class="maos-porta"><div class="maos-caixa"><h2>' + T.tit + '</h2><p class="maos-sub">' + T.sub + '</p><ul class="maos-gestos">' + T.g.map((g, i) => '<li><canvas width="300" height="300" data-g="' + i + '" aria-hidden="true"></canvas><b>' + g[0] + '</b><small>' + g[1] + '</small></li>').join('') + '</ul>' +
     '<div class="maos-acoes"><button type="button" class="maos-ligar" data-p="ligar">' + T.ligar + '</button><button type="button" class="maos-volta" data-p="volta">' + T.volta + '</button></div><p class="maos-estado" role="status" aria-live="polite">' + T.amb + '</p><div class="maos-barra" hidden><i></i></div><p class="maos-placa"></p></div></div>';
   stageEl.appendChild(maosEl); maosTinta = maosQ('.maos-tinta'); maosG = maosTinta.getContext('2d');
   maosEl.addEventListener('click', ev => {
@@ -10532,6 +10538,7 @@ function maosAbrir() {
   if (MED.on) document.getElementById('modoExplorar').click();   // a medula é desenho 2D: o modo Mãos começa pelo encéfalo
   if (state.quiz) endQuiz(); if (state.licao) sairLicao(); if (state.bisturi) document.getElementById('bisturiBtn').click(); auto = false; syncAuto();
   MAOS.escAntes = qEsc; qEsc = Math.min(qEsc, 1.15 / PR0);   // em movimento, nitidez de tela comum: em tablet, um quarto dos pontos
+  camGoal.theta = camGoal.theta;   // endireita, se o mouse deixou torto
   MAOS.on = true; MAOS.dentro = null; maosFolha(); document.body.classList.add('com-maos', 'imersivo'); maosEl.classList.remove('viva'); maosQ('.maos-porta').hidden = false; maosEstado(maosPlaca().sem ? maosTxt().semPlaca : maosTxt().amb); maosQ('.maos-placa').textContent = maosPlaca().nome.replace(/^ANGLE \((.*)\)$/, '$1').slice(0, 90); maosQ('[data-p=ligar]').disabled = false;
   maosModuloMarca(); setTimeout(() => { resize(); if (state.bol.on) bolCamera(); marca(); }, 60); maosQ('[data-p=ligar]').focus({ preventScroll: true }); maosDemos();
 }
@@ -10565,9 +10572,9 @@ async function maosLigar() {
   try { await maosLeitor(); } catch (e) { console.warn(e); if (vez === MAOS.vez) maosErro('rastreador'); return; }
   if (vez !== MAOS.vez) return;
   maosQ('.maos-porta').hidden = true; maosEl.classList.add('viva'); MAOS.viva = true; maosPendZera(); MAOS.visto = performance.now(); MAOS.qps = MAOS.ms = MAOS.tAnt = 0; MAOS.motor.zera(); maosFichaPor(null); marca();
-  maosTreino(maosGuardado().cal2 ? -1 : 0); maosFonte();
+  maosTreino(maosGuardado().v3 ? -1 : 0); maosFonte();
 }
-function maosPendZera() { MAOS.pend = { g: maosMola(2, 17), gc: [0, 0], z: maosMola(1, 14), zc: 0, m: maosMola(2, 15), mc: [0, 0], e: null }; ['g', 'z', 'm'].forEach(k => MAOS.pend[k].poe(k === 'z' ? [0] : [0, 0])); }
+function maosPendZera() { MAOS.pend = { g: maosMola(2, 17), gc: [0, 0], z: maosMola(1, 14), zc: 0, e: null, seg: 0, tri: false }; MAOS.pend.g.poe([0, 0]); MAOS.pend.z.poe([0]); }
 // de preferência a câmera fala direto com o leitor (Chrome e Edge); nos outros, a página repassa os quadros de um vídeo escondido
 async function maosFonte(semDireto) {
   const f = MAOS.fluxo.getVideoTracks()[0]; MAOS.direto = false; MAOS.cam = Math.round((f.getSettings && f.getSettings().frameRate) || 0);
@@ -10583,9 +10590,9 @@ function maosLeitor() {
   if (MAOS.pronto) return Promise.resolve();
   if (MAOS.w) { MAOS.w.terminate(); MAOS.w = null; }
   // no arquivo único as peças já estão na página: vão prontas para o leitor, que não precisa de rede
-  const U = window.MIMIR_ARQUIVO_UNICO, peca = f => fetch('vendor/maos/' + f), junto = U ? Promise.all([fetch('maos-leitor.js').then(r => r.blob()), peca('vision_bundle.js').then(r => r.text()), peca('vision_wasm_internal.js').then(r => r.text()), peca('vision_wasm_internal.wasm').then(r => r.arrayBuffer()), peca('hand_landmarker_leve.task').then(r => r.arrayBuffer())]) : Promise.resolve(null);
+  const U = window.MIMIR_ARQUIVO_UNICO, peca = f => fetch('vendor/maos/' + f), junto = U ? Promise.all([fetch('maos-leitor-4cdbec5f.js').then(r => r.blob()), peca('vision_bundle.js').then(r => r.text()), peca('vision_wasm_internal.js').then(r => r.text()), peca('vision_wasm_internal.wasm').then(r => r.arrayBuffer()), peca('hand_landmarker_leve.task').then(r => r.arrayBuffer())]) : Promise.resolve(null);
   return junto.then(J => new Promise((ok, falha) => {
-    const T = maosTxt(), w = MAOS.w = new Worker(J ? URL.createObjectURL(new Blob([J[0]], { type: 'text/javascript' })) : 'maos-leitor.js'); MAOS.lat = []; MAOS.troca = null;
+    const T = maosTxt(), w = MAOS.w = new Worker(J ? URL.createObjectURL(new Blob([J[0]], { type: 'text/javascript' })) : 'maos-leitor-4cdbec5f.js'); MAOS.lat = []; MAOS.troca = null;
     w.onerror = e => { MAOS.pronto = false; w.terminate(); if (MAOS.w === w) MAOS.w = null; falha(e); if (MAOS.viva) maosErro('rastreador'); };
     w.onmessage = ev => {
       const q = ev.data;
@@ -10616,7 +10623,7 @@ async function maosManda() {
   catch (e) { MAOS.ocupado = 0; }
 }
 function maosChegou(q) {
-  MAOS.ocupado = 0; if (!MAOS.viva) return; maosAlimenta(); q.t -= performance.timeOrigin; MAOS.asp = q.asp; MAOS.falhas = 0; MAOS.luz = q.luz;
+  MAOS.ocupado = 0; if (!MAOS.viva) return; maosAlimenta(); q.t -= performance.timeOrigin; MAOS.asp = q.asp; MAOS.falhas = 0; MAOS.luz = q.luz; if (q.cam) MAOS.camReal = q.cam;
   if (MAOS.tAnt) MAOS.qps += (1000 / Math.max(1, q.t - MAOS.tAnt) - MAOS.qps) * 0.1; MAOS.tAnt = q.t; MAOS.ms += (q.ms - MAOS.ms) * (MAOS.ms ? 0.1 : 1);
   // placa de vídeo ou processador: fica com o que lê mais rápido neste aparelho (só mede com mão na tela, e só troca uma vez)
   if (q.maos.length) maosMede(q.ms);
@@ -10632,12 +10639,12 @@ function maosRecebe(dets, t) {   // daqui para baixo vale também para as mãos 
   const s = MAOS.motor.quadro(dets, t), P = MAOS.pend; MAOS.s = s; if (!P) return; const agora = performance.now();
   if (MAOS.motor.maos.some(h => h.ativa)) MAOS.visto = agora;
   if (s.segurando) { P.e = null; if (MAOS.alvo) MAOS.alvo = null; }
-  if (s.giro) { P.gc[0] += s.giro[0]; P.gc[1] += s.giro[1]; } if (s.zoom) P.zc += s.zoom; if (s.move) { P.mc[0] += s.move[0]; P.mc[1] += s.move[1]; }
+  if (s.giro) { P.gc[0] += s.giro[0]; P.gc[1] += s.giro[1]; }
   // enquanto segura, toda leitura conta, também a que não andou: é ela que diz à previsão que a mão parou
-  if (s.segurando) { if (!P.seg) ['g', 'z', 'm'].forEach(k => { const c = k === 'z' ? [P.zc] : P[k + 'c']; P[k].poe(c); P[k].t = t; }); else { P.g.le(P.gc, t); P.z.le([P.zc], t); P.m.le(P.mc, t); } }
-  else if (P.seg) { ['g', 'z', 'm'].forEach(k => P[k].para()); if (s.solta) { const v = Math.hypot(...s.solta), k = Math.min(1, 2.2 / v); P.e = [s.solta[0] * k, s.solta[1] * k]; } }
-  if (P.seg && s.segurando !== P.seg) { P.gc = P.g.x.slice(); P.zc = P.z.x[0]; P.mc = P.m.x.slice(); if (s.segurando) ['g', 'z', 'm'].forEach(k => { const v = P[k].v; P[k].poe(k === 'z' ? [P.zc] : P[k + 'c']); P[k].v = v.map(x => x * 0.4); P[k].t = t; }); }
+  if (s.segurando) { if (!P.seg) { P.g.poe(P.gc); P.g.t = t; } else P.g.le(P.gc, t); }
+  else if (P.seg) { P.g.para(); P.gc = P.g.x.slice(); if (s.solta) { const v = Math.hypot(...s.solta), k = Math.min(1, 1.6 / v); P.e = [s.solta[0] * k, s.solta[1] * k]; } P.encaixa = true; }
   P.seg = s.segurando;
+  const tri = s.trilho !== null && !(state.bol.on && state.bol.foco); if (tri) { P.zc += s.zoom; if (!P.tri) { P.z.poe([P.zc]); P.z.t = t; } else P.z.le([P.zc], t); } else if (P.tri) { P.z.para(); P.zc = P.z.x[0]; } P.tri = tri;
   if (s.corte && state.bol.on && state.bol.foco) maosCorte(s.corte);
   maosTreinoPasso(s, t);
 }
@@ -10650,7 +10657,9 @@ function maosCorte(d) {   // troca o corte sem perder o ângulo e a aproximaçã
 
 // ---- botões (mouse, toque ou dedo parado sobre eles)
 const MAOS_MOD = { explorar: 'modoExplorar', cortes: 'bolBtn', tronco: 'tiBtn', cerebelo: 'cbBtn' };
+const maosPerto = d => Math.max(11, Math.min(70, d));   // não entra dentro do modelo nem o perde de vista
 function maosBotao(k) {
+  if (k === 'mais' || k === 'menos') { camGoal.dist = maosPerto(camGoal.dist * (k === 'mais' ? 0.9 : 1.11)); MAOS.mexeu = true; marca(); return; }
   if (k === 'sair') return maosSair(); if (k === 'dentro') return maosDentro(!MAOS.dentro);
   if (k === 'centro') { MAOS.mexeu = false; if (state.sel) select(null); telaCentro(); maosFichaPor(null); return; }
   const b = document.getElementById(MAOS_MOD[k]); if (b.getAttribute('aria-pressed') === 'true') return;
@@ -10675,7 +10684,7 @@ let maosAvT = 0; function maosAvisa(t, ms) { maosAvT = performance.now() + ms; c
 
 // ---- treino: ensina os gestos e, de quebra, aprende a pinça de quem está usando
 function maosTreino(i) {
-  MAOS.treino = i; MAOS.tr = { d: null, a: [], p: [], n: 0 }; if (i < 0) { maosGuardar({ feito: 1 }); maosQ('.maos-dica').hidden = true; maosAvT = 0; return; }
+  MAOS.treino = i; MAOS.tr = { d: null, a: [], p: [], n: 0 }; if (i < 0) { maosGuardar({ v3: 1 }); maosQ('.maos-dica').hidden = true; maosAvT = 0; return; }
   if (i === 2 || i === 4) { if (state.bol.on || state.troncoIso || CBT.painel) maosBotao('explorar'); }
   maosTreinoCartao();
 }
@@ -10690,15 +10699,15 @@ function maosTreinoPasso(s, t) {
     const c = h && h.m.pinca < Math.min(0.55, (MAOS.trA || 1.1) * 0.55); if (c) R.p.push(h.m.pinca); else R.p = [];
     if (segura(c)) { const p = R.p.slice().sort((a, b) => a - b)[Math.floor(R.p.length * 0.7)], A = Math.min(1.3, MAOS.trA || 1.1), fecha = Math.max(0.26, Math.min(0.46, p + (A - p) * 0.17)); MAOS.motor.cal = { fecha, abre: Math.max(fecha + 0.11, Math.min(0.64, p + (A - p) * 0.32)) }; maosGuardar({ cal2: MAOS.motor.cal }); passou = true; }
   }
-  else if (i === 2) { if (s.giro) R.n += Math.hypot(...s.giro); passou = R.n > 0.3; }
-  else if (i === 3) { R.n += Math.abs(s.zoom); passou = R.n > 0.3; }
+  else if (i === 2) { if (s.giro) R.n += Math.hypot(...s.giro); passou = R.n > 0.25; }
+  else if (i === 3) { R.n += Math.abs(s.zoom); passou = R.n > 0.1; }
   else if (i === 4) passou = !!MAOS.escolheu;
   if (i === 3 || i < 2) MAOS.escolheu = false;
   if (passou) { if (i < 4) maosTreino(i + 1); else { maosTreino(-1); maosAvisa(maosTxt().feito, 3500); } }
 }
 function maosAjuda(agora) {   // o que atrapalha a leitura agora, uma coisa por vez
   if (agora < maosAvT) return; if (MAOS.treino >= 0) { const d = maosQ('.maos-dica'); if (d.hidden || !d.classList.contains('treino')) maosTreinoCartao(); return; } const T = maosTxt(), H = MAOS.motor.maos.filter(h => h.ativa); let x = '';
-  if (MAOS.luz < 0.13) x = T.escuro; else if (!H.length) x = agora - MAOS.visto > 3500 ? T.sem : ''; else if (H.some(h => h.S > 0.62)) x = T.perto; else if (H.every(h => h.S < 0.075)) x = T.longe; else if (MAOS.qps && MAOS.qps < 9 && MAOS.lat.length >= 45) x = T.lento; else if (state.bol.on && state.bol.foco && !MAOS.cortou) x = T.cortar;
+  if (MAOS.luz < 0.13) x = T.escuro; else if (!H.length) x = agora - MAOS.visto > 3500 ? T.sem : ''; else if (H.some(h => h.S > 0.62)) x = T.perto; else if (H.every(h => h.S < 0.075)) x = T.longe; else if (MAOS.camReal && MAOS.camReal < 22) x = T.camLenta; else if (MAOS.qps && MAOS.qps < 9 && MAOS.lat.length >= 45) x = T.lento; else if (state.bol.on && state.bol.foco && !MAOS.cortou) x = T.cortar;
   const d = maosQ('.maos-dica'); if (d.hidden !== !x) d.hidden = !x; if (x) { d.classList.remove('treino'); const p = d.querySelector('p'); if (p.textContent !== x) p.textContent = x; }
 }
 
@@ -10741,17 +10750,27 @@ function maosNitidez(agora) {   // parou: um quadro com o modelo inteiro
 // ---- a cada quadro do 3D: aplica o que as mãos pediram, com a leitura (30 por segundo) alisada para os quadros da tela
 const maosK = () => Math.max(stageEl.clientWidth / MAOS.asp, stageEl.clientHeight);   // altura da câmera em pixels, igual ao object-fit: cover do vídeo
 const maosPx = p => { const k = maosK(); return [stageEl.clientWidth / 2 + (p[0] - MAOS.asp / 2) * k, stageEl.clientHeight / 2 + (p[1] - 0.5) * k]; };
+// Giro de mesa giratória: para o lado, roda em torno do eixo vertical; para cima e para baixo, inclina até as vistas de cima e de baixo.
+// O modelo nunca fica torto na tela. Devagar anda pouco (ajuste fino); depressa, anda mais.
+function maosGira(dx, dy, v) {
+  const u = Math.max(0, Math.min(1, (v - 0.12) / 0.7)), G = MAOS_GIRO[0] + (MAOS_GIRO[1] - MAOS_GIRO[0]) * u * u * (3 - 2 * u);
+  const th = cam.theta - dx * G, ph = Math.max(0.12, Math.min(Math.PI - 0.12, cam.phi - dy * G)); camGoal.theta = cam.theta = th; camGoal.phi = cam.phi = ph; MAOS.mexeu = true;
+}
+function maosEncaixa() {   // soltou perto de uma vista reta (lateral, anterior, superior...): termina nela
+  if (state.bol.on) return; const M = Math.PI / 2, a = Math.round(cam.theta / M) * M, perto = [0.12, M - 0.05, Math.PI - 0.12].find(p => Math.abs(p - cam.phi) < 0.2);
+  if (Math.abs(a - cam.theta) < 0.2) camGoal.theta = a; if (perto !== undefined) camGoal.phi = perto; marca();
+}
 function maosPasso(dt) {
   if (!MAOS.viva) return; MAOS.f3d += (dt * 1000 - MAOS.f3d) * 0.05; const P = MAOS.pend, agora = performance.now();
   if (MAOS.ocupado && agora - MAOS.ocupado > 30000) { MAOS.pronto = false; maosErro('rastreador'); return; }
   const T = agora / 1000, h = Math.min(0.1, dt); let g = [0, 0];
   if (P.seg || Math.hypot(...P.g.v) > 0.004) g = P.g.passo(h, T);
-  if (P.e) { g = [g[0] + P.e[0] * h, g[1] + P.e[1] * h]; const q = Math.exp(-h / 0.25); P.e = [P.e[0] * q, P.e[1] * q]; if (Math.hypot(...P.e) < 0.02) P.e = null; }
-  if (Math.hypot(...g) > 2e-5) { orbitar(g[0] * MAOS_GIRO, g[1] * MAOS_GIRO, 0); MAOS.mexeu = true; }
-  if (P.seg === 2 || Math.abs(P.z.v[0]) > 0.004) { const d = P.z.passo(h, T)[0]; if (Math.abs(d) > 2e-5) { camGoal.dist = Math.max(zoomMin(), Math.min(zoomMax(), camGoal.dist * Math.exp(-d * 1.2))); cam.dist = camGoal.dist; MAOS.mexeu = true; } }
-  if (P.seg === 2 || Math.hypot(...P.m.v) > 0.004) { const d = P.m.passo(h, T), k = maosK(); if (Math.hypot(...d) > 2e-5) { deslocar(d[0] * k, d[1] * k); MAOS.mexeu = true; } }
+  if (P.e) { g = [g[0] + P.e[0] * h, g[1] + P.e[1] * h]; const q = Math.exp(-h / 0.2); P.e = [P.e[0] * q, P.e[1] * q]; if (Math.hypot(...P.e) < 0.03) P.e = null; }
+  if (Math.hypot(...g) > 2e-5) maosGira(g[0], g[1], Math.hypot(...g) / h);
+  if (P.encaixa && !P.seg && !P.e && Math.hypot(...P.g.v) < 0.05) { P.encaixa = false; maosEncaixa(); }
+  if (P.tri || Math.abs(P.z.v[0]) > 0.004) { const d = P.z.passo(h, T)[0]; if (Math.abs(d) > 2e-5) { camGoal.dist = maosPerto(camGoal.dist * Math.exp(-d * 2.6)); cam.dist = camGoal.dist; MAOS.mexeu = true; } }
   maosLeves(); maosNitidez(agora); maosMira(dt, agora); maosDesenha(dt); maosAjuda(agora);
-  if (agora - (MAOS.medT || 0) > 500) { MAOS.medT = agora; const T = maosTxt(), n = MAOS.motor.maos.filter(h => h.ativa).length; maosQ('.maos-med').textContent = (state.bol.on && state.bol.foco ? T.corte(state.bol.n) + ' · ' : '') + T.maos(n) + ' · ' + Math.round(MAOS.qps) + T.qps; maosQ('.maos-diag').textContent = Math.round(MAOS.ms) + ' ms · ' + (MAOS.delegado === 'GPU' ? T.placa : T.proc) + ' · 3D ' + Math.round(1000 / MAOS.f3d) + '/s' + (MAOS.cam ? ' · câmera ' + MAOS.cam + '/s' : ''); maosModuloMarca(); }
+  if (agora - (MAOS.medT || 0) > 500) { MAOS.medT = agora; const T = maosTxt(), n = MAOS.motor.maos.filter(h => h.ativa).length; maosQ('.maos-med').textContent = (state.bol.on && state.bol.foco ? T.corte(state.bol.n) + ' · ' : '') + T.maos(n) + ' · ' + Math.round(MAOS.qps) + T.qps; maosQ('.maos-diag').textContent = Math.round(MAOS.ms) + ' ms · ' + (MAOS.delegado === 'GPU' ? T.placa : T.proc) + ' · 3D ' + Math.round(1000 / MAOS.f3d) + '/s' + (MAOS.camReal || MAOS.cam ? ' · câmera ' + (MAOS.camReal || MAOS.cam) + '/s' : ''); maosModuloMarca(); }
 }
 const _stepMaos = stepCamera; stepCamera = function (dt) { if (MAOS.on) maosPasso(dt); _stepMaos(dt); };
 
@@ -10775,9 +10794,10 @@ function maosMira(dt, agora) {
   if (MAOS.motor.t !== A.lido) { A.lido = MAOS.motor.t; A.m.le(ap.p, MAOS.motor.t); } A.m.passo(Math.min(0.1, dt), agora / 1000); { const q = maosPx(A.m.x); A.x = q[0]; A.y = q[1]; }
   if (A.trava) { if (Math.hypot(A.x - A.trava[0], A.y - A.trava[1]) < 0.09 * Math.min(stageEl.clientWidth, stageEl.clientHeight)) { some(); return; } A.trava = null; maosNome = null; }
   const o = maosSob(A.x, A.y, agora), parado = ap.v < 0.35;
-  if (o && o.k === A.k) { if (parado) A.f += dt / (o.k === 'b:sair' ? 1.5 : MAOS_ESPERA); } else { A.f -= dt * 3; if (A.f <= 0 || !A.k) { A.f = 0; A.k = o ? o.k : null; A.nome = o ? o.nome : ''; A.b = o && o.b; } }
+  if (o && o.k === A.k) { if (parado) A.f += dt / (o.k === 'b:sair' ? 1.5 : /^b:(mais|menos)$/.test(o.k) ? 0.45 : MAOS_ESPERA); } else { A.f -= dt * 3; if (A.f <= 0 || !A.k) { A.f = 0; A.k = o ? o.k : null; A.nome = o ? o.nome : ''; A.b = o && o.b; } }
   maosEl.querySelectorAll('.maos-b').forEach(b => { const s = b === A.b; if (b.classList.contains('sob') !== s) b.classList.toggle('sob', s); if (s) b.style.setProperty('--f', Math.min(1, A.f).toFixed(3)); });
   el.hidden = !A.nome; if (A.nome) { if (el.textContent !== A.nome) el.textContent = A.nome; el.style.transform = 'translate(' + Math.round(Math.max(90, Math.min(stageEl.clientWidth - 90, A.x))) + 'px,' + Math.round(A.y - 44) + 'px) translate(-50%,-100%)'; }
+  if (A.f >= 1 && A.b && /^(mais|menos)$/.test(A.b.dataset.m)) { A.f = 0.25; maosBotao(A.b.dataset.m); return; }   // aproximar e afastar repetem enquanto o dedo fica
   if (A.f >= 1) {
     const b = A.b; A.trava = [A.x, A.y]; A.f = 0; A.k = null; A.nome = ''; A.b = null; some();
     if (b) maosBotao(b.dataset.m); else maosEscolhe(A.x, A.y);
@@ -10813,28 +10833,36 @@ function maosDesenha(dt) {
     if (!m.mola) { m.mola = maosMola(2, 22); m.tela = null; } if (m.lido !== m.visto) { if (m.lido && m.visto - m.lido > 0.2) m.mola.vivo = false; m.lido = m.visto; m.mola.le(m.p, m.visto); } m.mola.passo(Math.min(0.1, dt), performance.now() / 1000);
     if (!m.tela) m.tela = m.pts.map(q => [q[0] - m.p[0], q[1] - m.p[1]]); else m.tela.forEach((q, i) => { q[0] += (m.pts[i][0] - m.p[0] - q[0]) * f; q[1] += (m.pts[i][1] - m.p[1] - q[1]) * f; });
     const P = m.tela.map(q => maosPx([q[0] + m.mola.x[0], q[1] + m.mola.x[1]])), S = m.S * maosK(), pega = m.pose === 'segura', a = (MAOS.simula ? 1 : Math.max(0.15, 1 - Math.max(0, MAOS.motor.t - m.visto) * 3)) * (m.pose === 'nada' ? 0.5 : 0.95);
-    maosTraco(g, P, S, { a, cor: pega ? MAOS_COR.ativa : MAOS_COR.osso, cheia: pega }); if (pega) seg.push(maosPx(m.mola.x));
+    maosTraco(g, P, S, { a, cor: pega ? MAOS_COR.ativa : MAOS_COR.osso, cheia: pega }); if (pega) seg.push([...maosPx(m.mola.x), S]);
   });
-  if (seg.length === 2) { g.setLineDash([2, 12]); g.lineCap = 'round'; g.lineWidth = 5; g.strokeStyle = MAOS_COR.ativa; g.beginPath(); g.moveTo(...seg[0]); g.lineTo(...seg[1]); g.stroke(); g.setLineDash([]); }
+  if (seg.length && MAOS.s && MAOS.s.eixo) {   // o eixo em que o giro está travado
+    const [x, y, S] = seg[0], v = MAOS.s.eixo === 'y', a = S * 1.15, b = a + 34, p = 9; g.lineCap = g.lineJoin = 'round'; g.lineWidth = 5; g.strokeStyle = MAOS_COR.ativa; g.beginPath();
+    [-1, 1].forEach(k => { const P = (u, w) => v ? [x + w, y + u * k] : [x + u * k, y + w]; g.moveTo(...P(a, 0)); g.lineTo(...P(b, 0)); g.moveTo(...P(b - p, -p)); g.lineTo(...P(b, 0)); g.lineTo(...P(b - p, p)); }); g.stroke();
+  }
   const A = MAOS.alvo; if (A && !A.trava) maosAnel(g, A.x, A.y, 20, A.f);
-  const s = MAOS.s; if (s && s.trilho !== null && state.bol.on && state.bol.foco) {   // trilho dos 12 cortes, ao lado da mão aberta
+  const s = MAOS.s;
+  if (s && s.trilho !== null && !(state.bol.on && state.bol.foco)) {   // trilho de aproximar, ao lado da mão aberta
+    const m = H.find(q => q.pose === 'aberta'); if (m) {
+      const c = maosPx(m.mola.x), S = m.S * maosK(), x = Math.max(30, Math.min(w - 30, c[0] + S * (c[0] < w / 2 ? -1.3 : 1.3))), y0 = Math.max(210, Math.min(h - 110, c[1] - s.trilho * 70)); g.lineCap = 'round'; g.lineWidth = 4; g.strokeStyle = 'rgba(241,233,219,.7)'; g.beginPath();
+      g.moveTo(x, y0 - 70); g.lineTo(x, y0 + 70); g.moveTo(x - 9, y0 - 92); g.lineTo(x + 9, y0 - 92); g.moveTo(x, y0 - 101); g.lineTo(x, y0 - 83); g.moveTo(x - 9, y0 + 92); g.lineTo(x + 9, y0 + 92); g.stroke(); g.fillStyle = MAOS_COR.ativa; g.beginPath(); g.arc(x, y0 + s.trilho * 70, 10, 0, 7); g.fill(); }
+  }
+  if (s && s.trilho !== null && state.bol.on && state.bol.foco) {   // trilho dos 12 cortes, ao lado da mão aberta
     const m = H.find(q => q.pose === 'aberta'); if (m) { const c = maosPx(m.p), x = Math.max(24, Math.min(w - 24, c[0] + m.S * maosK() * (c[0] < w / 2 ? -1.25 : 1.25))), n = state.bol.n, passo = 17, y0 = Math.max(90, Math.min(h - 40 - 11 * passo, c[1] - 5.5 * passo)); for (let i = 1; i <= 12; i++) { g.beginPath(); g.lineCap = 'round'; g.lineWidth = i === n ? 8 : 4; g.strokeStyle = i === n ? MAOS_COR.ativa : 'rgba(241,233,219,.7)'; const l = i === n ? 17 : 9; g.moveTo(x - l, y0 + (i - 1) * passo); g.lineTo(x + l, y0 + (i - 1) * passo); g.stroke(); } }
   }
 }
-// os quatro gestos da entrada, animados com a mesma mão que aparece depois
+// os gestos da entrada, animados com a mesma mão que aparece depois
 function maosDemos() {
   if (!MAOS.on || maosQ('.maos-porta').hidden) return; const parado = matchMedia('(prefers-reduced-motion: reduce)').matches, t = parado ? 0.8 : performance.now() / 1000;
   maosEl.querySelectorAll('[data-g]').forEach(cv => {
-    const g = cv.getContext('2d'), i = +cv.dataset.g, o = Math.sin(t * 1.9), S = 108; g.clearRect(0, 0, 440, 300);
+    const g = cv.getContext('2d'), i = +cv.dataset.g, o = Math.sin(t * 1.9), S = 108; g.clearRect(0, 0, 300, 300);
     const mao = (pose, x, y, e, r) => { const b = maosBoneco(pose, { x, y, S, esq: e, rol: r || 0 }); maosTraco(g, b.lm, S, { a: 1, cor: pose === 'segura' ? MAOS_COR.ativa : MAOS_COR.osso, cheia: pose === 'segura' }); return b; };
-    if (i === 0) mao('segura', 220 + o * 80, 175, false, o * 0.12);
-    else if (i === 1) { const d = 112 + o * 34; mao('segura', 220 - d, 175, true); mao('segura', 220 + d, 175, false); }
-    else if (i === 2) { const b = mao('aponta', 220, 206), f = parado ? 0.7 : (t * 0.55) % 1.35; maosAnel(g, b.lm[8][0], b.lm[8][1], 24, f); }
-    else mao('aberta', 220, 178 + o * 26);
+    if (i === 0) mao('segura', 150 + o * 60, 175);
+    else if (i === 1) mao('aberta', 150, 172 + o * 26);
+    else { const b = mao('aponta', 150, 206), f = parado ? 0.7 : (t * 0.55) % 1.35; maosAnel(g, b.lm[8][0], b.lm[8][1], 24, f); }
   });
   if (!parado) requestAnimationFrame(maosDemos);
 }
-if (/debug/.test(location.hash)) window.maosDebug = { MAOS, maosLeve, maosRecebe, maosBoneco, maosAbrir, maosSair, simula() { MAOS.on || maosAbrir(); maosQ('.maos-porta').hidden = true; maosEl.classList.add('viva'); MAOS.simula = MAOS.viva = true; MAOS.lat = []; MAOS.luz = 1; maosPendZera(); }, treino: maosTreino, px: maosPx, desenha: maosDesenha };
+if (/debug/.test(location.hash)) window.maosDebug = { MAOS, maosLeve, maosRecebe, maosBoneco, maosAbrir, maosSair, simula() { MAOS.on || maosAbrir(); maosQ('.maos-porta').hidden = true; maosEl.classList.add('viva'); MAOS.simula = MAOS.viva = true; MAOS.lat = []; MAOS.luz = 1; maosPendZera(); }, gira: maosGira, encaixa: maosEncaixa, treino: maosTreino, px: maosPx, desenha: maosDesenha };
 /* ===== TERRITÓRIOS ARTERIAIS DO JHU (Fase 6) =====
    Liu CF et al., Digital 3D Brain MRI Arterial Territories Atlas, Sci Data 2023 (lesões de 1.298 pacientes com AVC).
    models/jhu_territorios.bin/.json (scripts/process/jhu_territorios.py): rótulos em MNI a 2 mm. Cada vértice do córtex
