@@ -871,7 +871,7 @@ body.imersivo .fontesbar { position: fixed; left: 0; right: 0; bottom: 0; height
 .maos, .maos-video { display: none; }
 body.com-maos .maos { display: block; position: absolute; inset: 0; z-index: 20; pointer-events: none; color: #f1e9db; font-family: var(--f-body); }
 .maos [hidden] { display: none !important; }
-body.maos-fundo .maos-video { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); opacity: .34; }
+body.com-maos .maos-video { display: block; position: absolute; right: 0; bottom: 0; width: 2px; height: 2px; opacity: .01; pointer-events: none; }
 body.com-maos .stage { background: #0f1a1f; }
 body.com-maos .stage :is(.flut, .tipainel, .tc2d, .cbficha, .tela-nome, .tip, .bistbar, .assina, .aviso-en, .hint, #bolori, .legtec) { display: none !important; }
 body.com-maos .inicio, body.com-maos .busca { display: none !important; }
@@ -901,7 +901,6 @@ body.com-maos .stage #bolpainel:not([hidden]) { display: block !important; visib
 @media (max-width: 1239px) { .maos-ficha:not([hidden]) ~ .maos-dica { bottom: auto; top: calc(max(28px, 5%) + 96px); } }
 .maos-canto { position: absolute; right: 24px; bottom: 22px; display: flex; align-items: center; gap: 8px; font-size: 14px; color: #c9d5d8; font-variant-numeric: tabular-nums; }
 .maos-canto button { pointer-events: auto; min-height: 36px; padding: 6px 12px; border-radius: 9px; border: 1px solid rgba(241, 233, 219, .28); background: rgba(13, 24, 29, .86); color: #f1e9db; font: 600 14px var(--f-body); cursor: pointer; }
-.maos-canto button[aria-pressed="true"] { border-color: #52c6d6; }
 .maos-canto .maos-med { padding-right: 6px; } .maos-canto { flex-wrap: wrap; justify-content: flex-end; max-width: 420px; } .maos-diag { order: 9; flex-basis: 100%; text-align: right; font-size: 12.5px; opacity: .8; }
 .maos-placa { margin: 18px 0 0; font-size: 12.5px; color: #8fa3ab; }
 .maos-porta { position: absolute; inset: 0; z-index: 2; pointer-events: auto; overflow: auto; display: grid; background: #0f1a1f; }
@@ -3944,7 +3943,7 @@ let camAnt = '';
 const PR0 = renderer.getPixelRatio(), PRM = Math.min(PR0, 1.25); let qEsc = Math.min(1, 1.75 / PR0), qAgora = 1, qMed = 16, qMov = 0, qAnt = false;
 function qualidade(t, mexendo, real) {
   if (mexendo) {
-    if (qAnt && real < 400) { qMed += (real - qMed) * 0.2; const piso = typeof MAOS !== 'undefined' && MAOS.on ? 0.7 : PRM; if (qMed > 36 && PR0 * qEsc > piso) { qEsc = Math.max(piso / PR0, qEsc * 0.85); qMed = 24; } }
+    if (qAnt && real < 400) { qMed += (real - qMed) * 0.2; const piso = typeof MAOS !== 'undefined' && MAOS.on ? 0.6 : PRM; if (qMed > 36 && PR0 * qEsc > piso) { qEsc = Math.max(piso / PR0, qEsc * 0.85); qMed = 24; } }
     qMov = t; if (qAgora !== qEsc) { qAgora = qEsc; renderer.setPixelRatio(PR0 * qAgora); }
   } else if (qAgora !== 1 && t - qMov > 180) { qAgora = 1; renderer.setPixelRatio(PR0); marca(); }
   qAnt = mexendo;
@@ -10338,7 +10337,7 @@ const _visTela = applyVisibility; applyVisibility = function () { _visTela(); te
 const _pcTela = placeCamera; let telaTorto = null;
 placeCamera = function () { _pcTela(); const t = Math.abs(cam.rol) > 0.06; if (t !== telaTorto) { const b = document.getElementById('flutReto'); if (b) { b.hidden = !t; telaTorto = t; } } };
 /* ===== MODO MÃOS, PARTE 1: DOS PONTOS AOS GESTOS =====
-   Recebe os 21 pontos de cada mão (vendor/maos, pelo maos-worker.js) e devolve o que a pessoa quer fazer. Não toca na tela nem no 3D,
+   Recebe os 21 pontos de cada mão (vendor/maos, pelo maos-leitor.js) e devolve o que a pessoa quer fazer. Não toca na tela nem no 3D,
    por isso dá para testar com mãos simuladas (scripts/teste_maos.mjs). Unidade: altura da imagem da câmera = 1, já espelhada.
    Contra a confusão entre as mãos: cada uma tem um número próprio, seguido por posição prevista e lado (direita/esquerda).
    Contra o tremor: filtro One Euro (Casiez 2012), que segura a mão parada e solta quando ela acelera.
@@ -10355,6 +10354,22 @@ function maosFiltro(minCorte, beta) {   // One Euro para um ponto (x, y): os doi
   };
   f.zera = () => { p = null; }; return f;
 }
+/* Movimento contínuo entre as leituras. A câmera dá uns 30 quadros por segundo e a tela, 60 ou mais. A cada leitura, um filtro alfa-beta
+   estima posição e velocidade; a cada quadro da tela, uma mola crítica segue o ponto onde a mão já deve estar. Sem degraus: a
+   velocidade do que se vê nunca salta. n = quantas grandezas (giro x e y; ponto x e y; zoom) */
+function maosMola(n, W) {
+  const z = () => new Array(n).fill(0), M = { x: z(), v: z(), A: z(), V: z(), t: 0, vivo: false };
+  M.poe = q => { M.x = q.slice(); M.A = q.slice(); M.v = z(); M.V = z(); M.vivo = true; M.t = 0; };
+  M.le = (q, t) => { if (!M.vivo) { M.poe(q); M.t = t; return; } const d = M.t ? Math.max(0.012, Math.min(0.2, t - M.t)) : 0.033; M.t = t; M.d = M.d ? M.d + (d - M.d) * 0.1 : d; const r = Math.max(0, Math.min(1, (M.d - 0.036) / 0.018)), al = 0.5 + 0.2 * r, be = 0.2 + 0.25 * r;   // com poucas leituras, cada uma pesa mais
+    for (let i = 0; i < n; i++) { const p = M.A[i] + M.V[i] * d, e = q[i] - p; M.A[i] = p + al * e; M.V[i] += be * e / d; } };
+  M.passo = (dt, t) => {   // t no mesmo relógio das leituras; devolve quanto andou
+    const age = M.t ? Math.max(0, Math.min(0.11, t - M.t)) : 0, k = Math.max(1, Math.ceil(dt / 0.008)), h = dt / k, a = M.x.slice(), prev = M.t && t - M.t < 0.25;
+    for (let i = 0; i < n; i++) { const alvo = M.A[i] + M.V[i] * age, vv = prev ? M.V[i] : 0; for (let j = 0; j < k; j++) { M.v[i] += h * (W * W * (alvo - M.x[i]) + 2 * W * (vv - M.v[i])); M.x[i] += h * M.v[i]; } }
+    return M.x.map((x, i) => x - a[i]);
+  };
+  M.para = () => { M.A = M.x.map((x, i) => x + M.v[i] / W * 0.5); M.V = z(); M.t = 0; };
+  return M;
+}
 function maosMedidas(lm, wl) {   // o que se lê de uma mão num quadro só
   const S = Math.max(maosD2(lm[0], lm[9]), maosD2(lm[5], lm[17]) * 1.25, 0.01), W = Math.max(maosD3(wl[0], wl[9]), 0.01);
   const est = MAOS_DEDOS.map(([m, p, d]) => { const a = [0, 1, 2].map(k => wl[p][k] - wl[m][k]), b = [0, 1, 2].map(k => wl[d][k] - wl[p][k]); return (a[0] * b[0] + a[1] * b[1] + a[2] * b[2]) / (Math.hypot(...a) * Math.hypot(...b) || 1); });   // 1 = dedo esticado; < 0 = dobrado
@@ -10364,7 +10379,7 @@ function maosMedidas(lm, wl) {   // o que se lê de uma mão num quadro só
 function maosMotor() {
   const M = { maos: [], cal: { fecha: 0.33, abre: 0.47 }, seq: 0, t: 0, dt: 0.033 };
   let anc = null, folga = 0, corte = null, dono = null;
-  const nova = (d, t) => ({ id: ++M.seq, palma: d.m.palma, v: [0, 0], lado: 0, visto: t, n: 0, ativa: false, pose: 'nada', cand: 'nada', candT: t, candN: 0, desde: t, congela: false, salto: true, fp: maosFiltro(1.1, 7), fi: maosFiltro(0.8, 5), fl: Array.from({ length: 21 }, () => maosFiltro(1.6, 7)) });
+  const nova = (d, t) => ({ id: ++M.seq, palma: d.m.palma, v: [0, 0], lado: 0, visto: t, n: 0, ativa: false, pose: 'nada', cand: 'nada', candT: t, candN: 0, desde: t, congela: false, salto: true, fp: maosFiltro(1.8, 14), fi: maosFiltro(1, 7), fl: Array.from({ length: 21 }, () => maosFiltro(2, 12)) });
   function poseCrua(h, m) {
     const [i, md, an, mi] = m.est, seg = h.pose === 'segura';
     const punho = i < (seg ? 0.35 : 0.1) && md < 0.25 && an < 0.25;
@@ -10461,10 +10476,10 @@ function maosBoneco(pose, o) {
    Tela cheia em que o atlas é navegado com as mãos, pela câmera. Os gestos vêm de 14-hz7-maos1-gestos.js:
      segurar (pinça ou punho) e mover: gira · segurar com as duas: aproxima e arrasta
      apontar por um instante: escolhe a estrutura ou aperta o botão · mão aberta para cima e para baixo: troca o corte
-   A leitura das mãos roda em outro processo (maos-worker.js) e só recebe um quadro quando terminou o anterior: o 3D não espera por ela.
+   A leitura das mãos roda em outro processo (maos-leitor.js) e só recebe um quadro quando terminou o anterior: o 3D não espera por ela.
    Mouse e toque continuam valendo o tempo todo. */
-const MAOS_TEM = !!window.Worker && (!window.MIMIR_ARQUIVO_UNICO || !!window.MIMIR_ARQ['maos-worker.js']);   // o arquivo único só leva o rastreador (17 MB) quando gerado com --maos
-const MAOS = { on: false, viva: false, vez: 0, motor: maosMotor(), fluxo: null, w: null, pronto: false, ocupado: 0, falta: false, asp: 16 / 9, ms: 0, qps: 0, tAnt: 0, pend: null, alvo: null, treino: -1, dentro: null, visto: 0, fundo: true, luz: 1, lista: [], f3d: 16 };
+const MAOS_TEM = !!window.Worker && (!window.MIMIR_ARQUIVO_UNICO || !!window.MIMIR_ARQ['maos-leitor.js']);   // o arquivo único só leva o rastreador (14 MB) quando gerado com --maos
+const MAOS = { on: false, viva: false, vez: 0, motor: maosMotor(), fluxo: null, w: null, pronto: false, ocupado: 0, falta: false, asp: 16 / 9, ms: 0, qps: 0, tAnt: 0, pend: null, alvo: null, treino: -1, dentro: null, visto: 0, luz: 1, lista: [], f3d: 16 };
 const MAOS_GIRO = 3.7;          // radianos por altura de imagem percorrida
 const MAOS_ESPERA = 0.95;       // segundos apontando para escolher
 let maosEl = null, maosVideo = null, maosTinta = null, maosG = null;
@@ -10472,18 +10487,18 @@ const maosQ = s => maosEl.querySelector(s);
 const maosTxt = () => EN_LIGADO ? {
   tit: 'Navigate with your hands', sub: 'The camera reads your hands and the model follows. The image is processed on this device and is not recorded or sent.', ligar: 'Turn on camera', volta: 'Back',
   g: [['Hold and move', 'Rotates the model'], ['Hold with both hands', 'Pull apart to zoom in, bring together to zoom out'], ['Point and wait', 'Picks a structure or presses a button'], ['Open hand, up or down', 'Changes the slice, in Slices']],
-  semPlaca: 'This browser is running without graphics acceleration, so everything will be slow. In Chrome, turn it on in chrome://settings/system and restart.', leve: 'Camera background turned off to run faster',
-  amb: 'Best with light on your face and hands about 50 to 80 cm from the camera.', pede: 'Allow the camera in the browser prompt.', baixa: p => 'Downloading the hand tracker: ' + p + '% of 17 MB. Only the first time.', prepara: 'Preparing the tracker. This can take a few seconds.',
-  mod: { explorar: 'Brain', cortes: 'Slices', tronco: 'Brainstem', cerebelo: 'Cerebellum' }, dentro: 'Inside', centro: 'Center', sair: 'Exit', fundo: 'Camera behind', treino: 'Practice', pular: 'Skip practice', maos: n => n + (n === 1 ? ' hand' : ' hands'), qps: ' reads/s', placa: 'graphics card', proc: 'processor', corte: n => 'Slice ' + n + ' of 12',
+  semPlaca: 'This browser is running without graphics acceleration, so everything will be slow. In Chrome, turn it on in chrome://settings/system and restart.',
+  amb: 'Best with light on your face and hands about 50 to 80 cm from the camera.', pede: 'Allow the camera in the browser prompt.', baixa: p => 'Downloading the hand tracker: ' + p + '% of 14 MB. Only the first time.', prepara: 'Preparing the tracker. This can take a few seconds.',
+  mod: { explorar: 'Brain', cortes: 'Slices', tronco: 'Brainstem', cerebelo: 'Cerebellum' }, dentro: 'Inside', centro: 'Center', sair: 'Exit', treino: 'Practice', pular: 'Skip practice', maos: n => n + (n === 1 ? ' hand' : ' hands'), qps: ' reads/s', placa: 'graphics card', proc: 'processor', corte: n => 'Slice ' + n + ' of 12',
   passos: ['Show one open hand to the camera', 'Pinch, thumb on index finger, and hold', 'Still pinching, move your hand: the brain turns', 'Pinch with both hands and pull them apart', 'Point at a structure and wait for the ring to close'], feito: 'Ready. The brain is in your hands.',
   sem: 'Bring your hands into view', perto: 'Move your hands back a little', longe: 'Come a little closer', escuro: 'Too dark: turn on a light in front of you', lento: 'The tracker is slow here: move a bit more slowly', cortar: 'Open hand, up or down, to change the slice', abrindo: 'Opening',
   erro: { NotAllowedError: 'The camera was not allowed. Click the camera icon in the address bar, allow it and try again.', NotFoundError: 'No camera found on this device.', NotReadableError: 'The camera is in use by another program. Close it and try again.', inseguro: 'The camera only works on the published site (https), in Chrome, Edge, Firefox or Safari.', rastreador: 'The hand tracker did not load. Check your connection and try again.', caiu: 'The camera was disconnected.' }
 } : {
   tit: 'Navegue com as mãos', sub: 'A câmera lê suas mãos e o modelo acompanha. A imagem é processada neste aparelho e não é gravada nem enviada.', ligar: 'Ligar a câmera', volta: 'Voltar',
   g: [['Segure e mova', 'Gira o modelo'], ['Segure com as duas', 'Afaste para aproximar, junte para distanciar'], ['Aponte e espere', 'Escolhe a estrutura ou aperta o botão'], ['Mão aberta, sobe e desce', 'Troca o corte, em Cortes']],
-  semPlaca: 'Este navegador está sem aceleração gráfica, e tudo vai ficar lento. No Chrome, ligue em chrome://settings/system e reinicie.', leve: 'Desliguei a câmera ao fundo para ficar mais rápido',
-  amb: 'Funciona melhor com luz de frente e as mãos a uns 50 a 80 cm da câmera.', pede: 'Permita a câmera no aviso do navegador.', baixa: p => 'Baixando o leitor de mãos: ' + p + '% de 17 MB. Só na primeira vez.', prepara: 'Preparando o leitor de mãos. Pode levar alguns segundos.',
-  mod: { explorar: 'Encéfalo', cortes: 'Cortes', tronco: 'Tronco', cerebelo: 'Cerebelo' }, dentro: 'Por dentro', centro: 'Centralizar', sair: 'Sair', fundo: 'Câmera ao fundo', treino: 'Treino', pular: 'Pular o treino', maos: n => n + (n === 1 ? ' mão' : ' mãos'), qps: ' leituras/s', placa: 'placa de vídeo', proc: 'processador', corte: n => 'Corte ' + n + ' de 12',
+  semPlaca: 'Este navegador está sem aceleração gráfica, e tudo vai ficar lento. No Chrome, ligue em chrome://settings/system e reinicie.',
+  amb: 'Funciona melhor com luz de frente e as mãos a uns 50 a 80 cm da câmera.', pede: 'Permita a câmera no aviso do navegador.', baixa: p => 'Baixando o leitor de mãos: ' + p + '% de 14 MB. Só na primeira vez.', prepara: 'Preparando o leitor de mãos. Pode levar alguns segundos.',
+  mod: { explorar: 'Encéfalo', cortes: 'Cortes', tronco: 'Tronco', cerebelo: 'Cerebelo' }, dentro: 'Por dentro', centro: 'Centralizar', sair: 'Sair', treino: 'Treino', pular: 'Pular o treino', maos: n => n + (n === 1 ? ' mão' : ' mãos'), qps: ' leituras/s', placa: 'placa de vídeo', proc: 'processador', corte: n => 'Corte ' + n + ' de 12',
   passos: ['Mostre uma mão aberta para a câmera', 'Faça uma pinça, polegar no indicador, e segure', 'Com a pinça fechada, mova a mão: o encéfalo gira', 'Faça pinça com as duas mãos e afaste uma da outra', 'Aponte para uma estrutura e espere o anel fechar'], feito: 'Pronto. O encéfalo está nas suas mãos.',
   sem: 'Traga as mãos para a frente da câmera', perto: 'Afaste um pouco as mãos', longe: 'Chegue um pouco mais perto', escuro: 'Pouca luz: acenda uma luz de frente para você', lento: 'A leitura está lenta neste aparelho: mova as mãos mais devagar', cortar: 'Mão aberta, para cima ou para baixo, troca o corte', abrindo: 'Abrindo',
   erro: { NotAllowedError: 'A câmera não foi liberada. Clique no ícone de câmera na barra de endereço, permita e tente de novo.', NotFoundError: 'Nenhuma câmera encontrada neste aparelho.', NotReadableError: 'A câmera está em uso por outro programa. Feche-o e tente de novo.', inseguro: 'A câmera só funciona no site publicado (https), no Chrome, Edge, Firefox ou Safari.', rastreador: 'O leitor de mãos não carregou. Confira a internet e tente de novo.', caiu: 'A câmera foi desconectada.' }
@@ -10499,33 +10514,33 @@ function maosMontar() {
   maosEl.innerHTML = '<div class="maos-topo" role="toolbar" aria-label="' + T.tit + '">' + ['explorar', 'cortes', 'tronco', 'cerebelo'].map(k => bt(k, k, T.mod[k])).join('') + '<i class="maos-sep"></i>' + bt('dentro', 'real', T.dentro) + bt('centro', 'centro', T.centro) + bt('sair', 'sair', T.sair) + '</div>' +
     '<canvas class="maos-tinta" aria-hidden="true"></canvas><div class="maos-alvo" hidden></div><div class="maos-ficha" hidden><b></b><p></p></div>' +
     '<div class="maos-dica" role="status" aria-live="polite" hidden><ol class="maos-pontos" aria-hidden="true"></ol><p></p><button type="button" data-p="pular">' + T.pular + '</button></div>' +
-    '<div class="maos-canto"><span class="maos-med"></span><span class="maos-diag"></span><button type="button" data-p="treino">' + T.treino + '</button><button type="button" data-p="fundo" aria-pressed="true">' + T.fundo + '</button></div>' +
+    '<div class="maos-canto"><span class="maos-med"></span><span class="maos-diag"></span><button type="button" data-p="treino">' + T.treino + '</button></div>' +
     '<div class="maos-porta"><div class="maos-caixa"><h2>' + T.tit + '</h2><p class="maos-sub">' + T.sub + '</p><ul class="maos-gestos">' + T.g.map((g, i) => '<li><canvas width="440" height="300" data-g="' + i + '" aria-hidden="true"></canvas><b>' + g[0] + '</b><small>' + g[1] + '</small></li>').join('') + '</ul>' +
     '<div class="maos-acoes"><button type="button" class="maos-ligar" data-p="ligar">' + T.ligar + '</button><button type="button" class="maos-volta" data-p="volta">' + T.volta + '</button></div><p class="maos-estado" role="status" aria-live="polite">' + T.amb + '</p><div class="maos-barra" hidden><i></i></div><p class="maos-placa"></p></div></div>';
   stageEl.appendChild(maosEl); maosTinta = maosQ('.maos-tinta'); maosG = maosTinta.getContext('2d');
   maosEl.addEventListener('click', ev => {
     const m = ev.target.closest('[data-m]'), p = ev.target.closest('[data-p]'); if (m) maosBotao(m.dataset.m); if (!p) return;
-    ({ ligar: maosLigar, volta: maosSair, pular: () => maosTreino(-1), treino: () => maosTreino(0), fundo: () => { MAOS.fundo = !MAOS.fundo; maosGuardar({ fundo: MAOS.fundo }); maosFundo(); } })[p.dataset.p]();
+    ({ ligar: maosLigar, volta: maosSair, pular: () => maosTreino(-1), treino: () => maosTreino(0) })[p.dataset.p]();
   });
-  document.addEventListener('visibilitychange', () => { if (MAOS.viva && !document.hidden) { MAOS.motor.zera(); MAOS.ocupado = 0; maosAlimenta(); } });
+  document.addEventListener('visibilitychange', () => { if (MAOS.viva && !document.hidden) { MAOS.motor.zera(); MAOS.ocupado = 0; if (!MAOS.direto) maosAlimenta(); } });
 }
-function maosFundo() { document.body.classList.toggle('maos-fundo', MAOS.viva && MAOS.fundo); const b = maosQ('[data-p=fundo]'); b.setAttribute('aria-pressed', MAOS.fundo ? 'true' : 'false'); }
 
 // ---- abrir e sair
 function maosAbrir() {
   if (MAOS.on || !MAOS_TEM) return; maosMontar(); cascaInicio(false);
-  const g = maosGuardado(); if (g.cal && g.cal.abre > g.cal.fecha) MAOS.motor.cal = g.cal; if (g.fundo !== undefined) MAOS.fundo = g.fundo;
+  const g = maosGuardado(); if (g.cal2 && g.cal2.abre > g.cal2.fecha) MAOS.motor.cal = g.cal2;
   if (MED.on) document.getElementById('modoExplorar').click();   // a medula é desenho 2D: o modo Mãos começa pelo encéfalo
   if (state.quiz) endQuiz(); if (state.licao) sairLicao(); if (state.bisturi) document.getElementById('bisturiBtn').click(); auto = false; syncAuto();
+  MAOS.escAntes = qEsc; qEsc = Math.min(qEsc, 1.15 / PR0);   // em movimento, nitidez de tela comum: em tablet, um quarto dos pontos
   MAOS.on = true; MAOS.dentro = null; maosFolha(); document.body.classList.add('com-maos', 'imersivo'); maosEl.classList.remove('viva'); maosQ('.maos-porta').hidden = false; maosEstado(maosPlaca().sem ? maosTxt().semPlaca : maosTxt().amb); maosQ('.maos-placa').textContent = maosPlaca().nome.replace(/^ANGLE \((.*)\)$/, '$1').slice(0, 90); maosQ('[data-p=ligar]').disabled = false;
   maosModuloMarca(); setTimeout(() => { resize(); if (state.bol.on) bolCamera(); marca(); }, 60); maosQ('[data-p=ligar]').focus({ preventScroll: true }); maosDemos();
 }
 function maosSair() {
   if (!MAOS.on) return; MAOS.vez++; maosParar(); if (MAOS.dentro) maosDentro(false);
-  maosIndice(false); MAOS.fina = false; MAOS.on = false; document.body.classList.remove('com-maos', 'maos-fundo'); maosEl.classList.remove('viva'); tip.hidden = true;
+  maosIndice(false); MAOS.fina = false; MAOS.on = false; qEsc = MAOS.escAntes; document.body.classList.remove('com-maos'); maosEl.classList.remove('viva'); tip.hidden = true;
   _telaMaos(false); clearTimeout(MAOS.fim); MAOS.fim = setTimeout(() => { if (!MAOS.on && MAOS.w) { MAOS.w.terminate(); MAOS.w = null; MAOS.pronto = false; } }, 60000);   // devolve a memória se a pessoa não voltar
 }
-function maosParar() { MAOS.viva = false; MAOS.motor.zera(); MAOS.pend = null; MAOS.alvo = null; MAOS.ocupado = 0; if (MAOS.fluxo) MAOS.fluxo.getTracks().forEach(t => { t.onended = null; t.stop(); }); MAOS.fluxo = null; if (maosVideo) maosVideo.srcObject = null; }
+function maosParar() { MAOS.viva = false; if (MAOS.w) MAOS.w.postMessage({ tipo: 'parar' }); MAOS.motor.zera(); MAOS.pend = null; MAOS.alvo = null; MAOS.ocupado = 0; if (MAOS.fluxo) MAOS.fluxo.getTracks().forEach(t => { t.onended = null; t.stop(); }); MAOS.fluxo = null; if (maosVideo) maosVideo.srcObject = null; }
 // tela cheia: F liga e desliga a do navegador; sair dela (Esc) sai do modo Mãos
 const _telaMaos = telaCheia;
 telaCheia = function (on) {
@@ -10536,21 +10551,28 @@ telaCheia = function (on) {
 function maosTelaReal() { TELA.on = true; try { const r = document.documentElement; if (r.requestFullscreen) r.requestFullscreen({ navigationUI: 'hide' }).catch(() => {}); } catch (e) {} setTimeout(() => { if (!MAOS.on) return; resize(); if (state.bol.on) bolCamera(); marca(); }, 250); }
 addEventListener('keydown', e => { if (e.key === 'Escape' && MAOS.on) maosSair(); });
 function maosEstado(t, f) { maosQ('.maos-estado').textContent = t; const b = maosQ('.maos-barra'); b.hidden = f === undefined; if (f !== undefined) b.firstChild.style.width = Math.round(f * 100) + '%'; }
-function maosErro(k) { maosParar(); MAOS.vez++; const E = maosTxt().erro; maosEl.classList.remove('viva'); maosFundo(); maosQ('.maos-porta').hidden = false; maosQ('[data-p=ligar]').disabled = false; maosEstado(E[k] || E.rastreador); maosDemos(); }
+function maosErro(k) { maosParar(); MAOS.vez++; const E = maosTxt().erro; maosEl.classList.remove('viva'); maosQ('.maos-porta').hidden = false; maosQ('[data-p=ligar]').disabled = false; maosEstado(E[k] || E.rastreador); maosDemos(); }
 
 // ---- câmera e leitor
 async function maosLigar() {
   const vez = ++MAOS.vez, T = maosTxt(); maosQ('[data-p=ligar]').disabled = true; clearTimeout(MAOS.fim);
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return maosErro('inseguro');
   maosEstado(T.pede); let fluxo;
-  try { fluxo = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 360 }, frameRate: { ideal: 30 } } }); }
+  try { fluxo = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 360 }, frameRate: { ideal: 60 } } }); }
   catch (e) { console.warn(e); if (vez === MAOS.vez) maosErro(e.name === 'OverconstrainedError' ? 'NotFoundError' : maosTxt().erro[e.name] ? e.name : 'NotReadableError'); return; }
   if (vez !== MAOS.vez) { fluxo.getTracks().forEach(t => t.stop()); return; }
   MAOS.fluxo = fluxo; fluxo.getVideoTracks()[0].onended = () => maosErro('caiu'); maosTelaReal();
-  try { maosVideo.srcObject = fluxo; await Promise.all([maosVideo.play(), maosLeitor()]); } catch (e) { console.warn(e); if (vez === MAOS.vez) maosErro('rastreador'); return; }
+  try { await maosLeitor(); } catch (e) { console.warn(e); if (vez === MAOS.vez) maosErro('rastreador'); return; }
   if (vez !== MAOS.vez) return;
-  maosQ('.maos-porta').hidden = true; maosEl.classList.add('viva'); MAOS.viva = true; MAOS.pend = { g: [0, 0], z: 0, m: [0, 0], e: null }; MAOS.t0 = MAOS.visto = performance.now(); MAOS.qps = MAOS.ms = MAOS.tAnt = 0; MAOS.motor.zera(); maosFundo(); maosFichaPor(null); marca();
-  maosTreino(maosGuardado().feito ? -1 : 0); maosAlimenta();
+  maosQ('.maos-porta').hidden = true; maosEl.classList.add('viva'); MAOS.viva = true; maosPendZera(); MAOS.visto = performance.now(); MAOS.qps = MAOS.ms = MAOS.tAnt = 0; MAOS.motor.zera(); maosFichaPor(null); marca();
+  maosTreino(maosGuardado().cal2 ? -1 : 0); maosFonte();
+}
+function maosPendZera() { MAOS.pend = { g: maosMola(2, 17), gc: [0, 0], z: maosMola(1, 14), zc: 0, m: maosMola(2, 15), mc: [0, 0], e: null }; ['g', 'z', 'm'].forEach(k => MAOS.pend[k].poe(k === 'z' ? [0] : [0, 0])); }
+// de preferência a câmera fala direto com o leitor (Chrome e Edge); nos outros, a página repassa os quadros de um vídeo escondido
+async function maosFonte(semDireto) {
+  const f = MAOS.fluxo.getVideoTracks()[0]; MAOS.direto = false; MAOS.cam = Math.round((f.getSettings && f.getSettings().frameRate) || 0);
+  if (!semDireto && window.MediaStreamTrackProcessor) try { const p = new MediaStreamTrackProcessor({ track: f, maxBufferSize: 1 }); MAOS.w.postMessage({ tipo: 'fluxo', leitura: p.readable }, [p.readable]); MAOS.direto = true; return; } catch (e) { console.warn(e); }
+  try { maosVideo.srcObject = MAOS.fluxo; await maosVideo.play(); maosAlimenta(); } catch (e) { console.warn(e); maosErro('rastreador'); }
 }
 // placa de vídeo dedicada (ou de celular e tablet) lê as mãos bem; a integrada já está ocupada com o 3D, e aí o processador é muito mais rápido
 function maosPlaca() {
@@ -10561,15 +10583,16 @@ function maosLeitor() {
   if (MAOS.pronto) return Promise.resolve();
   if (MAOS.w) { MAOS.w.terminate(); MAOS.w = null; }
   // no arquivo único as peças já estão na página: vão prontas para o leitor, que não precisa de rede
-  const U = window.MIMIR_ARQUIVO_UNICO, peca = f => fetch('vendor/maos/' + f), junto = U ? Promise.all([fetch('maos-worker.js').then(r => r.blob()), peca('vision_bundle.js').then(r => r.text()), peca('vision_wasm_internal.js').then(r => r.text()), peca('vision_wasm_internal.wasm').then(r => r.arrayBuffer()), peca('hand_landmarker.task').then(r => r.arrayBuffer())]) : Promise.resolve(null);
+  const U = window.MIMIR_ARQUIVO_UNICO, peca = f => fetch('vendor/maos/' + f), junto = U ? Promise.all([fetch('maos-leitor.js').then(r => r.blob()), peca('vision_bundle.js').then(r => r.text()), peca('vision_wasm_internal.js').then(r => r.text()), peca('vision_wasm_internal.wasm').then(r => r.arrayBuffer()), peca('hand_landmarker_leve.task').then(r => r.arrayBuffer())]) : Promise.resolve(null);
   return junto.then(J => new Promise((ok, falha) => {
-    const T = maosTxt(), w = MAOS.w = new Worker(J ? URL.createObjectURL(new Blob([J[0]], { type: 'text/javascript' })) : 'maos-worker.js'); MAOS.lat = []; MAOS.troca = null;
+    const T = maosTxt(), w = MAOS.w = new Worker(J ? URL.createObjectURL(new Blob([J[0]], { type: 'text/javascript' })) : 'maos-leitor.js'); MAOS.lat = []; MAOS.troca = null;
     w.onerror = e => { MAOS.pronto = false; w.terminate(); if (MAOS.w === w) MAOS.w = null; falha(e); if (MAOS.viva) maosErro('rastreador'); };
     w.onmessage = ev => {
       const q = ev.data;
       if (q.tipo === 'baixando') maosEstado(T.baixa(Math.round(q.f * 100)), q.f); else if (q.tipo === 'preparando') maosEstado(T.prepara, 1);
       else if (q.tipo === 'pronto') { MAOS.pronto = true; MAOS.delegado = q.delegado; ok(); }
-      else if (q.tipo === 'trocado') { MAOS.delegado = q.delegado; MAOS.ocupado = 0; MAOS.lat = []; maosAlimenta(); }
+      else if (q.tipo === 'trocado') { MAOS.delegado = q.delegado; MAOS.ocupado = 0; MAOS.lat = []; if (!MAOS.direto) maosAlimenta(); }
+      else if (q.tipo === 'semfluxo') { if (MAOS.viva) maosFonte(true); }
       else if (q.tipo === 'erro') w.onerror(new Error(q.msg));
       else if (q.tipo === 'maos') maosChegou(q);
       else if (q.tipo === 'falhou') { console.warn('mãos:', q.msg); MAOS.falhas = (MAOS.falhas || 0) + 1; if (MAOS.falhas > 20) { MAOS.falhas = 0; w.onerror(new Error(q.msg)); } else { MAOS.ocupado = 0; setTimeout(maosAlimenta, 60); } }
@@ -10578,20 +10601,22 @@ function maosLeitor() {
   }));
 }
 // um quadro por vez: o próximo só vai quando o anterior voltou, e é sempre o mais novo da câmera (não se forma fila, que seria atraso)
-let maosUltTempo = -1, maosEsperando = false;
+// Se um quadro chega com o leitor ocupado, vai assim que ele responder: esperar o próximo jogava fora um quadro sim, outro não.
+let maosUltTempo = -1, maosOuvindo = 0;
 function maosAlimenta() {
-  if (!MAOS.viva || MAOS.ocupado || maosEsperando || document.hidden) return;
-  const vez = MAOS.vez, manda = async () => {
-    maosEsperando = false; if (!MAOS.viva || vez !== MAOS.vez || MAOS.ocupado) return;
-    if (maosVideo.readyState < 2 || maosVideo.currentTime === maosUltTempo) return maosAlimenta();
-    maosUltTempo = maosVideo.currentTime; const t = performance.now(); MAOS.ocupado = t;
-    try { const img = await createImageBitmap(maosVideo); if (vez !== MAOS.vez || !MAOS.w) { img.close(); return; } MAOS.w.postMessage({ tipo: 'quadro', img, t, asp: img.width / img.height }, [img]); }
-    catch (e) { MAOS.ocupado = 0; setTimeout(maosAlimenta, 100); }
-  };
-  maosEsperando = true; if (maosVideo.requestVideoFrameCallback) { let foi = false; const um = () => { if (!foi) { foi = true; manda(); } }; maosVideo.requestVideoFrameCallback(um); setTimeout(um, 250); } else requestAnimationFrame(manda);
+  if (!MAOS.viva || MAOS.direto) return; const vez = MAOS.vez; if (maosOuvindo === vez) { if (MAOS.falta) maosManda(); return; } maosOuvindo = vez;
+  const novo = () => { if (!MAOS.viva || vez !== MAOS.vez || MAOS.direto) { if (maosOuvindo === vez) maosOuvindo = 0; return; } if (maosVideo.currentTime !== maosUltTempo) maosManda(); ouve(); };
+  const ouve = () => { if (!maosVideo.requestVideoFrameCallback) { requestAnimationFrame(novo); return; } let foi = false; const um = () => { if (!foi) { foi = true; novo(); } }; maosVideo.requestVideoFrameCallback(um); setTimeout(um, 200); };
+  ouve();
+}
+async function maosManda() {
+  if (MAOS.ocupado) { MAOS.falta = true; return; } if (document.hidden || maosVideo.readyState < 2) return;
+  MAOS.falta = false; maosUltTempo = maosVideo.currentTime; const vez = MAOS.vez, t = performance.timeOrigin + performance.now(); MAOS.ocupado = performance.now();
+  try { const img = await createImageBitmap(maosVideo); if (vez !== MAOS.vez || !MAOS.w) { img.close(); MAOS.ocupado = 0; return; } MAOS.w.postMessage({ tipo: 'quadro', img, t, asp: img.width / img.height }, [img]); }
+  catch (e) { MAOS.ocupado = 0; }
 }
 function maosChegou(q) {
-  MAOS.ocupado = 0; if (!MAOS.viva) return; maosAlimenta(); MAOS.asp = q.asp; MAOS.falhas = 0;
+  MAOS.ocupado = 0; if (!MAOS.viva) return; maosAlimenta(); q.t -= performance.timeOrigin; MAOS.asp = q.asp; MAOS.falhas = 0; MAOS.luz = q.luz;
   if (MAOS.tAnt) MAOS.qps += (1000 / Math.max(1, q.t - MAOS.tAnt) - MAOS.qps) * 0.1; MAOS.tAnt = q.t; MAOS.ms += (q.ms - MAOS.ms) * (MAOS.ms ? 0.1 : 1);
   // placa de vídeo ou processador: fica com o que lê mais rápido neste aparelho (só mede com mão na tela, e só troca uma vez)
   if (q.maos.length) maosMede(q.ms);
@@ -10600,15 +10625,19 @@ function maosChegou(q) {
 function maosMede(ms) {
   const L = MAOS.lat, R = MAOS.troca; if (R && R.fim) { if (L.length < 45) L.push(ms); return; }
   L.push(ms); const u = L.slice(2).sort((a, b) => a - b), md = u[u.length >> 1]; if (u.length < 4 || (u.length < 30 && md < 150)) return;   // os dois primeiros incluem o preparo; aparelho muito lento é decidido logo
-  const troca = d => { MAOS.lat = []; MAOS.ocupado = performance.now(); MAOS.w.postMessage({ tipo: 'trocar', delegado: d }); }, outro = MAOS.delegado === 'GPU' ? 'CPU' : 'GPU';
+  const troca = d => { MAOS.lat = []; if (!MAOS.direto) MAOS.ocupado = performance.now(); MAOS.w.postMessage({ tipo: 'trocar', delegado: d }); }, outro = MAOS.delegado === 'GPU' ? 'CPU' : 'GPU';
   if (!R) { if (md > (MAOS.delegado === 'GPU' ? 40 : 90) && !maosPlaca().sem) { MAOS.troca = { md, fim: false }; troca(outro); } else MAOS.troca = { md, fim: true }; } else { R.fim = true; if (R.md * 0.9 < md) troca(outro); }
 }
 function maosRecebe(dets, t) {   // daqui para baixo vale também para as mãos simuladas dos testes
   const s = MAOS.motor.quadro(dets, t), P = MAOS.pend; MAOS.s = s; if (!P) return; const agora = performance.now();
   if (MAOS.motor.maos.some(h => h.ativa)) MAOS.visto = agora;
   if (s.segurando) { P.e = null; if (MAOS.alvo) MAOS.alvo = null; }
-  if (s.giro) { P.g[0] += s.giro[0]; P.g[1] += s.giro[1]; } if (s.zoom) P.z += s.zoom; if (s.move) { P.m[0] += s.move[0]; P.m[1] += s.move[1]; }
-  if (s.solta) { const v = Math.hypot(...s.solta), k = Math.min(1, 2.2 / v); P.e = [s.solta[0] * k, s.solta[1] * k]; }
+  if (s.giro) { P.gc[0] += s.giro[0]; P.gc[1] += s.giro[1]; } if (s.zoom) P.zc += s.zoom; if (s.move) { P.mc[0] += s.move[0]; P.mc[1] += s.move[1]; }
+  // enquanto segura, toda leitura conta, também a que não andou: é ela que diz à previsão que a mão parou
+  if (s.segurando) { if (!P.seg) ['g', 'z', 'm'].forEach(k => { const c = k === 'z' ? [P.zc] : P[k + 'c']; P[k].poe(c); P[k].t = t; }); else { P.g.le(P.gc, t); P.z.le([P.zc], t); P.m.le(P.mc, t); } }
+  else if (P.seg) { ['g', 'z', 'm'].forEach(k => P[k].para()); if (s.solta) { const v = Math.hypot(...s.solta), k = Math.min(1, 2.2 / v); P.e = [s.solta[0] * k, s.solta[1] * k]; } }
+  if (P.seg && s.segurando !== P.seg) { P.gc = P.g.x.slice(); P.zc = P.z.x[0]; P.mc = P.m.x.slice(); if (s.segurando) ['g', 'z', 'm'].forEach(k => { const v = P[k].v; P[k].poe(k === 'z' ? [P.zc] : P[k + 'c']); P[k].v = v.map(x => x * 0.4); P[k].t = t; }); }
+  P.seg = s.segurando;
   if (s.corte && state.bol.on && state.bol.foco) maosCorte(s.corte);
   maosTreinoPasso(s, t);
 }
@@ -10659,7 +10688,7 @@ function maosTreinoPasso(s, t) {
   if (i === 0) { const c = h && h.pose === 'aberta'; if (c) R.a.push(h.m.pinca); if (segura(c)) { MAOS.trA = R.a.slice().sort((a, b) => a - b)[R.a.length >> 1]; passou = true; } }
   else if (i === 1) {
     const c = h && h.m.pinca < Math.min(0.55, (MAOS.trA || 1.1) * 0.55); if (c) R.p.push(h.m.pinca); else R.p = [];
-    if (segura(c)) { const p = R.p.slice().sort((a, b) => a - b)[Math.floor(R.p.length * 0.7)], A = Math.min(1.3, MAOS.trA || 1.1), fecha = Math.max(0.26, Math.min(0.46, p + (A - p) * 0.17)); MAOS.motor.cal = { fecha, abre: Math.max(fecha + 0.11, Math.min(0.64, p + (A - p) * 0.32)) }; maosGuardar({ cal: MAOS.motor.cal }); passou = true; }
+    if (segura(c)) { const p = R.p.slice().sort((a, b) => a - b)[Math.floor(R.p.length * 0.7)], A = Math.min(1.3, MAOS.trA || 1.1), fecha = Math.max(0.26, Math.min(0.46, p + (A - p) * 0.17)); MAOS.motor.cal = { fecha, abre: Math.max(fecha + 0.11, Math.min(0.64, p + (A - p) * 0.32)) }; maosGuardar({ cal2: MAOS.motor.cal }); passou = true; }
   }
   else if (i === 2) { if (s.giro) R.n += Math.hypot(...s.giro); passou = R.n > 0.3; }
   else if (i === 3) { R.n += Math.abs(s.zoom); passou = R.n > 0.3; }
@@ -10667,11 +10696,8 @@ function maosTreinoPasso(s, t) {
   if (i === 3 || i < 2) MAOS.escolheu = false;
   if (passou) { if (i < 4) maosTreino(i + 1); else { maosTreino(-1); maosAvisa(maosTxt().feito, 3500); } }
 }
-let maosLuzT = 0; const maosLuzC = document.createElement('canvas'); maosLuzC.width = 16; maosLuzC.height = 9;
 function maosAjuda(agora) {   // o que atrapalha a leitura agora, uma coisa por vez
-  if (agora - maosLuzT > 2000) { maosLuzT = agora; try { const g = maosLuzC.getContext('2d', { willReadFrequently: true }); g.drawImage(maosVideo, 0, 0, 16, 9); const d = g.getImageData(0, 0, 16, 9).data; let l = 0; for (let i = 0; i < d.length; i += 4) l += d[i] * 0.3 + d[i + 1] * 0.59 + d[i + 2] * 0.11; MAOS.luz = l / 144 / 255; } catch (e) {} }
-  if (agora < maosAvT) return; if (MAOS.fundo && !MAOS.leve && agora - MAOS.t0 > 6000 && MAOS.qps < 11 && !MAOS.simula) { MAOS.leve = true; MAOS.fundo = false; maosFundo(); maosAvisa(maosTxt().leve, 3000); return; }
-  if (MAOS.treino >= 0) { const d = maosQ('.maos-dica'); if (d.hidden || !d.classList.contains('treino')) maosTreinoCartao(); return; } const T = maosTxt(), H = MAOS.motor.maos.filter(h => h.ativa); let x = '';
+  if (agora < maosAvT) return; if (MAOS.treino >= 0) { const d = maosQ('.maos-dica'); if (d.hidden || !d.classList.contains('treino')) maosTreinoCartao(); return; } const T = maosTxt(), H = MAOS.motor.maos.filter(h => h.ativa); let x = '';
   if (MAOS.luz < 0.13) x = T.escuro; else if (!H.length) x = agora - MAOS.visto > 3500 ? T.sem : ''; else if (H.some(h => h.S > 0.62)) x = T.perto; else if (H.every(h => h.S < 0.075)) x = T.longe; else if (MAOS.qps && MAOS.qps < 9 && MAOS.lat.length >= 45) x = T.lento; else if (state.bol.on && state.bol.foco && !MAOS.cortou) x = T.cortar;
   const d = maosQ('.maos-dica'); if (d.hidden !== !x) d.hidden = !x; if (x) { d.classList.remove('treino'); const p = d.querySelector('p'); if (p.textContent !== x) p.textContent = x; }
 }
@@ -10716,14 +10742,16 @@ function maosNitidez(agora) {   // parou: um quadro com o modelo inteiro
 const maosK = () => Math.max(stageEl.clientWidth / MAOS.asp, stageEl.clientHeight);   // altura da câmera em pixels, igual ao object-fit: cover do vídeo
 const maosPx = p => { const k = maosK(); return [stageEl.clientWidth / 2 + (p[0] - MAOS.asp / 2) * k, stageEl.clientHeight / 2 + (p[1] - 0.5) * k]; };
 function maosPasso(dt) {
-  if (!MAOS.viva) return; MAOS.f3d += (dt * 1000 - MAOS.f3d) * 0.05; const P = MAOS.pend, agora = performance.now(), f = 1 - Math.exp(-dt / 0.045);
+  if (!MAOS.viva) return; MAOS.f3d += (dt * 1000 - MAOS.f3d) * 0.05; const P = MAOS.pend, agora = performance.now();
   if (MAOS.ocupado && agora - MAOS.ocupado > 30000) { MAOS.pronto = false; maosErro('rastreador'); return; }
-  if (P.e) { P.g[0] += P.e[0] * dt; P.g[1] += P.e[1] * dt; const q = Math.exp(-dt / 0.22); P.e = [P.e[0] * q, P.e[1] * q]; if (Math.hypot(...P.e) < 0.03) P.e = null; }
-  if (Math.hypot(...P.g) > 1e-5) { const d = [P.g[0] * f, P.g[1] * f]; P.g = [P.g[0] - d[0], P.g[1] - d[1]]; orbitar(d[0] * MAOS_GIRO, d[1] * MAOS_GIRO, 0); MAOS.mexeu = true; }
-  if (Math.abs(P.z) > 1e-5) { const d = P.z * f; P.z -= d; camGoal.dist = Math.max(zoomMin(), Math.min(zoomMax(), camGoal.dist * Math.exp(-d * 1.2))); cam.dist = camGoal.dist; MAOS.mexeu = true; }
-  if (Math.hypot(...P.m) > 1e-5) { const d = [P.m[0] * f, P.m[1] * f], k = maosK(); P.m = [P.m[0] - d[0], P.m[1] - d[1]]; deslocar(d[0] * k, d[1] * k); MAOS.mexeu = true; }
+  const T = agora / 1000, h = Math.min(0.1, dt); let g = [0, 0];
+  if (P.seg || Math.hypot(...P.g.v) > 0.004) g = P.g.passo(h, T);
+  if (P.e) { g = [g[0] + P.e[0] * h, g[1] + P.e[1] * h]; const q = Math.exp(-h / 0.25); P.e = [P.e[0] * q, P.e[1] * q]; if (Math.hypot(...P.e) < 0.02) P.e = null; }
+  if (Math.hypot(...g) > 2e-5) { orbitar(g[0] * MAOS_GIRO, g[1] * MAOS_GIRO, 0); MAOS.mexeu = true; }
+  if (P.seg === 2 || Math.abs(P.z.v[0]) > 0.004) { const d = P.z.passo(h, T)[0]; if (Math.abs(d) > 2e-5) { camGoal.dist = Math.max(zoomMin(), Math.min(zoomMax(), camGoal.dist * Math.exp(-d * 1.2))); cam.dist = camGoal.dist; MAOS.mexeu = true; } }
+  if (P.seg === 2 || Math.hypot(...P.m.v) > 0.004) { const d = P.m.passo(h, T), k = maosK(); if (Math.hypot(...d) > 2e-5) { deslocar(d[0] * k, d[1] * k); MAOS.mexeu = true; } }
   maosLeves(); maosNitidez(agora); maosMira(dt, agora); maosDesenha(dt); maosAjuda(agora);
-  if (agora - (MAOS.medT || 0) > 500) { MAOS.medT = agora; const T = maosTxt(), n = MAOS.motor.maos.filter(h => h.ativa).length; maosQ('.maos-med').textContent = (state.bol.on && state.bol.foco ? T.corte(state.bol.n) + ' · ' : '') + T.maos(n) + ' · ' + Math.round(MAOS.qps) + T.qps; maosQ('.maos-diag').textContent = Math.round(MAOS.ms) + ' ms · ' + (MAOS.delegado === 'GPU' ? T.placa : T.proc) + ' · 3D ' + Math.round(1000 / MAOS.f3d) + '/s'; maosModuloMarca(); }
+  if (agora - (MAOS.medT || 0) > 500) { MAOS.medT = agora; const T = maosTxt(), n = MAOS.motor.maos.filter(h => h.ativa).length; maosQ('.maos-med').textContent = (state.bol.on && state.bol.foco ? T.corte(state.bol.n) + ' · ' : '') + T.maos(n) + ' · ' + Math.round(MAOS.qps) + T.qps; maosQ('.maos-diag').textContent = Math.round(MAOS.ms) + ' ms · ' + (MAOS.delegado === 'GPU' ? T.placa : T.proc) + ' · 3D ' + Math.round(1000 / MAOS.f3d) + '/s' + (MAOS.cam ? ' · câmera ' + MAOS.cam + '/s' : ''); maosModuloMarca(); }
 }
 const _stepMaos = stepCamera; stepCamera = function (dt) { if (MAOS.on) maosPasso(dt); _stepMaos(dt); };
 
@@ -10743,8 +10771,8 @@ function maosMira(dt, agora) {
   const ap = MAOS.s && MAOS.s.aponta, el = maosQ('.maos-alvo'), some = () => { if (!el.hidden) el.hidden = true; maosEl.querySelectorAll('.maos-b.sob').forEach(b => b.classList.remove('sob')); };
   if (!ap) { MAOS.alvo = null; maosNome = null; some(); return; }
   if (agora - MAOS.tAnt > 500 && !MAOS.simula) return;
-  const p = maosPx(ap.p), A = MAOS.alvo && MAOS.alvo.id === ap.id ? MAOS.alvo : (MAOS.alvo = { id: ap.id, x: p[0], y: p[1], k: null, f: 0, trava: null });
-  const q = 1 - Math.exp(-dt / 0.05); A.x += (p[0] - A.x) * q; A.y += (p[1] - A.y) * q;
+  const p = maosPx(ap.p), A = MAOS.alvo && MAOS.alvo.id === ap.id ? MAOS.alvo : (MAOS.alvo = { id: ap.id, x: p[0], y: p[1], k: null, f: 0, trava: null, m: maosMola(2, 20) });
+  if (MAOS.motor.t !== A.lido) { A.lido = MAOS.motor.t; A.m.le(ap.p, MAOS.motor.t); } A.m.passo(Math.min(0.1, dt), agora / 1000); { const q = maosPx(A.m.x); A.x = q[0]; A.y = q[1]; }
   if (A.trava) { if (Math.hypot(A.x - A.trava[0], A.y - A.trava[1]) < 0.09 * Math.min(stageEl.clientWidth, stageEl.clientHeight)) { some(); return; } A.trava = null; maosNome = null; }
   const o = maosSob(A.x, A.y, agora), parado = ap.v < 0.35;
   if (o && o.k === A.k) { if (parado) A.f += dt / (o.k === 'b:sair' ? 1.5 : MAOS_ESPERA); } else { A.f -= dt * 3; if (A.f <= 0 || !A.k) { A.f = 0; A.k = o ? o.k : null; A.nome = o ? o.nome : ''; A.b = o && o.b; } }
@@ -10782,9 +10810,10 @@ function maosDesenha(dt) {
   if (!H.length && MAOS.limpo) return; MAOS.limpo = !H.length; g.setTransform(pr, 0, 0, pr, 0, 0); g.clearRect(0, 0, w, h);
   const f = 1 - Math.exp(-dt / 0.03), seg = [], some = performance.now() / 1000;
   H.forEach(m => {
-    if (!m.tela || m.salto) m.tela = m.pts.map(q => q.slice()); else m.tela.forEach((q, i) => { q[0] += (m.pts[i][0] - q[0]) * f; q[1] += (m.pts[i][1] - q[1]) * f; });
-    const P = m.tela.map(maosPx), S = m.S * maosK(), pega = m.pose === 'segura', a = (MAOS.simula ? 1 : Math.max(0.15, 1 - Math.max(0, MAOS.motor.t - m.visto) * 3)) * (m.pose === 'nada' ? 0.5 : 0.95);
-    maosTraco(g, P, S, { a, cor: pega ? MAOS_COR.ativa : MAOS_COR.osso, cheia: pega }); if (pega) seg.push(maosPx(m.p));
+    if (!m.mola) { m.mola = maosMola(2, 22); m.tela = null; } if (m.lido !== m.visto) { if (m.lido && m.visto - m.lido > 0.2) m.mola.vivo = false; m.lido = m.visto; m.mola.le(m.p, m.visto); } m.mola.passo(Math.min(0.1, dt), performance.now() / 1000);
+    if (!m.tela) m.tela = m.pts.map(q => [q[0] - m.p[0], q[1] - m.p[1]]); else m.tela.forEach((q, i) => { q[0] += (m.pts[i][0] - m.p[0] - q[0]) * f; q[1] += (m.pts[i][1] - m.p[1] - q[1]) * f; });
+    const P = m.tela.map(q => maosPx([q[0] + m.mola.x[0], q[1] + m.mola.x[1]])), S = m.S * maosK(), pega = m.pose === 'segura', a = (MAOS.simula ? 1 : Math.max(0.15, 1 - Math.max(0, MAOS.motor.t - m.visto) * 3)) * (m.pose === 'nada' ? 0.5 : 0.95);
+    maosTraco(g, P, S, { a, cor: pega ? MAOS_COR.ativa : MAOS_COR.osso, cheia: pega }); if (pega) seg.push(maosPx(m.mola.x));
   });
   if (seg.length === 2) { g.setLineDash([2, 12]); g.lineCap = 'round'; g.lineWidth = 5; g.strokeStyle = MAOS_COR.ativa; g.beginPath(); g.moveTo(...seg[0]); g.lineTo(...seg[1]); g.stroke(); g.setLineDash([]); }
   const A = MAOS.alvo; if (A && !A.trava) maosAnel(g, A.x, A.y, 20, A.f);
@@ -10805,7 +10834,7 @@ function maosDemos() {
   });
   if (!parado) requestAnimationFrame(maosDemos);
 }
-if (/debug/.test(location.hash)) window.maosDebug = { MAOS, maosLeve, maosRecebe, maosBoneco, maosAbrir, maosSair, simula() { MAOS.on || maosAbrir(); maosQ('.maos-porta').hidden = true; maosEl.classList.add('viva'); MAOS.simula = MAOS.viva = true; MAOS.lat = []; MAOS.luz = 1; maosLuzT = Infinity; MAOS.pend = { g: [0, 0], z: 0, m: [0, 0], e: null }; }, treino: maosTreino, px: maosPx, desenha: maosDesenha };
+if (/debug/.test(location.hash)) window.maosDebug = { MAOS, maosLeve, maosRecebe, maosBoneco, maosAbrir, maosSair, simula() { MAOS.on || maosAbrir(); maosQ('.maos-porta').hidden = true; maosEl.classList.add('viva'); MAOS.simula = MAOS.viva = true; MAOS.lat = []; MAOS.luz = 1; maosPendZera(); }, treino: maosTreino, px: maosPx, desenha: maosDesenha };
 /* ===== TERRITÓRIOS ARTERIAIS DO JHU (Fase 6) =====
    Liu CF et al., Digital 3D Brain MRI Arterial Territories Atlas, Sci Data 2023 (lesões de 1.298 pacientes com AVC).
    models/jhu_territorios.bin/.json (scripts/process/jhu_territorios.py): rótulos em MNI a 2 mm. Cada vértice do córtex
