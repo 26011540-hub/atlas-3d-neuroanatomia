@@ -32,6 +32,15 @@ THREE.ShaderChunk.lights_fragment_end += `
   vec3 rf = reflect( - vV, vN ); float umido = 1.0 - roughnessFactor;
   float painel = smoothstep( 0.55, 0.97, dot( rf, vec3( -0.4558, 0.7794, 0.4295 ) ) );
   reflectedLight.indirectSpecular += vec3( 0.93, 0.97, 1.0 ) * painel * umido * umido * 0.3;
+#ifndef LUZ_ORIGINAL   // o cerebelo do Sereno fica com a luz de antes (pedido do autor, 31/12/2026)
+  // tecido mole: a luz entra um pouco e sai morna na passagem para a sombra (direção da luz principal, no espaço da câmera)
+  float nl = dot( vN, vec3( -0.5365, 0.6796, 0.5007 ) ), passagem = smoothstep( -0.4, 0.05, nl ) * ( 1.0 - smoothstep( 0.05, 0.5, nl ) );
+  reflectedLight.indirectDiffuse += diffuseColor.rgb * vec3( 0.13, 0.06, 0.045 ) * passagem;
+  // ombro suave: a soma das luzes passa de 1 e cortava a cor (o azul virava ciano, o branco perdia o relevo). Comprime só o que
+  // passa de 0,6, na mesma proporção nos três canais, para o matiz continuar o da legenda
+  vec3 somaD = reflectedLight.directDiffuse + reflectedLight.indirectDiffuse; float pico = max( somaD.r, max( somaD.g, somaD.b ) );
+  if ( pico > 0.6 ) { float k = ( 0.6 + 0.34 * ( 1.0 - exp( - ( pico - 0.6 ) / 0.34 ) ) ) / pico; reflectedLight.directDiffuse *= k; reflectedLight.indirectDiffuse *= k; }
+#endif
 }
 #endif
 `;

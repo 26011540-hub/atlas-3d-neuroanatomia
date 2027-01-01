@@ -96,7 +96,7 @@ function cbsCarregar(nivel) {
     if (ca) for (let i = 0; i < pa.count; i++) suit[i] = Math.round(ca.getX(i) * escala);
     geo.userData.suit = suit; if (ao && ao.length === pa.count) geo.userData.ao = ao;
     cbsCores(geo);
-    const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: '#ffffff', vertexColors: true, roughness: 0.82, metalness: 0 }));
+    const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: '#ffffff', vertexColors: true, roughness: 0.82, metalness: 0 })); m.material.defines.LUZ_ORIGINAL = '';
     m.userData.cbsNivel = nivel; register('cb_sereno', m, 0); m.userData.base = META.cb_sereno.color;
     CBS.malhas[nivel] = m; applyVisibility(); marca(); ok(m);   // quem chega depois obedece ao modo em uso (no tronco isolado, a malha nova aparecia atrás)
   }).catch(falha), undefined, falha));
@@ -134,7 +134,7 @@ function cbsCores(geo) {
 // cores do modo, com o lóbulo ou o lobo selecionado aceso em amarelo
 // partes do cerebelo real que são pedaços da mesma malha: ao escolher uma, a malha continua opaca e a parte acende
 const cbsParte = id => !!id && id !== 'cb_sereno' && id !== 'cb_cbm' && (/^cb_/.test(id) || id === 'vermis');
-function cbsCorChave() { return CBS.modo + '|' + CBS.colorir + '|' + CBS.ladoFunc + '|' + (state.cbHover || ''); }
+function cbsCorChave() { return CBS.modo + '|' + CBS.colorir + '|' + CBS.ladoFunc + '|' + (state.cbHover || '') + (CBS.noCorte ? '|corte' : ''); }
 function cbsAplicarCores(m, lobos) {
   const g = m.geometry, cor = g.userData.cores, A = g.attributes.color.array, sel = state.sel;
   if (!lobos) A.set(cor.simples);
@@ -145,7 +145,7 @@ function cbsAplicarCores(m, lobos) {
     const L = g.userData.lobulo, Lo = g.userData.lobo, verme = sel === 'vermis';
     for (let i = 0; i < L.length; i++) {
       const k = i * 3;
-      if (L[i] === sel || Lo[i] === sel || (verme && CB_VERME_SET.has(L[i]))) { A[k] = A[k] * 0.45 + 0.55; A[k + 1] = A[k + 1] * 0.45 + 0.5; A[k + 2] *= 0.35; }   // a parte escolhida acende
+      if (!(CBS.noCorte && CB_VERME_SET.has(sel)) && (L[i] === sel || Lo[i] === sel || (verme && CB_VERME_SET.has(L[i])))) { A[k] = A[k] * 0.45 + 0.55; A[k + 1] = A[k + 1] * 0.45 + 0.5; A[k + 2] *= 0.35; }   // a parte escolhida acende (no corte mediano, o lóbulo do verme acende só na face cortada)
       else { const y = A[k] * 0.3 + A[k + 1] * 0.59 + A[k + 2] * 0.11, v = 0.2 + y * 0.35; A[k] = A[k] * 0.15 + v * 0.85; A[k + 1] = A[k + 1] * 0.15 + v * 0.85; A[k + 2] = A[k + 2] * 0.15 + v * 0.85; }   // o resto fica cinza e apagado, sem sumir
     }
   }

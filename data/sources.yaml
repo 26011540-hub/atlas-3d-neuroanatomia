@@ -716,6 +716,18 @@ assets:
     fonte_adicional: mimir
     processamento: "Calculada no Blender (Cycles) sobre a malha do mesmo nível ou do nível folhas; não altera a forma. Script: scripts/process/oclusao_blender.py."
     data_download: "2026-12-24"
+  - id: sombra_pecas_bin
+    arquivo: "models/sombra_pecas.bin"
+    estrutura: "Sombra de contato (oclusão de ambiente) do tronco, das cápsulas e de núcleos com relevo: um byte por vértice"
+    fonte: mimir
+    processamento: "Calculada no Blender (Cycles) sobre as malhas que o atlas monta; não altera a forma. Scripts: scripts/process/exportar_pecas.mjs e oclusao_pecas.py."
+    data_download: "2026-12-31"
+  - id: sombra_pecas_json
+    arquivo: "models/sombra_pecas.json"
+    estrutura: "Sombra de contato (oclusão de ambiente) do tronco, das cápsulas e de núcleos com relevo: índice das peças"
+    fonte: mimir
+    processamento: "Calculada no Blender (Cycles) sobre as malhas que o atlas monta; não altera a forma. Scripts: scripts/process/exportar_pecas.mjs e oclusao_pecas.py."
+    data_download: "2026-12-31"
   - id: cerebelo_sereno_leve
     arquivo: "models/cerebelo_sereno_leve.glb"
     estrutura: "Córtex cerebelar com as folhas, nível de detalhe leve (cerca de 250 mil triângulos), para vistas de longe e telas de toque"

@@ -4,7 +4,7 @@
    - Núcleo (córtex, bibliotecas, ícones, modelos da abertura): guardado na instalação; o app abre sem internet.
    - Demais modelos (models/, dados_brainder/): guardados na primeira vez que são usados e atualizados em segundo plano.
    - Bibliotecas (vendor/) e letras (vendor/fontes/) são locais e entram no núcleo; nada vem de CDN. */
-const VERSAO = '0aa1df90cb53';
+const VERSAO = 'b6694a011912';
 const NUCLEO = 'mimir-nucleo-' + VERSAO, MODELOS = 'mimir-modelos', EXTERNOS = 'mimir-externos';
 const LISTA_NUCLEO = [
   './', './atlas-3d-neuroanatomia.html', './index.html', './manifest.webmanifest',
