@@ -10,7 +10,7 @@
   const PARTES = ['mesenc', 'ponte', 'bulbo'], Q = [], T = [], TAG = [], solda = new Map();
   // tudo abaixo (solda, refinamento, suavização, acidentes, divisão em peças: ~1 s) fica guardado no aparelho (IndexedDB,
   // 15-carga.js) depois da primeira abertura. Aumentar _v se mudar qualquer passo do cálculo.
-  const chaveGeo = 'tronco' + PARTES.map(id => ITEMS[id].meshes[0].geometry.attributes.position.count).join('-') + (window.matchMedia && matchMedia('(pointer: coarse)').matches ? 't' : 'm') + '_v2';
+  const chaveGeo = 'tronco' + PARTES.map(id => ITEMS[id].meshes[0].geometry.attributes.position.count).join('-') + (window.matchMedia && matchMedia('(pointer: coarse)').matches ? 't' : 'm') + '_v3';
   const guardado = window.MIMIR_GEO && window.MIMIR_GEO[chaveGeo], temCache = !!(guardado && guardado.P && guardado.N && guardado.C && guardado.G);
   if (!temCache) {
     PARTES.forEach((id, pi) => {
@@ -66,7 +66,7 @@
         d += ax < 0.36 ? -0.13 * (1 - (ax / 0.36) ** 2) : 0; d += sul(ax - 0.4, 0.04, 0.05);
         L = ax < 0.36 ? 'fossaip' : (ax < 0.45 ? 'sulmedped' : null);
       } else if (ventral && i < 21.7) {   // ponte, face ventral
-        d += sul(ax, 0.07, 0.05) + 0.012 * (0.5 + 0.5 * Math.cos(2 * Math.PI * i / 0.55)) * -1 * smooth(0.08, 0.2, ax);
+        d += sul(ax, 0.07, 0.05) + 0.011 * (0.5 + 0.5 * Math.cos(2 * Math.PI * i / 0.55 + 1.6 * Math.sin(ax * 3.1 + i * 0.35) + 0.9 * Math.sin(ax * 7.3 - i * 0.8))) * -1 * smooth(0.08, 0.2, ax);
         L = ax < 0.08 ? 'sulbas' : 'baseponte';
       }
       if (ventral && i > 21.3 && i < 22.8 && ax < 1.35) { d += sul((i - 22) * 0.2, 0.05, 0.07); if (Math.abs(i - 22) < 0.35) L = 'sulbp'; }
@@ -110,13 +110,25 @@
       const sh = Math.max(0.5, Math.min(1, 0.96 + d * 3)); cor[k * 3] = cor[k * 3 + 1] = cor[k * 3 + 2] = sh;
     }
     geo.attributes.position.needsUpdate = true; geo.computeVertexNormals(); geo.setAttribute('color', new THREE.BufferAttribute(cor, 3));
-    // 6. separa por acidente e por parte (mesencéfalo, ponte, bulbo)
+    // 6. separa por acidente e por parte (mesencéfalo, ponte, bulbo). A divisa corta os triângulos pelo meio das arestas e depois é
+    // alisada: antes cada triângulo ia inteiro para um lado, e toda divisa saía em dente de serra
     grupos = {};
+    for (let r = 0; r < 2; r++) { const L0 = lab.slice(); for (let k = 0; k < n; k++) { if (/^(sul|fis)/.test(L0[k] || '')) continue; const q = {}; let m = null; viz[k].forEach(o => { const l = L0[o] || ''; q[l] = (q[l] || 0) + 1; if (!m || q[l] > q[m]) m = l; }); if (m !== null && m !== (L0[k] || '') && !/^(sul|fis)/.test(m) && q[m] > viz[k].length * 0.66) lab[k] = m || null; } }   // vértice sozinho no meio de outra região
+    const P2 = Array.from(P), N2 = Array.from(geo.attributes.normal.array), C2 = Array.from(cor), corte = new Map(), lig = new Map();
+    const novo = vs => { const r = P2.length / 3; for (let d = 0; d < 3; d++) { let a = 0, b = 0, e = 0; vs.forEach(k => { a += P2[k * 3 + d]; b += N2[k * 3 + d]; e += C2[k * 3 + d]; }); P2.push(a / vs.length); N2.push(b / vs.length); C2.push(e / vs.length); } return r; };
+    const meio = (a, b) => { const key = a < b ? a * K + b : b * K + a; let r = corte.get(key); if (r === undefined) { r = novo([a, b]); corte.set(key, r); if (borda[a] && borda[b]) lig.set(r, null); } return r; };
+    const une = (a, b) => [[a, b], [b, a]].forEach(([u, w]) => { const q = lig.get(u); if (q === null) return; if (q) q.push(w); else lig.set(u, [w]); });
+    const poe = (L, parte, ...v3) => { const key = (L || parte) + '|' + parte; (grupos[key] = grupos[key] || []).push(...v3); };
     for (let t = 0; t < I.length; t += 3) {
-      const parte = PARTES[tag[t / 3]], ls = [lab[I[t]], lab[I[t + 1]], lab[I[t + 2]]];
-      const L = ls[0] && ls[0] === ls[1] ? ls[0] : (ls[1] && ls[1] === ls[2] ? ls[1] : (ls[0] && ls[0] === ls[2] ? ls[0] : ls[0]));
-      const key = (L || parte) + '|' + parte; (grupos[key] = grupos[key] || []).push(I[t], I[t + 1], I[t + 2]);
+      const parte = PARTES[tag[t / 3]], v = [I[t], I[t + 1], I[t + 2]], l = v.map(k => lab[k] || '');
+      if (l[0] === l[1] && l[1] === l[2]) { poe(l[0], parte, ...v); continue; }
+      const s = l[0] === l[1] ? 2 : (l[1] === l[2] ? 0 : (l[0] === l[2] ? 1 : -1));
+      if (s >= 0) { const a = v[s], b = v[(s + 1) % 3], e = v[(s + 2) % 3], m1 = meio(a, b), m2 = meio(e, a); poe(l[s], parte, a, m1, m2); poe(l[(s + 1) % 3], parte, m1, b, e, m1, e, m2); une(m1, m2); }
+      else { const g0 = novo(v), m = [meio(v[0], v[1]), meio(v[1], v[2]), meio(v[2], v[0])]; lig.set(g0, null); for (let q = 0; q < 3; q++) { poe(l[q], parte, v[q], m[q], g0, v[q], g0, m[(q + 2) % 3]); une(g0, m[q]); } }
     }
+    for (let r = 0; r < 14; r++) { const T0 = new Map(); lig.forEach((q, k) => { if (q && q.length === 2) T0.set(k, [0, 1, 2].map(d => P2[k * 3 + d] * 0.5 + (P2[q[0] * 3 + d] + P2[q[1] * 3 + d]) * 0.25)); }); T0.forEach((p3, k) => { P2[k * 3] = p3[0]; P2[k * 3 + 1] = p3[1]; P2[k * 3 + 2] = p3[2]; }); }
+    Object.keys(grupos).forEach(k => { grupos[k] = Uint32Array.from(grupos[k]); });
+    geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(P2), 3)); geo.setAttribute('normal', new THREE.BufferAttribute(new Float32Array(N2), 3)); geo.normalizeNormals(); geo.setAttribute('color', new THREE.BufferAttribute(new Float32Array(C2), 3));
     if (window.MIMIR_GEO_NOVO) { const G = {}; Object.keys(grupos).forEach(k => { G[k] = Uint32Array.from(grupos[k]).buffer; }); window.MIMIR_GEO_NOVO[chaveGeo] = { P: geo.attributes.position.array.slice().buffer, N: geo.attributes.normal.array.slice().buffer, C: geo.attributes.color.array.slice().buffer, G }; }
   }
   const ESP = new THREE.Matrix4().makeScale(-1, 1, 1);

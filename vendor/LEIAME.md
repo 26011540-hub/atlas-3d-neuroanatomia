@@ -13,3 +13,5 @@ Desde 12/12/2026 o site não carrega programa de servidor externo: estas cópias
 
 Bibliotecas baixadas em 10/12/2026, com a autorização do autor do Mímir. Os avisos de licença estão no cabeçalho de cada arquivo.
 Letras baixadas em 24/12/2026, com a autorização do autor, sem modificação. A licença OFL de cada família está ao lado, em `fontes/`.
+
+- `maos/`: MediaPipe Hand Landmarker 0.10.18, do Google (Apache 2.0, `maos/LICENSE`), usado no Modo Mãos. O leitor é `maos-leitor-cc74a7a8.js`, na raiz.

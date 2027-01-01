@@ -7,6 +7,7 @@ import path from 'node:path';
 export const RAIZ = path.resolve(import.meta.dirname, '..');
 export const BASE = 'http://localhost:8765/atlas-3d-neuroanatomia.html';
 const EDGE = ['C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Microsoft/Edge/Application/msedge.exe'].find(f => fs.existsSync(f));
+const PORTA = process.env.MIMIR_PORTA || 9371;   // duas execuções ao mesmo tempo precisam de portas diferentes
 export const espera = t => new Promise(r => setTimeout(r, t));
 
 // ---------- contraste WCAG ----------
@@ -21,10 +22,10 @@ const COR_JS = `window.__cor = sel => { const e = document.querySelector(sel); i
   return { cor: cs.color, fundo: f || 'rgb(255,255,255)' }; };`;
 
 // ---------- navegador ----------
-export async function abrirNavegador() {
+export async function abrirNavegador(extra = []) {   // extra: opções do navegador (câmera falsa, por exemplo)
   const perfil = fs.mkdtempSync(path.join(os.tmpdir(), 'mimir-teste-'));
-  const proc = spawn(EDGE, ['--headless=new', '--remote-debugging-port=9371', '--user-data-dir=' + perfil, '--no-first-run', '--lang=pt-BR', 'about:blank'], { stdio: 'ignore' });
-  let lista; for (let i = 0; i < 80; i++) { try { lista = await (await fetch('http://127.0.0.1:9371/json')).json(); if (lista.some(t => t.type === 'page')) break; } catch (e) {} await espera(250); }
+  const proc = spawn(EDGE, ['--headless=new', '--remote-debugging-port=' + PORTA, '--user-data-dir=' + perfil, '--no-first-run', '--lang=pt-BR', ...extra, 'about:blank'], { stdio: 'ignore' });
+  let lista; for (let i = 0; i < 80; i++) { try { lista = await (await fetch('http://127.0.0.1:' + PORTA + '/json')).json(); if (lista.some(t => t.type === 'page')) break; } catch (e) {} await espera(250); }
   const ws = new WebSocket(lista.find(t => t.type === 'page').webSocketDebuggerUrl); await new Promise(r => ws.onopen = r);
   let n = 0; const esp = {}, reqs = [];
   ws.onmessage = e => { const m = JSON.parse(e.data); if (m.id && esp[m.id]) { esp[m.id](m.result || m); delete esp[m.id]; } if (m.method === 'Network.requestWillBeSent') reqs.push(m.params.request.url); };

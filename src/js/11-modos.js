@@ -22,7 +22,7 @@ function escondeNervo(m) {
   return false;
 }
 /* ===== TRONCO ISOLADO ===== */
-const TI_COR = { mesenc: '#e2b27c', ponte: '#c98a55', bulbo: '#a8714a', medula: '#dcc39d', pedunc: '#d9a26a', colsup: '#ebc08e', colinf: '#e3b583' };
+const TI_COR = { mesenc: '#dfba92', ponte: '#d0a37c', bulbo: '#c08f6c', medula: '#dcc6a6', pedunc: '#d6ad84', colsup: '#e6c6a0', colinf: '#dcb78e' };
 
 /* ===== SEPARAR O CEREBELO DO TRONCO (Prometheus, p. 242, fig. 7.3b) ===== */
 const SEP_OFF = new THREE.Vector3(0, 0.7, -2.6);

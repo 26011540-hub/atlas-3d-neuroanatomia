@@ -48,7 +48,7 @@ const _apTb = applyAppearance;
 applyAppearance = function () { _apTb(); ALLMESH.forEach(m => {
   if (m.userData.mimir) {   // o calibre já está na cor de cada vértice
     const id = m.userData.id, sel = state.sel, on = !!sel && (id === sel || id === selId(sel) || m.userData.pai === sel);
-    const v = META[id].grp === 'ven'; m.material.color.set(on ? (v ? '#d5ecff' : '#ffe0b0') : '#ffffff'); if (on) { m.material.emissive.set(v ? '#2f7dff' : '#ff5a2a'); m.material.emissiveIntensity = 0.55; } return;
+    const v = META[id].grp === 'ven'; m.material.color.set(on ? (v ? '#d5ecff' : '#ffe0b0') : '#ffffff'); if (on && m.userData.nervoM) { m.material.color.set('#ffffff'); m.material.emissive.set(nervoCor(id)); m.material.emissiveIntensity = 0.3; } else if (on) { m.material.emissive.set(v ? '#2f7dff' : '#ff5a2a'); m.material.emissiveIntensity = 0.55; } return;
   }
   if (TB.modo !== 'real' || state.territ) return; if (m.userData.tb && !(state.les && state.les.via === m.userData.id)) m.material.color.set(m.userData.tbCor); }); };
 (function () {

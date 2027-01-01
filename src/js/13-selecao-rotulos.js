@@ -226,7 +226,7 @@ let camAnt = '';
 const PR0 = renderer.getPixelRatio(), PRM = Math.min(PR0, 1.25); let qEsc = Math.min(1, 1.75 / PR0), qAgora = 1, qMed = 16, qMov = 0, qAnt = false;
 function qualidade(t, mexendo, real) {
   if (mexendo) {
-    if (qAnt && real < 400) { qMed += (real - qMed) * 0.2; if (qMed > 36 && PR0 * qEsc > PRM) { qEsc = Math.max(PRM / PR0, qEsc * 0.85); qMed = 24; } }
+    if (qAnt && real < 400) { qMed += (real - qMed) * 0.2; const piso = typeof MAOS !== 'undefined' && MAOS.on ? 0.6 : PRM; if (qMed > 36 && PR0 * qEsc > piso) { qEsc = Math.max(piso / PR0, qEsc * 0.85); qMed = 24; } }
     qMov = t; if (qAgora !== qEsc) { qAgora = qEsc; renderer.setPixelRatio(PR0 * qAgora); }
   } else if (qAgora !== 1 && t - qMov > 180) { qAgora = 1; renderer.setPixelRatio(PR0); marca(); }
   qAnt = mexendo;

@@ -261,3 +261,4 @@ Relatório: `docs/desempenho_veias_nervos.md`. Cortes com faces prontas (`models
 - Redesenho visual (24/12/2026): ficha de referência (títulos marcados em ferrugem, correlação clínica em destaque, referências no pé), linha "Você está em" (`src/js/14-i98-onde.js`), letras locais em `vendor/fontes/` (OFL). Desenho em `docs/superpowers/specs/2026-12-24-redesenho-visual-design.md`, plano em `docs/superpowers/plans/2026-12-24-redesenho-visual.md`. Teste de interface: `node scripts/teste_interface.mjs` (servidor na 8765); capturas em `capturas/redesenho/`.
 - Sombra calculada no Blender (24/12/2026): `docs/sombra_blender.md`. Só muda cor de vértice; refazer se `cortex.glb` ou os GLB do cerebelo mudarem.
 - Materiais e sombra das peças (31/12/2026): `docs/materiais_2026-12-31.md`. Sombra do tronco e dos núcleos em `models/sombra_pecas.*`; refazer se essas malhas mudarem.
+- Tronco, nervos, vias, medula, bolachas e Modo Mãos (31/12/2026): `docs/melhorias_2026-12-31.md`.

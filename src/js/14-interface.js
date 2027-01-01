@@ -104,7 +104,7 @@ function setNervos(modo) {
 }
 $$('[data-nm]').forEach(b => b.addEventListener('click', () => setNervos(b.dataset.nm)));
 // o tronco é inclinado para trás: as vistas ventral e dorsal olham perpendicularmente à sua face (eixo do perfil ventral)
-const TI_VISTA = { ventral: ['anterior', [0, -3.1, -1.5], 15, 0, 1.99], dorsal: ['posterior', [0, -3.0, -2.5], 14, Math.PI, 1.15], lateral: ['lateral', [0, -3.1, -1.9], 16, Math.PI / 2, 1.57] };
+const TI_VISTA = { ventral: ['anterior', [0, -3.3, -1.5], 17.5, 0, 1.99], dorsal: ['posterior', [0, -3.2, -2.5], 16.5, Math.PI, 1.15], lateral: ['lateral', [0, -3.2, -1.9], 17, Math.PI / 2, 1.57] };
 function vistaTronco(v) { const q = TI_VISTA[v]; const hl = state.hideL, hr = state.hideR; setView(q[0]); state.hideL = hl; state.hideR = hr; camGoal.target.set(q[1][0], q[1][1], q[1][2]); camGoal.dist = q[2]; camGoal.theta = q[3]; camGoal.phi = q[4]; $$('[data-tiv]').forEach(b => b.setAttribute('aria-pressed', b.dataset.tiv === v ? 'true' : 'false')); applyVisibility(); }
 function setTroncoIso(on) {
   state.troncoIso = !!on; $('#tiBtn').setAttribute('aria-pressed', on ? 'true' : 'false'); $('#modoExplorar').setAttribute('aria-pressed', on ? 'false' : 'true'); $('#grpVistas').hidden = !!on; $('#tipainel').hidden = !on;

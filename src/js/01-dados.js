@@ -304,7 +304,7 @@ TXT('piramide', { c: 'Lesão da base do bulbo (pirâmide): hemiparesia do lado o
 TXT('colfac', { c: 'Lesão nesta região atinge o núcleo do abducente e as fibras do facial que o contornam: paralisia do reto lateral e paralisia facial periférica do mesmo lado (cap. 19).' });
 M('bracsup', 'Braço do colículo superior', 'stem', '#e6c39c', 'Feixe que liga o colículo superior ao corpo geniculado lateral, visível na face dorsal do mesencéfalo (figura 5.2).', '', '');
 M('bracinf', 'Braço do colículo inferior', 'stem', '#dcb48c', 'Feixe que liga o colículo inferior ao corpo geniculado medial. Faz parte da via auditiva: o colículo inferior projeta ao corpo geniculado medial pelo braço do colículo inferior (cap. 29, p. 276).', '', '');
-M('veusup', 'Véu medular superior', 'stem', '#f1e4d4', 'Fina lâmina de substância branca que constitui a metade cranial do teto do IV ventrículo e se estende entre os dois pedúnculos cerebelares superiores. Na metade caudal, o teto é formado pela tela corioide.', '', '');
+M('veusup', 'Véu medular superior', 'stem', '#e4cdb0', 'Fina lâmina de substância branca que constitui a metade cranial do teto do IV ventrículo e se estende entre os dois pedúnculos cerebelares superiores. Na metade caudal, o teto é formado pela tela corioide.', '', '');
 REF(TE_ITENS.map(q => q[0]).concat(['bracsup', 'bracinf', 'veusup']), 'Machado, Neuroanatomia Funcional, 4ª ed., cap. 5 (Tronco Encefálico e Cerebelo), p. 43-46, figuras 5.1 e 5.2.');
 
 /* ---- ventrículos ---- */

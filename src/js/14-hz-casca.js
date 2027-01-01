@@ -25,6 +25,9 @@ const CASCA_ICONES = {
   reto: '<path d="M12 3v18M8 7l4-4 4 4M4 21h16"/>',
   centro: '<path d="M12 2v5M12 17v5M2 12h5M17 12h5M9 9h6v6H9z"/>',
   real: '<path d="M12 3l8 4.500v9L12 21l-8-4.500v-9zM4 7.500l8 4.500 8-4.500M12 12v9"/>',
+  maos: '<path d="M7 13V6.500l2-1 1 1V4l2-1 2 1v2.500l1-1 2 1V14l1.500-2 1.500 1-3 6.500L15 21h-4l-3-2-4-5.500 1.500-1z"/>',
+  mais: '<path d="M12 5v14M5 12h14"/>',
+  menos: '<path d="M5 12h14"/>',
   bisturi: '<path d="M4 20 15 9l3 3L8 20zM15 9l4-4 1 1-2 6"/>',
   inflar: '<path d="M8.5 6.5h7l2 2v7l-2 2h-7l-2-2v-7zM3 3l3 3M21 3l-3 3M3 21l3-3M21 21l-3-3"/>'
 };
@@ -43,14 +46,14 @@ const CASCA_PORTAS = [
 const CAPA_TXT = () => EN_LIGADO ? {
   tit: 'The brain in 3D, with a source for every piece.', apoio: n => n + ' structures from open anatomical data, with function, blood supply, clinical correlation and the reference for each one.',
   busca: 'Search structure, pathway or syndrome', explorar: 'Explore the brain', foto: 'Lateral view of the brain in Mímir', mods: 'Modules', estudo: 'Study',
-  m: { explorar: ['Explore the brain', 'Gyri, nuclei, vessels and nerves'], cortes: ['Coronal slices', 'The 12 Unicamp slices'], tronco: ['Brainstem', 'From midbrain to medulla'], medula: ['Spinal cord', 'Tracts, segments and lesions'], cerebelo: ['Cerebellum', 'Lobules, fissures and pathways'] }
+  m: { explorar: ['Explore the brain', 'Gyri, nuclei, vessels and nerves'], cortes: ['Coronal slices', 'The 12 Unicamp slices'], tronco: ['Brainstem', 'From midbrain to medulla'], medula: ['Spinal cord', 'Tracts, segments and lesions'], cerebelo: ['Cerebellum', 'Lobules, fissures and pathways'], maos: ['With your hands', 'Webcam gestures, full screen'] }
 } : {
   tit: 'O encéfalo em 3D, com fonte em cada peça.', apoio: n => n + ' estruturas de dados anatômicos abertos, com função, irrigação, correlação clínica e a referência de cada uma.',
   busca: 'Buscar estrutura, via ou síndrome', explorar: 'Explorar o encéfalo', foto: 'Vista lateral do encéfalo no Mímir', mods: 'Módulos', estudo: 'Estudar',
-  m: { explorar: ['Explorar o encéfalo', 'Giros, núcleos, vasos e nervos'], cortes: ['Cortes coronais', 'As 12 bolachas da Unicamp'], tronco: ['Tronco encefálico', 'Do mesencéfalo ao bulbo'], medula: ['Medula espinal', 'Tratos, segmentos e lesões'], cerebelo: ['Cerebelo', 'Lóbulos, fissuras e vias'] }
+  m: { explorar: ['Explorar o encéfalo', 'Giros, núcleos, vasos e nervos'], cortes: ['Cortes coronais', 'As 12 bolachas da Unicamp'], tronco: ['Tronco encefálico', 'Do mesencéfalo ao bulbo'], medula: ['Medula espinal', 'Tratos, segmentos e lesões'], cerebelo: ['Cerebelo', 'Lóbulos, fissuras e vias'], maos: ['Com as mãos', 'Gestos pela câmera, em tela cheia'] }
 };
 // endereços por extenso, entre aspas duplas: o arquivo único (scripts/arquivo_unico.mjs) os troca pela imagem embutida
-const CAPA_IMG = { explorar: "icones/capa/explorar.webp", cortes: "icones/capa/cortes.webp", tronco: "icones/capa/tronco.webp", medula: "icones/capa/medula.webp", cerebelo: "icones/capa/cerebelo.webp" };
+const CAPA_IMG = { explorar: "icones/capa/explorar.webp", cortes: "icones/capa/cortes.webp", tronco: "icones/capa/tronco.webp", medula: "icones/capa/medula.webp", cerebelo: "icones/capa/cerebelo.webp", maos: "icones/capa/maos.webp" };
 // a lista de lições some enquanto uma lição está aberta: guarda o maior número já visto
 let CAPA_NLIC = 0;
 function capaNLicoes() { const n = document.querySelectorAll('[data-ti][data-li]').length; if (n > CAPA_NLIC) CAPA_NLIC = n; return CAPA_NLIC; }
@@ -58,6 +61,7 @@ const CASCA_MODO = { explorar: 'modoExplorar', cortes: 'bolBtn', tronco: 'tiBtn'
 
 // ---- ir para uma porta
 function cascaIr(k) {
+  if (k === 'maos') { maosAbrir(); return; }   // 14-hz7-maos2-tela.js
   cascaInicio(false);
   if (CASCA_MODO[k]) { const b = document.getElementById(CASCA_MODO[k]); if (b && b.getAttribute('aria-pressed') !== 'true') b.click(); try { localStorage.setItem('mimir-ultimo', k); } catch (e) {} if (cascaCel()) cascaFolha(k === 'explorar' ? 'baixa' : 'baixa'); return; }
   const aba = k === 'teste' ? 'quizP' : 'licP', t = document.querySelector('[data-panel=' + aba + ']');
@@ -89,7 +93,7 @@ function cascaMontarInicio() {
     '<section class="ini-destaque"><div class="ini-dtx"><h1>' + T.tit + '</h1><p class="ini-apoio">' + T.apoio(Object.keys(META).length) + '</p>' +
     '<div class="ini-bts">' + (cont ? cont + '<button type="button" class="ini-sec" data-porta="explorar">' + T.explorar + '</button>' : '<button type="button" class="ini-principal" data-porta="explorar">' + T.explorar + '</button>') + '</div></div>' +
     '<img class="ini-foto" src="icones/capa/destaque.webp" alt="' + T.foto + '" width="1200" height="800" decoding="async"></section>' +
-    '<section class="ini-mods" aria-label="' + T.mods + '">' + ['explorar', 'cortes', 'tronco', 'medula', 'cerebelo'].map(mod).join('') + '</section>' +
+    '<section class="ini-mods" aria-label="' + T.mods + '">' + ['explorar', 'cortes', 'tronco', 'medula', 'cerebelo'].concat(MAOS_TEM ? 'maos' : []).map(mod).join('') + '</section>' +
     '<section class="ini-estudo" aria-label="' + T.estudo + '"><div class="ini-acoes">' + porta('estudar') + porta('teste') + '<div class="ini-app" id="iniApp"></div></div>' +
     (nErr ? '<p class="ini-rev">Você tem ' + nErr + ' estrutura' + (nErr > 1 ? 's' : '') + ' para revisar no teste.</p>' : '') + '</section>' +
     '<footer class="ini-pe"><span class="ini-autor">Mímir © 2026 <b>' + AUTOR + '</b> · <a href="' + MIMIR_DOI + '" target="_blank" rel="noopener">DOI</a></span><div class="ini-cita" id="iniCita" hidden></div><p class="ini-fontes">Modelos 3D de dados abertos. Cerebelo: <a href="https://doi.org/10.1073/pnas.2002896117" target="_blank" rel="noopener">Sereno et al., PNAS 2020</a> (<a href="https://mri.sdsu.edu/sereno/cereb/data" target="_blank" rel="noopener">dados</a>). Córtex: <a href="https://brainder.org/brain-for-blender/" target="_blank" rel="noopener">Brain for Blender</a>.</p></footer></div>';
@@ -127,7 +131,7 @@ function cascaMontarNav() {
     const ini = document.createElement('button'); ini.type = 'button'; ini.className = 'chipbtn ic'; ini.title = 'Início'; ini.setAttribute('aria-label', 'Início'); ini.innerHTML = cascaIcone('inicio'); ini.addEventListener('click', () => cascaInicio(true)); modo.prepend(ini);
   }
   const g = document.createElement('div'); g.className = 'grupo casca-dir'; g.setAttribute('role', 'group'); g.setAttribute('aria-label', 'Busca e painel');
-  g.innerHTML = '<button type="button" class="chipbtn" id="cascaBuscar" title="Buscar estrutura (tecla /)">' + cascaIcone('buscar') + '<span>Buscar</span></button><button type="button" class="chipbtn" id="cascaPainel" aria-pressed="true" title="Mostrar ou recolher o painel">' + cascaIcone('painel') + '<span>Painel</span></button><button type="button" class="chipbtn" data-cheia title="Tela cheia (tecla F)">' + cascaIcone('cheia') + '<span>Tela cheia</span></button>';
+  g.innerHTML = '<button type="button" class="chipbtn" id="cascaBuscar" title="Buscar estrutura (tecla /)">' + cascaIcone('buscar') + '<span>Buscar</span></button><button type="button" class="chipbtn" id="cascaPainel" aria-pressed="true" title="Mostrar ou recolher o painel">' + cascaIcone('painel') + '<span>Painel</span></button><button type="button" class="chipbtn" data-cheia title="Tela cheia (tecla F)">' + cascaIcone('cheia') + '<span>Tela cheia</span></button>' + (MAOS_TEM ? '<button type="button" class="chipbtn" id="maosBtn" title="Controlar o modelo com as mãos, pela câmera">' + cascaIcone('maos') + '<span>Mãos</span></button>' : '');
   // à direita: Buscar e Painel; embaixo, a forma do modelo (14-h3-modelo.js)
   const col = document.createElement('div'); col.className = 'casca-col'; col.appendChild(g);
   const mo = document.createElement('div'); mo.className = 'grupo casca-modelo'; mo.setAttribute('role', 'group'); mo.setAttribute('aria-label', 'Forma do modelo');
@@ -138,6 +142,7 @@ function cascaMontarNav() {
   const verMo = () => { mo.hidden = ['bolBtn', 'tiBtn', 'medBtn', 'cbBtn'].some(id => { const b = document.getElementById(id); return b && b.getAttribute('aria-pressed') === 'true'; }); };
   ['modoExplorar', 'bolBtn', 'tiBtn', 'medBtn', 'cbBtn'].forEach(id => { const b = document.getElementById(id); if (b) new MutationObserver(verMo).observe(b, { attributes: true, attributeFilter: ['aria-pressed'] }); }); verMo();
   if (MODELO.modo === 'esquematico') setModelo('esquematico');
+  if (MAOS_TEM) g.querySelector('#maosBtn').addEventListener('click', () => cascaIr('maos'));
   g.querySelector('#cascaBuscar').addEventListener('click', () => cascaBusca(true));
   g.querySelector('#cascaPainel').addEventListener('click', e => { const app = document.querySelector('.app'), sem = !app.classList.toggle('sem-painel'); e.currentTarget.setAttribute('aria-pressed', sem ? 'true' : 'false'); setTimeout(marca, 50); });
   // o botão de navegação acompanha o modo ativo

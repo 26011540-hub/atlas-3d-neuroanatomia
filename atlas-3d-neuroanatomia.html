@@ -609,7 +609,7 @@ abbr.termo:hover::after, abbr.termo:focus::after { content: attr(data-def); posi
 .ini-principal:hover, .ini-continuar:hover { filter: brightness(1.08); }
 .ini-sec:hover { border-color: var(--accent); }
 .ini-foto { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 12px; background: #0f171d; }
-.ini-mods { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+.ini-mods { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
 .ini-mod { display: flex; flex-direction: column; min-height: 120px; padding: 0 0 12px; overflow: hidden; text-align: left; font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 10px; cursor: pointer; }
 .ini-mini { display: block; aspect-ratio: 4 / 3; background: #0f171d; overflow: hidden; }   /* o quadro mantém a altura mesmo se a imagem não carregar */
 .ini-mini img { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -641,8 +641,8 @@ abbr.termo:hover::after, abbr.termo:focus::after { content: attr(data-def); posi
   .ini-destaque h1 { font-size: 30px; }
   .ini-apoio { font-size: 15.5px; margin: 8px 0 16px; }
   .ini-mods { grid-template-columns: 1fr 1fr; gap: 8px; }
-  .ini-mod:last-child { grid-column: 1 / -1; }
-  .ini-mod:last-child .ini-mini { aspect-ratio: 16 / 9; }
+  .ini-mod:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .ini-mod:last-child:nth-child(odd) .ini-mini { aspect-ratio: 16 / 9; }
   .ini-acoes { flex-direction: column; gap: 8px; }
   .ini-pe .ini-links { flex-basis: 100%; margin: 0 0 4px; }
 }
@@ -872,6 +872,79 @@ body.imersivo .fontesbar { position: fixed; left: 0; right: 0; bottom: 0; height
 .onde-estou b { color: var(--hud-ink); font-weight: 600; }
 .onde-estou .sep { white-space: pre; opacity: .7; }
 @media (max-width: 700px) { .onde-estou .p:not(:last-child), .onde-estou .sep { display: none; } }
+
+/* ===== Nomes nas laterais e barras de escolha (14-hz9-laterais.js) ===== */
+.latbarra { position: absolute; left: 0; right: 0; width: fit-content; margin: 0 auto; bottom: 40px; z-index: 5; display: flex; align-items: center; gap: 4px; max-width: calc(100% - 20px); overflow-x: auto; padding: 6px 8px; border-radius: var(--hud-raio); background: var(--hud-bg); color: var(--hud-ink); border: 1px solid var(--hud-line); scrollbar-width: none; }
+.latbarra[hidden] { display: none; }
+.latbarra b { font: 600 12.5px var(--f-body); margin: 0 6px 0 4px; }
+.latbarra button { flex: none; min-width: 34px; min-height: 32px; padding: 4px 9px; border: 1px solid transparent; border-bottom: 3px solid var(--c, transparent); border-radius: 7px; background: transparent; color: inherit; font: 600 13px var(--f-body); cursor: pointer; }
+.latbarra button:hover { background: rgba(255, 255, 255, .08); }
+.latbarra button[aria-pressed="true"] { background: var(--escolhido); color: var(--escolhido-tinta); }
+.stage.tem-latbarra .legtec { display: none; }
+body.com-maos .laterais, body.com-maos .latbarra, body.imersivo .latbarra { display: none !important; }
+@media (max-width: 899px) { .latbarra { bottom: 66px; } .latbarra b { display: none; } }
+
+/* ===== Modo Mãos (14-hz7-maos*.js): palco inteiro, câmera ao fundo e comandos grandes, em cima, onde a mão inteira cabe na imagem ===== */
+.ini-mod b, .ini-mod small { overflow-wrap: anywhere; }
+.maos, .maos-video { display: none; }
+body.com-maos .maos { display: block; position: absolute; inset: 0; z-index: 20; pointer-events: none; color: #f1e9db; font-family: var(--f-body); }
+.maos [hidden] { display: none !important; }
+body.com-maos .maos-video { display: block; position: absolute; right: 0; bottom: 0; width: 2px; height: 2px; opacity: .01; pointer-events: none; }
+body.com-maos .stage { background: #0f1a1f; }
+body.com-maos .stage :is(.flut, .tipainel, .tc2d, .cbficha, .tela-nome, .tip, .bistbar, .assina, .aviso-en, .hint, #bolori, .legtec) { display: none !important; }
+body.com-maos .inicio, body.com-maos .busca { display: none !important; }
+body.com-maos .stage #bolpainel:not([hidden]) { display: block !important; visibility: hidden; top: auto; bottom: 0; height: 66px; min-height: 0; padding: 0; overflow: hidden; }   /* invisível, mas ainda diz à fatia onde o rodapé começa */
+.maos-tinta { position: absolute; inset: 0; width: 100%; height: 100%; }
+.maos:not(.viva) > :not(.maos-porta) { display: none !important; }
+.maos-topo { position: absolute; top: max(28px, 5%); left: 50%; transform: translateX(-50%); display: flex; align-items: stretch; gap: 8px; max-width: calc(100% - 24px); }
+.maos-sep { width: 20px; flex: none; }
+.maos-b { --f: 0; pointer-events: auto; position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; width: 100px; min-height: 76px; padding: 8px 6px; border-radius: 12px; border: 2px solid rgba(241, 233, 219, .28); background: rgba(13, 24, 29, .86); color: #f1e9db; font: 600 15px/1.1 var(--f-body); cursor: pointer; }
+.maos-b svg { width: 26px; height: 26px; }
+.maos-b span, .maos-b svg { position: relative; z-index: 1; }
+.maos-b::before { content: ""; position: absolute; inset: 0; background: #1b7787; transform-origin: 0 50%; transform: scaleX(0); }
+.maos-b.sob::before { transform: scaleX(var(--f)); }
+.maos-b.sob, .maos-b:hover { border-color: #f1e9db; }
+.maos-b[aria-pressed="true"] { background: #52c6d6; border-color: #52c6d6; color: #06222a; }
+.maos-alvo { position: absolute; left: 0; top: 0; max-width: min(420px, 80%); padding: 7px 14px; border-radius: 9px; background: #f1e9db; color: #14262f; font: 700 19px/1.2 var(--f-display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.maos-ficha { position: absolute; left: 28px; bottom: 26px; max-width: min(460px, calc(100% - 56px)); padding: 16px 20px 18px; border-radius: 12px; background: rgba(13, 24, 29, .9); }
+.maos-ficha b { display: block; font: 700 30px/1.1 var(--f-display); letter-spacing: -.02em; text-wrap: balance; }
+.maos-ficha p { margin: 8px 0 0; font-size: 17px; line-height: 1.42; color: #c9d5d8; }
+.maos-dica { position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 10px; max-width: min(620px, calc(100% - 32px)); padding: 10px 22px; border-radius: 12px; background: #f1e9db; color: #14262f; text-align: center; }
+.maos-dica p { margin: 0; font: 600 20px/1.25 var(--f-display); text-wrap: balance; }
+.maos-dica:not(.treino) :is(ol, button) { display: none; }
+.maos-dica button { pointer-events: auto; padding: 4px 8px; font: 600 14px var(--f-body); color: #14262f; background: none; border: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.maos-pontos { display: flex; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.maos-pontos li { width: 30px; height: 5px; border-radius: 3px; background: rgba(20, 38, 47, .2); } .maos-pontos .foi { background: #0d6b7c; } .maos-pontos .aqui { background: #14262f; }
+@media (min-width: 1240px) { .maos-ficha:not([hidden]) ~ .maos-dica { left: 500px; transform: none; max-width: calc(100% - 870px); } }
+@media (max-width: 1239px) { .maos-ficha:not([hidden]) ~ .maos-dica { bottom: auto; top: calc(max(28px, 5%) + 96px); } }
+.maos-canto { position: absolute; right: 24px; bottom: 22px; display: flex; align-items: center; gap: 8px; font-size: 14px; color: #c9d5d8; font-variant-numeric: tabular-nums; }
+.maos-canto button { pointer-events: auto; min-height: 36px; padding: 6px 12px; border-radius: 9px; border: 1px solid rgba(241, 233, 219, .28); background: rgba(13, 24, 29, .86); color: #f1e9db; font: 600 14px var(--f-body); cursor: pointer; }
+.maos-canto .maos-med { padding-right: 6px; } .maos-canto { flex-wrap: wrap; justify-content: flex-end; max-width: 420px; } .maos-diag { order: 9; flex-basis: 100%; text-align: right; font-size: 12.5px; opacity: .8; }
+.maos-placa { margin: 18px 0 0; font-size: 12.5px; color: #8fa3ab; }
+.maos-porta { position: absolute; inset: 0; z-index: 2; pointer-events: auto; overflow: auto; display: grid; background: #0f1a1f; }
+.maos-caixa { box-sizing: border-box; width: min(1080px, 100%); margin: auto; padding: 32px 28px; }
+.maos-caixa h2 { margin: 0; font: 700 clamp(32px, 4.6vw, 54px)/1.04 var(--f-display); letter-spacing: -.03em; }
+.maos-sub { margin: 14px 0 0; max-width: 60ch; font-size: 18px; line-height: 1.45; color: #c9d5d8; }
+.maos-gestos { list-style: none; margin: 30px 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px; }
+.maos-gestos canvas { display: block; width: min(230px, 100%); height: auto; margin: 0 0 8px -18px; }
+.maos-gestos b { display: block; font: 600 19px/1.2 var(--f-display); } .maos-gestos small { display: block; margin-top: 3px; font-size: 15.5px; line-height: 1.35; color: #c9d5d8; }
+.maos-acoes { display: flex; flex-wrap: wrap; gap: 10px; }
+.maos-ligar, .maos-volta { min-height: 52px; padding: 12px 26px; border-radius: 11px; font: 700 18px var(--f-body); cursor: pointer; border: 2px solid #52c6d6; background: #52c6d6; color: #06222a; }
+.maos-ligar:disabled { opacity: .55; cursor: default; }
+.maos-volta { background: none; border-color: rgba(241, 233, 219, .35); color: #f1e9db; }
+.maos :is(button):focus-visible { outline: 3px solid #f1e9db; outline-offset: 3px; }
+.maos-estado { margin: 16px 0 0; min-height: 1.45em; font-size: 16px; line-height: 1.45; color: #c9d5d8; }
+.maos-barra { margin-top: 10px; height: 6px; max-width: 420px; border-radius: 3px; background: rgba(241, 233, 219, .18); overflow: hidden; } .maos-barra i { display: block; height: 100%; width: 0; border-radius: 3px; background: #52c6d6; }
+@media (max-width: 820px) {
+  .maos-topo { flex-wrap: wrap; justify-content: center; top: calc(10px + env(safe-area-inset-top)); width: calc(100% - 16px); max-width: none; gap: 6px; } .maos-sep { display: none; }
+  .maos-b { width: calc(25% - 5px); min-height: 60px; font-size: 13px; gap: 4px; } .maos-b svg { width: 22px; height: 22px; }
+  .maos-ficha { left: 12px; right: 12px; bottom: 64px; max-width: none; padding: 12px 16px; } .maos-ficha b { font-size: 23px; } .maos-ficha p { font-size: 15.5px; }
+  .maos-dica { bottom: 64px; width: calc(100% - 24px); box-sizing: border-box; } .maos-dica p { font-size: 17px; } .maos-ficha:not([hidden]) ~ .maos-dica { top: 160px; }
+  .maos-canto { left: 12px; right: 12px; bottom: 12px; max-width: none; } .maos-diag { display: none; } .maos-canto .maos-med { flex: 1; }
+  .maos-caixa { padding: 24px 18px; } .maos-gestos { grid-template-columns: 1fr; gap: 14px; margin: 20px 0; } .maos-gestos li { display: grid; grid-template-columns: 110px 1fr; column-gap: 14px; align-content: center; } .maos-gestos canvas { grid-row: 1 / 3; margin: 0; } .maos-gestos b { align-self: end; } .maos-sub { font-size: 16px; }
+}
+.laterais .sagrot.dir { max-width: 168px; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 600px) { .latbarra { gap: 1px; padding: 5px; } .latbarra button[data-lnc] { min-width: 26px; padding: 4px 2px; font-size: 12px; } }
 </style>
 
 <div class="app">
@@ -1057,6 +1130,7 @@ body.imersivo .fontesbar { position: fixed; left: 0; right: 0; bottom: 0; height
         <ul>
           <li><a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> r128 e GLTFLoader (licença MIT).</li>
           <li><a href="https://github.com/zeux/meshoptimizer" target="_blank" rel="noopener">meshoptimizer</a>, de Arseny Kapoulkine (licença MIT), usado na conversão das malhas.</li>
+          <li><a href="https://ai.google.dev/edge/mediapipe/solutions/vision/hand_landmarker" target="_blank" rel="noopener">MediaPipe Hand Landmarker</a> 0.10.18, do Google (licença Apache 2.0), usado no modo Mãos para ler os gestos. Roda no próprio aparelho.</li>
         </ul>
       </div>
     </div>
@@ -1386,7 +1460,7 @@ TXT('piramide', { c: 'Lesão da base do bulbo (pirâmide): hemiparesia do lado o
 TXT('colfac', { c: 'Lesão nesta região atinge o núcleo do abducente e as fibras do facial que o contornam: paralisia do reto lateral e paralisia facial periférica do mesmo lado (cap. 19).' });
 M('bracsup', 'Braço do colículo superior', 'stem', '#e6c39c', 'Feixe que liga o colículo superior ao corpo geniculado lateral, visível na face dorsal do mesencéfalo (figura 5.2).', '', '');
 M('bracinf', 'Braço do colículo inferior', 'stem', '#dcb48c', 'Feixe que liga o colículo inferior ao corpo geniculado medial. Faz parte da via auditiva: o colículo inferior projeta ao corpo geniculado medial pelo braço do colículo inferior (cap. 29, p. 276).', '', '');
-M('veusup', 'Véu medular superior', 'stem', '#f1e4d4', 'Fina lâmina de substância branca que constitui a metade cranial do teto do IV ventrículo e se estende entre os dois pedúnculos cerebelares superiores. Na metade caudal, o teto é formado pela tela corioide.', '', '');
+M('veusup', 'Véu medular superior', 'stem', '#e4cdb0', 'Fina lâmina de substância branca que constitui a metade cranial do teto do IV ventrículo e se estende entre os dois pedúnculos cerebelares superiores. Na metade caudal, o teto é formado pela tela corioide.', '', '');
 REF(TE_ITENS.map(q => q[0]).concat(['bracsup', 'bracinf', 'veusup']), 'Machado, Neuroanatomia Funcional, 4ª ed., cap. 5 (Tronco Encefálico e Cerebelo), p. 43-46, figuras 5.1 e 5.2.');
 
 /* ---- ventrículos ---- */
@@ -1843,12 +1917,12 @@ THREE.ShaderChunk.lights_fragment_end += `
   reflectedLight.indirectSpecular += vec3( 0.93, 0.97, 1.0 ) * painel * umido * umido * 0.3;
 #ifndef LUZ_ORIGINAL   // o cerebelo do Sereno fica com a luz de antes (pedido do autor, 31/12/2026)
   // tecido mole: a luz entra um pouco e sai morna na passagem para a sombra (direção da luz principal, no espaço da câmera)
-  float nl = dot( vN, vec3( -0.5365, 0.6796, 0.5007 ) ), passagem = smoothstep( -0.4, 0.05, nl ) * ( 1.0 - smoothstep( 0.05, 0.5, nl ) );
+  float nl = dot( vN, vec3( -0.5365, 0.6796, 0.5007 ) ), passagem = max( 0.0, 1.0 - 2.6 * abs( nl - 0.05 ) );
   reflectedLight.indirectDiffuse += diffuseColor.rgb * vec3( 0.13, 0.06, 0.045 ) * passagem;
   // ombro suave: a soma das luzes passa de 1 e cortava a cor (o azul virava ciano, o branco perdia o relevo). Comprime só o que
   // passa de 0,6, na mesma proporção nos três canais, para o matiz continuar o da legenda
   vec3 somaD = reflectedLight.directDiffuse + reflectedLight.indirectDiffuse; float pico = max( somaD.r, max( somaD.g, somaD.b ) );
-  if ( pico > 0.6 ) { float k = ( 0.6 + 0.34 * ( 1.0 - exp( - ( pico - 0.6 ) / 0.34 ) ) ) / pico; reflectedLight.directDiffuse *= k; reflectedLight.indirectDiffuse *= k; }
+  float d6 = max( 0.0, pico - 0.6 ), k6 = ( min( pico, 0.6 ) + 0.42 * d6 / ( d6 + 0.42 ) ) / max( pico, 0.001 ); reflectedLight.directDiffuse *= k6; reflectedLight.indirectDiffuse *= k6;
 #endif
 }
 #endif
@@ -2439,7 +2513,7 @@ marcaT('envelopes');
   const PARTES = ['mesenc', 'ponte', 'bulbo'], Q = [], T = [], TAG = [], solda = new Map();
   // tudo abaixo (solda, refinamento, suavização, acidentes, divisão em peças: ~1 s) fica guardado no aparelho (IndexedDB,
   // 15-carga.js) depois da primeira abertura. Aumentar _v se mudar qualquer passo do cálculo.
-  const chaveGeo = 'tronco' + PARTES.map(id => ITEMS[id].meshes[0].geometry.attributes.position.count).join('-') + (window.matchMedia && matchMedia('(pointer: coarse)').matches ? 't' : 'm') + '_v2';
+  const chaveGeo = 'tronco' + PARTES.map(id => ITEMS[id].meshes[0].geometry.attributes.position.count).join('-') + (window.matchMedia && matchMedia('(pointer: coarse)').matches ? 't' : 'm') + '_v3';
   const guardado = window.MIMIR_GEO && window.MIMIR_GEO[chaveGeo], temCache = !!(guardado && guardado.P && guardado.N && guardado.C && guardado.G);
   if (!temCache) {
     PARTES.forEach((id, pi) => {
@@ -2495,7 +2569,7 @@ marcaT('envelopes');
         d += ax < 0.36 ? -0.13 * (1 - (ax / 0.36) ** 2) : 0; d += sul(ax - 0.4, 0.04, 0.05);
         L = ax < 0.36 ? 'fossaip' : (ax < 0.45 ? 'sulmedped' : null);
       } else if (ventral && i < 21.7) {   // ponte, face ventral
-        d += sul(ax, 0.07, 0.05) + 0.012 * (0.5 + 0.5 * Math.cos(2 * Math.PI * i / 0.55)) * -1 * smooth(0.08, 0.2, ax);
+        d += sul(ax, 0.07, 0.05) + 0.011 * (0.5 + 0.5 * Math.cos(2 * Math.PI * i / 0.55 + 1.6 * Math.sin(ax * 3.1 + i * 0.35) + 0.9 * Math.sin(ax * 7.3 - i * 0.8))) * -1 * smooth(0.08, 0.2, ax);
         L = ax < 0.08 ? 'sulbas' : 'baseponte';
       }
       if (ventral && i > 21.3 && i < 22.8 && ax < 1.35) { d += sul((i - 22) * 0.2, 0.05, 0.07); if (Math.abs(i - 22) < 0.35) L = 'sulbp'; }
@@ -2539,13 +2613,25 @@ marcaT('envelopes');
       const sh = Math.max(0.5, Math.min(1, 0.96 + d * 3)); cor[k * 3] = cor[k * 3 + 1] = cor[k * 3 + 2] = sh;
     }
     geo.attributes.position.needsUpdate = true; geo.computeVertexNormals(); geo.setAttribute('color', new THREE.BufferAttribute(cor, 3));
-    // 6. separa por acidente e por parte (mesencéfalo, ponte, bulbo)
+    // 6. separa por acidente e por parte (mesencéfalo, ponte, bulbo). A divisa corta os triângulos pelo meio das arestas e depois é
+    // alisada: antes cada triângulo ia inteiro para um lado, e toda divisa saía em dente de serra
     grupos = {};
+    for (let r = 0; r < 2; r++) { const L0 = lab.slice(); for (let k = 0; k < n; k++) { if (/^(sul|fis)/.test(L0[k] || '')) continue; const q = {}; let m = null; viz[k].forEach(o => { const l = L0[o] || ''; q[l] = (q[l] || 0) + 1; if (!m || q[l] > q[m]) m = l; }); if (m !== null && m !== (L0[k] || '') && !/^(sul|fis)/.test(m) && q[m] > viz[k].length * 0.66) lab[k] = m || null; } }   // vértice sozinho no meio de outra região
+    const P2 = Array.from(P), N2 = Array.from(geo.attributes.normal.array), C2 = Array.from(cor), corte = new Map(), lig = new Map();
+    const novo = vs => { const r = P2.length / 3; for (let d = 0; d < 3; d++) { let a = 0, b = 0, e = 0; vs.forEach(k => { a += P2[k * 3 + d]; b += N2[k * 3 + d]; e += C2[k * 3 + d]; }); P2.push(a / vs.length); N2.push(b / vs.length); C2.push(e / vs.length); } return r; };
+    const meio = (a, b) => { const key = a < b ? a * K + b : b * K + a; let r = corte.get(key); if (r === undefined) { r = novo([a, b]); corte.set(key, r); if (borda[a] && borda[b]) lig.set(r, null); } return r; };
+    const une = (a, b) => [[a, b], [b, a]].forEach(([u, w]) => { const q = lig.get(u); if (q === null) return; if (q) q.push(w); else lig.set(u, [w]); });
+    const poe = (L, parte, ...v3) => { const key = (L || parte) + '|' + parte; (grupos[key] = grupos[key] || []).push(...v3); };
     for (let t = 0; t < I.length; t += 3) {
-      const parte = PARTES[tag[t / 3]], ls = [lab[I[t]], lab[I[t + 1]], lab[I[t + 2]]];
-      const L = ls[0] && ls[0] === ls[1] ? ls[0] : (ls[1] && ls[1] === ls[2] ? ls[1] : (ls[0] && ls[0] === ls[2] ? ls[0] : ls[0]));
-      const key = (L || parte) + '|' + parte; (grupos[key] = grupos[key] || []).push(I[t], I[t + 1], I[t + 2]);
+      const parte = PARTES[tag[t / 3]], v = [I[t], I[t + 1], I[t + 2]], l = v.map(k => lab[k] || '');
+      if (l[0] === l[1] && l[1] === l[2]) { poe(l[0], parte, ...v); continue; }
+      const s = l[0] === l[1] ? 2 : (l[1] === l[2] ? 0 : (l[0] === l[2] ? 1 : -1));
+      if (s >= 0) { const a = v[s], b = v[(s + 1) % 3], e = v[(s + 2) % 3], m1 = meio(a, b), m2 = meio(e, a); poe(l[s], parte, a, m1, m2); poe(l[(s + 1) % 3], parte, m1, b, e, m1, e, m2); une(m1, m2); }
+      else { const g0 = novo(v), m = [meio(v[0], v[1]), meio(v[1], v[2]), meio(v[2], v[0])]; lig.set(g0, null); for (let q = 0; q < 3; q++) { poe(l[q], parte, v[q], m[q], g0, v[q], g0, m[(q + 2) % 3]); une(g0, m[q]); } }
     }
+    for (let r = 0; r < 14; r++) { const T0 = new Map(); lig.forEach((q, k) => { if (q && q.length === 2) T0.set(k, [0, 1, 2].map(d => P2[k * 3 + d] * 0.5 + (P2[q[0] * 3 + d] + P2[q[1] * 3 + d]) * 0.25)); }); T0.forEach((p3, k) => { P2[k * 3] = p3[0]; P2[k * 3 + 1] = p3[1]; P2[k * 3 + 2] = p3[2]; }); }
+    Object.keys(grupos).forEach(k => { grupos[k] = Uint32Array.from(grupos[k]); });
+    geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(P2), 3)); geo.setAttribute('normal', new THREE.BufferAttribute(new Float32Array(N2), 3)); geo.normalizeNormals(); geo.setAttribute('color', new THREE.BufferAttribute(new Float32Array(C2), 3));
     if (window.MIMIR_GEO_NOVO) { const G = {}; Object.keys(grupos).forEach(k => { G[k] = Uint32Array.from(grupos[k]).buffer; }); window.MIMIR_GEO_NOVO[chaveGeo] = { P: geo.attributes.position.array.slice().buffer, N: geo.attributes.normal.array.slice().buffer, C: geo.attributes.color.array.slice().buffer, G }; }
   }
   const ESP = new THREE.Matrix4().makeScale(-1, 1, 1);
@@ -2681,7 +2767,7 @@ function artGeo(ramos, veia, corDe) {
   ramos.forEach(q => {
     P.length = 0; const R = []; for (let i = 0; i < q.length; i += 4) { P.push(V(q[i] / 200, q[i + 1] / 200, q[i + 2] / 200)); R.push(q[i + 3] / 2000); }
     const n = P.length, rm = Math.max(...R), lados = rm < 0.03 ? 5 : (rm < 0.07 ? 7 : (rm < 0.12 ? 10 : 14)), b0 = pos.length / 3;
-    const anel = (p, r, t, k) => { const q0 = Math.max(r, R[Math.min(k, n - 1)]), c = corDe ? corDe(q0) : artCor(q0, veia); for (let j = 0; j < lados; j++) { const a = j / lados * 2 * Math.PI, x = Math.cos(a), y = Math.sin(a), nx = x * U.x + y * W.x, ny = x * U.y + y * W.y, nz = x * U.z + y * W.z; pos.push(p.x + r * nx, p.y + r * ny, p.z + r * nz); nor.push(nx + t * T.x, ny + t * T.y, nz + t * T.z); cor.push(c.r, c.g, c.b); } };
+    const anel = (p, r, t, k) => { const q0 = Math.max(r, R[Math.min(k, n - 1)]), c = corDe ? corDe(q0) : artCor(q0, veia); for (let j = 0; j < lados; j++) { const a = j / lados * 2 * Math.PI, x = Math.cos(a), y = Math.sin(a), nx = x * U.x + y * W.x, ny = x * U.y + y * W.y, nz = x * U.z + y * W.z; pos.push(p.x + r * nx, p.y + r * ny, p.z + r * nz); nor.push(nx + t * T.x, ny + t * T.y, nz + t * T.z); const f = corDe && lados > 6 && j % 2 ? 0.84 : 1; cor.push(c.r * f, c.g * f, c.b * f); } };   // nervo: fascículos
     for (let i = 0; i < n; i++) {
       T.subVectors(P[Math.min(n - 1, i + 1)], P[Math.max(0, i - 1)]).normalize();
       if (!i) U.set(Math.abs(T.y) < 0.9 ? 0 : 1, Math.abs(T.y) < 0.9 ? 1 : 0, 0);
@@ -3247,7 +3333,7 @@ function escondeNervo(m) {
   return false;
 }
 /* ===== TRONCO ISOLADO ===== */
-const TI_COR = { mesenc: '#e2b27c', ponte: '#c98a55', bulbo: '#a8714a', medula: '#dcc39d', pedunc: '#d9a26a', colsup: '#ebc08e', colinf: '#e3b583' };
+const TI_COR = { mesenc: '#dfba92', ponte: '#d0a37c', bulbo: '#c08f6c', medula: '#dcc6a6', pedunc: '#d6ad84', colsup: '#e6c6a0', colinf: '#dcb78e' };
 
 /* ===== SEPARAR O CEREBELO DO TRONCO (Prometheus, p. 242, fig. 7.3b) ===== */
 const SEP_OFF = new THREE.Vector3(0, 0.7, -2.6);
@@ -3898,7 +3984,7 @@ let camAnt = '';
 const PR0 = renderer.getPixelRatio(), PRM = Math.min(PR0, 1.25); let qEsc = Math.min(1, 1.75 / PR0), qAgora = 1, qMed = 16, qMov = 0, qAnt = false;
 function qualidade(t, mexendo, real) {
   if (mexendo) {
-    if (qAnt && real < 400) { qMed += (real - qMed) * 0.2; if (qMed > 36 && PR0 * qEsc > PRM) { qEsc = Math.max(PRM / PR0, qEsc * 0.85); qMed = 24; } }
+    if (qAnt && real < 400) { qMed += (real - qMed) * 0.2; const piso = typeof MAOS !== 'undefined' && MAOS.on ? 0.6 : PRM; if (qMed > 36 && PR0 * qEsc > piso) { qEsc = Math.max(piso / PR0, qEsc * 0.85); qMed = 24; } }
     qMov = t; if (qAgora !== qEsc) { qAgora = qEsc; renderer.setPixelRatio(PR0 * qAgora); }
   } else if (qAgora !== 1 && t - qMov > 180) { qAgora = 1; renderer.setPixelRatio(PR0); marca(); }
   qAnt = mexendo;
@@ -4245,6 +4331,41 @@ function bolZerar() {
   Object.keys(BOL_CACHE).forEach(k => delete BOL_CACHE[k]); Object.keys(BOL_PINT).forEach(k => delete BOL_PINT[k]);
 }
 const BOL_CACHE = {};   // z -> { sec, canvas, tex }
+/* ---- aparência de peça (31/12/2026) ----
+   A cor continua a do livro; por cima vai só o tom do tecido: córtex mais escuro junto à superfície do giro, substância branca
+   mais clara no centro, grão nos núcleos. O desenho sai no dobro da resolução, com a divisa alisada: antes os contornos eram em degraus. */
+const BOL_FINO = !BOL_TOQUE;
+const BOL_GRAO = (() => { const G = new Float32Array(65536); let s = 11; for (let i = 0; i < 65536; i++) { s = (s * 16807) % 2147483647; G[i] = s / 2147483647 - 0.5; } return G; })();
+function bolFundo(S, NX, NY) {   // distância (em pixels, até 14) de cada ponto do córtex até a superfície do giro; guardada com a face
+  if (S.sec._fundo) return S.sec._fundo; const id = S.sec.id, N = NX * NY, F = new Uint8Array(N).fill(60);
+  for (let k = 0; k < N; k++) if (!id[k]) F[k] = 0;
+  for (let y = 1; y < NY - 1; y++) for (let x = 1; x < NX - 1; x++) { const k = y * NX + x; if (F[k]) F[k] = Math.min(F[k], F[k - 1] + 3, F[k - NX] + 3, F[k - NX - 1] + 4, F[k - NX + 1] + 4); }
+  for (let y = NY - 2; y > 0; y--) for (let x = NX - 2; x > 0; x--) { const k = y * NX + x; if (F[k]) F[k] = Math.min(F[k], F[k + 1] + 3, F[k + NX] + 3, F[k + NX + 1] + 4, F[k + NX - 1] + 4); }
+  return (S.sec._fundo = F);
+}
+function bolTecido(S, D, NX, NY, livro, VM) {
+  if (!livro) return; const id = S.sec.id, tipo = S.sec.tipo, F = bolFundo(S, NX, NY), G = BOL_GRAO;
+  for (let y = 0; y < NY; y++) for (let x = 0; x < NX; x++) {
+    const k = y * NX + x; if (!id[k] || (VM && VM[k])) continue; const t = tipo[k]; let f = 1;
+    if (t === 1 || t === 3) f = 0.86 + 0.16 * Math.min(1, F[k] / 22) + G[(y & 255) * 256 + (x & 255)] * 0.035;
+    else if (t === 2 || t === 4) f = 0.955 + 0.045 * Math.min(1, Math.max(0, F[k] - 26) / 34) + G[((y >> 1) & 255) * 256 + ((x >> 1) & 255)] * 0.016;   // um pouco mais escura junto ao córtex
+    else f = 1 + G[(y & 255) * 256 + (x & 255)] * 0.06;
+    const o = k * 4; D[o] = Math.min(255, D[o] * f); D[o + 1] = Math.min(255, D[o + 1] * f); D[o + 2] = Math.min(255, D[o + 2] * f);
+  }
+}
+// dobro da resolução: cada quarto de pixel pende para o vizinho daquele canto; onde tudo é igual, só copia
+function bolDobra(D, E, NX, NY) {
+  const A = new Uint32Array(D.buffer, D.byteOffset, NX * NY), B = new Uint32Array(E.buffer, E.byteOffset, NX * NY * 4), W2 = NX * 2;
+  for (let y = 0; y < NY; y++) for (let x = 0; x < NX; x++) {
+    const k = y * NX + x, c = A[k], xe = x ? k - 1 : k, xd = x < NX - 1 ? k + 1 : k, yc = y ? -NX : 0, yb = y < NY - 1 ? NX : 0, o = y * 2 * W2 + x * 2;
+    if (!c && !A[xe] && !A[xd] && !A[k + yc] && !A[k + yb]) continue;
+    for (let q = 0; q < 4; q++) {
+      const h = (q & 1 ? xd : xe), v = k + (q & 2 ? yb : yc), d = h + (q & 2 ? yb : yc), i = o + (q & 1) + (q & 2 ? W2 : 0);
+      const a0 = D[k * 4 + 3], a1 = D[h * 4 + 3], a2 = D[v * 4 + 3], a3 = D[d * 4 + 3], p0 = 9 * a0, p1 = 3 * a1, p2 = 3 * a2, p3 = a3, s = p0 + p1 + p2 + p3; if (!s) continue;
+      const e = i * 4; for (let n = 0; n < 3; n++) E[e + n] = (D[k * 4 + n] * p0 + D[h * 4 + n] * p1 + D[v * 4 + n] * p2 + D[d * 4 + n] * p3) / s; E[e + 3] = s / 16;
+    }
+  }
+}
 function bolPintar(S, opts) {
   const NX = S.sec.NX, NY = S.sec.NY, cv = S.canvas || (S.canvas = document.createElement('canvas'));
   cv.width = NX; cv.height = NY; const ctx = cv.getContext('2d'), img = ctx.createImageData(NX, NY), D = img.data, id = S.sec.id, tipo = S.sec.tipo;
@@ -4277,7 +4398,9 @@ function bolPintar(S, opts) {
     }
     D[k * 4] = r; D[k * 4 + 1] = g; D[k * 4 + 2] = b; D[k * 4 + 3] = 255;
   }
-  ctx.putImageData(img, 0, 0);
+  bolTecido(S, D, NX, NY, livro, VM);
+  const FI = BOL_FINO && livro ? 2 : 1;
+  if (FI === 1) ctx.putImageData(img, 0, 0); else { cv.width = NX * 2; cv.height = NY * 2; const im2 = ctx.createImageData(NX * 2, NY * 2); bolDobra(D, im2.data, NX, NY); ctx.putImageData(im2, 0, 0); ctx.setTransform(2, 0, 0, 2, 0, 0); }
   if (opts.numeros && opts.lista) {   // números do gabarito sobre a peça
     ctx.font = '600 ' + Math.round(NX / 62) + 'px "Source Sans 3", system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     const R = NX / 95, postos = [];
@@ -8374,7 +8497,7 @@ const _apTb = applyAppearance;
 applyAppearance = function () { _apTb(); ALLMESH.forEach(m => {
   if (m.userData.mimir) {   // o calibre já está na cor de cada vértice
     const id = m.userData.id, sel = state.sel, on = !!sel && (id === sel || id === selId(sel) || m.userData.pai === sel);
-    const v = META[id].grp === 'ven'; m.material.color.set(on ? (v ? '#d5ecff' : '#ffe0b0') : '#ffffff'); if (on) { m.material.emissive.set(v ? '#2f7dff' : '#ff5a2a'); m.material.emissiveIntensity = 0.55; } return;
+    const v = META[id].grp === 'ven'; m.material.color.set(on ? (v ? '#d5ecff' : '#ffe0b0') : '#ffffff'); if (on && m.userData.nervoM) { m.material.color.set('#ffffff'); m.material.emissive.set(nervoCor(id)); m.material.emissiveIntensity = 0.3; } else if (on) { m.material.emissive.set(v ? '#2f7dff' : '#ff5a2a'); m.material.emissiveIntensity = 0.55; } return;
   }
   if (TB.modo !== 'real' || state.territ) return; if (m.userData.tb && !(state.les && state.les.via === m.userData.id)) m.material.color.set(m.userData.tbCor); }); };
 (function () {
@@ -8455,6 +8578,9 @@ const CASCA_ICONES = {
   reto: '<path d="M12 3v18M8 7l4-4 4 4M4 21h16"/>',
   centro: '<path d="M12 2v5M12 17v5M2 12h5M17 12h5M9 9h6v6H9z"/>',
   real: '<path d="M12 3l8 4.500v9L12 21l-8-4.500v-9zM4 7.500l8 4.500 8-4.500M12 12v9"/>',
+  maos: '<path d="M7 13V6.500l2-1 1 1V4l2-1 2 1v2.500l1-1 2 1V14l1.500-2 1.500 1-3 6.500L15 21h-4l-3-2-4-5.500 1.500-1z"/>',
+  mais: '<path d="M12 5v14M5 12h14"/>',
+  menos: '<path d="M5 12h14"/>',
   bisturi: '<path d="M4 20 15 9l3 3L8 20zM15 9l4-4 1 1-2 6"/>',
   inflar: '<path d="M8.5 6.5h7l2 2v7l-2 2h-7l-2-2v-7zM3 3l3 3M21 3l-3 3M3 21l3-3M21 21l-3-3"/>'
 };
@@ -8473,14 +8599,14 @@ const CASCA_PORTAS = [
 const CAPA_TXT = () => EN_LIGADO ? {
   tit: 'The brain in 3D, with a source for every piece.', apoio: n => n + ' structures from open anatomical data, with function, blood supply, clinical correlation and the reference for each one.',
   busca: 'Search structure, pathway or syndrome', explorar: 'Explore the brain', foto: 'Lateral view of the brain in Mímir', mods: 'Modules', estudo: 'Study',
-  m: { explorar: ['Explore the brain', 'Gyri, nuclei, vessels and nerves'], cortes: ['Coronal slices', 'The 12 Unicamp slices'], tronco: ['Brainstem', 'From midbrain to medulla'], medula: ['Spinal cord', 'Tracts, segments and lesions'], cerebelo: ['Cerebellum', 'Lobules, fissures and pathways'] }
+  m: { explorar: ['Explore the brain', 'Gyri, nuclei, vessels and nerves'], cortes: ['Coronal slices', 'The 12 Unicamp slices'], tronco: ['Brainstem', 'From midbrain to medulla'], medula: ['Spinal cord', 'Tracts, segments and lesions'], cerebelo: ['Cerebellum', 'Lobules, fissures and pathways'], maos: ['With your hands', 'Webcam gestures, full screen'] }
 } : {
   tit: 'O encéfalo em 3D, com fonte em cada peça.', apoio: n => n + ' estruturas de dados anatômicos abertos, com função, irrigação, correlação clínica e a referência de cada uma.',
   busca: 'Buscar estrutura, via ou síndrome', explorar: 'Explorar o encéfalo', foto: 'Vista lateral do encéfalo no Mímir', mods: 'Módulos', estudo: 'Estudar',
-  m: { explorar: ['Explorar o encéfalo', 'Giros, núcleos, vasos e nervos'], cortes: ['Cortes coronais', 'As 12 bolachas da Unicamp'], tronco: ['Tronco encefálico', 'Do mesencéfalo ao bulbo'], medula: ['Medula espinal', 'Tratos, segmentos e lesões'], cerebelo: ['Cerebelo', 'Lóbulos, fissuras e vias'] }
+  m: { explorar: ['Explorar o encéfalo', 'Giros, núcleos, vasos e nervos'], cortes: ['Cortes coronais', 'As 12 bolachas da Unicamp'], tronco: ['Tronco encefálico', 'Do mesencéfalo ao bulbo'], medula: ['Medula espinal', 'Tratos, segmentos e lesões'], cerebelo: ['Cerebelo', 'Lóbulos, fissuras e vias'], maos: ['Com as mãos', 'Gestos pela câmera, em tela cheia'] }
 };
 // endereços por extenso, entre aspas duplas: o arquivo único (scripts/arquivo_unico.mjs) os troca pela imagem embutida
-const CAPA_IMG = { explorar: "icones/capa/explorar.webp", cortes: "icones/capa/cortes.webp", tronco: "icones/capa/tronco.webp", medula: "icones/capa/medula.webp", cerebelo: "icones/capa/cerebelo.webp" };
+const CAPA_IMG = { explorar: "icones/capa/explorar.webp", cortes: "icones/capa/cortes.webp", tronco: "icones/capa/tronco.webp", medula: "icones/capa/medula.webp", cerebelo: "icones/capa/cerebelo.webp", maos: "icones/capa/maos.webp" };
 // a lista de lições some enquanto uma lição está aberta: guarda o maior número já visto
 let CAPA_NLIC = 0;
 function capaNLicoes() { const n = document.querySelectorAll('[data-ti][data-li]').length; if (n > CAPA_NLIC) CAPA_NLIC = n; return CAPA_NLIC; }
@@ -8488,6 +8614,7 @@ const CASCA_MODO = { explorar: 'modoExplorar', cortes: 'bolBtn', tronco: 'tiBtn'
 
 // ---- ir para uma porta
 function cascaIr(k) {
+  if (k === 'maos') { maosAbrir(); return; }   // 14-hz7-maos2-tela.js
   cascaInicio(false);
   if (CASCA_MODO[k]) { const b = document.getElementById(CASCA_MODO[k]); if (b && b.getAttribute('aria-pressed') !== 'true') b.click(); try { localStorage.setItem('mimir-ultimo', k); } catch (e) {} if (cascaCel()) cascaFolha(k === 'explorar' ? 'baixa' : 'baixa'); return; }
   const aba = k === 'teste' ? 'quizP' : 'licP', t = document.querySelector('[data-panel=' + aba + ']');
@@ -8519,7 +8646,7 @@ function cascaMontarInicio() {
     '<section class="ini-destaque"><div class="ini-dtx"><h1>' + T.tit + '</h1><p class="ini-apoio">' + T.apoio(Object.keys(META).length) + '</p>' +
     '<div class="ini-bts">' + (cont ? cont + '<button type="button" class="ini-sec" data-porta="explorar">' + T.explorar + '</button>' : '<button type="button" class="ini-principal" data-porta="explorar">' + T.explorar + '</button>') + '</div></div>' +
     '<img class="ini-foto" src="icones/capa/destaque.webp" alt="' + T.foto + '" width="1200" height="800" decoding="async"></section>' +
-    '<section class="ini-mods" aria-label="' + T.mods + '">' + ['explorar', 'cortes', 'tronco', 'medula', 'cerebelo'].map(mod).join('') + '</section>' +
+    '<section class="ini-mods" aria-label="' + T.mods + '">' + ['explorar', 'cortes', 'tronco', 'medula', 'cerebelo'].concat(MAOS_TEM ? 'maos' : []).map(mod).join('') + '</section>' +
     '<section class="ini-estudo" aria-label="' + T.estudo + '"><div class="ini-acoes">' + porta('estudar') + porta('teste') + '<div class="ini-app" id="iniApp"></div></div>' +
     (nErr ? '<p class="ini-rev">Você tem ' + nErr + ' estrutura' + (nErr > 1 ? 's' : '') + ' para revisar no teste.</p>' : '') + '</section>' +
     '<footer class="ini-pe"><span class="ini-autor">Mímir © 2026 <b>' + AUTOR + '</b> · <a href="' + MIMIR_DOI + '" target="_blank" rel="noopener">DOI</a></span><div class="ini-cita" id="iniCita" hidden></div><p class="ini-fontes">Modelos 3D de dados abertos. Cerebelo: <a href="https://doi.org/10.1073/pnas.2002896117" target="_blank" rel="noopener">Sereno et al., PNAS 2020</a> (<a href="https://mri.sdsu.edu/sereno/cereb/data" target="_blank" rel="noopener">dados</a>). Córtex: <a href="https://brainder.org/brain-for-blender/" target="_blank" rel="noopener">Brain for Blender</a>.</p></footer></div>';
@@ -8557,7 +8684,7 @@ function cascaMontarNav() {
     const ini = document.createElement('button'); ini.type = 'button'; ini.className = 'chipbtn ic'; ini.title = 'Início'; ini.setAttribute('aria-label', 'Início'); ini.innerHTML = cascaIcone('inicio'); ini.addEventListener('click', () => cascaInicio(true)); modo.prepend(ini);
   }
   const g = document.createElement('div'); g.className = 'grupo casca-dir'; g.setAttribute('role', 'group'); g.setAttribute('aria-label', 'Busca e painel');
-  g.innerHTML = '<button type="button" class="chipbtn" id="cascaBuscar" title="Buscar estrutura (tecla /)">' + cascaIcone('buscar') + '<span>Buscar</span></button><button type="button" class="chipbtn" id="cascaPainel" aria-pressed="true" title="Mostrar ou recolher o painel">' + cascaIcone('painel') + '<span>Painel</span></button><button type="button" class="chipbtn" data-cheia title="Tela cheia (tecla F)">' + cascaIcone('cheia') + '<span>Tela cheia</span></button>';
+  g.innerHTML = '<button type="button" class="chipbtn" id="cascaBuscar" title="Buscar estrutura (tecla /)">' + cascaIcone('buscar') + '<span>Buscar</span></button><button type="button" class="chipbtn" id="cascaPainel" aria-pressed="true" title="Mostrar ou recolher o painel">' + cascaIcone('painel') + '<span>Painel</span></button><button type="button" class="chipbtn" data-cheia title="Tela cheia (tecla F)">' + cascaIcone('cheia') + '<span>Tela cheia</span></button>' + (MAOS_TEM ? '<button type="button" class="chipbtn" id="maosBtn" title="Controlar o modelo com as mãos, pela câmera">' + cascaIcone('maos') + '<span>Mãos</span></button>' : '');
   // à direita: Buscar e Painel; embaixo, a forma do modelo (14-h3-modelo.js)
   const col = document.createElement('div'); col.className = 'casca-col'; col.appendChild(g);
   const mo = document.createElement('div'); mo.className = 'grupo casca-modelo'; mo.setAttribute('role', 'group'); mo.setAttribute('aria-label', 'Forma do modelo');
@@ -8568,6 +8695,7 @@ function cascaMontarNav() {
   const verMo = () => { mo.hidden = ['bolBtn', 'tiBtn', 'medBtn', 'cbBtn'].some(id => { const b = document.getElementById(id); return b && b.getAttribute('aria-pressed') === 'true'; }); };
   ['modoExplorar', 'bolBtn', 'tiBtn', 'medBtn', 'cbBtn'].forEach(id => { const b = document.getElementById(id); if (b) new MutationObserver(verMo).observe(b, { attributes: true, attributeFilter: ['aria-pressed'] }); }); verMo();
   if (MODELO.modo === 'esquematico') setModelo('esquematico');
+  if (MAOS_TEM) g.querySelector('#maosBtn').addEventListener('click', () => cascaIr('maos'));
   g.querySelector('#cascaBuscar').addEventListener('click', () => cascaBusca(true));
   g.querySelector('#cascaPainel').addEventListener('click', e => { const app = document.querySelector('.app'), sem = !app.classList.toggle('sem-painel'); e.currentTarget.setAttribute('aria-pressed', sem ? 'true' : 'false'); setTimeout(marca, 50); });
   // o botão de navegação acompanha o modo ativo
@@ -8868,7 +8996,7 @@ const TOUR_CELULAR = [
   ['.navbar [data-nav="buscar"]', 'Buscar', 'Procure qualquer estrutura pelo nome.']
 ];
 function tourIniciar(forcar) {
-  if (!forcar && EN_LIGADO) return;   // a volta guiada só existe em português
+  if (!forcar && (EN_LIGADO || MAOS.on)) return;   // a volta guiada só existe em português
   let feito = false; try { feito = localStorage.getItem('mimir-tour') === 'feito'; } catch (e) {}
   if (feito && !forcar) return;
   const passos = (cascaCel() ? TOUR_CELULAR : TOUR_COMPUTADOR).filter(p => { const e = document.querySelector(p[0]); return e && e.getClientRects().length; });
@@ -9583,7 +9711,7 @@ function medCorte() {
     g += '<path class="' + cl('me_pro') + '" data-id="me_pro" d="' + F.e.me_pro.map(P => dois(P).map(medD).join('')).join('') + '" fill="' + META.me_pro.color + '"/>';
     Object.keys(F.p).forEach(id => { const c = MED_INFO[id][2]; if ((c === 'asc' || c === 'desc' || c === 'prop') && id !== 'me_sch') g += forma(id, dois(F.p[id]), META[id].color); }); if (F.p.me_sch) g += forma('me_sch', dois(F.p.me_sch), META.me_sch.color);
   }
-  g += '</g>';
+  g += '</g><path d="' + medD(medDuplo(F.borda)) + '" fill="url(#medax)" pointer-events="none"/>';   // axônios cortados: só textura
   // cinzenta
   const cz = medD(medDuplo(F.cinz)), colCinz = ['me_cpost', 'me_cant', 'me_clat', 'me_zint'], yb = F.cz[2][1] * 0.7, yv = F.cz[18][1] * 0.85;
   g += '<path class="cinza" d="' + cz + '"/><g clip-path="url(#medcz)">';
@@ -9613,7 +9741,7 @@ function medCorte() {
   // fibras da via: entram por um lado só
   if (MED.via) { const cam = medCaminho(MED.via, t); g += '<g class="via">' + cam.map(q => { const d = 'M' + q.pts.map(p => (p[0] * 100).toFixed(1) + ' ' + (-p[1] * 100).toFixed(1)).join('L'), f = q.vert === 'sobe' ? q.pts[q.pts.length - 1] : q.pts[0]; return (q.pts.length > 1 ? '<path class="sob" d="' + d + '"/><path class="fib' + (q.parte ? ' parte' : '') + '" d="' + d + '" stroke="' + q.cor + '"/><path class="anda" d="' + d + '"/>' : '') + q.sin.map(p => '<circle class="sin" cx="' + p[0] * 100 + '" cy="' + -p[1] * 100 + '" r="2.6"/>').join('') + (q.vert ? '<g class="vert" transform="translate(' + f[0] * 100 + ' ' + -f[1] * 100 + ')"><circle r="4.6" fill="' + q.cor + '"/>' + (q.vert === 'sobe' ? '<circle r="1.7" fill="#10181b"/>' : '<path d="M-2.4 -2.4L2.4 2.4M2.4 -2.4L-2.4 2.4" stroke="#10181b" stroke-width="1.5"/>') + '</g>' : ''); }).join('') + '</g>'; }
   if (MED.les) g += medLesSVG(F);
-  const defs = '<defs><pattern id="medhach" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#c3271c" fill-opacity=".5"/><path d="M0 0V5" stroke="#5c0d08" stroke-width="2.2"/></pattern><clipPath id="medcb"><path d="' + medD(medDuplo(F.borda)) + '"/></clipPath><clipPath id="medcz"><path d="' + cz + '"/></clipPath>' + ['me_csl', 'me_stl'].map(id => F.p[id] ? '<clipPath id="c' + id + '"><path d="' + dois(F.p[id]).map(medD).join('') + '"/></clipPath>' : '').join('') + '<pattern id="medret" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 0L5 5M5 0L0 5" stroke="#8d7058" stroke-width="1"/></pattern></defs>';
+  const defs = '<defs><pattern id="medhach" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#c3271c" fill-opacity=".5"/><path d="M0 0V5" stroke="#5c0d08" stroke-width="2.2"/></pattern><clipPath id="medcb"><path d="' + medD(medDuplo(F.borda)) + '"/></clipPath><clipPath id="medcz"><path d="' + cz + '"/></clipPath>' + ['me_csl', 'me_stl'].map(id => F.p[id] ? '<clipPath id="c' + id + '"><path d="' + dois(F.p[id]).map(medD).join('') + '"/></clipPath>' : '').join('') + '<pattern id="medax" width="3.4" height="3.4" patternUnits="userSpaceOnUse" patternTransform="rotate(24)"><circle cx="0.9" cy="0.9" r="0.42" fill="#fff" fill-opacity=".3"/><circle cx="2.6" cy="2.5" r="0.34" fill="#1a1210" fill-opacity=".2"/></pattern><pattern id="medret" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 0L5 5M5 0L0 5" stroke="#8d7058" stroke-width="1"/></pattern></defs>';
   // ---- nomes ou números
   let nomes = ''; const aces = id => aceso.has(id);
   if (!MED.quiz && !(MED.lic && medLicCega())) {
@@ -9706,7 +9834,7 @@ const MED_PAI = { me_gel: 'me_cpost', me_npro: 'me_cpost', me_ntor: 'me_cpost', 
 function medResponde(id) { const q = MED.quiz; if (!q || !q.alvo || q.trava || !id) return; const ok = id === q.alvo || MED_PAI[id] === q.alvo; q.n++; if (ok) q.ok++; q.msg = ok ? '<b>Certo.</b>' : '<b>Não.</b> Você tocou em ' + esc(nomeL(id)) + '. A resposta está acesa.'; q.trava = true; state.sel = q.alvo; medDesenha(); renderInfo(); setTimeout(() => { if (MED.quiz !== q) return; q.trava = false; state.sel = null; medTeste('prox'); }, ok ? 900 : 2200); }
 function medCamera() {
   if (MED.vista === 'inteira') { const s = medS(MED.t); MED.zoomMax = 170; const tot = MED_VERT[MED_VERT.length - 1][2] + 8; camGoal.theta = Math.PI - 0.32; camGoal.phi = Math.PI / 2 - 0.02; camGoal.target.set(0, medP3(0, 0, tot / 2 - 8)[1], medP3(0, 0, 20)[2]); camGoal.dist = Math.min(165, tot / 2 / Math.tan(camera.fov * Math.PI / 360) * 1.06); }
-  else { camGoal.theta = 0.42; camGoal.phi = 0.86; camGoal.target.set(0, MED_K * 0.1, 0); const tg = Math.tan(camera.fov * Math.PI / 360); camGoal.dist = Math.min(40, Math.max(4.9 / (tg * camera.aspect), 4.6 / tg) + (stageEl.clientWidth < 620 ? 3.5 : 7.5)); }
+  else { camGoal.theta = 0.42; camGoal.phi = 0.86; camGoal.target.set(0, MED_K * 0.1, 0); const tg = Math.tan(camera.fov * Math.PI / 360); camGoal.dist = Math.min(46, Math.max(4.9 / (tg * camera.aspect), 4.6 / tg) + (stageEl.clientWidth < 620 ? 3.5 : 15)); }
   marca();
 }
 // aproxima a vista inteira do segmento em uso
@@ -9810,11 +9938,11 @@ stepRotulos = function () {
   const W = canvas.clientWidth, H = canvas.clientHeight, r = document.getElementById('med').getBoundingClientRect(), s = stageEl.getBoundingClientRect(), dy = r.top - s.top, dx = r.left - s.left, L = [], v = new THREE.Vector3(), P = (p, id, txt) => { v.set(p[0], p[1], p[2]).project(camera); if (v.z > 1 || Math.abs(v.x) > 1) return; const y = (1 - v.y) / 2 * H - dy; if (y < 6 || y > r.height - 4) return; L.push({ id, txt, x: (v.x + 1) / 2 * W - dx, y }); };
   const t = Math.round(MED.t), hT = r.height, wT = r.width;
   if (MED.vista === 'inteira') { [['me_intc', 5], ['me_intl', 23], ['me_cone', 29.4]].forEach(q => P(medP3(0.5, 0.2, medS(q[1])), q[0])); P(medP3(0, 0, MED_FIM + 9), 'me_filum'); P(medP3(0.7, 0, MED_FIM + 5), 'me_cauda'); if (MED.cam.raizes) { P(medP3(-1.4, 0, medForame(10)), 'me_gang'); P(medP3(-0.75, 0.1, medS(6)), 'me_rpost'); } if (MED.cam.vert) MED_VERT.forEach((q, i) => { if (i % 3 === 0 || i === 24) P(medP3(1.3, -1.4, (q[1] + q[2]) / 2), null, 'Vértebra ' + q[0]); }); P(medP3(-0.7, 0, medS(t)), null, 'Segmento ' + medN(t)); }
-  else { const F = medF(t), h = MED_ALT / 2; medLista().forEach(id => { const c = medGrupoDe(id); if (!MED.cam.nomes && (id === 'me_ste' || id === 'me_sol' || id === 'me_reb')) return; if (['asc', 'desc', 'raiz'].indexOf(c) < 0 && ['me_cant', 'me_cpost', 'me_clat', 'me_canal', 'me_comb', 'me_ntor', 'me_fma', 'me_smp'].indexOf(id) < 0) return; const a = medAncora(id, F); if (!a) return; const raiz = c === 'raiz', k = L.length % 2 ? 1 : -1; P(medB3(a[0] * (id === 'me_nerv' ? 0.95 : 1) * k, a[1], raiz ? (id === 'me_rpost' || id === 'me_rant' ? -0.08 : -0.21) : h + 0.004), id); }); }
+  else { const F = medF(t), h = MED_ALT / 2; medLista().forEach(id => { const c = medGrupoDe(id); if (!MED.cam.nomes && (id === 'me_ste' || id === 'me_sol' || id === 'me_reb')) return; if (['asc', 'desc', 'raiz'].indexOf(c) < 0 && ['me_cant', 'me_cpost', 'me_clat', 'me_canal', 'me_comb', 'me_ntor', 'me_fma', 'me_smp'].indexOf(id) < 0) return; const a = medAncora(id, F); if (!a) return; const raiz = c === 'raiz', k = raiz ? (v.set(1, 0, 0).transformDirection(camera.matrixWorldInverse).x > 0 ? 1 : -1) : (L.length % 2 ? 1 : -1); P(medB3(a[0] * (id === 'me_nerv' ? 0.95 : 1) * k, a[1], raiz ? (id === 'me_rpost' || id === 'me_rant' ? -0.08 : -0.21) : h + 0.004), id); }); }
   const est = wT < 620; let h = ''; L.forEach(p => { p.l = p.x < wT / 2 ? 0 : 1; }); const ac = new Set(MED.via ? MED_VIAS[MED.via].ids : state.sel ? [state.sel] : MED.lic && MED.foco || []);
   if (est) { const so = L.filter(p => ac.has(p.id) || !p.id && MED.vista === 'inteira' || (MED.vista === 'inteira' && MED_INFO[p.id] && MED_INFO[p.id][2] === 'reg')); L.length = 0; so.forEach(p => L.push(p)); }
   [0, 1].forEach(i => { const C = L.filter(p => p.l === i).sort((a, b) => a.y - b.y); let y = 56; const ps = Math.min(20, (hT - 70) / Math.max(1, C.length)); C.forEach(p => { p.ly = Math.max(y, p.y); y = p.ly + ps; }); for (let k = C.length - 1, lim = hT - 12; k >= 0; k--) { C[k].ly = Math.min(C[k].ly, lim); lim = C[k].ly - ps; }
-    const xs = C.map(p => p.x), w = Math.max(0, ...C.map(p => bolMede(p.txt || medCurto(p.id)))), esq = est ? 8 : 96, bl = MED.vista === 'bloco', ideal = i ? (bl ? wT - w - 14 : Math.min(wT - w - 14, Math.max(...xs, wT / 2) + 60)) : (bl ? esq + w + 8 : Math.max(esq + w + 8, Math.min(...xs, wT / 2) - 60));
+    const xs = C.map(p => p.x), w = Math.max(0, ...C.map(p => bolMede(p.txt || medCurto(p.id)))), esq = est ? 8 : 96, bl = MED.vista === 'bloco', ideal = i ? (bl ? wT - w - 14 - (est ? 0 : 52) : Math.min(wT - w - 14, Math.max(...xs, wT / 2) + 60)) : (bl ? esq + w + 8 : Math.max(esq + w + 8, Math.min(...xs, wT / 2) - 60));
     C.forEach(p => { const s2 = p.txt || medCurto(p.id), on = ac.has(p.id), cor = on ? '#ffd23f' : p.id ? bolCorClara(META[p.id].color) : '#37c3cf', w2 = bolMede(s2), lx = ideal, pl = p.x.toFixed(1) + ',' + p.y.toFixed(1) + ' ' + (i ? lx - 8 : lx + 8) + ',' + p.ly.toFixed(1) + ' ' + lx + ',' + p.ly.toFixed(1);
       h += '<g class="rt' + (on ? ' on' : '') + (ac.size && !on ? ' fraco' : '') + '"' + (p.id ? ' data-id="' + p.id + '"' : '') + '><polyline points="' + pl + '" class="sob"/><polyline points="' + pl + '" fill="none" stroke="' + cor + '" stroke-width="' + (on ? 2 : 1.1) + '"/><circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="2.6" fill="' + cor + '"/><rect class="fundo" x="' + (i ? lx : lx - w2 - 12).toFixed(1) + '" y="' + (p.ly - 9).toFixed(1) + '" width="' + (w2 + 12).toFixed(1) + '" height="18" rx="5"/><text x="' + (i ? lx + 6 : lx - 6) + '" y="' + (p.ly + 4).toFixed(1) + '" text-anchor="' + (i ? 'start' : 'end') + '" fill="' + (on ? '#ffd23f' : '#eaf4f6') + '">' + esc(s2) + '</text></g>'; }); });
   if (MED.vista === 'bloco') h += '<text class="med3o" x="' + (est ? 8 : 100) + '" y="' + (hT - 8) + '">Atrás da peça: posterior. De frente: anterior. Arraste para girar.</text>';
@@ -10330,6 +10458,738 @@ const _visTela = applyVisibility; applyVisibility = function () { _visTela(); te
 // "Endireitar" só aparece quando o modelo está torto
 const _pcTela = placeCamera; let telaTorto = null;
 placeCamera = function () { _pcTela(); const t = Math.abs(cam.rol) > 0.06; if (t !== telaTorto) { const b = document.getElementById('flutReto'); if (b) { b.hidden = !t; telaTorto = t; } } };
+/* ===== MODO MÃOS, PARTE 1: DOS PONTOS AOS GESTOS =====
+   Recebe os 21 pontos de cada mão (vendor/maos, pelo maos-leitor.js) e devolve o que a pessoa quer fazer. Não toca na tela nem no 3D,
+   por isso dá para testar com mãos simuladas (scripts/teste_maos.mjs). Unidade: altura da imagem da câmera = 1, já espelhada.
+   Contra a confusão entre as mãos: cada uma tem um número próprio, seguido por posição prevista e lado (direita/esquerda).
+   Contra o tremor: filtro One Euro (Casiez 2012), que segura a mão parada e solta quando ela acelera.
+   Contra a pinça falsa: distância em 3D e na imagem ao mesmo tempo, dois limiares (fechar e abrir) e tempo mínimo. */
+const MAOS_DEDOS = [[5, 6, 8], [9, 10, 12], [13, 14, 16], [17, 18, 20]];
+const maosD2 = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]), maosD3 = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+function maosFiltro(minCorte, beta) {   // One Euro para um ponto (x, y): os dois eixos usam a mesma velocidade
+  let p = null, v = [0, 0], t0 = 0; const a = (fc, dt) => 1 / (1 + 1 / (2 * Math.PI * fc * dt));
+  const f = (q, t) => {
+    if (!p) { p = q.slice(0, 2); v = [0, 0]; t0 = t; return p.slice(); }
+    const dt = Math.max(1 / 120, Math.min(0.2, t - t0)); t0 = t; const av = a(1.5, dt);
+    v = [v[0] + av * ((q[0] - p[0]) / dt - v[0]), v[1] + av * ((q[1] - p[1]) / dt - v[1])];
+    const k = a(minCorte + beta * Math.hypot(v[0], v[1]), dt); p = [p[0] + k * (q[0] - p[0]), p[1] + k * (q[1] - p[1])]; return p.slice();
+  };
+  f.zera = () => { p = null; }; return f;
+}
+/* Movimento contínuo entre as leituras. A câmera dá uns 30 quadros por segundo e a tela, 60 ou mais. A cada leitura, um filtro alfa-beta
+   estima posição e velocidade; a cada quadro da tela, uma mola crítica segue o ponto onde a mão já deve estar. Sem degraus: a
+   velocidade do que se vê nunca salta. n = quantas grandezas (giro x e y; ponto x e y; zoom) */
+function maosMola(n, W) {
+  const z = () => new Array(n).fill(0), M = { x: z(), v: z(), A: z(), V: z(), t: 0, vivo: false };
+  M.poe = q => { M.x = q.slice(); M.A = q.slice(); M.v = z(); M.V = z(); M.vivo = true; M.t = 0; };
+  M.le = (q, t) => { if (!M.vivo) { M.poe(q); M.t = t; return; } const d = M.t ? Math.max(0.012, Math.min(0.2, t - M.t)) : 0.033; M.t = t; M.d = M.d ? M.d + (d - M.d) * 0.1 : d; const r = Math.max(0, Math.min(1, (M.d - 0.036) / 0.018)), al = 0.5 + 0.2 * r, be = 0.2 + 0.25 * r;   // com poucas leituras, cada uma pesa mais
+    for (let i = 0; i < n; i++) { const p = M.A[i] + M.V[i] * d, e = q[i] - p; M.A[i] = p + al * e; M.V[i] += be * e / d; } };
+  M.passo = (dt, t) => {   // t no mesmo relógio das leituras; devolve quanto andou
+    const age = M.t ? Math.max(0, Math.min(0.11, t - M.t)) : 0, k = Math.max(1, Math.ceil(dt / 0.008)), h = dt / k, a = M.x.slice(), prev = M.t && t - M.t < 0.25;
+    for (let i = 0; i < n; i++) { const alvo = M.A[i] + M.V[i] * age, vv = prev ? M.V[i] : 0; for (let j = 0; j < k; j++) { M.v[i] += h * (W * W * (alvo - M.x[i]) + 2 * W * (vv - M.v[i])); M.x[i] += h * M.v[i]; } }
+    return M.x.map((x, i) => x - a[i]);
+  };
+  M.para = () => { M.A = M.x.map((x, i) => x + M.v[i] / W * 0.5); M.V = z(); M.t = 0; };
+  return M;
+}
+function maosMedidas(lm, wl) {   // o que se lê de uma mão num quadro só
+  const S = Math.max(maosD2(lm[0], lm[9]), maosD2(lm[5], lm[17]) * 1.25, 0.01), W = Math.max(maosD3(wl[0], wl[9]), 0.01);
+  const est = MAOS_DEDOS.map(([m, p, d]) => { const a = [0, 1, 2].map(k => wl[p][k] - wl[m][k]), b = [0, 1, 2].map(k => wl[d][k] - wl[p][k]); return (a[0] * b[0] + a[1] * b[1] + a[2] * b[2]) / (Math.hypot(...a) * Math.hypot(...b) || 1); });   // 1 = dedo esticado; < 0 = dobrado
+  const palma = [0, 1].map(k => (lm[0][k] + lm[5][k] + lm[9][k] + lm[13][k] + lm[17][k]) / 5);
+  return { S, est, palma, pinca: Math.max(maosD3(wl[4], wl[8]) / W, 0.85 * maosD2(lm[4], lm[8]) / S) };
+}
+function maosMotor() {
+  const M = { maos: [], cal: { fecha: 0.33, abre: 0.47 }, seq: 0, t: 0, dt: 0.033 };
+  let anc = null, par = null, folga = 0, soltou = -9, corte = null, dono = null;
+  const nova = (d, t) => ({ id: ++M.seq, palma: d.m.palma, v: [0, 0], lado: 0, visto: t, n: 0, ativa: false, pose: 'nada', cand: 'nada', candT: t, candN: 0, desde: t, congela: false, salto: true, fp: maosFiltro(1.8, 14), fi: maosFiltro(1, 7), fl: Array.from({ length: 21 }, () => maosFiltro(2, 12)) });
+  function poseCrua(h, m) {
+    const [i, md, an, mi] = m.est, seg = h.pose === 'segura';
+    const punho = i < (seg ? 0.35 : 0.1) && md < 0.25 && an < 0.25;
+    if (punho || m.pinca < (seg ? M.cal.abre : M.cal.fecha)) return 'segura';
+    if (i > 0.6 && md < 0.4 && an < 0.4) return 'aponta';
+    { const e = h.pose === 'aberta' ? 0.55 : 0.74; if (i > e && md > e && an > e && mi > e - 0.15) return 'aberta'; }   // a mão largada, meio curvada, não conta
+    return 'nada';
+  }
+  function atualiza(h, d, t) {
+    const dt = Math.max(0.005, t - h.visto);
+    if (dt > Math.max(0.13, M.dt * 2.5)) { h.fp.zera(); h.fi.zera(); h.fl.forEach(f => f.zera()); h.salto = true; h.v = [0, 0]; }   // sumiu por um instante: recomeça de onde está, sem tranco
+    else { const k = 1 - Math.exp(-dt / 0.06); h.v = [0, 1].map(e => h.v[e] + k * ((d.m.palma[e] - h.palma[e]) / dt - h.v[e])); }
+    h.visto = t; h.palma = d.m.palma; h.S = d.m.S; h.m = d.m; h.lado += ((d.lado === 'Left' ? -1 : 1) * (d.nota || 1) - h.lado) * (h.n < 5 ? 0.5 : 0.1); h.n++;
+    if (h.n >= 3) h.ativa = true;
+    h.p = h.fp(d.m.palma, t); h.pts = d.lm.map((q, i) => h.fl[i](q, t)); h.dedo = h.fi(d.lm[8], t);
+    const c = poseCrua(h, d.m);
+    if (c !== h.cand) { h.cand = c; h.candT = t; h.candN = 0; } h.candN++;
+    h.congela = h.pose === 'segura' && c !== 'segura';   // começou a soltar: para na hora, senão o modelo dá um tranco no fim
+    const espera = c === 'segura' ? 0.06 : h.pose === 'segura' ? 0.09 : 0.14;
+    if (c !== h.pose && h.candN >= 3 - (c === 'segura' ? 1 : 0) && t - h.candT >= espera) { h.pose = c; h.desde = t; h.congela = false; }
+  }
+  // dets: [{ lm: 21 x [x, y], wl: 21 x [x, y, z], lado, nota }]; t em segundos
+  M.quadro = (dets, t) => {
+    if (M.t) M.dt += (Math.min(0.5, t - M.t) - M.dt) * 0.2; M.t = t;
+    let D = dets.map(d => Object.assign({ m: maosMedidas(d.lm, d.wl) }, d)).filter(d => d.m.S > 0.045 && isFinite(d.m.pinca)).sort((a, b) => (b.nota || 1) - (a.nota || 1));
+    D = D.filter((d, i) => !D.slice(0, i).some(o => maosD2(o.m.palma, d.m.palma) < 0.4 * Math.max(o.m.S, d.m.S)));   // a mesma mão contada duas vezes
+    const H = M.maos = M.maos.filter(h => t - h.visto < Math.max(h.ativa ? 0.45 : 0.12, M.dt * 3.5));
+    // quem é quem: testa as combinações possíveis e fica com a mais barata (distância até onde a mão deveria estar + lado trocado)
+    const custo = (h, d) => { const dt = Math.min(0.12, t - h.visto), prev = [h.palma[0] + h.v[0] * dt * 0.8, h.palma[1] + h.v[1] * dt * 0.8], dist = maosD2(prev, d.m.palma); return dist > 0.22 + 2.5 * (t - h.visto) ? 9 : dist + ((d.lado === 'Left' ? -1 : 1) * h.lado < -0.4 ? 0.16 : 0); };
+    let melhor = null;
+    const tenta = (i, usados, par, c) => { if (i === H.length) { const tot = c; if (!melhor || tot < melhor.c) melhor = { c: tot, par: par.slice() }; return; } tenta(i + 1, usados, par.concat(-1), c + 1.2); D.forEach((d, j) => { if (usados.indexOf(j) >= 0) return; const q = custo(H[i], d); if (q < 9) tenta(i + 1, usados.concat(j), par.concat(j), c + q); }); };
+    tenta(0, [], [], 0);
+    const pegas = {}; H.forEach((h, i) => { const j = melhor.par[i]; if (j >= 0) { pegas[j] = 1; atualiza(h, D[j], t); } });
+    D.forEach((d, j) => { if (pegas[j]) return; const h = nova(d, t); if (H.length < 2) { H.push(h); atualiza(h, d, t); } });
+    return intencao(t);
+  };
+  function intencao(t) {
+    const s = { giro: null, eixo: null, solta: null, zoom: 0, corte: 0, aponta: null, segurando: 0, trilho: null };
+    const V = M.maos.filter(h => h.ativa), vis = h => t - h.visto < Math.max(0.01, M.dt * 1.6), seg = V.filter(h => h.pose === 'segura');
+    // as duas segurando: só aproxima e afasta, pela distância entre elas. Nada de girar ou arrastar junto, que era o que ficava caótico
+    if (seg.length === 2) {
+      if (!par || par.ids !== seg.map(h => h.id).sort().join()) par = { ids: seg.map(h => h.id).sort().join(), d: null, z: 0, livre: false }; anc = null; corte = null; dono = null; s.segurando = 2; soltou = t;
+      if (!seg.some(h => h.congela) && seg.every(vis)) { const d = Math.max(0.05, maosD2(seg[0].p, seg[1].p)); if (par.d && !seg.some(h => h.salto)) { const z = Math.log(d / par.d); if (par.livre) s.zoom = z; else { par.z += z; if (Math.abs(par.z) > 0.035) par.livre = true; } } par.d = d; seg.forEach(h => { h.salto = false; }); } else par.d = null;
+      return s;
+    }
+    if (par) { par = null; folga = t + 0.3; }   // soltou uma das duas: um respiro antes de a outra girar o modelo
+    // uma segurando: gira. Manda a que já estava segurando
+    const a = seg.find(h => anc && h.id === anc.id) || seg[0]; s.segurando = a ? 1 : 0;
+    if (anc && (!a || a.id !== anc.id)) { if (!a && Math.hypot(...anc.v) > 0.55) s.solta = anc.v; anc = null; soltou = t; }
+    if (a && !anc) anc = { id: a.id, p: null, v: [0, 0], mv: [0, 0], ac: [0, 0], e: 0, livre: false, lento: t, t };
+    if (a) {
+      if (vis(a) && !a.congela && t >= folga) {
+        const p = a.p.slice(), pulo = a.salto; a.salto = false;
+        if (anc.p && !pulo) {
+          let d = [p[0] - anc.p[0], p[1] - anc.p[1]]; const dt = Math.max(0.008, t - anc.t), q = Math.exp(-dt / 0.16);
+          if (!anc.livre) { anc.mv = [anc.mv[0] + d[0], anc.mv[1] + d[1]]; if (Math.hypot(...anc.mv) > 0.01) { anc.livre = true; anc.lento = t; anc.ac = anc.mv.slice(); } }
+          else {
+            // ímã de eixo: movimento quase reto sai reto (o desvio lateral pesa pouco); a partir de uns 35 graus é diagonal de verdade
+            anc.ac = [anc.ac[0] * q + d[0], anc.ac[1] * q + d[1]]; const e = Math.abs(anc.ac[anc.e]) * 1.25 >= Math.abs(anc.ac[1 - anc.e]) ? anc.e : 1 - anc.e; anc.e = e;
+            const k = Math.max(0, Math.min(1, (Math.abs(anc.ac[1 - e]) / Math.max(1e-4, Math.abs(anc.ac[e])) - 0.22) / 0.42)), w = 0.12 + 0.88 * k * k * (3 - 2 * k); d[1 - e] *= w; s.eixo = w < 0.45 ? 'xy'[e] : 'xy';
+            s.giro = d; const kv = 1 - Math.exp(-dt / 0.08); anc.v = [0, 1].map(i => anc.v[i] + kv * (d[i] / dt - anc.v[i]));
+            if (Math.hypot(...a.v) > 0.05) anc.lento = t; else if (t - anc.lento > 0.3) { anc.livre = false; anc.mv = [0, 0]; anc.v = [0, 0]; s.giro = null; s.eixo = null; }   // mão parada segura o modelo parado de verdade
+          }
+        }
+        anc.p = p; anc.t = t;
+      } else anc.p = null;
+    }
+    // mão aberta subindo ou descendo: um trilho. Vale depois de a mão pousar no ar e de um tempo sem segurar, para o gesto de voltar a mão não contar
+    const ab = a || t - soltou < 0.45 ? [] : V.filter(h => h.pose === 'aberta' && vis(h)), b = ab.find(h => corte && h.id === corte.id) || ab[0];
+    if (!b || b.p[1] < 0.1 || b.p[1] > 0.93 || b.salto) { corte = null; if (b) b.salto = false; }
+    else if (!corte || corte.id !== b.id) corte = { id: b.id, x: b.p[0], y: b.p[1], pronta: false, desde: t, ult: 0 };
+    else if (!corte.pronta) { if (Math.hypot(...b.v) > 0.3) corte.desde = t; corte.x = b.p[0]; corte.y = b.p[1]; if (t - corte.desde > 0.4) { corte.pronta = true; corte.y0 = b.p[1]; } }
+    else if (Math.abs(b.p[0] - corte.x) > 0.16) corte = null;   // foi para o lado: não era para subir nem descer
+    else {
+      const PASSO = 0.075, d = b.p[1] - corte.y;
+      if (Math.abs(d) > PASSO && t - corte.ult > 0.14) { s.corte = Math.sign(d); corte.y += s.corte * PASSO; corte.ult = t; }
+      if (Math.abs(b.p[1] - corte.y) > PASSO * 2.5) corte.y = b.p[1] - Math.sign(d) * PASSO * 2.5;   // gesto muito rápido não vira fila de cortes
+      s.trilho = Math.max(-1, Math.min(1, (b.p[1] - corte.y0) / 0.3)); corte.x += (b.p[0] - corte.x) * 0.03;
+    }
+    // apontar: uma mão por vez, a que começou primeiro
+    const ap = a ? [] : V.filter(h => h.pose === 'aponta' && h.cand === 'aponta' && vis(h)), q = ap.find(h => h.id === dono) || ap[0];
+    dono = q ? q.id : null; if (q) s.aponta = { id: q.id, p: q.dedo, v: Math.hypot(...q.v) };
+    return s;
+  }
+  M.zera = () => { M.maos = []; anc = par = corte = dono = null; folga = 0; soltou = -9; };
+  return M;
+}
+/* mão articulada em miniatura: desenha os gestos do treino e serve de mão simulada nos testes. dobra: 0 (esticado) a 1, por dedo */
+function maosBoneco(pose, o) {
+  o = o || {}; const c = o.dobra || { aberta: [0, 0, 0, 0], segura: [0.42, 0.12, 0.08, 0.05], aponta: [0, 1, 1, 1], punho: [1, 1, 1, 1], solta: [0.3, 0.35, 0.38, 0.4] }[pose];
+  const P = [[0, 0, 0], [0.26, 0.2, 0.05], [0.47, 0.44, 0.08], [0.66, 0.64, 0.08], [0.82, 0.8, 0.08]], B = [[0.27, 0.95], [0.03, 1], [-0.2, 0.94], [-0.41, 0.81]], L = [[0.46, 0.28, 0.23], [0.5, 0.32, 0.24], [0.47, 0.3, 0.23], [0.36, 0.22, 0.2]], A = [0.13, 0.02, -0.1, -0.24];
+  B.forEach((b, i) => { let p = [b[0], b[1], 0], g = 0; P.push(p); L[i].forEach((l, j) => { g += c[i] * [1.35, 1.7, 1.1][j]; const f = Math.cos(g) * l; p = [p[0] + Math.sin(A[i]) * f, p[1] + Math.cos(A[i]) * f, p[2] + Math.sin(g) * l]; P.push(p); }); });
+  if (pose === 'segura') { const t = P[8]; P[4] = [t[0] + 0.05, t[1] - 0.07, t[2] - 0.03]; P[3] = [0.62, 0.72, 0.25]; P[2] = [0.46, 0.42, 0.14]; }
+  if (pose === 'aponta' || pose === 'punho') { P[4] = [0.12, 0.78, 0.4]; P[3] = [0.36, 0.68, 0.33]; P[2] = [0.42, 0.42, 0.16]; }
+  const S = o.S || 0.2, k = o.esq ? -1 : 1, r = o.rol || 0, cx = o.x === undefined ? 0 : o.x, cy = o.y === undefined ? 0 : o.y;
+  const g = p => { const x = -k * p[0], y = -p[1] + 0.55, X = x * Math.cos(r) - y * Math.sin(r), Y = x * Math.sin(r) + y * Math.cos(r); return [X, Y, -p[2]]; };
+  return { lm: P.map(p => { const q = g(p); return [cx + q[0] * S, cy + q[1] * S]; }), wl: P.map(p => g(p).map(v => v * 0.09)), lado: o.esq ? 'Left' : 'Right', nota: 0.95 };
+}
+/* ===== MODO MÃOS, PARTE 2: CÂMERA, TELA E MODELO =====
+   Tela cheia em que o atlas é navegado com as mãos, pela câmera. Os gestos vêm de 14-hz7-maos1-gestos.js:
+     segurar (pinça ou punho) e mover: gira, sem nunca inclinar, com um ímã leve para o movimento reto
+     segurar com as duas: só aproxima e afasta · mão aberta para cima e para baixo: troca o corte, em Cortes
+     apontar por um instante: escolhe a estrutura ou aperta o botão
+   A leitura das mãos roda em outro processo (maos-leitor.js) e só recebe um quadro quando terminou o anterior: o 3D não espera por ela.
+   Mouse e toque continuam valendo o tempo todo. */
+const MAOS_TEM = !!window.Worker && (!window.MIMIR_ARQUIVO_UNICO || !!window.MIMIR_ARQ['maos-leitor-cc74a7a8.js']);   // o arquivo único só leva o rastreador (14 MB) quando gerado com --maos
+const MAOS = { on: false, viva: false, vez: 0, motor: maosMotor(), fluxo: null, leitores: [], sonda: null, camera: null, pecas: null, n: 2, pronto: false, falta: false, asp: 16 / 9, ms: 0, qps: 0, tAnt: 0, pend: null, alvo: null, treino: -1, dentro: null, visto: 0, luz: 1, lista: [], f3d: 16 };
+const MAOS_GIRO = [2.6, 5.6];   // radianos por altura de imagem percorrida: devagar (ajuste fino) e depressa
+const MAOS_ESPERA = 0.95;       // segundos apontando para escolher
+let maosEl = null, maosVideo = null, maosTinta = null, maosG = null;
+const maosQ = s => maosEl.querySelector(s);
+const maosTxt = () => EN_LIGADO ? {
+  tit: 'Navigate with your hands', sub: 'The camera reads your hands and the model follows. The image is processed on this device and is not recorded or sent.', ligar: 'Turn on camera', volta: 'Back',
+  g: [['Hold and move', 'Turns the model any way. Nearly straight moves come out straight'], ['Hold with both hands', 'Pull apart to zoom in, bring together to zoom out'], ['Point and wait', 'Picks a structure or presses a button'], ['Open hand, up or down', 'Changes the slice, in Slices']],
+  semPlaca: 'This browser is running without graphics acceleration, so everything will be slow. In Chrome, turn it on in chrome://settings/system and restart.',
+  amb: 'Best with light on your face and hands about 50 to 80 cm from the camera.', pede: 'Allow the camera in the browser prompt.', baixa: p => 'Downloading the hand tracker: ' + p + '% of 14 MB. Only the first time.', prepara: 'Preparing the tracker. This can take a few seconds.',
+  mod: { explorar: 'Brain', cortes: 'Slices', tronco: 'Brainstem', cerebelo: 'Cerebellum' }, dentro: 'Inside', mais: 'Closer', menos: 'Farther', centro: 'Center', sair: 'Exit', treino: 'Practice', pular: 'Skip practice', maos: n => n + (n === 1 ? ' hand' : ' hands'), qps: ' reads/s', placa: 'graphics card', proc: 'processor', corte: n => 'Slice ' + n + ' of 12',
+  passos: ['Show one open hand to the camera', 'Pinch, thumb on index finger, and hold', 'Still pinching, move your hand: the brain turns', 'Pinch with both hands and pull them apart', 'Point at a structure and wait for the ring to close'], feito: 'Ready. The brain is in your hands.',
+  sem: 'Bring your hands into view', perto: 'Move your hands back a little', longe: 'Come a little closer', escuro: 'Too dark: turn on a light in front of you', lento: 'The tracker is slow here: move a bit more slowly', camLenta: 'The camera is slow, usually for lack of light: light up the front', cortar: 'Open hand, up or down, to change the slice', abrindo: 'Opening',
+  erro: { NotAllowedError: 'The camera was not allowed. Click the camera icon in the address bar, allow it and try again.', NotFoundError: 'No camera found on this device.', NotReadableError: 'The camera is in use by another program. Close it and try again.', inseguro: 'The camera only works on the published site (https), in Chrome, Edge, Firefox or Safari.', rastreador: 'The hand tracker did not load. Check your connection and try again.', caiu: 'The camera was disconnected.' }
+} : {
+  tit: 'Navegue com as mãos', sub: 'A câmera lê suas mãos e o modelo acompanha. A imagem é processada neste aparelho e não é gravada nem enviada.', ligar: 'Ligar a câmera', volta: 'Voltar',
+  g: [['Segure e mova', 'Gira para qualquer lado. Movimento quase reto sai reto'], ['Segure com as duas', 'Afaste para aproximar, junte para distanciar'], ['Aponte e espere', 'Escolhe a estrutura ou aperta o botão'], ['Mão aberta, sobe e desce', 'Troca o corte, em Cortes']],
+  semPlaca: 'Este navegador está sem aceleração gráfica, e tudo vai ficar lento. No Chrome, ligue em chrome://settings/system e reinicie.',
+  amb: 'Funciona melhor com luz de frente e as mãos a uns 50 a 80 cm da câmera.', pede: 'Permita a câmera no aviso do navegador.', baixa: p => 'Baixando o leitor de mãos: ' + p + '% de 14 MB. Só na primeira vez.', prepara: 'Preparando o leitor de mãos. Pode levar alguns segundos.',
+  mod: { explorar: 'Encéfalo', cortes: 'Cortes', tronco: 'Tronco', cerebelo: 'Cerebelo' }, dentro: 'Por dentro', mais: 'Aproximar', menos: 'Afastar', centro: 'Centralizar', sair: 'Sair', treino: 'Treino', pular: 'Pular o treino', maos: n => n + (n === 1 ? ' mão' : ' mãos'), qps: ' leituras/s', placa: 'placa de vídeo', proc: 'processador', corte: n => 'Corte ' + n + ' de 12',
+  passos: ['Mostre uma mão aberta para a câmera', 'Faça uma pinça, polegar no indicador, e segure', 'Com a pinça fechada, mova a mão: o encéfalo gira', 'Faça pinça com as duas mãos e afaste uma da outra', 'Aponte para uma estrutura e espere o anel fechar'], feito: 'Pronto. O encéfalo está nas suas mãos.',
+  sem: 'Traga as mãos para a frente da câmera', perto: 'Afaste um pouco as mãos', longe: 'Chegue um pouco mais perto', escuro: 'Pouca luz: acenda uma luz de frente para você', lento: 'A leitura está lenta neste aparelho: mova a mão mais devagar', camLenta: 'A câmera está lenta, em geral por falta de luz: ilumine de frente', cortar: 'Mão aberta, para cima ou para baixo, troca o corte', abrindo: 'Abrindo',
+  erro: { NotAllowedError: 'A câmera não foi liberada. Clique no ícone de câmera na barra de endereço, permita e tente de novo.', NotFoundError: 'Nenhuma câmera encontrada neste aparelho.', NotReadableError: 'A câmera está em uso por outro programa. Feche-o e tente de novo.', inseguro: 'A câmera só funciona no site publicado (https), no Chrome, Edge, Firefox ou Safari.', rastreador: 'O leitor de mãos não carregou. Confira a internet e tente de novo.', caiu: 'A câmera foi desconectada.' }
+};
+function maosGuardado() { try { return JSON.parse(localStorage.getItem('mimir-maos')) || {}; } catch (e) { return {}; } }
+function maosGuardar(o) { try { localStorage.setItem('mimir-maos', JSON.stringify(Object.assign(maosGuardado(), o))); } catch (e) {} }
+
+// ---- montagem (uma vez, na primeira abertura)
+function maosMontar() {
+  if (maosEl) return; const T = maosTxt(), bt = (k, ic, t) => '<button type="button" class="maos-b" data-m="' + k + '">' + cascaIcone(ic) + '<span>' + t + '</span></button>';
+  maosVideo = document.createElement('video'); maosVideo.className = 'maos-video'; maosVideo.muted = true; maosVideo.playsInline = true; maosVideo.setAttribute('aria-hidden', 'true'); stageEl.insertBefore(maosVideo, stageEl.firstChild);
+  maosEl = document.createElement('div'); maosEl.id = 'maos'; maosEl.className = 'maos'; maosEl.setAttribute('translate', 'no');
+  maosEl.innerHTML = '<div class="maos-topo" role="toolbar" aria-label="' + T.tit + '">' + ['explorar', 'cortes', 'tronco', 'cerebelo'].map(k => bt(k, k, T.mod[k])).join('') + '<i class="maos-sep"></i>' + bt('mais', 'mais', T.mais) + bt('menos', 'menos', T.menos) + bt('dentro', 'real', T.dentro) + bt('centro', 'centro', T.centro) + bt('sair', 'sair', T.sair) + '</div>' +
+    '<canvas class="maos-tinta" aria-hidden="true"></canvas><div class="maos-alvo" hidden></div><div class="maos-ficha" hidden><b></b><p></p></div>' +
+    '<div class="maos-dica" role="status" aria-live="polite" hidden><ol class="maos-pontos" aria-hidden="true"></ol><p></p><button type="button" data-p="pular">' + T.pular + '</button></div>' +
+    '<div class="maos-canto"><span class="maos-med"></span><span class="maos-diag"></span><button type="button" data-p="treino">' + T.treino + '</button></div>' +
+    '<div class="maos-porta"><div class="maos-caixa"><h2>' + T.tit + '</h2><p class="maos-sub">' + T.sub + '</p><ul class="maos-gestos">' + T.g.map((g, i) => '<li><canvas width="300" height="300" data-g="' + i + '" aria-hidden="true"></canvas><b>' + g[0] + '</b><small>' + g[1] + '</small></li>').join('') + '</ul>' +
+    '<div class="maos-acoes"><button type="button" class="maos-ligar" data-p="ligar">' + T.ligar + '</button><button type="button" class="maos-volta" data-p="volta">' + T.volta + '</button></div><p class="maos-estado" role="status" aria-live="polite">' + T.amb + '</p><div class="maos-barra" hidden><i></i></div><p class="maos-placa"></p></div></div>';
+  stageEl.appendChild(maosEl); maosTinta = maosQ('.maos-tinta'); maosG = maosTinta.getContext('2d');
+  maosEl.addEventListener('click', ev => {
+    const m = ev.target.closest('[data-m]'), p = ev.target.closest('[data-p]'); if (m) maosBotao(m.dataset.m); if (!p) return;
+    ({ ligar: maosLigar, volta: maosSair, pular: () => maosTreino(-1), treino: () => maosTreino(0) })[p.dataset.p]();
+  });
+  document.addEventListener('visibilitychange', () => { if (MAOS.viva && !document.hidden) { MAOS.motor.zera(); if (!MAOS.direto) maosAlimenta(); } });
+}
+
+// ---- abrir e sair
+function maosAbrir() {
+  if (MAOS.on || !MAOS_TEM) return; maosMontar(); cascaInicio(false);
+  const g = maosGuardado(); if (g.cal2 && g.cal2.abre > g.cal2.fecha) MAOS.motor.cal = g.cal2;
+  if (MED.on) document.getElementById('modoExplorar').click();   // a medula é desenho 2D: o modo Mãos começa pelo encéfalo
+  if (state.quiz) endQuiz(); if (state.licao) sairLicao(); if (state.bisturi) document.getElementById('bisturiBtn').click(); auto = false; syncAuto();
+  MAOS.escAntes = qEsc; qEsc = Math.min(qEsc, 1.15 / PR0);   // em movimento, nitidez de tela comum: em tablet, um quarto dos pontos
+  camGoal.theta = camGoal.theta;   // endireita, se o mouse deixou torto
+  MAOS.on = true; MAOS.dentro = null; maosFolha(); document.body.classList.add('com-maos', 'imersivo'); maosEl.classList.remove('viva'); maosQ('.maos-porta').hidden = false; maosEstado(maosPlaca().sem ? maosTxt().semPlaca : maosTxt().amb); maosQ('.maos-placa').textContent = maosPlaca().nome.replace(/^ANGLE \((.*)\)$/, '$1').slice(0, 90); maosQ('[data-p=ligar]').disabled = false;
+  maosModuloMarca(); setTimeout(() => { resize(); if (state.bol.on) bolCamera(); marca(); }, 60); maosQ('[data-p=ligar]').focus({ preventScroll: true }); maosDemos();
+}
+function maosSair() {
+  if (!MAOS.on) return; MAOS.vez++; maosParar(); if (MAOS.dentro) maosDentro(false);
+  maosIndice(false); MAOS.fina = false; MAOS.on = false; qEsc = MAOS.escAntes; document.body.classList.remove('com-maos'); maosEl.classList.remove('viva'); tip.hidden = true;
+  _telaMaos(false); clearTimeout(MAOS.fim); MAOS.fim = setTimeout(() => { if (!MAOS.on) maosEncerra(); }, 60000);   // devolve a memória se a pessoa não voltar
+}
+function maosParar() { MAOS.viva = false; if (MAOS.camera) MAOS.camera.postMessage({ tipo: 'parar' }); MAOS.motor.zera(); MAOS.pend = null; MAOS.alvo = null; if (MAOS.fluxo) MAOS.fluxo.getTracks().forEach(t => { t.onended = null; t.stop(); }); MAOS.fluxo = null; if (maosVideo) maosVideo.srcObject = null; }
+// tela cheia: F liga e desliga a do navegador; sair dela (Esc) sai do modo Mãos
+const _telaMaos = telaCheia;
+telaCheia = function (on) {
+  if (!MAOS.on) return _telaMaos(on);
+  if (on === false) return maosSair();
+  if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); else maosTelaReal();
+};
+function maosTelaReal() { TELA.on = true; try { const r = document.documentElement; if (r.requestFullscreen) r.requestFullscreen({ navigationUI: 'hide' }).catch(() => {}); } catch (e) {} setTimeout(() => { if (!MAOS.on) return; resize(); if (state.bol.on) bolCamera(); marca(); }, 250); }
+addEventListener('keydown', e => { if (e.key === 'Escape' && MAOS.on) maosSair(); });
+function maosEstado(t, f) { maosQ('.maos-estado').textContent = t; const b = maosQ('.maos-barra'); b.hidden = f === undefined; if (f !== undefined) b.firstChild.style.width = Math.round(f * 100) + '%'; }
+function maosErro(k) { maosParar(); MAOS.vez++; const E = maosTxt().erro; maosEl.classList.remove('viva'); maosQ('.maos-porta').hidden = false; maosQ('[data-p=ligar]').disabled = false; maosEstado(E[k] || E.rastreador); maosDemos(); }
+
+// ---- câmera e leitor
+async function maosLigar() {
+  const vez = ++MAOS.vez, T = maosTxt(); maosQ('[data-p=ligar]').disabled = true; clearTimeout(MAOS.fim);
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return maosErro('inseguro');
+  maosEstado(T.pede); let fluxo;
+  try {
+    const pede = v => navigator.mediaDevices.getUserMedia({ audio: false, video: Object.assign({ facingMode: 'user', width: { ideal: 640 }, height: { ideal: 360 } }, v) });
+    try { fluxo = await pede({ frameRate: { min: 50, ideal: 60 } }); } catch (e) { if (e.name !== 'OverconstrainedError') throw e; fluxo = await pede({ frameRate: { ideal: 60 } }); }   // só há câmera de 30: serve
+  }
+  catch (e) { console.warn(e); if (vez === MAOS.vez) maosErro(e.name === 'OverconstrainedError' ? 'NotFoundError' : maosTxt().erro[e.name] ? e.name : 'NotReadableError'); return; }
+  if (vez !== MAOS.vez) { fluxo.getTracks().forEach(t => t.stop()); return; }
+  MAOS.fluxo = fluxo; fluxo.getVideoTracks()[0].onended = () => maosErro('caiu'); maosTelaReal();
+  try { await maosLeitor(); } catch (e) { console.warn(e); if (vez === MAOS.vez) maosErro('rastreador'); return; }
+  if (vez !== MAOS.vez) return;
+  maosQ('.maos-porta').hidden = true; maosEl.classList.add('viva'); MAOS.viva = true; maosPendZera(); MAOS.visto = performance.now(); MAOS.qps = MAOS.ms = MAOS.tAnt = 0; MAOS.motor.zera(); maosFichaPor(null); marca();
+  maosTreino(maosGuardado().v4 ? -1 : 0); maosFonte();
+}
+function maosPendZera() { MAOS.pend = { g: maosMola(2, 17), gc: [0, 0], z: maosMola(1, 14), zc: 0, e: null, seg: 0, tri: false }; MAOS.pend.g.poe([0, 0]); MAOS.pend.z.poe([0]); }
+// de preferência a câmera fala direto com os leitores (Chrome e Edge); nos outros, a página repassa os quadros de um vídeo escondido
+async function maosFonte(semDireto) {
+  const f = MAOS.fluxo.getVideoTracks()[0]; MAOS.direto = false; MAOS.cam = Math.round((f.getSettings && f.getSettings().frameRate) || 0); MAOS.camReal = 0; MAOS.n = 2; MAOS.duasT = MAOS.t0 = performance.now(); MAOS.exp = null;
+  if (!MAOS.sonda && !maosPlaca().sem) maosExtra('procura');
+  if (!semDireto && window.MediaStreamTrackProcessor) try {
+    const p = new MediaStreamTrackProcessor({ track: f, maxBufferSize: 1 });
+    if (!MAOS.camera) { MAOS.camera = maosProcesso(); MAOS.camera.onmessage = ev => { if (ev.data.tipo === 'semfluxo' && MAOS.viva) maosFonte(true); }; MAOS.camera.onerror = () => { if (MAOS.viva && MAOS.direto) maosFonte(true); }; MAOS.leitores.concat(MAOS.sonda || []).forEach(l => { if (l.livre) maosLigaCamera(l); }); }
+    MAOS.camera.postMessage({ tipo: 'n', n: 2 }); MAOS.camera.postMessage({ tipo: 'fluxo', leitura: p.readable }, [p.readable]); MAOS.direto = true; return;
+  } catch (e) { console.warn(e); }
+  if (MAOS.camera) { MAOS.camera.terminate(); MAOS.camera = null; }
+  try { maosVideo.srcObject = MAOS.fluxo; await maosVideo.play(); maosAlimenta(); } catch (e) { console.warn(e); maosErro('rastreador'); }
+}
+/* Com pouca luz a câmera deixa cada quadro mais tempo aberto e cai de 30 para 20 ou 15 por segundo. Onde o aparelho deixa, limita esse
+   tempo e compensa com sensibilidade. Se escurecer demais ou não adiantar, devolve o automático. */
+async function maosExposicao() {
+  const f = MAOS.fluxo && MAOS.fluxo.getVideoTracks()[0]; if (!f || !f.getCapabilities) { MAOS.exp = 'nao'; return; } const c = f.getCapabilities(), a = f.getSettings();
+  if (!c.exposureTime || !(c.exposureMode || []).includes('manual')) { MAOS.exp = 'nao'; return; }
+  const quer = Math.max(c.exposureTime.min, Math.min(c.exposureTime.max, 200)), x = { exposureMode: 'manual', exposureTime: quer }; if (c.iso) x.iso = Math.min(c.iso.max, Math.max(a.iso || c.iso.min, (a.iso || c.iso.max / 4) * 2)); if (c.exposureCompensation) x.exposureCompensation = c.exposureCompensation.max * 0.5;   // 200 = 20 ms
+  MAOS.exp = 'testa'; const antes = MAOS.camReal, luz = MAOS.luz;
+  try { await f.applyConstraints({ advanced: [x] }); } catch (e) { MAOS.exp = 'nao'; return; }
+  setTimeout(() => { if (!MAOS.viva || MAOS.fluxo.getVideoTracks()[0] !== f) return; if (MAOS.luz < 0.1 || MAOS.luz < luz * 0.35 || MAOS.camReal < antes * 1.15) { MAOS.exp = 'nao'; f.applyConstraints({ advanced: [{ exposureMode: 'continuous' }] }).catch(() => {}); } else MAOS.exp = 'sim'; }, 4500);
+}
+// placa de vídeo dedicada (ou de celular e tablet) lê as mãos bem; a integrada já está ocupada com o 3D, e aí o processador é muito mais rápido
+function maosPlaca() {
+  if (MAOS.placa) return MAOS.placa; let n = ''; try { const g = renderer.getContext(), x = g.getExtension('WEBGL_debug_renderer_info'); n = String(g.getParameter(x ? x.UNMASKED_RENDERER_WEBGL : g.RENDERER)); } catch (e) {}
+  return (MAOS.placa = { nome: n, forte: /nvidia|geforce|radeon (rx|pro)|apple|adreno|mali|xclipse|immortalis/i.test(n), sem: /swiftshader|basic render|llvmpipe|software/i.test(n) });
+}
+/* Processos: MAOS.leitores (um; dois quando um só não acompanha a câmera), MAOS.sonda (procura a segunda mão) e MAOS.camera (recebe os
+   quadros e reparte). O primeiro leitor baixa os arquivos e os outros recebem cópias. */
+function maosProcesso() { return new Worker(MAOS.url); }
+function maosLeitor() {
+  if (MAOS.pronto) return Promise.resolve();
+  maosEncerra(); const U = window.MIMIR_ARQUIVO_UNICO, peca = f => fetch('vendor/maos/' + f);
+  // no arquivo único as peças já estão na página: vão prontas para o leitor, que não precisa de rede
+  const junto = U ? Promise.all([fetch('maos-leitor-cc74a7a8.js').then(r => r.blob()), peca('vision_bundle.js').then(r => r.text()), peca('vision_wasm_internal.js').then(r => r.text()), peca('vision_wasm_internal.wasm').then(r => r.arrayBuffer()), peca('hand_landmarker_leve.task').then(r => r.arrayBuffer())]) : Promise.resolve(null);
+  return junto.then(J => new Promise((ok, falha) => {
+    const T = maosTxt(); MAOS.url = J ? URL.createObjectURL(new Blob([J[0]], { type: 'text/javascript' })) : 'maos-leitor-cc74a7a8.js'; MAOS.lat = []; MAOS.troca = null;
+    maosAbreLeitor(J ? { bundle: J[1], carga: J[2], wasm: J[3], modelo: J[4] } : null, 'leitor', falha, ok, T);
+  }));
+}
+function maosAbreLeitor(pecas, papel, falha, ok, T) {
+  const w = maosProcesso(), L = { w, papel, livre: false }; if (papel === 'procura') MAOS.sonda = L; else MAOS.leitores.push(L); const primeiro = !!ok;
+  w.onerror = e => { if (primeiro) { maosEncerra(); falha(e); if (MAOS.viva) maosErro('rastreador'); } else { console.warn('leitor extra', e.message || e); MAOS.semExtra = true; w.terminate(); if (MAOS.sonda === L) MAOS.sonda = null; MAOS.leitores = MAOS.leitores.filter(x => x !== L); } };
+  w.onmessage = ev => {
+    const q = ev.data;
+    if (q.tipo === 'baixando') { if (primeiro) maosEstado(T.baixa(Math.round(q.f * 100)), q.f); } else if (q.tipo === 'preparando') { if (primeiro) maosEstado(T.prepara, 1); }
+    else if (q.tipo === 'pronto') { L.livre = true; if (primeiro) { MAOS.pronto = true; MAOS.delegado = q.delegado; MAOS.pecas = q.pecas; ok(); } if (MAOS.camera) maosLigaCamera(L); else maosDespacha(); }
+    else if (q.tipo === 'trocado') { MAOS.delegado = q.delegado; L.livre = true; MAOS.lat = []; maosDespacha(); }
+    else if (q.tipo === 'erro') w.onerror(new Error(q.msg));
+    else if (q.tipo === 'maos') { L.livre = true; maosChegou(q, L); maosDespacha(); }
+    else if (q.tipo === 'falhou') { L.livre = true; console.warn('mãos:', q.msg); MAOS.falhas = (MAOS.falhas || 0) + 1; if (MAOS.falhas > 20) { MAOS.falhas = 0; if (primeiro) w.onerror(new Error(q.msg)); } }
+  };
+  const P = pecas && { bundle: pecas.bundle, carga: pecas.carga, wasm: pecas.wasm, modelo: pecas.modelo };
+  w.postMessage({ tipo: 'iniciar', base: new URL('vendor/maos/', document.baseURI).href, pecas: P, so2: papel === 'procura', reparte: primeiro, delegado: primeiro && maosPlaca().forte ? 'GPU' : 'CPU' });
+}
+function maosExtra(papel) { if (!MAOS.pecas || !MAOS.viva) return; maosAbreLeitor(MAOS.pecas, papel); }
+function maosEncerra() { (MAOS.leitores || []).concat(MAOS.sonda || [], MAOS.camera ? { w: MAOS.camera } : []).forEach(l => l.w.terminate()); MAOS.leitores = []; MAOS.sonda = MAOS.camera = MAOS.pecas = null; MAOS.pronto = MAOS.direto = false; }
+function maosLigaCamera(L) { const c = new MessageChannel(); L.w.postMessage({ tipo: 'fila', porta: c.port1 }, [c.port1]); MAOS.camera.postMessage({ tipo: 'liga', porta: c.port2, papel: L.papel }, [c.port2]); }
+function maosQuantas(n) { if (n === MAOS.n) return; MAOS.n = n; if (MAOS.camera) MAOS.camera.postMessage({ tipo: 'n', n }); }
+// Caminho sem acesso direto à câmera. Se um quadro chega com os leitores ocupados, vai o mais novo assim que um responder.
+let maosUltTempo = -1, maosOuvindo = 0;
+function maosAlimenta() {
+  if (!MAOS.viva || MAOS.direto) return; const vez = MAOS.vez; if (maosOuvindo === vez) return; maosOuvindo = vez; let tA = 0;
+  const novo = () => { if (!MAOS.viva || vez !== MAOS.vez || MAOS.direto) { if (maosOuvindo === vez) maosOuvindo = 0; return; } if (maosVideo.currentTime !== maosUltTempo) { const t = performance.now(); if (tA) MAOS.camReal = Math.round((MAOS.camReal || 30) * 0.9 + 100 / Math.max(8, t - tA)); tA = t; MAOS.falta = true; maosDespacha(); } ouve(); };
+  const ouve = () => { if (!maosVideo.requestVideoFrameCallback) { requestAnimationFrame(novo); return; } let foi = false; const um = () => { if (!foi) { foi = true; novo(); } }; maosVideo.requestVideoFrameCallback(um); setTimeout(um, 200); };
+  ouve();
+}
+async function maosDespacha() {
+  if (!MAOS.viva || MAOS.direto || !MAOS.falta || document.hidden || maosVideo.readyState < 2) return; const L = MAOS.leitores.find(l => l.livre); if (!L) return;
+  MAOS.falta = false; L.livre = false; maosUltTempo = maosVideo.currentTime; const vez = MAOS.vez, t = performance.timeOrigin + performance.now(), S = MAOS.sonda, sonda = MAOS.n === 1 && S && S.livre && performance.now() - (MAOS.sondaT || 0) > 300;
+  try {
+    const img = await createImageBitmap(maosVideo), asp = img.width / img.height; if (vez !== MAOS.vez) { img.close(); L.livre = true; return; }
+    if (sonda) { MAOS.sondaT = performance.now(); S.livre = false; const c = await createImageBitmap(img); S.w.postMessage({ tipo: 'quadro', img: c, t, asp, n: 2 }, [c]); }
+    L.w.postMessage({ tipo: 'quadro', img, t, asp, n: MAOS.n }, [img]);
+  } catch (e) { L.livre = true; }
+}
+function maosChegou(q, L) {
+  if (!MAOS.viva) return; const p = performance.now(); q.t -= performance.timeOrigin;
+  if (L.papel === 'procura') { if (q.maos.length === 2 && maosD2(q.maos[0].lm[9], q.maos[1].lm[9]) > 0.12) { maosQuantas(2); MAOS.duasT = p; } return; }
+  MAOS.asp = q.asp; MAOS.falhas = 0; MAOS.luz = q.luz; if (q.cam) MAOS.camReal = q.cam;
+  // uma mão só na imagem por um tempo: passa a ler só ela, que é três vezes mais rápido; a sonda avisa quando a outra chegar
+  if (q.n === 2) { if (q.maos.length === 2) MAOS.duasT = p; else if (q.maos.length === 1 && p - MAOS.duasT > 400 && (MAOS.sonda && MAOS.sonda.livre || MAOS.direto && MAOS.sonda)) maosQuantas(1); else if (!q.maos.length) MAOS.duasT = p - 250; } else if (!q.maos.length) maosQuantas(2);
+  if (q.t <= MAOS.tAnt) return;   // com dois leitores, uma resposta atrasada já não serve
+  if (MAOS.tAnt) MAOS.qps += (1000 / Math.max(4, q.t - MAOS.tAnt) - MAOS.qps) * 0.08; MAOS.tAnt = q.t; MAOS.ms += (q.ms - MAOS.ms) * (MAOS.ms ? 0.1 : 1);
+  if (q.maos.length) maosMede(q.ms); maosEquipe(p);
+  maosRecebe(q.maos.map(m => ({ lm: m.lm.map(p => [(1 - p[0]) * q.asp, p[1]]), wl: m.wl.map(p => [-p[0], p[1], p[2]]), lado: m.lado, nota: m.nota })), q.t / 1000);
+}
+let maosEqT = 0;
+function maosEquipe(p) {   // a cada segundo: falta braço ou falta luz?
+  if (p - maosEqT < 1000 || p - MAOS.t0 < 3000) return; maosEqT = p;
+  if (MAOS.leitores.length < 2 && !MAOS.semExtra && MAOS.camReal && MAOS.qps < MAOS.camReal * 0.88 && (navigator.hardwareConcurrency || 2) >= 4 && !maosPlaca().sem) maosExtra('leitor');
+  if (!MAOS.exp && MAOS.camReal && MAOS.camReal < 27 && p - MAOS.t0 > 4000) maosExposicao();
+}
+function maosMede(ms) {
+  if (MAOS.leitores.length > 1) return; const L = MAOS.lat, R = MAOS.troca; if (R && R.fim) { if (L.length < 45) L.push(ms); return; }
+  L.push(ms); const u = L.slice(2).sort((a, b) => a - b), md = u[u.length >> 1]; if (u.length < 4 || (u.length < 30 && md < 150)) return;   // os dois primeiros incluem o preparo; aparelho muito lento é decidido logo
+  const troca = d => { MAOS.lat = []; const L = MAOS.leitores[0]; L.w.postMessage({ tipo: 'trocar', delegado: d }); }, outro = MAOS.delegado === 'GPU' ? 'CPU' : 'GPU';
+  if (!R) { if (md > (MAOS.delegado === 'GPU' ? 40 : 90) && !maosPlaca().sem) { MAOS.troca = { md, fim: false }; troca(outro); } else MAOS.troca = { md, fim: true }; } else { R.fim = true; if (R.md * 0.9 < md) troca(outro); }
+}
+function maosRecebe(dets, t) {   // daqui para baixo vale também para as mãos simuladas dos testes
+  const s = MAOS.motor.quadro(dets, t), P = MAOS.pend; MAOS.s = s; if (!P) return; const agora = performance.now();
+  if (MAOS.motor.maos.some(h => h.ativa)) MAOS.visto = agora;
+  if (s.segurando) { P.e = null; if (MAOS.alvo) MAOS.alvo = null; }
+  if (s.giro) { P.gc[0] += s.giro[0]; P.gc[1] += s.giro[1]; }
+  // enquanto segura, toda leitura conta, também a que não andou: é ela que diz à previsão que a mão parou
+  const um = s.segurando === 1; if (um) { if (!P.seg) { P.g.poe(P.gc); P.g.t = t; } else P.g.le(P.gc, t); }
+  else if (P.seg) { P.g.para(); P.gc = P.g.x.slice(); if (s.solta) { const v = Math.hypot(...s.solta), k = Math.min(1, 1.6 / v); P.e = [s.solta[0] * k, s.solta[1] * k]; } P.encaixa = !s.segurando; }
+  P.seg = um ? 1 : 0;
+  const tri = s.segurando === 2; if (tri) { P.zc += s.zoom; if (!P.tri) { P.z.poe([P.zc]); P.z.t = t; } else P.z.le([P.zc], t); } else if (P.tri) { P.z.para(); P.zc = P.z.x[0]; } P.tri = tri;
+  if (s.corte && state.bol.on && state.bol.foco) maosCorte(s.corte);
+  maosTreinoPasso(s, t);
+}
+function maosCorte(d) {   // troca o corte sem perder o ângulo e a aproximação que a pessoa escolheu
+  const n = Math.max(1, Math.min(12, state.bol.n + d)); if (n === state.bol.n) return;
+  const g = { th: camGoal.theta, ph: camGoal.phi, r: camGoal.rol, d: camGoal.dist }, quis = MAOS.mexeu; bolIr(n);
+  if (quis) { camGoal.theta = g.th; camGoal.phi = g.ph; camGoal.rol = g.r; camGoal.dist = g.d; }
+  maosFichaPor(null); MAOS.cortou = true; marca();
+}
+
+// ---- botões (mouse, toque ou dedo parado sobre eles)
+const MAOS_MOD = { explorar: 'modoExplorar', cortes: 'bolBtn', tronco: 'tiBtn', cerebelo: 'cbBtn' };
+const maosPerto = d => Math.max(11, Math.min(70, d));   // não entra dentro do modelo nem o perde de vista
+function maosBotao(k) {
+  if (k === 'mais' || k === 'menos') { camGoal.dist = maosPerto(camGoal.dist * (k === 'mais' ? 0.9 : 1.11)); MAOS.mexeu = true; marca(); return; }
+  if (k === 'sair') return maosSair(); if (k === 'dentro') return maosDentro(!MAOS.dentro);
+  if (k === 'centro') { MAOS.mexeu = false; if (state.sel) select(null); telaCentro(); maosFichaPor(null); return; }
+  const b = document.getElementById(MAOS_MOD[k]); if (b.getAttribute('aria-pressed') === 'true') return;
+  maosFichaPor(null); maosAvisa(maosTxt().abrindo + ': ' + maosTxt().mod[k], 1500); MAOS.mexeu = false; MAOS.alvo = null;
+  setTimeout(() => { if (!MAOS.on) return; if (MAOS.dentro) maosDentro(false); b.click(); if (k !== 'cortes') camGoal.dist *= k === 'explorar' ? 1 : 1.18; maosModuloMarca(); marca(); }, 40);   // o aviso aparece antes do trabalho pesado
+}
+function maosModuloMarca() { Object.keys(MAOS_MOD).forEach(k => { const b = document.getElementById(MAOS_MOD[k]); maosQ('[data-m=' + k + ']').setAttribute('aria-pressed', b && b.getAttribute('aria-pressed') === 'true' ? 'true' : 'false'); }); const d = maosQ('[data-m=dentro]'); d.hidden = !!(state.bol.on || state.troncoIso || CBT.painel); d.setAttribute('aria-pressed', MAOS.dentro ? 'true' : 'false'); }
+function maosDentro(on) {   // tira o córtex e os vasos e mostra o que está por baixo
+  if (on) { MAOS.dentro = Object.assign({}, state.groupOn); Object.keys(GROUPS).forEach(k => { state.groupOn[k] = /^(deep|limbic|dien|vent|stem|cereb|ped)$/.test(k); }); }
+  else if (MAOS.dentro) { Object.assign(state.groupOn, MAOS.dentro); MAOS.dentro = null; }
+  state.sel = null; syncLayerUI(); applyVisibility(); applyAppearance(); renderInfo(); maosFichaPor(null); maosModuloMarca(); marca();
+}
+// as granulações aracnóideas flutuariam sozinhas no vazio sem o córtex
+const _visMaos = applyVisibility; applyVisibility = function () { _visMaos(); if (MAOS.dentro && ITEMS.granul) ITEMS.granul.meshes.forEach(m => { m.visible = false; }); };
+// nos cortes, a fatia cabe entre os botões e o rodapé do modo Mãos
+const _topoMaos = bolTopo; bolTopo = function () { if (!MAOS.on || !maosEl) return _topoMaos(); return maosQ('.maos-topo').getBoundingClientRect().bottom - stageEl.getBoundingClientRect().top + 6; };
+function maosFichaPor(id) {
+  const f = maosQ('.maos-ficha'); f.hidden = !id; if (!id) return; const m = META[id]; f.querySelector('b').textContent = nomeVisivel(id) ? nomeL(id) : '?';
+  const x = String(m && m.f || '').split(/(?<=[.;])\s+(?=[A-ZÀ-Ý])/); let t = x.shift() || ''; while (x.length && (t + ' ' + x[0]).length < 170) t += ' ' + x.shift(); f.querySelector('p').textContent = t;
+}
+let maosAvT = 0; function maosAvisa(t, ms) { maosAvT = performance.now() + ms; const d = maosQ('.maos-dica'); d.hidden = false; d.classList.remove('treino'); d.querySelector('p').textContent = t; }
+
+// ---- treino: ensina os gestos e, de quebra, aprende a pinça de quem está usando
+function maosTreino(i) {
+  MAOS.treino = i; MAOS.tr = { d: null, a: [], p: [], n: 0 }; if (i < 0) { maosGuardar({ v4: 1 }); maosQ('.maos-dica').hidden = true; maosAvT = 0; return; }
+  if (i === 2 || i === 4) { if (state.bol.on || state.troncoIso || CBT.painel) maosBotao('explorar'); }
+  maosTreinoCartao();
+}
+function maosTreinoCartao() {
+  const i = MAOS.treino; const d = maosQ('.maos-dica'); d.hidden = false; d.classList.add('treino'); d.querySelector('p').textContent = maosTxt().passos[i]; d.querySelector('ol').innerHTML = maosTxt().passos.map((x, j) => '<li' + (j < i ? ' class="foi"' : j === i ? ' class="aqui"' : '') + '></li>').join('');
+}
+function maosTreinoPasso(s, t) {
+  const i = MAOS.treino, R = MAOS.tr; if (i < 0 || !R) return; const h = MAOS.motor.maos.find(q => q.ativa && q.m); let passou = false;
+  const segura = c => { if (!c) R.d = null; else if (R.d === null) R.d = t; return R.d !== null && t - R.d > 0.7; };
+  if (i === 0) { const c = h && h.pose === 'aberta'; if (c) R.a.push(h.m.pinca); if (segura(c)) { MAOS.trA = R.a.slice().sort((a, b) => a - b)[R.a.length >> 1]; passou = true; } }
+  else if (i === 1) {
+    const c = h && h.m.pinca < Math.min(0.55, (MAOS.trA || 1.1) * 0.55); if (c) R.p.push(h.m.pinca); else R.p = [];
+    if (segura(c)) { const p = R.p.slice().sort((a, b) => a - b)[Math.floor(R.p.length * 0.7)], A = Math.min(1.3, MAOS.trA || 1.1), fecha = Math.max(0.26, Math.min(0.46, p + (A - p) * 0.17)); MAOS.motor.cal = { fecha, abre: Math.max(fecha + 0.11, Math.min(0.64, p + (A - p) * 0.32)) }; maosGuardar({ cal2: MAOS.motor.cal }); passou = true; }
+  }
+  else if (i === 2) { if (s.giro) R.n += Math.hypot(...s.giro); passou = R.n > 0.25; }
+  else if (i === 3) { R.n += Math.abs(s.zoom); passou = R.n > 0.25; }
+  else if (i === 4) passou = !!MAOS.escolheu;
+  if (i === 3 || i < 2) MAOS.escolheu = false;
+  if (passou) { if (i < 4) maosTreino(i + 1); else { maosTreino(-1); maosAvisa(maosTxt().feito, 3500); } }
+}
+function maosAjuda(agora) {   // o que atrapalha a leitura agora, uma coisa por vez
+  if (agora < maosAvT) return; if (MAOS.treino >= 0) { const d = maosQ('.maos-dica'); if (d.hidden || !d.classList.contains('treino')) maosTreinoCartao(); return; } const T = maosTxt(), H = MAOS.motor.maos.filter(h => h.ativa); let x = '';
+  if (MAOS.luz < 0.13) x = T.escuro; else if (!H.length) x = agora - MAOS.visto > 3500 ? T.sem : ''; else if (H.some(h => h.S > 0.62)) x = T.perto; else if (H.every(h => h.S < 0.075)) x = T.longe; else if (MAOS.camReal && MAOS.camReal < 22) x = T.camLenta; else if (MAOS.qps && MAOS.qps < 9 && MAOS.lat.length >= 45) x = T.lento; else if (state.bol.on && state.bol.foco && !MAOS.cortou) x = T.cortar;
+  const d = maosQ('.maos-dica'); if (d.hidden !== !x) d.hidden = !x; if (x) { d.classList.remove('treino'); const p = d.querySelector('p'); if (p.textContent !== x) p.textContent = x; }
+}
+
+// ---- modelo leve durante o movimento: a mesma malha com menos triângulos (vértices vizinhos se juntam; as bordas entre as peças
+// ficam como são, para não abrir frestas). O modelo inteiro volta assim que as mãos param. Nada muda nos arquivos nem nas formas do atlas.
+const MAOS_CEL = 0.32;   // cm: tamanho do agrupamento
+function maosLeve(m) {
+  const g = m.geometry, ix = g.index, p = g.attributes.position; g.userData.leve = null; if (m.userData.id === 'cb_sereno' || !ix || ix.count < 1500 || g.groups.length > 1 || g.drawRange.count < ix.count || p.isInterleavedBufferAttribute && !p.data) return;
+  const a = ix.array, n = p.count, es = m.matrixWorld.getMaxScaleOnAxis(), k = es / MAOS_CEL, borda = new Uint8Array(n), viz = new Map();
+  // vértices repetidos (mesma posição, normais diferentes) contam como um só para achar a borda
+  const pos = new Map(), un = new Uint32Array(n), cel = new Int32Array(n * 3);
+  for (let i = 0; i < n; i++) { const x = p.getX(i) * k, y = p.getY(i) * k, z = p.getZ(i) * k, q = Math.round(x * 512) * 73856093 ^ Math.round(y * 512) * 19349663 ^ Math.round(z * 512) * 83492791, v = pos.get(q); if (v === undefined) { pos.set(q, i); un[i] = i; } else un[i] = v; cel[i * 3] = Math.floor(x); cel[i * 3 + 1] = Math.floor(y); cel[i * 3 + 2] = Math.floor(z); }
+  for (let t = 0; t < a.length; t += 3) for (let e = 0; e < 3; e++) { const u = un[a[t + e]], v = un[a[t + (e + 1) % 3]], c = u < v ? u * n + v : v * n + u; viz.set(c, (viz.get(c) || 0) + 1); }
+  viz.forEach((q, c) => { if (q === 1) { borda[Math.floor(c / n)] = 1; borda[c % n] = 1; } });
+  const nr = g.attributes.normal, rep = new Map(), r = new Uint32Array(n);
+  for (let i = 0; i < n; i++) { const u = un[i]; if (borda[u]) { r[i] = u; continue; } const s = nr ? (nr.getX(u) > 0 ? 1 : 0) + (nr.getY(u) > 0 ? 2 : 0) + (nr.getZ(u) > 0 ? 4 : 0) : 0, c = ((cel[u * 3] + 512) * 1024 + cel[u * 3 + 1] + 512) * 8192 + (cel[u * 3 + 2] + 512) * 8 + s, v = rep.get(c); if (v === undefined) { rep.set(c, u); r[i] = u; } else r[i] = v; }   // o lado para onde a superfície olha separa as duas paredes de um sulco
+  const s = []; for (let t = 0; t < a.length; t += 3) { const x = r[a[t]], y = r[a[t + 1]], z = r[a[t + 2]]; if (x !== y && y !== z && x !== z) s.push(x, y, z); }
+  if (s.length < a.length * 0.8) g.userData.leve = { leve: new THREE.BufferAttribute(n > 65535 ? new Uint32Array(s) : new Uint16Array(s), 1), cheia: ix };
+}
+let maosFila = [], maosVistas = 0;
+function maosLeves() {   // prepara aos poucos, só as peças à vista
+  if (!maosFila.length) { if (performance.now() - maosVistas < 700) return; maosVistas = performance.now(); maosFila = ALLMESH.filter(m => m.visible && m.parent && m.parent.visible && m.geometry.userData.leve === undefined); if (!maosFila.length) return; }
+  const t = performance.now(); while (maosFila.length && performance.now() - t < 9) { const m = maosFila.pop(); if (m.geometry.userData.leve === undefined) maosLeve(m); }
+}
+let maosUsaLeve = false;
+function maosIndice(leve) { if (leve === maosUsaLeve && !leve) return; maosUsaLeve = leve; for (const m of ALLMESH) { const l = m.geometry.userData.leve; if (l) { const q = leve ? l.leve : l.cheia; if (m.geometry.index !== q) m.geometry.index = q; } } }
+const _renderMaos = renderer.render.bind(renderer);
+renderer.render = function (c, k) {
+  if (!MAOS.on || c !== scene) return _renderMaos(c, k);
+  const fina = MAOS.fina; maosIndice(!fina);
+  // a pintura dos sulcos (200 peças transparentes por cima do córtex) só entra em movimento se o sulco estiver escolhido
+  const some = []; if (!fina) for (const m of ALLMESH) if (m.userData.sulcoSup && m.visible && !escolhido(m.userData.id)) { m.visible = false; some.push(m); }
+  _renderMaos(c, k); some.forEach(m => { m.visible = true; }); if (fina) maosIndice(true);   // fora do quadro fino fica a leve: procurar a peça sob o dedo também fica mais rápido
+  MAOS.grossa = !fina;
+};
+function maosNitidez(agora) {   // parou: um quadro com o modelo inteiro
+  const mexe = (MAOS.s && MAOS.s.segurando) || agora - qMov < 260; if (mexe) { MAOS.fina = false; return; }
+  if (MAOS.grossa && !MAOS.fina) { MAOS.fina = true; sujo = Math.max(sujo, 1); }
+}
+// ---- a cada quadro do 3D: aplica o que as mãos pediram, com a leitura (30 por segundo) alisada para os quadros da tela
+const maosK = () => Math.max(stageEl.clientWidth / MAOS.asp, stageEl.clientHeight);   // altura da câmera em pixels, igual ao object-fit: cover do vídeo
+const maosPx = p => { const k = maosK(); return [stageEl.clientWidth / 2 + (p[0] - MAOS.asp / 2) * k, stageEl.clientHeight / 2 + (p[1] - 0.5) * k]; };
+// Giro de mesa giratória: para o lado, roda em torno do eixo vertical; para cima e para baixo, inclina até as vistas de cima e de baixo.
+// O modelo nunca fica torto na tela. Devagar anda pouco (ajuste fino); depressa, anda mais.
+function maosGira(dx, dy, v) {
+  const u = Math.max(0, Math.min(1, (v - 0.08) / 0.55)), G = MAOS_GIRO[0] + (MAOS_GIRO[1] - MAOS_GIRO[0]) * u * u * (3 - 2 * u);
+  const th = cam.theta - dx * G, ph = Math.max(0.12, Math.min(Math.PI - 0.12, cam.phi - dy * G)); camGoal.theta = cam.theta = th; camGoal.phi = cam.phi = ph; MAOS.mexeu = true;
+}
+function maosEncaixa() {   // soltou perto de uma vista reta (lateral, anterior, superior...): termina nela
+  if (state.bol.on) return; const M = Math.PI / 2, a = Math.round(cam.theta / M) * M, perto = [0.12, M - 0.05, Math.PI - 0.12].find(p => Math.abs(p - cam.phi) < 0.13);
+  if (Math.abs(a - cam.theta) < 0.13) camGoal.theta = a; if (perto !== undefined) camGoal.phi = perto; marca();
+}
+function maosPasso(dt) {
+  if (!MAOS.viva) return; MAOS.f3d += (dt * 1000 - MAOS.f3d) * 0.05; const P = MAOS.pend, agora = performance.now();
+  const T = agora / 1000, h = Math.min(0.1, dt); let g = [0, 0];
+  if (P.seg || Math.hypot(...P.g.v) > 0.004) g = P.g.passo(h, T);
+  if (P.e) { g = [g[0] + P.e[0] * h, g[1] + P.e[1] * h]; const q = Math.exp(-h / 0.2); P.e = [P.e[0] * q, P.e[1] * q]; if (Math.hypot(...P.e) < 0.03) P.e = null; }
+  if (Math.hypot(...g) > 2e-5) maosGira(g[0], g[1], Math.hypot(...g) / h);
+  if (P.encaixa && !P.seg && !P.e && Math.hypot(...P.g.v) < 0.05) { P.encaixa = false; maosEncaixa(); }
+  if (P.tri || Math.abs(P.z.v[0]) > 0.004) { const d = P.z.passo(h, T)[0]; if (Math.abs(d) > 2e-5) { camGoal.dist = maosPerto(camGoal.dist * Math.exp(-d * 1.25)); cam.dist = camGoal.dist; MAOS.mexeu = true; } }
+  maosLeves(); maosNitidez(agora); maosMira(dt, agora); maosDesenha(dt); maosAjuda(agora);
+  if (agora - (MAOS.medT || 0) > 500) { MAOS.medT = agora; const T = maosTxt(), n = MAOS.motor.maos.filter(h => h.ativa).length; maosQ('.maos-med').textContent = (state.bol.on && state.bol.foco ? T.corte(state.bol.n) + ' · ' : '') + T.maos(n) + ' · ' + Math.round(MAOS.qps) + T.qps; maosQ('.maos-diag').textContent = Math.round(MAOS.ms) + ' ms · ' + (MAOS.delegado === 'GPU' ? T.placa : T.proc) + ' · 3D ' + Math.round(1000 / MAOS.f3d) + '/s' + (MAOS.camReal || MAOS.cam ? ' · câmera ' + (MAOS.camReal || MAOS.cam) + '/s' : '') + (MAOS.leitores.length > 1 ? ' · 2 leitores' : '') + (MAOS.exp === 'sim' ? ' · exposição curta' : ''); maosModuloMarca(); }
+}
+const _stepMaos = stepCamera; stepCamera = function (dt) { if (MAOS.on) maosPasso(dt); _stepMaos(dt); };
+
+// ---- apontar: o anel fecha enquanto o dedo fica na mesma peça; uma leitura errada no meio não zera, só atrasa
+let maosRaioT = 0, maosNome = null;
+function maosSob(x, y, agora) {   // o que está sob o dedo
+  const r = stageEl.getBoundingClientRect(); let perto = null;
+  maosEl.querySelectorAll('.maos-b').forEach(b => { if (b.hidden) return; const q = b.getBoundingClientRect(), m = 12; if (x > q.left - r.left - m && x < q.right - r.left + m && y > q.top - r.top - m && y < q.bottom - r.top + m) { const d = Math.hypot(x - (q.left + q.right) / 2 + r.left, y - (q.top + q.bottom) / 2 + r.top); if (!perto || d < perto.d) perto = { d, b }; } });
+  if (perto) return { k: 'b:' + perto.b.dataset.m, b: perto.b, nome: '' };
+  if (x < 0 || y < 0 || x > r.width || y > r.height) return null;
+  if (agora > maosRaioT && agora - qMov > 160) {   // procurar a peça custa caro: espaça conforme o custo, como no mouse
+    tip.hidden = true; lastHover = 0; hover({ clientX: x + r.left, clientY: y + r.top }); maosNome = tip.hidden ? null : tip.textContent; tip.hidden = true; const c = performance.now() - agora; maosRaioT = agora + Math.max(60, Math.min(400, c * 4)); lastHover = 0;
+  }
+  return maosNome ? { k: 's:' + maosNome, nome: maosNome } : null;
+}
+function maosMira(dt, agora) {
+  const ap = MAOS.s && MAOS.s.aponta, el = maosQ('.maos-alvo'), some = () => { if (!el.hidden) el.hidden = true; maosEl.querySelectorAll('.maos-b.sob').forEach(b => b.classList.remove('sob')); };
+  if (!ap) { MAOS.alvo = null; maosNome = null; some(); return; }
+  if (agora - MAOS.tAnt > 500 && !MAOS.simula) return;
+  const p = maosPx(ap.p), A = MAOS.alvo && MAOS.alvo.id === ap.id ? MAOS.alvo : (MAOS.alvo = { id: ap.id, x: p[0], y: p[1], k: null, f: 0, trava: null, m: maosMola(2, 20) });
+  if (MAOS.motor.t !== A.lido) { A.lido = MAOS.motor.t; A.m.le(ap.p, MAOS.motor.t); } A.m.passo(Math.min(0.1, dt), agora / 1000); { const q = maosPx(A.m.x); A.x = q[0]; A.y = q[1]; }
+  if (A.trava) { if (Math.hypot(A.x - A.trava[0], A.y - A.trava[1]) < 0.09 * Math.min(stageEl.clientWidth, stageEl.clientHeight)) { some(); return; } A.trava = null; maosNome = null; }
+  const o = maosSob(A.x, A.y, agora), parado = ap.v < 0.35;
+  if (o && o.k === A.k) { if (parado) A.f += dt / (o.k === 'b:sair' ? 1.5 : /^b:(mais|menos)$/.test(o.k) ? 0.45 : MAOS_ESPERA); } else { A.f -= dt * 3; if (A.f <= 0 || !A.k) { A.f = 0; A.k = o ? o.k : null; A.nome = o ? o.nome : ''; A.b = o && o.b; } }
+  maosEl.querySelectorAll('.maos-b').forEach(b => { const s = b === A.b; if (b.classList.contains('sob') !== s) b.classList.toggle('sob', s); if (s) b.style.setProperty('--f', Math.min(1, A.f).toFixed(3)); });
+  el.hidden = !A.nome; if (A.nome) { if (el.textContent !== A.nome) el.textContent = A.nome; el.style.transform = 'translate(' + Math.round(Math.max(90, Math.min(stageEl.clientWidth - 90, A.x))) + 'px,' + Math.round(A.y - 44) + 'px) translate(-50%,-100%)'; }
+  if (A.f >= 1 && A.b && /^(mais|menos)$/.test(A.b.dataset.m)) { A.f = 0.25; maosBotao(A.b.dataset.m); return; }   // aproximar e afastar repetem enquanto o dedo fica
+  if (A.f >= 1) {
+    const b = A.b; A.trava = [A.x, A.y]; A.f = 0; A.k = null; A.nome = ''; A.b = null; some();
+    if (b) maosBotao(b.dataset.m); else maosEscolhe(A.x, A.y);
+  }
+}
+function maosFolha() { CASCA.folha = 'baixa'; const s = document.querySelector('.side'); if (s) s.dataset.folha = 'baixa'; }
+function maosEscolhe(x, y) {
+  const r = stageEl.getBoundingClientRect(), g = { th: camGoal.theta, ph: camGoal.phi, r: camGoal.rol, d: camGoal.dist, t: camGoal.target.clone() }, foco = state.bol.on && state.bol.foco, antes = state.sel;
+  pick({ clientX: x + r.left, clientY: y + r.top });
+  if (CASCA.folha !== 'baixa') maosFolha();   // no celular, escolher abriria a ficha do atlas, que aqui não aparece e roubaria espaço
+  if (!state.bol.on || foco) { camGoal.theta = g.th; camGoal.phi = g.ph; camGoal.rol = g.r; camGoal.dist = g.d; camGoal.target.copy(g.t); }   // a câmera não foge debaixo do dedo
+  if (state.sel) { maosFichaPor(state.sel); MAOS.escolheu = true; } else if (antes) maosFichaPor(null); marca();
+}
+
+// ---- desenho: as mãos em um traço só, por cima do modelo
+function maosTraco(g, P, S, o) {   // P em pixels, S = tamanho da mão em pixels: uma luva de contorno, vazada para não tapar a anatomia
+  // tudo num caminho só: dedos e palma (raios do punho às juntas, com duas travessas) viram uma forma única, sem emendas
+  const c = new Path2D(), e = S * 0.2, l = Math.max(3, Math.min(7, S * 0.035)), p0 = P[0], ent = (q, f) => [p0[0] + (q[0] - p0[0]) * f, p0[1] + (q[1] - p0[1]) * f], meio = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], base = [P[2], meio(P[2], P[5]), P[5], meio(P[5], P[9]), P[9], meio(P[9], P[13]), P[13], meio(P[13], P[17]), P[17]];
+  [[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12], [13, 14, 15, 16], [17, 18, 19, 20]].forEach(d => { c.moveTo(...p0); d.forEach(i => c.lineTo(...P[i])); });
+  base.forEach(q => { c.moveTo(...p0); c.lineTo(...q); }); [0.3, 0.45, 0.6, 0.73, 0.86, 1].forEach(f => base.forEach((q, k) => { const x = ent(q, f); k ? c.lineTo(...x) : c.moveTo(...x); }));
+  const pinta = (w, cor) => { g.lineCap = g.lineJoin = 'round'; g.strokeStyle = cor; g.lineWidth = Math.max(1, w); g.stroke(c); };
+  g.save(); g.globalAlpha = o.a; pinta(e + 3, '#0b1316'); pinta(e, o.cor); g.globalAlpha = 1; g.globalCompositeOperation = 'destination-out'; pinta(e - 2 * l, '#000');
+  g.globalCompositeOperation = 'destination-over'; g.globalAlpha = o.a * (o.cheia ? 0.36 : 0.1); pinta(e - 1, o.cor); g.restore();
+}
+const MAOS_COR = { osso: '#f1e9db', ativa: '#52c6d6' };
+function maosAnel(g, x, y, r, f) { g.lineCap = 'round'; g.lineWidth = 9; g.strokeStyle = 'rgba(11,19,22,.6)'; g.beginPath(); g.arc(x, y, r, 0, 7); g.stroke(); g.lineWidth = 3; g.strokeStyle = MAOS_COR.osso; g.beginPath(); g.arc(x, y, r, 0, 7); g.stroke(); if (f > 0) { g.lineWidth = 7; g.strokeStyle = MAOS_COR.ativa; g.beginPath(); g.arc(x, y, r, -Math.PI / 2, -Math.PI / 2 + Math.min(1, f) * Math.PI * 2); g.stroke(); } }
+function maosDesenha(dt) {
+  const w = stageEl.clientWidth, h = stageEl.clientHeight, pr = 1, g = maosG, H = MAOS.motor.maos.filter(m => m.ativa && m.pts);
+  if (maosTinta.width !== Math.round(w * pr) || maosTinta.height !== Math.round(h * pr)) { maosTinta.width = Math.round(w * pr); maosTinta.height = Math.round(h * pr); }
+  if (!H.length && MAOS.limpo) return; MAOS.limpo = !H.length; g.setTransform(pr, 0, 0, pr, 0, 0); g.clearRect(0, 0, w, h);
+  const f = 1 - Math.exp(-dt / 0.03), seg = [], some = performance.now() / 1000;
+  H.forEach(m => {
+    if (!m.mola) { m.mola = maosMola(2, 22); m.tela = null; } if (m.lido !== m.visto) { if (m.lido && m.visto - m.lido > 0.2) m.mola.vivo = false; m.lido = m.visto; m.mola.le(m.p, m.visto); } m.mola.passo(Math.min(0.1, dt), performance.now() / 1000);
+    if (!m.tela) m.tela = m.pts.map(q => [q[0] - m.p[0], q[1] - m.p[1]]); else m.tela.forEach((q, i) => { q[0] += (m.pts[i][0] - m.p[0] - q[0]) * f; q[1] += (m.pts[i][1] - m.p[1] - q[1]) * f; });
+    const P = m.tela.map(q => maosPx([q[0] + m.mola.x[0], q[1] + m.mola.x[1]])), S = m.S * maosK(), pega = m.pose === 'segura', a = (MAOS.simula ? 1 : Math.max(0.15, 1 - Math.max(0, MAOS.motor.t - m.visto) * 3)) * (m.pose === 'nada' ? 0.5 : 0.95);
+    maosTraco(g, P, S, { a, cor: pega ? MAOS_COR.ativa : MAOS_COR.osso, cheia: pega }); if (pega) seg.push([...maosPx(m.mola.x), S]);
+  });
+  if (seg.length === 2) { g.setLineDash([2, 12]); g.lineCap = 'round'; g.lineWidth = 5; g.strokeStyle = MAOS_COR.ativa; g.beginPath(); g.moveTo(seg[0][0], seg[0][1]); g.lineTo(seg[1][0], seg[1][1]); g.stroke(); g.setLineDash([]); }
+  if (seg.length === 1 && MAOS.s && /^[xy]$/.test(MAOS.s.eixo || '')) {   // o eixo em que o giro está travado
+    const [x, y, S] = seg[0], v = MAOS.s.eixo === 'y', a = S * 1.15, b = a + 34, p = 9; g.lineCap = g.lineJoin = 'round'; g.lineWidth = 5; g.strokeStyle = MAOS_COR.ativa; g.beginPath();
+    [-1, 1].forEach(k => { const P = (u, w) => v ? [x + w, y + u * k] : [x + u * k, y + w]; g.moveTo(...P(a, 0)); g.lineTo(...P(b, 0)); g.moveTo(...P(b - p, -p)); g.lineTo(...P(b, 0)); g.lineTo(...P(b - p, p)); }); g.stroke();
+  }
+  const A = MAOS.alvo; if (A && !A.trava) maosAnel(g, A.x, A.y, 20, A.f);
+  const s = MAOS.s;
+  if (s && s.trilho !== null && state.bol.on && state.bol.foco) {   // trilho dos 12 cortes, ao lado da mão aberta
+    const m = H.find(q => q.pose === 'aberta'); if (m) { const c = maosPx(m.p), x = Math.max(24, Math.min(w - 24, c[0] + m.S * maosK() * (c[0] < w / 2 ? -1.25 : 1.25))), n = state.bol.n, passo = 17, y0 = Math.max(90, Math.min(h - 40 - 11 * passo, c[1] - 5.5 * passo)); for (let i = 1; i <= 12; i++) { g.beginPath(); g.lineCap = 'round'; g.lineWidth = i === n ? 8 : 4; g.strokeStyle = i === n ? MAOS_COR.ativa : 'rgba(241,233,219,.7)'; const l = i === n ? 17 : 9; g.moveTo(x - l, y0 + (i - 1) * passo); g.lineTo(x + l, y0 + (i - 1) * passo); g.stroke(); } }
+  }
+}
+// os gestos da entrada, animados com a mesma mão que aparece depois
+function maosDemos() {
+  if (!MAOS.on || maosQ('.maos-porta').hidden) return; const parado = matchMedia('(prefers-reduced-motion: reduce)').matches, t = parado ? 0.8 : performance.now() / 1000;
+  maosEl.querySelectorAll('[data-g]').forEach(cv => {
+    const g = cv.getContext('2d'), i = +cv.dataset.g, o = Math.sin(t * 1.9), S = 108; g.clearRect(0, 0, 300, 300);
+    const mao = (pose, x, y, e, r, T) => { const b = maosBoneco(pose, { x, y, S: T || S, esq: e, rol: r || 0 }); maosTraco(g, b.lm, T || S, { a: 1, cor: pose === 'segura' ? MAOS_COR.ativa : MAOS_COR.osso, cheia: pose === 'segura' }); return b; };
+    if (i === 0) mao('segura', 150 + o * 60, 190 - Math.cos(t * 1.9) * 12);
+    else if (i === 1) { const d = 74 + o * 22; mao('segura', 150 - d, 175, true, 0, 78); mao('segura', 150 + d, 175, false, 0, 78); }
+    else if (i === 2) { const b = mao('aponta', 150, 206), f = parado ? 0.7 : (t * 0.55) % 1.35; maosAnel(g, b.lm[8][0], b.lm[8][1], 24, f); }
+    else mao('aberta', 150, 172 + o * 26);
+  });
+  if (!parado) requestAnimationFrame(maosDemos);
+}
+if (/debug/.test(location.hash)) window.maosDebug = { MAOS, maosLeve, maosRecebe, maosBoneco, maosAbrir, maosSair, simula() { MAOS.on || maosAbrir(); maosQ('.maos-porta').hidden = true; maosEl.classList.add('viva'); MAOS.simula = MAOS.viva = true; MAOS.lat = []; MAOS.luz = 1; maosPendZera(); }, gira: maosGira, encaixa: maosEncaixa, treino: maosTreino, px: maosPx, desenha: maosDesenha };
+/* ===== TRONCO, MEDULA, NERVOS E VIAS: ACABAMENTO =====
+   - Medula junto ao bulbo: em vez do cilindro, a forma real do segmento C1 (medForma), com fissura e sulcos, saindo do contorno
+     do próprio bulbo e com o H da substância cinzenta na face cortada.
+   - Pedúnculos, braços dos colículos e medula com fibras finas (atributo "sombra", 14-i2-sombra-pecas.js: escurece sem mudar a cor).
+   - Vias do HCP com luz: linha não tem face, então a luz vem da direção da fibra; as do fundo escurecem. */
+(function () {
+  const D = new THREE.Vector3(0, TRd[0], TRd[1]), E = new THREE.Vector3(0, -0.913, -0.408), NA = 120, v = new THREE.Vector3();
+  const ms = ITEMS.medula.meshes; if (ms.length < 2) return;
+  const c0 = new THREE.Vector3(...B(28, 0, 0.5)), sv = p => p.y * 0.913 + p.z * 0.408, s0 = sv(c0);
+  // contorno do bulbo no nível 28, medido na malha
+  const rb = new Float32Array(NA);
+  ITEMS.bulbo.meshes.forEach(m => { m.updateMatrixWorld(true); const p = m.geometry.attributes.position, I = m.geometry.index.array; for (let i = 0; i < I.length; i++) { v.fromBufferAttribute(p, I[i]).applyMatrix4(m.matrixWorld); if (Math.abs(sv(v) - s0) > 0.1) continue; const x = v.x, y = (v.y - c0.y) * D.y + (v.z - c0.z) * D.z, k = Math.floor((Math.atan2(y, x) / (2 * Math.PI) + 1) * NA) % NA; rb[k] = Math.max(rb[k], Math.hypot(x, y)); } });
+  for (let r = 0; r < 4; r++) { const T = rb.slice(); for (let k = 0; k < NA; k++) { const a = T[(k + NA - 1) % NA], b = T[(k + 1) % NA], m = (a + b) / 2; rb[k] = T[k] ? (T[k] + m) / 2 : m; } }
+  // contorno da medula (C1) em coordenadas polares, na largura que ela já tinha no atlas
+  const F = medF(0), ESC = 0.68 / F.a, polar = (P, k) => { const a = (k + 0.5) / NA * 2 * Math.PI, dx = Math.cos(a), dy = Math.sin(a); let m = 0; for (let i = 0; i < P.length; i++) { const p = P[i], q = P[(i + 1) % P.length], ex = q[0] - p[0], ey = q[1] - p[1], de = dx * ey - dy * ex; if (Math.abs(de) < 1e-9) continue; const t = (p[0] * ey - p[1] * ex) / de, u = (p[0] * dy - p[1] * dx) / de; if (t > 0 && u >= 0 && u <= 1) m = Math.max(m, t); } return m * ESC; };
+  const borda = medDuplo(F.borda), rc = Float32Array.from({ length: NA }, (_, k) => polar(borda, k));
+  { const k = Math.round(NA * 0.75); [-1, 0].forEach(q => { rc[k + q] *= 0.72; }); [-2, 1].forEach(q => { rc[k + q] *= 0.9; }); const t = Math.round(NA * 0.25); [-1, 0].forEach(q => { rc[t + q] *= 0.93; }); }   // fissura mediana anterior e sulco mediano posterior
+  const pos = [], som = [], idx = [], niv = lin(27.7, 36, 40);
+  niv.forEach(i => { const c = BE(i, 0, 0.5 - 0.04 * smooth(28.6, 36, i)), k = smooth(28.1, 32, i); for (let j = 0; j <= NA; j++) { const q = j % NA, a = (q + 0.5) / NA * 2 * Math.PI, r = rb[q] * (i < 28.1 ? 0.97 : 0.995) * (1 - k) + rc[q] * k, y = Math.sin(a) * r; pos.push(Math.cos(a) * r, c[1] + D.y * y, c[2] + D.z * y); const fun = rc[q] / ((rc[(q + 4) % NA] + rc[(q + NA - 4) % NA]) / 2); som.push(clamp01((1 - fun) * 2.2) * k * 0.7 + (q % 3 === 0 ? 0.1 : 0)); } });
+  for (let i = 0; i < niv.length - 1; i++) for (let j = 0; j < NA; j++) { const a = i * (NA + 1) + j, b = a + NA + 1; idx.push(a, b, a + 1, b, b + 1, a + 1); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('sombra', new THREE.Float32BufferAttribute(som, 1)); g.setIndex(idx); g.computeVertexNormals();
+  ms[0].geometry = g; ms[0].position.set(0, 0, 0); ms[0].rotation.set(0, 0, 0); ms[0].scale.set(1, 1, 1);
+  // face cortada: substância branca, o H cinzento por cima (pela sombra, para a cor continuar a da peça) e o canal central
+  const cf = BE(36, 0, 0.46), P = [], S = [], chapa = (L, h, s) => { const f = new THREE.ShapeGeometry(new THREE.Shape(L.map(q => new THREE.Vector2(q[0], q[1])))), a = f.attributes.position, i = f.index.array; for (let k = 0; k < i.length; k++) { const x = a.getX(i[k]), y = a.getY(i[k]); P.push(x, cf[1] + D.y * y + E.y * h, cf[2] + D.z * y + E.z * h); S.push(s); } };
+  chapa(Array.from({ length: NA }, (_, k) => { const a = (k + 0.5) / NA * 2 * Math.PI; return [Math.cos(a) * rc[k], Math.sin(a) * rc[k]]; }), 0.001, 0);
+  chapa(medDuplo(F.cinz).map(q => [q[0] * ESC, q[1] * ESC]), 0.006, 0.42); chapa(lin(0, 1 - 1 / 16, 16).map(u => [Math.cos(u * 2 * Math.PI) * 0.025, Math.sin(u * 2 * Math.PI) * 0.02]), 0.01, 0.9);
+  const f = new THREE.BufferGeometry(); f.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); f.setAttribute('sombra', new THREE.Float32BufferAttribute(S, 1)); f.setIndex(P.map((_, k) => k).slice(0, P.length / 3)); f.computeVertexNormals();
+  ms[1].geometry = f; ms[1].position.set(0, 0, 0); ms[1].rotation.set(0, 0, 0); ms[1].scale.set(1, 1, 1);
+  ms.forEach(m => { m.updateMatrixWorld(true); sombraLiga(m); });
+  META.medula.nota = 'Forma do segmento C1 desenhada pelo Mímir, saindo do contorno do bulbo da malha. As grandes vias terminam nela.';
+  // fibras ao longo dos tubos (a fita tem 15 pontos por anel; o tubo, rad + 1)
+  ['pedunc', 'pcs', 'pcm', 'pci', 'bracsup', 'bracinf'].forEach(id => (ITEMS[id] ? ITEMS[id].meshes : []).forEach(m => {
+    const q = m.geometry, n = q.attributes.position.count, I = q.index && q.index.array; if (!I || q.attributes.sombra || m.userData.massp || m.userData.f5) return;
+    const an = I[1]; if (!(an > 6 && an < 40) || n % an) return;   // só os tubos do atlas, montados em anéis
+    q.setAttribute('sombra', new THREE.Float32BufferAttribute(Float32Array.from({ length: n }, (_, k) => { const j = k % an === an - 1 ? 0 : k % an; return j % 2 ? 0.2 : 0; }), 1)); sombraLiga(m);
+    if (id !== 'pedunc') return;   // ponta de cima fechada: a face cortada do pedúnculo
+    const p = q.attributes.position, b = n - an, P = Array.from(p.array), S = Array.from(q.attributes.sombra.array), J = Array.from(I), m3 = [0, 0, 0], c0 = P.length / 3; for (let j = 0; j < an - 1; j++) for (let d = 0; d < 3; d++) m3[d] += P[(b + j) * 3 + d] / (an - 1);
+    for (let j = 0; j < an; j++) { P.push(P[(b + j) * 3], P[(b + j) * 3 + 1], P[(b + j) * 3 + 2]); S.push(0.05); } P.push(...m3); S.push(0.2); for (let j = 0; j < an - 1; j++) J.push(c0 + j, c0 + j + 1, c0 + an);
+    const g2 = new THREE.BufferGeometry(); g2.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g2.setAttribute('sombra', new THREE.Float32BufferAttribute(S, 1)); g2.setIndex(J); g2.computeVertexNormals(); m.geometry = g2;
+  }));
+})();
+function sombraLiga(m) { const mt = m.material; m.userData.sombraOk = true; if (!mt || Object.prototype.hasOwnProperty.call(mt, 'onBeforeCompile')) return; mt.onBeforeCompile = sombraMaterial; mt.needsUpdate = true; }
+
+/* ---- vias reais com luz ---- */
+function hcpLuz(s) {
+  s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec3 tangente; varying vec3 vTg; varying vec3 vPv; varying float vFundo;')
+    .replace('#include <project_vertex>', '#include <project_vertex>\nvTg = normalMatrix * tangente; vPv = mvPosition.xyz; vFundo = clamp( ( modelViewMatrix * vec4( 0.0, 0.5, -1.0, 1.0 ) ).z - mvPosition.z, -7.0, 7.0 ) / 7.0;');
+  s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vTg; varying vec3 vPv; varying float vFundo;')
+    .replace('#include <color_fragment>', `#include <color_fragment>
+  { vec3 T = normalize( vTg ), L = vec3( -0.5365, 0.6796, 0.5007 ), V = normalize( - vPv ); float lt = dot( L, T ), vt = dot( V, T );
+    float dif = sqrt( max( 0.0, 1.0 - lt * lt ) ), esp = pow( max( 0.0, dif * sqrt( max( 0.0, 1.0 - vt * vt ) ) - lt * vt ), 22.0 );
+    diffuseColor.rgb = diffuseColor.rgb * ( 0.34 + 0.72 * dif * dif ) * mix( 1.0, 0.42, smoothstep( -0.35, 0.9, vFundo ) ) + vec3( 1.0, 0.97, 0.9 ) * esp * 0.2; }`);
+}
+const _hcpCarrega = hcpCarregar;
+hcpCarregar = function () {
+  const novo = !HCP.carga, c = _hcpCarrega(); if (!novo) return c;
+  return HCP.carga = c.then(r => { ALLMESH.forEach(m => { if (!m.userData.hcp || m.geometry.attributes.tangente) return;
+    const P = m.geometry.attributes.position.array, T = new Int8Array(P.length); for (let i = 0; i < P.length; i += 6) { const x = P[i + 3] - P[i], y = P[i + 4] - P[i + 1], z = P[i + 5] - P[i + 2], l = 127 / (Math.hypot(x, y, z) || 1); T[i] = T[i + 3] = x * l; T[i + 1] = T[i + 4] = y * l; T[i + 2] = T[i + 5] = z * l; }
+    m.geometry.setAttribute('tangente', new THREE.BufferAttribute(T, 3, true)); m.material.onBeforeCompile = hcpLuz; m.material.needsUpdate = true; }); return r; });
+};
+
+/* ---- nervos e vias à vista: os núcleos espalhados da ponte e a rede reticular atravessavam o tronco translúcido e viravam mancha ---- */
+const FUNDO_TRONCO = new Set(['nupont', 'freticular', 'ctrap']);
+const _visFundo = applyVisibility;
+applyVisibility = function () { _visFundo(); if (state.troncoIso || (state.bol && state.bol.on) || !(state.groupOn.nc || state.groupOn.vias)) return; ALLMESH.forEach(m => { if (m.visible && FUNDO_TRONCO.has(m.userData.id) && !escolhido(m.userData.id)) m.visible = false; }); };
+
+/* ---- bloco da medula: fibras ao longo das colunas ---- */
+const _medBlocoFib = medMontarBloco;
+medMontarBloco = function () {
+  const antes = MED3.bloco, G = _medBlocoFib(); if (G === antes || G.userData.fibras) return G; G.userData.fibras = true;
+  // cada ponto do contorno corre na vertical: o tom vem do lugar dele no plano, igual em toda a altura
+  G.children.forEach(m => { const c = (MED_INFO[m.userData.id] || [])[2]; if (!m.userData.coluna || c === 'nuc') return; const p = m.geometry.attributes.position, n = p.count, S = new Float32Array(n), A = new Map(); let k = 0;
+    for (let i = 0; i < n; i++) { const y = p.getY(i), h = Math.round((y / (MED_ALT * MED_K) + 0.5) * 4); let q = A.get(h); if (!q) A.set(h, q = { n: 0 }); k = q.n++; S[i] = [0, 0.16, 0.05, 0.2, 0.02, 0.13, 0.08][k % 7]; }
+    m.geometry.setAttribute('sombra', new THREE.BufferAttribute(S, 1)); sombraLiga(m); });
+  // raízes e nervo: fascículos
+  G.children.forEach(m => { if (!/^me_(rpost|rant|nerv)$/.test(m.userData.id) || m.geometry.attributes.sombra) return; const n = m.geometry.attributes.position.count; m.geometry.setAttribute('sombra', new THREE.BufferAttribute(Float32Array.from({ length: n }, (_, i) => (i % 8 === 7 ? 0 : i % 8) % 2 ? 0.18 : 0), 1)); sombraLiga(m); });
+  return G;
+};
+/* ===== NOMES NAS LATERAIS E BARRAS DE ESCOLHA =====
+   O mesmo desenho do corte mediano do verme, no Tronco e, em Explorar, nos pares cranianos e nas grandes vias: duas colunas de
+   nomes com linha de chamada, e a peça livre. A lista muda com a face que está à frente. Em tela estreita, só os números dos nervos.
+   As barras (I a XII; tipos de fibra) ficam no pé do palco, em Explorar, quando a camada está ligada sem o córtex por cima. */
+const LAT_NUM = { nc1: 'I', nc2: 'II', nc3: 'III', nc4: 'IV', nc5: 'V', nc6: 'VI', nc7: 'VII', nc8: 'VIII', nc9: 'IX', nc10: 'X', nc11: 'XI', nc12: 'XII' };
+const LAT_NC = Object.keys(LAT_NUM);
+const LAT_TRONCO = {
+  ventral: ['pedunc', 'fossaip', 'nc3', 'nc4', 'nc5', 'baseponte', 'sulbas', 'pcm', 'nc6', 'nc7', 'nc8', 'sulbp', 'piramide', 'decpir', 'oliva', 'nc9', 'nc10', 'nc11', 'nc12', 'medula'],
+  dorsal: ['colsup', 'colinf', 'bracsup', 'bracinf', 'nc4', 'veusup', 'pcs', 'pcm', 'pci', 'colfac', 'eminmed', 'sulmedfr', 'estrias', 'trighipo', 'trigvago', 'areavest', 'obex', 'tubgrac', 'tubcun', 'medula'],
+  lateral: ['pedunc', 'colsup', 'colinf', 'bracinf', 'nc3', 'nc4', 'nc5', 'baseponte', 'pcs', 'pcm', 'pci', 'nc6', 'nc7', 'nc8', 'oliva', 'sulpostlat', 'nc9', 'nc10', 'nc11', 'nc12', 'medula'] };
+const LAT = { el: document.createElement('div'), svg: document.createElementNS('http://www.w3.org/2000/svg', 'svg'), rot: {}, anc: new Map(), sujo: '' };
+LAT.el.className = 'rotulos laterais'; LAT.el.hidden = true; LAT.svg.setAttribute('class', 'sagsvg'); LAT.el.appendChild(LAT.svg); stageEl.appendChild(LAT.el);
+const _latD = new THREE.Vector3(), _latV = new THREE.Vector3(), _latN = new THREE.Vector3(), _latM = new THREE.Matrix3();
+const latFace = () => { _latD.copy(camera.position).sub(cam.target).normalize(); const d = _latD.y * TRd[0] + _latD.z * TRd[1]; return Math.abs(_latD.x) > 0.8 ? 'lateral' : (d > 0.3 ? 'dorsal' : (d < -0.3 ? 'ventral' : 'lateral')); };
+const latLivre = () => !(MED.on || (state.bol && state.bol.on) || state.licao || (state.quiz && !state.quiz.revealed) || state.inflada || state.rotulos || CBSG.on || state.les || document.body.classList.contains('com-maos') || (document.getElementById('cbpainel') && !document.getElementById('cbpainel').hidden));
+const latSemCortex = () => !(state.groupOn.cortex && state.cortexOp > 0.5);
+function latLista() {
+  if (!latLivre()) return null;
+  if (state.troncoIso) return state.tc && state.tc.nivel ? null : LAT_TRONCO[latFace()];
+  if (!latSemCortex()) return null;
+  if (state.groupOn.nc) return LAT_NC;
+  if (state.groupOn.vias && HCP.modo === 'hcp') { const t = HCP_TIPOS.filter(q => HCP.tipos.has(q[0])); return t.length === 1 ? t[0][3] : null; }
+  return null;
+}
+// o que o próprio tronco esconde: grade de profundidade dos vértices da superfície, vista da direção da câmera
+function latOculta() {
+  const q = k => Math.round(_latD[k] * 4), ch = 'grade' + q('x') + ',' + q('y') + ',' + q('z'); if (LAT.anc.has(ch)) return LAT.anc.get(ch);
+  const d = _latD.clone(), u = new THREE.Vector3(0, 1, 0).addScaledVector(d, -d.y).normalize(), s = new THREE.Vector3().crossVectors(u, d), G = new Map(), CEL = 0.14, feitos = new Set(), v = new THREE.Vector3();
+  const cel = p => Math.round(p.dot(s) / CEL) + ',' + Math.round(p.dot(u) / CEL);
+  ['mesenc', 'ponte', 'bulbo', 'pedunc', 'medula'].forEach(id => ITEMS[id].meshes.forEach(m => { const a = m.geometry.attributes.position, k = a.array === undefined ? m.uuid : m.geometry.uuid + m.matrixWorld.elements[0]; if (!m.visible || feitos.has(k)) return; feitos.add(k); const I = m.geometry.index.array; for (let i = 0; i < I.length; i += 2) { v.fromBufferAttribute(a, I[i]).applyMatrix4(m.matrixWorld); const c = cel(v), e = v.dot(d); if (!(G.get(c) >= e)) G.set(c, e); } }));
+  const f = (x, y, z) => { v.set(x, y, z); const e = G.get(cel(v)); return e !== undefined && e > v.dot(d) + 0.16; }; LAT.anc.set(ch, f); return f;
+}
+// ponto da peça de frente para a câmera, perto do meio da parte visível; nos nervos, pouco depois de sair do tronco
+function latAncora(id, sx) {
+  const it = ITEMS[id]; if (!it) return null; const q = k => Math.round(_latD[k] * 4), chave = id + sx + q('x') + ',' + q('y') + ',' + q('z') + (state.troncoIso ? 't' + state.nervos : ''); if (LAT.anc.has(chave)) return LAT.anc.get(chave);
+  const oc = state.troncoIso ? latOculta() : null, nervo = !!LAT_NUM[id], C = [], alvo = id === 'nc1' || id === 'nc2' ? 6 : (state.troncoIso ? 2.9 : 3.4);
+  it.meshes.forEach(m => { if (!m.visible || !m.geometry || (!m.geometry.index && !m.userData.hcp) || m.userData.les !== undefined || (nervo && m.userData.id !== id) || (m.userData.side && m.userData.side !== sx)) return;
+    m.updateMatrixWorld(true); _latM.getNormalMatrix(m.matrixWorld); const g = m.geometry, p = g.attributes.position, N = g.attributes.normal, I = g.index ? g.index.array : { length: p.count }, ix = i => (g.index ? I[i] : i), dr = g.drawRange, fim = Math.min(I.length, dr.count === Infinity ? I.length : dr.start + dr.count), passo = Math.max(1, Math.floor(fim / 900)), cl = m.material.clippingPlanes;
+    for (let i = dr.start; i < fim; i += passo) { _latV.fromBufferAttribute(p, ix(i)).applyMatrix4(m.matrixWorld); if (sx * _latV.x < -0.02 || (cl && cl.some(c => c.distanceToPoint(_latV) < 0))) continue; let f = 1; if (N) { _latN.fromBufferAttribute(N, ix(i)).applyMatrix3(_latM).normalize(); f = _latN.dot(_latD); } if (oc && oc(_latV.x, _latV.y, _latV.z)) continue; C.push([_latV.x, _latV.y, _latV.z, f]); } });
+  let r = null; const V = C.filter(c => c[3] > 0.25), L = V.length > 3 ? V : (m => m)(C);
+  if (L.length && !(oc && !nervo && C.length < 6)) { const d = nervo ? c => Math.abs(Math.hypot(c[0], c[1] + 3.1, c[2] + 1.9) - alvo) : (m => c => Math.hypot(c[0] - m[0], c[1] - m[1], c[2] - m[2]))([0, 1, 2].map(k => L.reduce((s, c) => s + c[k], 0) / L.length)); let b = L[0], bd = 1e9; L.forEach(c => { const e = d(c); if (e < bd) { bd = e; b = c; } }); r = new THREE.Vector3(b[0], b[1], b[2]); }
+  LAT.anc.set(chave, r); return r;
+}
+const latDirSinal = () => { const r = _latN.set(1, 0, 0).transformDirection(camera.matrixWorldInverse); return Math.abs(r.x) < 0.35 ? 0 : (r.x > 0 ? 1 : -1); };   // para que lado da tela vai o lado esquerdo do corpo
+function latPasso() {
+  const lista = latLista(), on = !!lista; LAT.el.hidden = !on; if (!on) return;
+  camera.updateMatrixWorld(); latFace(); const w = canvas.clientWidth, h = canvas.clientHeight, est = w < 700, rc = canvas.getBoundingClientRect(), sinal = latDirSinal(), todos = [];
+  let alt = 0;
+  lista.forEach(id => {
+    if (!META[id]) return; if (est && !LAT_NUM[id] && state.sel !== id) return;
+    // peça dos dois lados: um nome só, alternando o lado, para as colunas ficarem equilibradas
+    const lado = state.hideL ? -1 : (state.hideR ? 1 : (sinal ? (alt++ % 2 ? 1 : -1) : (_latD.x >= 0 ? 1 : -1))), a = latAncora(id, lado) || latAncora(id, -lado); if (!a) return;
+    _latV.copy(a).project(camera); if (_latV.z > 1 || Math.abs(_latV.x) > 1 || Math.abs(_latV.y) > 1) return; todos.push({ id, x: (_latV.x + 1) / 2 * w, y: (1 - _latV.y) / 2 * h });
+  });
+  const usados = new Set(); let tr = ''; const cen = sinal ? w / 2 : todos.reduce((s, q) => s + q.x, 0) / Math.max(1, todos.length);
+  const poe = (q, lado, y) => {
+    const id = q.id, num = LAT_NUM[id], vis = nomeVisivel(id); let el = LAT.rot[id]; usados.add(id);
+    if (!el) { el = LAT.rot[id] = document.createElement('button'); el.type = 'button'; el.className = 'rot cbrot sagrot lob'; LAT.el.appendChild(el); el.addEventListener('click', ev => { ev.stopPropagation(); if (state.ocultar && !REVELADO[id]) REVELADO[id] = true; select(state.sel === id ? null : id, { focus: false }); }); }
+    let nome = nomeL(id).replace(/ \(.*\)$/, ''); if (num) nome = nome.replace(/^(Nervo|N\.) /i, '').replace(/^[IVX]+\s*[:.·-]?\s*/, '').replace(/^(par|nervo)\b\s*/i, '');
+    const html = (num && vis ? '<i>' + num + '</i>' : '') + (!vis ? '?' : (est && state.sel !== id ? '' : esc(nome.charAt(0).toUpperCase() + nome.slice(1)))); if (el.dataset.h !== html) { el.innerHTML = html; el.dataset.h = html; el.title = vis ? META[id].name : 'Clique para revelar'; }
+    el.style.setProperty('--lob', (HCP_COR[id] && !num ? HCP_COR[id] : META[id].color)); el.classList.toggle('on', state.sel === id); el.classList.toggle('dir', lado > 0); el.classList.toggle('esq', lado < 0); el.hidden = false;
+    const xl = lado < 0 ? 190 : w - 226; el.style.left = (lado ? xl : q.x) + 'px'; el.style.top = y + 'px';
+    if (lado) tr += '<path class="' + (state.sel === id ? 'on' : '') + '" d="M' + (xl - lado * 4) + ' ' + y.toFixed(1) + 'H' + (xl - lado * 16) + 'L' + q.x.toFixed(1) + ' ' + q.y.toFixed(1) + '"/><circle cx="' + q.x.toFixed(1) + '" cy="' + q.y.toFixed(1) + '" r="2.4"/>';
+  };
+  if (est) todos.forEach(q => poe(q, 0, q.y));
+  else { const pn = document.getElementById('tipainel'), pt = state.troncoIso && pn && !pn.hidden ? pn.getBoundingClientRect().top - rc.top - 20 : h - 92;
+    [-1, 1].forEach(lado => { const C = todos.filter(q => (q.x < cen ? -1 : 1) === lado).sort((p, q) => p.y - q.y); if (!C.length) return; const y0 = lado < 0 ? (state.troncoIso ? 100 : 142) : (state.troncoIso ? 150 : 236), y1 = pt, ps = Math.min(27, (y1 - y0) / Math.max(1, C.length - 1)), Y = [];
+      C.forEach((q, i) => { Y[i] = Math.max(y0, q.y, i ? Y[i - 1] + ps : 0); }); const s = Y.reduce((t, y, i) => t + y - C[i].y, 0) / C.length; Y.forEach((y, i) => { Y[i] = Math.max(y0 + i * ps, y - s); }); for (let i = C.length - 1, t = y1; i >= 0; i--) { Y[i] = Math.min(Y[i], t); t = Y[i] - ps; } C.forEach((q, i) => poe(q, lado, Y[i])); }); }
+  Object.keys(LAT.rot).forEach(id => { if (!usados.has(id)) LAT.rot[id].hidden = true; });
+  if (LAT.sujo !== tr) { LAT.svg.innerHTML = tr; LAT.sujo = tr; }
+}
+const _rotLat = stepRotulos; stepRotulos = function () { _rotLat(); latPasso(); latBarras(); };
+// a âncora depende do que está visível
+const _visLat = applyVisibility; applyVisibility = function () { _visLat(); LAT.anc.clear(); };
+
+// vistas de Explorar com os nervos e sem o córtex: o centro desce para os nervos, que ficavam no pé do palco
+document.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => { if (b.dataset.view === 'base' || !state.groupOn.nc || state.groupOn.vias || !latSemCortex() || state.troncoIso) return; camGoal.target.set(0, -4.4, 0.6); camGoal.dist = 31; marca(); }));
+
+/* ---- barras ---- */
+const LATB = document.createElement('div'); LATB.className = 'latbarra'; LATB.hidden = true; LATB.setAttribute('role', 'toolbar'); stageEl.appendChild(LATB);
+function latTipo(t) { const todos = HCP_TIPOS.map(q => q[0]), so = HCP.tipos.size === 1 && HCP.tipos.has(t); HCP.tipos = new Set(!t || so ? todos : [t]); document.querySelectorAll('[data-hcpt]').forEach(b => b.setAttribute('aria-pressed', HCP.tipos.has(b.dataset.hcpt) ? 'true' : 'false')); if (state.sel && HCP_TIPO_DE[state.sel]) select(null); applyVisibility(); applyAppearance(); marca(); }
+function latBarras() {
+  const exp = latLivre() && !state.troncoIso && latSemCortex(), q = !exp ? '' : (state.groupOn.nc ? 'nc' : (state.groupOn.vias && HCP.modo === 'hcp' ? 'vias' : '')), ch = q + '|' + (q === 'nc' ? state.sel : [...HCP.tipos].join());
+  if (LATB.dataset.ch === ch) return; LATB.dataset.ch = ch; LATB.hidden = !q; stageEl.classList.toggle('tem-latbarra', !!q); if (!q) return;
+  if (q === 'nc') { const pai = state.sel && (NERVO_PAR[state.sel] || state.sel); LATB.setAttribute('aria-label', 'Pares cranianos'); LATB.innerHTML = '<b>Pares</b>' + LAT_NC.map(id => '<button type="button" data-lnc="' + id + '" style="--c:' + META[id].color + '" aria-pressed="' + (pai === id) + '" title="' + esc(META[id].name) + '">' + LAT_NUM[id] + '</button>').join(''); }
+  else { const todas = HCP.tipos.size === HCP_TIPOS.length; LATB.setAttribute('aria-label', 'Tipos de fibra'); LATB.innerHTML = '<button type="button" data-lvt="" aria-pressed="' + todas + '">Todas</button>' + HCP_TIPOS.map(t => '<button type="button" data-lvt="' + t[0] + '" style="--c:' + t[2] + '" aria-pressed="' + (!todas && HCP.tipos.has(t[0])) + '">' + t[1] + '</button>').join(''); }
+}
+LATB.addEventListener('click', ev => { const b = ev.target.closest('button'); if (!b) return; ev.stopPropagation(); if (b.dataset.lnc) select(state.sel === b.dataset.lnc ? null : b.dataset.lnc, { focus: false }); else latTipo(b.dataset.lvt); });
 /* ===== TERRITÓRIOS ARTERIAIS DO JHU (Fase 6) =====
    Liu CF et al., Digital 3D Brain MRI Arterial Territories Atlas, Sci Data 2023 (lesões de 1.298 pacientes com AVC).
    models/jhu_territorios.bin/.json (scripts/process/jhu_territorios.py): rótulos em MNI a 2 mm. Cada vértice do córtex
@@ -10611,7 +11471,7 @@ if (META.me_iml) META.me_iml.ref = _MA('cap. 11, p. 105; cap. 13, p. 124.'); if 
    Menus, botões e nomes das estruturas em inglês para quem não lê português; as descrições das fichas e as lições continuam
    em português. Escolha do idioma, nesta ordem: ?lang=pt|en no endereço, o que a pessoa escolheu no botão, o idioma do
    navegador (português, galego e espanhol ficam em português; os outros, em inglês).
-   &modo=explorar|cortes|tronco|medula|cerebelo abre direto num modo. */
+   &modo=explorar|cortes|tronco|medula|cerebelo|maos abre direto num modo. */
 const EN_LIGADO = (() => {
   const q = new URLSearchParams(location.search).get('lang'); if (q === 'en' || q === 'pt') return q === 'en';
   let g = null; try { g = localStorage.getItem('mimir-idioma'); } catch (e) {}
@@ -10619,7 +11479,7 @@ const EN_LIGADO = (() => {
 })();
 function idiomaTrocar(l) { try { localStorage.setItem('mimir-idioma', l); } catch (e) {} const u = new URL(location.href); u.searchParams.delete('lang'); if (u.href === location.href) location.reload(); else location.href = u.href; }
 const EN_TEXTO = {};
-`Explorar|Explore;Cortes|Slices;Tronco|Brainstem;Medula|Spinal cord;Cerebelo|Cerebellum;Vista|View;Vista:|View:;Base do crânio|Skull base;Bisturi|Scalpel;Vista inflada|Inflated view;Buscar|Search;Painel|Panel;Tela cheia|Full screen;Realista|Realistic;Esquemático|Schematic;Tronco encefálico|Brainstem;Opções ▾|Options ▾;Opções ▸|Options ▸;Ver os cortes|Show sections;Pares cranianos:|Cranial nerves:;Sem|None;Origem (2 cm)|Origin (2 cm);Inteiro|Full;Cortes do tronco:|Brainstem sections:;Mes. CS|Midbrain SC;Mes. CI|Midbrain IC;Ponte sup.|Upper pons;Ponte média|Middle pons;Ponte inf.|Lower pons;Bulbo aberto|Open medulla;Bulbo fechado|Closed medulla;Dec. pirâmides|Pyramidal dec.;Medula:|Cord:;Torácica|Thoracic;Lombar|Lumbar;Sem corte|No section;Voltar a explorar|Back to Explore;Ver em 3D|View in 3D;Tronco inteiro|Whole brainstem
+`Explorar|Explore;Pares|Pairs;Todas|All;Cortes|Slices;Tronco|Brainstem;Medula|Spinal cord;Cerebelo|Cerebellum;Vista|View;Vista:|View:;Base do crânio|Skull base;Bisturi|Scalpel;Vista inflada|Inflated view;Buscar|Search;Painel|Panel;Tela cheia|Full screen;Realista|Realistic;Esquemático|Schematic;Tronco encefálico|Brainstem;Opções ▾|Options ▾;Opções ▸|Options ▸;Ver os cortes|Show sections;Pares cranianos:|Cranial nerves:;Sem|None;Origem (2 cm)|Origin (2 cm);Inteiro|Full;Cortes do tronco:|Brainstem sections:;Mes. CS|Midbrain SC;Mes. CI|Midbrain IC;Ponte sup.|Upper pons;Ponte média|Middle pons;Ponte inf.|Lower pons;Bulbo aberto|Open medulla;Bulbo fechado|Closed medulla;Dec. pirâmides|Pyramidal dec.;Medula:|Cord:;Torácica|Thoracic;Lombar|Lumbar;Sem corte|No section;Voltar a explorar|Back to Explore;Ver em 3D|View in 3D;Tronco inteiro|Whole brainstem
 Tema:|Theme:;Colorir por:|Color by:;Lóbulos|Lobules;Lobos|Lobes;Funcional|Functional;Corte sagital|Sagittal section;Dividir ao meio|Split in half;Fissuras:|Fissures:;Mostrar|Show;Rótulos:|Labels:;Da vista|For this view;Mostrar todos|Show all;Nenhum|None;Transparência:|Transparency:;Córtex|Cortex;Corpo medular|White matter;Núcleos:|Nuclei:;Formas|Shapes;Agrupar interpósito|Group interposed nuclei;Destacar corpo medular|Highlight white matter;Corte horizontal|Horizontal section;Conexões:|Connections:;Vias cerebelares|Cerebellar pathways;Lesão|Lesion
 Cortes coronais|Coronal slices;Ver:|Show:;Todas separadas|All slices apart;Fatia em foco|Single slice;Ventrículos vazados|Hollow ventricles;Face:|Face:;Posterior (b)|Posterior (b);Face a|Face a;Ampliar:|Zoom:;Tudo|All;Núcleos|Nuclei;Tronco e cerebelo|Brainstem and cerebellum;Cores:|Colors:;Por sistema|By system;Livro|Textbook;Do atlas|Atlas;Peça real|Real specimen;Nomes|Names;Números|Numbers;Essencial|Essential;Completo|Complete;Testar esta bolacha|Quiz on this slice;Ver a peça na Unicamp ↗|See the specimen at Unicamp ↗;Desfazer|Undo;Devolver tudo|Restore all;Artéria|Artery;Nervo|Nerve;Ventrículo e líquor|Ventricle and CSF;Substância branca (corpo caloso)|White matter (corpus callosum);Veia e seio|Vein and sinus;Dura-máter|Dura mater
 Arraste para girar em qualquer direção, role para aproximar, botão direito ou Shift para mover, Alt para inclinar, F para tela cheia.|Drag to rotate, scroll to zoom, right-click or Shift to pan, Alt to tilt, F for full screen.;Corte|Section;Bloco 3D|3D block;Inteira|Whole cord;Corpo|Body;Tratos|Tracts;Somatotopia|Somatotopy;Lâminas de Rexed|Rexed laminae;Raízes|Roots;Envoltórios e vasos|Meninges and vessels;Todos os nomes|All names;Saco dural|Dural sac;Vértebras|Vertebrae;Aproximar|Zoom in;Ver inteira|Whole view;Vias|Pathways;Camadas ▸|Layers ▸;Camadas ▾|Layers ▾;Cheia|Full;Centro|Center;Endireitar|Level;Inflar|Inflate;Atlas 3D de Neuroanatomia|3D Neuroanatomy Atlas;Atlas 3D de neuroanatomia|3D neuroanatomy atlas;Modelo idealizado: na prática há variação individual.|Idealized model: real anatomy varies between individuals.
@@ -10657,12 +11517,13 @@ function enLigar() {
   Object.keys(NOMES).forEach(id => { const n = META[id] && META[id].name; if (n && NOMES[id][1] && !EN_TEXTO[n]) EN_TEXTO[n] = NOMES[id][1]; });
   document.documentElement.lang = 'en'; setLingua('en'); enAndar(document.body);
   new MutationObserver(ms => ms.forEach(m => { if (m.type === 'characterData') enTraduz(m.target); else m.addedNodes.forEach(enAndar); })).observe(document.body, { subtree: true, childList: true, characterData: true });
-  const modo = new URLSearchParams(location.search).get('modo'); if (modo && CASCA_MODO[modo]) cascaIr(modo);
+  modoDoLink();
   const a = document.createElement('div'); a.className = 'aviso-en'; a.innerHTML = '<p>Menus and structure names are in English. Descriptions and lessons are still in Portuguese.</p><button type="button" class="chipbtn">OK</button>';
   try { if (localStorage.getItem('mimir-aviso-en')) a.hidden = true; } catch (e) {}
   a.querySelector('button').addEventListener('click', () => { a.hidden = true; try { localStorage.setItem('mimir-aviso-en', '1'); } catch (e) {} }); document.getElementById('stage').appendChild(a);
 }
-if (EN_LIGADO) setTimeout(enLigar, 300);
+function modoDoLink() { const modo = new URLSearchParams(location.search).get('modo'); if (modo && (CASCA_MODO[modo] || (modo === 'maos' && MAOS_TEM))) cascaIr(modo); }
+setTimeout(EN_LIGADO ? enLigar : modoDoLink, 300);   // antes, em português, o ?modo= do endereço era ignorado
 /* ===== FONTES À VISTA =====
    Barra embaixo do modelo, em todos os modos, com a fonte do que está na tela (artigo e dados, a um toque); a lista completa
    abre em "Todas as fontes". Cada ficha também diz de onde veio o modelo 3D da estrutura, e os DOI das referências viram links.
@@ -10890,7 +11751,7 @@ function setNervos(modo) {
 }
 $$('[data-nm]').forEach(b => b.addEventListener('click', () => setNervos(b.dataset.nm)));
 // o tronco é inclinado para trás: as vistas ventral e dorsal olham perpendicularmente à sua face (eixo do perfil ventral)
-const TI_VISTA = { ventral: ['anterior', [0, -3.1, -1.5], 15, 0, 1.99], dorsal: ['posterior', [0, -3.0, -2.5], 14, Math.PI, 1.15], lateral: ['lateral', [0, -3.1, -1.9], 16, Math.PI / 2, 1.57] };
+const TI_VISTA = { ventral: ['anterior', [0, -3.3, -1.5], 17.5, 0, 1.99], dorsal: ['posterior', [0, -3.2, -2.5], 16.5, Math.PI, 1.15], lateral: ['lateral', [0, -3.2, -1.9], 17, Math.PI / 2, 1.57] };
 function vistaTronco(v) { const q = TI_VISTA[v]; const hl = state.hideL, hr = state.hideR; setView(q[0]); state.hideL = hl; state.hideR = hr; camGoal.target.set(q[1][0], q[1][1], q[1][2]); camGoal.dist = q[2]; camGoal.theta = q[3]; camGoal.phi = q[4]; $$('[data-tiv]').forEach(b => b.setAttribute('aria-pressed', b.dataset.tiv === v ? 'true' : 'false')); applyVisibility(); }
 function setTroncoIso(on) {
   state.troncoIso = !!on; $('#tiBtn').setAttribute('aria-pressed', on ? 'true' : 'false'); $('#modoExplorar').setAttribute('aria-pressed', on ? 'false' : 'true'); $('#grpVistas').hidden = !!on; $('#tipainel').hidden = !on;

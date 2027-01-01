@@ -11,7 +11,7 @@ function artGeo(ramos, veia, corDe) {
   ramos.forEach(q => {
     P.length = 0; const R = []; for (let i = 0; i < q.length; i += 4) { P.push(V(q[i] / 200, q[i + 1] / 200, q[i + 2] / 200)); R.push(q[i + 3] / 2000); }
     const n = P.length, rm = Math.max(...R), lados = rm < 0.03 ? 5 : (rm < 0.07 ? 7 : (rm < 0.12 ? 10 : 14)), b0 = pos.length / 3;
-    const anel = (p, r, t, k) => { const q0 = Math.max(r, R[Math.min(k, n - 1)]), c = corDe ? corDe(q0) : artCor(q0, veia); for (let j = 0; j < lados; j++) { const a = j / lados * 2 * Math.PI, x = Math.cos(a), y = Math.sin(a), nx = x * U.x + y * W.x, ny = x * U.y + y * W.y, nz = x * U.z + y * W.z; pos.push(p.x + r * nx, p.y + r * ny, p.z + r * nz); nor.push(nx + t * T.x, ny + t * T.y, nz + t * T.z); cor.push(c.r, c.g, c.b); } };
+    const anel = (p, r, t, k) => { const q0 = Math.max(r, R[Math.min(k, n - 1)]), c = corDe ? corDe(q0) : artCor(q0, veia); for (let j = 0; j < lados; j++) { const a = j / lados * 2 * Math.PI, x = Math.cos(a), y = Math.sin(a), nx = x * U.x + y * W.x, ny = x * U.y + y * W.y, nz = x * U.z + y * W.z; pos.push(p.x + r * nx, p.y + r * ny, p.z + r * nz); nor.push(nx + t * T.x, ny + t * T.y, nz + t * T.z); const f = corDe && lados > 6 && j % 2 ? 0.84 : 1; cor.push(c.r * f, c.g * f, c.b * f); } };   // nervo: fascículos
     for (let i = 0; i < n; i++) {
       T.subVectors(P[Math.min(n - 1, i + 1)], P[Math.max(0, i - 1)]).normalize();
       if (!i) U.set(Math.abs(T.y) < 0.9 ? 0 : 1, Math.abs(T.y) < 0.9 ? 1 : 0, 0);

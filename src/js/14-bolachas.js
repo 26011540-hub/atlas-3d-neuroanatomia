@@ -302,6 +302,41 @@ function bolZerar() {
   Object.keys(BOL_CACHE).forEach(k => delete BOL_CACHE[k]); Object.keys(BOL_PINT).forEach(k => delete BOL_PINT[k]);
 }
 const BOL_CACHE = {};   // z -> { sec, canvas, tex }
+/* ---- aparência de peça (31/12/2026) ----
+   A cor continua a do livro; por cima vai só o tom do tecido: córtex mais escuro junto à superfície do giro, substância branca
+   mais clara no centro, grão nos núcleos. O desenho sai no dobro da resolução, com a divisa alisada: antes os contornos eram em degraus. */
+const BOL_FINO = !BOL_TOQUE;
+const BOL_GRAO = (() => { const G = new Float32Array(65536); let s = 11; for (let i = 0; i < 65536; i++) { s = (s * 16807) % 2147483647; G[i] = s / 2147483647 - 0.5; } return G; })();
+function bolFundo(S, NX, NY) {   // distância (em pixels, até 14) de cada ponto do córtex até a superfície do giro; guardada com a face
+  if (S.sec._fundo) return S.sec._fundo; const id = S.sec.id, N = NX * NY, F = new Uint8Array(N).fill(60);
+  for (let k = 0; k < N; k++) if (!id[k]) F[k] = 0;
+  for (let y = 1; y < NY - 1; y++) for (let x = 1; x < NX - 1; x++) { const k = y * NX + x; if (F[k]) F[k] = Math.min(F[k], F[k - 1] + 3, F[k - NX] + 3, F[k - NX - 1] + 4, F[k - NX + 1] + 4); }
+  for (let y = NY - 2; y > 0; y--) for (let x = NX - 2; x > 0; x--) { const k = y * NX + x; if (F[k]) F[k] = Math.min(F[k], F[k + 1] + 3, F[k + NX] + 3, F[k + NX + 1] + 4, F[k + NX - 1] + 4); }
+  return (S.sec._fundo = F);
+}
+function bolTecido(S, D, NX, NY, livro, VM) {
+  if (!livro) return; const id = S.sec.id, tipo = S.sec.tipo, F = bolFundo(S, NX, NY), G = BOL_GRAO;
+  for (let y = 0; y < NY; y++) for (let x = 0; x < NX; x++) {
+    const k = y * NX + x; if (!id[k] || (VM && VM[k])) continue; const t = tipo[k]; let f = 1;
+    if (t === 1 || t === 3) f = 0.86 + 0.16 * Math.min(1, F[k] / 22) + G[(y & 255) * 256 + (x & 255)] * 0.035;
+    else if (t === 2 || t === 4) f = 0.955 + 0.045 * Math.min(1, Math.max(0, F[k] - 26) / 34) + G[((y >> 1) & 255) * 256 + ((x >> 1) & 255)] * 0.016;   // um pouco mais escura junto ao córtex
+    else f = 1 + G[(y & 255) * 256 + (x & 255)] * 0.06;
+    const o = k * 4; D[o] = Math.min(255, D[o] * f); D[o + 1] = Math.min(255, D[o + 1] * f); D[o + 2] = Math.min(255, D[o + 2] * f);
+  }
+}
+// dobro da resolução: cada quarto de pixel pende para o vizinho daquele canto; onde tudo é igual, só copia
+function bolDobra(D, E, NX, NY) {
+  const A = new Uint32Array(D.buffer, D.byteOffset, NX * NY), B = new Uint32Array(E.buffer, E.byteOffset, NX * NY * 4), W2 = NX * 2;
+  for (let y = 0; y < NY; y++) for (let x = 0; x < NX; x++) {
+    const k = y * NX + x, c = A[k], xe = x ? k - 1 : k, xd = x < NX - 1 ? k + 1 : k, yc = y ? -NX : 0, yb = y < NY - 1 ? NX : 0, o = y * 2 * W2 + x * 2;
+    if (!c && !A[xe] && !A[xd] && !A[k + yc] && !A[k + yb]) continue;
+    for (let q = 0; q < 4; q++) {
+      const h = (q & 1 ? xd : xe), v = k + (q & 2 ? yb : yc), d = h + (q & 2 ? yb : yc), i = o + (q & 1) + (q & 2 ? W2 : 0);
+      const a0 = D[k * 4 + 3], a1 = D[h * 4 + 3], a2 = D[v * 4 + 3], a3 = D[d * 4 + 3], p0 = 9 * a0, p1 = 3 * a1, p2 = 3 * a2, p3 = a3, s = p0 + p1 + p2 + p3; if (!s) continue;
+      const e = i * 4; for (let n = 0; n < 3; n++) E[e + n] = (D[k * 4 + n] * p0 + D[h * 4 + n] * p1 + D[v * 4 + n] * p2 + D[d * 4 + n] * p3) / s; E[e + 3] = s / 16;
+    }
+  }
+}
 function bolPintar(S, opts) {
   const NX = S.sec.NX, NY = S.sec.NY, cv = S.canvas || (S.canvas = document.createElement('canvas'));
   cv.width = NX; cv.height = NY; const ctx = cv.getContext('2d'), img = ctx.createImageData(NX, NY), D = img.data, id = S.sec.id, tipo = S.sec.tipo;
@@ -334,7 +369,9 @@ function bolPintar(S, opts) {
     }
     D[k * 4] = r; D[k * 4 + 1] = g; D[k * 4 + 2] = b; D[k * 4 + 3] = 255;
   }
-  ctx.putImageData(img, 0, 0);
+  bolTecido(S, D, NX, NY, livro, VM);
+  const FI = BOL_FINO && livro ? 2 : 1;
+  if (FI === 1) ctx.putImageData(img, 0, 0); else { cv.width = NX * 2; cv.height = NY * 2; const im2 = ctx.createImageData(NX * 2, NY * 2); bolDobra(D, im2.data, NX, NY); ctx.putImageData(im2, 0, 0); ctx.setTransform(2, 0, 0, 2, 0, 0); }
   if (opts.numeros && opts.lista) {   // números do gabarito sobre a peça
     ctx.font = '600 ' + Math.round(NX / 62) + 'px "Source Sans 3", system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     const R = NX / 95, postos = [];
